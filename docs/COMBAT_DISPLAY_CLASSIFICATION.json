@@ -1,0 +1,198 @@
+{
+  "checked_at": "2026-10-26",
+  "status": "Ordinary record-bit source evidence and bounded model; full semantic classifier NOT established",
+  "test_sha256": "536b8d8472e93897f4ef2f8d6ffaa8578bdfde3791015bf1477784278fe60137",
+  "cases": {
+    "probability_endpoints": [
+      {
+        "chance": 0,
+        "accepted": 0
+      },
+      {
+        "chance": 100,
+        "accepted": 1
+      }
+    ],
+    "record_gate": [
+      {
+        "probability_result": 0,
+        "record_flags": "0x0",
+        "stop": "0x80141138",
+        "damage_calculator_executed": false
+      },
+      {
+        "probability_result": 1,
+        "record_flags": "0x800",
+        "stop": "0x80140f34",
+        "damage_calculator_executed": false
+      }
+    ],
+    "normalization": [
+      {
+        "mode": 0,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": true,
+        "instructions": 23
+      },
+      {
+        "mode": 0,
+        "initial_damage": 7,
+        "normalized_damage": 10,
+        "final_bit0800": true,
+        "instructions": 26
+      },
+      {
+        "mode": 0,
+        "initial_damage": 20,
+        "normalized_damage": 20,
+        "final_bit0800": true,
+        "instructions": 23
+      },
+      {
+        "mode": 1,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 1,
+        "initial_damage": 7,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 1,
+        "initial_damage": 20,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 2,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 2,
+        "initial_damage": 7,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 2,
+        "initial_damage": 20,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 3,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 3,
+        "initial_damage": 7,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 3,
+        "initial_damage": 20,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 4,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 4,
+        "initial_damage": 7,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 4,
+        "initial_damage": 20,
+        "normalized_damage": 0,
+        "final_bit0800": false,
+        "instructions": 32
+      },
+      {
+        "mode": 10,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": true,
+        "instructions": 27
+      },
+      {
+        "mode": 10,
+        "initial_damage": 7,
+        "normalized_damage": 0,
+        "final_bit0800": true,
+        "instructions": 27
+      },
+      {
+        "mode": 10,
+        "initial_damage": 20,
+        "normalized_damage": 0,
+        "final_bit0800": true,
+        "instructions": 27
+      },
+      {
+        "mode": 11,
+        "initial_damage": 0,
+        "normalized_damage": 0,
+        "final_bit0800": true,
+        "instructions": 23
+      },
+      {
+        "mode": 11,
+        "initial_damage": 7,
+        "normalized_damage": 10,
+        "final_bit0800": true,
+        "instructions": 26
+      },
+      {
+        "mode": 11,
+        "initial_damage": 20,
+        "normalized_damage": 20,
+        "final_bit0800": true,
+        "instructions": 23
+      }
+    ]
+  },
+  "source_chain": [
+    "Ordinary3C calculation invokes80140E28.80128A78 returns rate bounded to100 (80128D44..D68); called at80140EAC.",
+    "80140EDC calls80133A98 with rate. This helper handles0/100 explicitly and other cases with random/history state.80140EE4 branches on its return.",
+    "Nonzero branch80140F24 setsrecordbit0800 then80140F8C calls801290D4 and80140FA0 storesdamage+8. Zero branch goes80141138, bypassing that damage calculation.",
+    "Later80141664..416AC clearsbit0800 anddamage forlow-nibble modes1..4. Mode10 retainsbit0800 but clearsdamage. This proves bit0800 is not merely damage!=0, and clearbit can include post-resolution special cases.",
+    "801416CC..E4 floors strictlypositive damages1..9 to10; subsequent801417E8 can forcezero under survival-style conditions. Record snapshots must be taken after completed calculation and any preserved scenario processing."
+  ],
+  "interpretation": {
+    "fact": "Bit0800 records the accepted probability/damage branch, then is removed by some special-resolution modes.",
+    "supported_inference": "For known ordinary attack mode0, bit0800 separates accepted attack calculation from initial probability failure; bitset+zero damage can occur.",
+    "not_proven": "Exact user-facing names of all low-nibble modes, complete hit/evade/barrier/reflection/defend/critical taxonomy, all modifiers and scenario mutations. Do not label everyclearbit as simpleMISS or everybitset as damaging hit.",
+    "safe_frontier": "Until mode-specific meanings and valid no-attack records are mapped, unsupported/special classifications need normal-combat fallback before presentation. No parser/production classifier has been added."
+  },
+  "limits": [
+    "Tests execute probability0/100 only, no random/history rate cases.",
+    "Gate test injects helper return and stops beforedamagecalculator; normalization test starts atlocalpost-resolutionblock. No fullcombat trace.",
+    "No source calculation, outcome flags or user game data modified. Actualrenderer/HPcommit integration remains separate."
+  ]
+}

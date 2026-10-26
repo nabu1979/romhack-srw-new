@@ -1,0 +1,104 @@
+{
+  "schema": "srw-new-mapped-final-prompt-adapter-v1",
+  "status": "UNINTEGRATED standalone diagnostic adapter; no v002/loader/media edits, no display admission or battle-skip delivery",
+  "checked_at": "2026-10-26T12:16:34Z",
+  "source_sha256": {
+    "tools/mapped_final_prompt_adapter.py": "01fa4881c496e53ffd94a814dd3439c61f7cb240e92f7b87122beb446442054f",
+    "tools/test_mapped_final_prompt_adapter.py": "4fae65cdec34f35004e3df3b3c31a57ab2ad311a6f152fb33656beb9eaf7cdf2",
+    "tools/test_mapped_prompt_input_audit.py": "0a6cafab55255470f8b5128b04f76d5ef6527d46028e96354f61d89090b7945a",
+    "tools/test_player_decision_boundary.py": "41e00f9b3a09993f472f58c8de13959aa4484347604997db8ab4283ae1d3834f",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5"
+  },
+  "original_sha256": {
+    "boot": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "MAP": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "reference_design_only": {
+    "source": "SRW3 analysis/ps1-ui/battle-skip/chd-native-resumption/resident/input_pair.py",
+    "sha256": "159a8791d4b6c35a93c337950c8da4590f5f4a3f57f65367f559037c63efa836",
+    "reused_concept": "Same-owned-prompt mapped release-arm, exclusive mapped80 held+edge/repeat acceptance, consume first accepted press, exact owner prefix; no raw physical/epoch assertion.",
+    "not_copied": "All NEW addresses, opcode boundaries, masks/widths and original instruction preimages independently verified. No SRW3 binary/address transplanted."
+  },
+  "NEW_input_source_facts": {
+    "raw_sample": "80031F7C->800DCCFC(a1=800FE050,a2=800FDE14)",
+    "remapper": "80031F9C->800DCD68 uses rawheld and configurable mapping800FCD70/801033F8; native initializer800DCC54 copies default mapping.",
+    "mapped_sample": "80031FB4->800DCCFC(a1=800FEBF0,a2=800FDE7C); stored result800FE030",
+    "banks": "800FDE7C mappedheld,800FE030 mappednewpress-or-repeat. FE030 alone is NOT a rising-edge guarantee.",
+    "native_repeat_model": "With explicitly configured repeatmask80 anddelay2/interval1, samples release,press,held,held,held,release yield (held,output):00/00,80/80,80/00,80/80,80/80,00/00.",
+    "native_remap_model": "Changing mapping row forraw80 tological20 produces rawheld80 butmappedheld20/mappedoutput20, provingrawSquare epoch is not substitute forlogicalmappedSquare."
+  },
+  "prompt_distinction": {
+    "player_early21": "Earlier21/IP801173FB selects/accepts a prior stage; it is NOT captured by this adapter. Exact rendered screen labels not independentlyobserved; do not call it finalbattle-start.",
+    "player_later": "Script80117312 invokes menuC action3, waits at80117319, then2A0C01 at8011731C(operandIP1731D); this is the later Circle-to-precombat/Square-to-repoll boundary.",
+    "player_owner": "MAP1; nativehandler80138184 advancesIP+2 to1731F. Local hook801381CC requiresOP2A,IP1731F,a2mode1,depth1..16,topreturn165B3 or171CD,fullprefix/generation. Those callers are NOT labelled moved/unmoved here.",
+    "counter": "0E03 advancedIP174D5,topreturn16F71,MAP1,choicevalue0 obtained bynativewindow/row mapping. Different handler/procedure; not equated toplayerlater2A0C.",
+    "same_menu_family": "Playerlater uses0E02 action3/index0C. Counter174AD sequence usesmenuC actions0,3,1,4,2,5 aroundpoll; table800FCE8C sub3->800E2B5C formats both sides/selected weapons. Sharingmenuformatter doesnotmakeearlier21 equivalent tofinalconfirmation.",
+    "counter_choices": "choice0 accepted returnpath; otherchoicebranches lead alternate routines and mustfallback. Visible labels/weapon selection semantics for allchoices remain unverified."
+  },
+  "native_handler_ABI": {
+    "player_mode01": "80138184 writesIPold+2 before reading mappedFE030; modebit40insteadusesmappedheld, which adapter rejects. Mode1 testsCircle20 beforeCancel40;returns5000/5002/5004 forCircle/cancel/neither.",
+    "player_local_change": "At801381CC OR20 intoa0 only foracceptedlogicalSquare; replay originalbranch and delay slot. Nativea0 retainsA0, not20, so onlycontrolresult isCircle-equivalent. Native fullregister/memory match tested against originalcombinedinputA0, globalFE030 remains80.",
+    "counter_local_change": "At800BF2A8 v1 alreadycontainsFE030 OR queuedFEBEC. Accept requiresport1low16(v1)==80 andheld==80;queuedCircle/cancel/mixedinputthereforefallsbackwithnativepriority. OR20 onlylocalv1 thenoriginalstore/branches.",
+    "preimages": {
+      "player": {
+        "address": "0x801381cc",
+        "words": [
+          "0x10400008",
+          "0x30820020"
+        ]
+      },
+      "counter": {
+        "address": "0x800bf2a8",
+        "words": [
+          "0x30620020",
+          "0x3c018010"
+        ]
+      }
+    },
+    "player_branch_relocation": "OriginalBEQv0,zero target801381F0 plus nativeANDIv0,a0,20 delay preserved by relocatedbranch; fallthrough801381D4. Mode0/41fallback tested."
+  },
+  "adapter_contract": {
+    "API": "generate(base,state)->bytes,Asm. Explicit test-onlybindingsbase80206000,state80211000; no loaderpublication.",
+    "state": "128bytes; GEN0 OWNER_GEN4 KIND8 COUNT12 ARMED16 EVENT20 PREFIX32..95; COUNTER1 PLAYER2",
+    "release_arm": "Only knowncurrentprompt withmappedheld port1low16==0 ANDnativecombinedinputlow16==0 bindsfullprefix/depth/generation andarms.",
+    "accept": "Samepromptowner withARMED1 andbothheld/input port1low16 exactly80; consumeARMED,emitEVENT kind,localOR20. Arrivalheld,repeatafterconsume,otherbuttons,mixedCircle/cancel,staleowner andinvalidchoicefallback without event.",
+    "lifecycle_REQUIRED": "observe atEVERY nativeVMdispatch; onlyexactownedpromptwait/poll boundaries retained. reset atEVERY VMroot/restore boundary, incrementsGEN andclearsstate. No validity claim withoutthese integrationcalls.",
+    "allowed_observe_points": "player:OP0A/IP1731A orOP2A/IP1731D;counter:OP0A/IP174D1 orOP0E/IP174D4; matchingfullstack andgeneration.",
+    "event_consumption_REQUIRED": "EVENT is an input-boundary event, not a durable battle skip request. It is cleared onpromptdeparture. Futureadmission mustsynchronouslyvalidate/copy/consume it BEFOREnextobserveclears it; fullbattleowner/draw/commit lifecycleisnotimplemented.",
+    "port_scope": "Port1logical low16; upperport2bits are not treated asport1Square. Native localinput is otherwise leftintact.",
+    "no_expansion": "No early21acceptance, rawepochreuse, globalinputrewrites, resultcommit, cache, renderer orCHD."
+  },
+  "generated_diagnostic": {
+    "bytes": 3168,
+    "sha256": "d0f408aa9a35c5181da5700df7fc1bab72a9e919722d7a545c8f37b99fb62264",
+    "base": "0x80206000",
+    "state": "0x80211000",
+    "entries": {
+      "player": "0x80206000",
+      "counter": "0x8020631c",
+      "observe": "0x80206654",
+      "reset": "0x80206a24",
+      "init": "0x80206b10"
+    }
+  },
+  "tests": {
+    "native_input_audit": "tools/test_mapped_prompt_input_audit.py:4testsPASS2.125s",
+    "adapter": "tools/test_mapped_final_prompt_adapter.py:6 tests PASS in18.821s on final source/hash",
+    "cases": [
+      "test_release_then_exclusive_square_accepts_once_native_abi",
+      "test_native_circle_cancel_mixed_and_counter_queued_input",
+      "test_observe_keeps_only_owned_wait_and_clears_escape",
+      "test_owner_generation_change_unknown_context_or_choice_fallback",
+      "test_arrival_held_and_player_disabled_mode_do_not_accept",
+      "test_reset_retires_release_arm"
+    ],
+    "comparison": "ActualoriginalBOOT/MAP instructions; adapterversusnativebranch allGPRandmemory equality outsideownedstate/freedhelperframe, zeroobservedloaddelayhazards.",
+    "substitution": "SyntheticVMstack/state and input samples; explicit one-register OR20 intervention inABIaudit. Testsstopcounter no-input branch beforeunmodelledUIselection; no GPU/UI/physicalcontroller execution."
+  },
+  "limits": [
+    "Mandatoryobserve/reset/synchronouseventadmission are notintegrated orverifiedlive; this is not a replacement userartifact.",
+    "No rendered-screen correspondence, moved/unmoved callerlabelling, timing/frameacceptance or controllerremappingUIverification.",
+    "Selectedsource/MIPSmodeltests do not prove allmenuchoices, concurrentrootchanges,display lifetime or combatresults.",
+    "No productionv002,loader,media,cache or externalstate changed. No originalgameassets stored inthisreport."
+  ]
+}

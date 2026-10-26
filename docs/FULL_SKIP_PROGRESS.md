@@ -26,3 +26,11 @@
 ## 未達を保持する
 
 実決定画面の実行照合、HPと命中/不発の可視化、元計算/結果適用一回の統合、task退役/復元、通常UI/次戦/保存/音声、実CD/待ち時間は未達・未確認。完成条件を局所試験数や媒体hashに置き換えない。本人試用前に全受入表の状態とsupported/fallback分類を提示し、input-only媒体は繰り返し配布しない。
+
+## 未配布の部品実装
+
+[最終prompt adapter](MAPPED_FINAL_PROMPT_ADAPTER_AUDIT.json)を単体MIPSとして追加した。自機は後段2A0C01の局所分岐、反撃は別0E03/choice0を認証し、同じpromptでrelease→mapped□単独の順序を満たした場合だけ元決定入力へ局所○bitを加える。早期21受付やraw時刻を使わない。root/restore resetと毎dispatch observe、EVENTを後続ownerへ受け渡す仕組みは統合側の必須条件で、旧v002へ追加hookしたわけではない。
+
+[表示lease設計](MAP_PRESENTATION_LEASE_PLAN.md)と[素材manifest](MAP_PRESENTATION_ASSET_MANIFEST.json)は元ANIMEの既知resident prefix/必要groupとmetadata範囲を根拠にする。ROM/素材bytesはprivateのみ。原数字で0を生成する[限定試験](MAP_DISPLAY_ZERO_FEASIBILITY.json)、[普通計算の分類監査](COMBAT_DISPLAY_CLASSIFICATION.json)も追加。bit0800は確率成立で立つが特殊modeが後で消すため、単独で全分類をMISSと呼ばない。
+
+[GPU fence](MAP_GPU_FENCE.md)は元APIと通常frame順序を照合した限定根拠。対応class、実資源競合、画面上のMISS/命中0の表示、全退役/復元、元結果一回の一体化はまだ未完成。これらの部品が揃っただけではCHD試用を依頼しない。
