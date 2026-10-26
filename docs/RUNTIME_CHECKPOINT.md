@@ -72,4 +72,13 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 
 最初の試行ではcallback内のsafe-loadが遅延し、直後比較は復元前を読んだ。次の試行ではpause中のnextTickが進まずtimeout。両ログは保持し、最終試行はpause後の独立timerでloadと比較を分けて復元確認した。これは**状態を変えた因果診断であり、無改変原版の正常baselineではない**。通常MMIOでclearできないという一時的なソース読解仮説は、実測により棄却した。
 
-この区切りでRedux固有の修理追跡は止め、正常baselineは別runtimeでの原版比較を優先する。公式DuckStationのLinux x64 AppImageが公開されているが、新しいソフトの取得・実行は別途承認が必要で、現在の実行環境にはDISPLAY/Xvfbがないため表示経路も確認する。現時点では未取得・未実行。
+この区切りでRedux固有の修理追跡は止め、正常baselineは別runtimeでの原版比較を優先する。公式DuckStationとDebian Xvfbのworkspace内取得・実行は本人の追加承認を受けた（下記）。
+
+
+## 別runtime準備と実行環境の障害（08:34 UTC）
+
+[取得・障害記録](DUCKSTATION_SETUP.json)。本人の`いいよ`（Slack `1793003532.274749`）を受け、公式DuckStation x64 AppImage 94,519,584 byteとDebian公式Xvfb 3,198,660 byteをprivate作業領域へ取得。両SHA-256は配布元と一致し、workspace内へ展開した。Xvfbの必要shared librariesは既存で全解決。システムinstall、原版・BIOS変更なし。
+
+ただし`Xvfb :97 -screen 0 1024x768x24 -nolisten tcp -noreset`はlocal/unix socket作成不能で終了した。最小の`socket(AF_UNIX, SOCK_STREAM)`作成でも`EPERM`となるため、仮想画面の起動は現在のsandbox制約でblocked。エスカレーション実行もsandbox構築時のread-only pathエラーで開始前に失敗した。禁止pathへの許可や外部TCPによる回避は求めていない。
+
+**DuckStationでの原版起動・表示比較は未実施。** `-help`も表示なしではQt初期化でabortしたが、ゲーム互換性の失敗とは扱わない。公式`-nogui`は主windowを隠す指定で、Linux Qt native windowはxcb/waylandが必要。`offscreen`が正常表示の代用になるとは仮定しない。次に必要なのは、承認済みのlocal Unix socketと仮想画面を使用できる実行環境である。ユーザーの追加ゲーム操作や再ログインが不足しているわけではない。

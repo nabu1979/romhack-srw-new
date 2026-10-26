@@ -1,0 +1,46 @@
+{
+  "checked": "2026-10-26",
+  "authorization": {
+    "assistant_slack_ts": "1793003464.142589",
+    "user_slack_ts": "1793003532.274749",
+    "user_reply": "いいよ",
+    "scope": "official DuckStation and Debian Xvfb required dependencies, workspace-only, no system-wide install or external network listeners, originals/BIOS unchanged"
+  },
+  "artifacts": {
+    "DuckStation-x64.AppImage": {
+      "bytes": 94519584,
+      "sha256": "4d5c3dcfd9937dc9e77b8fcd5f879b8ec0c69551d5ed13462592073608542fca"
+    },
+    "xvfb.deb": {
+      "bytes": 3198660,
+      "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6"
+    }
+  },
+  "sources": [
+    "https://github.com/stenzek/duckstation/releases/tag/latest",
+    "https://packages.debian.org/trixie/amd64/xvfb/download"
+  ],
+  "verification": "both downloaded bytes match official SHA256; extracted only under private runtime; Xvfb ldd had no unresolved libraries",
+  "xvfb_version": "2:21.1.16-1.3+deb13u4",
+  "attempt": {
+    "argv": [
+      "Xvfb",
+      ":97",
+      "-screen",
+      "0",
+      "1024x768x24",
+      "-nolisten",
+      "tcp",
+      "-noreset"
+    ],
+    "result": "Cannot establish any listening sockets; local/unix socket creation fails",
+    "minimal_probe": "socket(AF_UNIX,SOCK_STREAM) raises PermissionError EPERM at socket creation",
+    "sandbox_escalation": "bwrap setup failed before command execution: cannot create file at denied /home/agent/.codex/sessions (read-only). No access escalation requested for denied path."
+  },
+  "baseline": "NOT RUN: no usable display server; no original-game execution in DuckStation",
+  "limits": [
+    "DuckStation -help without display aborts in Qt initialization; this is not game compatibility evidence",
+    "No external TCP display workaround, no system install, no original/BIOS modification",
+    "Permission/runtime environment must allow the authorized local Unix sockets before display-based validation can proceed"
+  ]
+}

@@ -41,4 +41,4 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 次に実施すること
 
-限定したDICR因果診断ではnative SPU完了通知と待機脱出を確認したが、無改変原版の正常baselineは未成立。別runtimeでの原版比較を優先する（新しいソフトの取得・実行は要承認）。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。
+限定したDICR因果診断ではnative SPU完了通知と待機脱出を確認したが、無改変原版の正常baselineは未成立。承認済みDuckStation/Xvfbは取得・hash検証済みだが、現sandboxのlocal socket禁止で仮想画面を起動できず、原版比較はblocked。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。
