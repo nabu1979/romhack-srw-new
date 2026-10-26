@@ -1,0 +1,149 @@
+{
+  "status": "unintegrated CPU lease only; GPU/VRAM/callback/VM owner are caller obligations",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "native_preimages": {
+    "0x80037b70": {
+      "end": "0x80037d64",
+      "sha256": "50b71719d9fb1c75a271d3e2208fcb6b12169bd49a8b108f8126a16eb45f58e0"
+    },
+    "0x80037e3c": {
+      "end": "0x80037f54",
+      "sha256": "a44d0a5ac6d2528892b2d611d02555a0532e2aad0f1ce1f40b7e52284c47b8fb"
+    },
+    "0x800511e0": {
+      "end": "0x800512c0",
+      "sha256": "045bcc8b2f9190f8e91ea7a1faf69eb1c2c33b97ed2ff174daad228b090e2319"
+    },
+    "0x800eab30": {
+      "end": "0x800eab38",
+      "sha256": "7a59e3f45a06c77e2a52d768704904c947f36298f8f822f55535e1d8229cda56"
+    },
+    "0x8014cdac": {
+      "end": "0x8014cdbc",
+      "sha256": "eb0efcc5c65d544ef9d0e14b09dac2640b0144faddbb6f02a49c4cb2afaee9f9"
+    }
+  },
+  "snapshot_fields": [
+    {
+      "address": "0x80116328",
+      "bytes": 4,
+      "state_offset": 64,
+      "name": "pool pointer"
+    },
+    {
+      "address": "0x8015ba9c",
+      "bytes": 8,
+      "state_offset": 68,
+      "name": "queue current"
+    },
+    {
+      "address": "0x801598a0",
+      "bytes": 13,
+      "state_offset": 76,
+      "name": "position and display config"
+    },
+    {
+      "address": "0x80159b80",
+      "bytes": 7,
+      "state_offset": 92,
+      "name": "palette config"
+    },
+    {
+      "address": "0x8015cee4",
+      "bytes": 1,
+      "state_offset": 100,
+      "name": "scroll copy x"
+    },
+    {
+      "address": "0x8015cee8",
+      "bytes": 1,
+      "state_offset": 104,
+      "name": "scroll copy y"
+    },
+    {
+      "address": "0x800feb38",
+      "bytes": 96,
+      "state_offset": 108,
+      "name": "graphics interpreter scratch"
+    },
+    {
+      "address": "0x800fdc14",
+      "bytes": 13,
+      "state_offset": 204,
+      "name": "number scratch"
+    },
+    {
+      "address": "0x80100e38",
+      "bytes": 4,
+      "state_offset": 220,
+      "name": "palette base pointer"
+    },
+    {
+      "address": "0x801160f8",
+      "bytes": 8,
+      "state_offset": 224,
+      "name": "source banks0/1"
+    },
+    {
+      "address": "0x80116178",
+      "bytes": 4,
+      "state_offset": 232,
+      "name": "destination bank32"
+    },
+    {
+      "address": "0x800843d8",
+      "bytes": 4,
+      "state_offset": 236,
+      "name": "metadata0 tiles"
+    },
+    {
+      "address": "0x80081fc8",
+      "bytes": 4,
+      "state_offset": 240,
+      "name": "metadata0 frames"
+    },
+    {
+      "address": "0x80080db0",
+      "bytes": 3,
+      "state_offset": 244,
+      "name": "texture mapping0"
+    },
+    {
+      "address": "0x800851ac",
+      "bytes": 8,
+      "state_offset": 248,
+      "name": "texture owner0"
+    },
+    {
+      "address": "0x80079bc4",
+      "bytes": 8,
+      "state_offset": 256,
+      "name": "texture rect0"
+    }
+  ],
+  "palette_snapshot_bytes": 512,
+  "palette_snapshot_state_offset": 264,
+  "state_bytes": 776,
+  "code_bytes": 4512,
+  "generated_sha256": "8d1ae6f681903e3b54172e67c345acf4506d3ccbe947455bb59360d19b6e86ac",
+  "tests": "7 tests PASS (1.351s); palette pointer decoded from pinned original LUI/LW at800EAB30 and8014CDAC; native LoadImage is NOT invoked; native CLUT/texturepage uses synthetic SDK GPU mode0",
+  "omitted": [
+    "GPU packet buffers/ordering tables",
+    "VRAM texture/CLUT contents and GPU fence",
+    "palette fade/source/destination callback globals outside listed fields",
+    "callback registrations and other producer state",
+    "full mainVM stack/IP and owner-generation protocol",
+    "decoder globals (separate assetpreflight owns them)",
+    "texture occupancy unchanged, not snapshotted",
+    "original descriptors/arena unchanged, not snapshotted"
+  ],
+  "palette_pointer_binding": {
+    "address": "0x80100e38",
+    "native_lui_lw_sites": [
+      "0x800eab30",
+      "0x8014cdac"
+    ],
+    "bank32_call": "0x8014cdb4 -> 0x800dc8e4",
+    "bank32_delay_slot": "0x8014cdb8: ori a0,zero,32"
+  }
+}

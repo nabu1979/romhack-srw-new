@@ -59,7 +59,7 @@
 
 | 対象 | 元処理で確認した範囲 | 注意 |
 |---|---|---|
-| palette RAM | HP task前置graphics28が `*800F0E38 + [0,1024)`、数字は先頭512B | 通常type枝。動的ゲージ更新だけの32B保存では前置の上書きを戻せない |
+| palette RAM | HP task前置graphics28が `*80100E38 + [0,1024)`、数字は先頭512B | 通常type枝。動的ゲージ更新だけの32B保存では前置の上書きを戻せない |
 | palette bank pointers | `801160F8` のindex0/1 | graphics28が再登録。index32は元palette backingへのpointerとして保持を確認する |
 | sprite metadata pointers | `800843D8` index0/1、`80081FC8` index0/1 | graphics26/27がdescriptorの展開済みpointerを登録 |
 | sprite mapping | `80080DB0` のindex0/1（各3B） | graphics29→80037E08 |
