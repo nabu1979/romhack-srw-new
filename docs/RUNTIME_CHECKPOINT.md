@@ -1,3 +1,5 @@
+> **現在の位置づけ（2026-10-26）**：本人からv002の挙動・不足を指摘された。HPバー/命中結果表示は未実装で、要求適合/完成版ではない。下記は各時点の限定検証の履歴。最新正本は[現行要件](../requirements/CURRENT_SCOPE.md)と[前例・不足の再点検](SKIP_REQUIREMENTS_REVIEW.md)。今回は文書整合のみ、追加実装・媒体生成は停止。
+
 # 原版runtime・8 MiB診断（2026-10-26）
 
 **8 MiB有効化の機構はエミュレーターのゲストCPUで確認済み。本人から診断CHDで第1話へ進めたとの報告を受けた（下記）。dot側の正常表示baseline・戦闘実行は未確認で、戦闘skip/cache完成版ではない。** 原版・Drive共有設定は変更していない。
@@ -139,4 +141,4 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 
 [修正版CHD](https://drive.google.com/file/d/1hh0MiKOfylMX4O-54oOl8Dt_bqWxUXCB/view?usp=drivesdk)。場所：`マイドライブ / Projects / romhack-srw-new / agent-work / JOINED_CHD_20261026T110258Z_ab1f3ab2 / SRW_NEW_SINGLE_PRESS_v002.chd`。既存Colab接続で結合し、Drive再認証は不要だった。全4part・manifest・結合CHDのmetadataを再取得し、サイズ・親folder・非共有を確認した。
 
-**本人のv002試用は未確認**。8MB有効のコールドブートで、旧savestateを使わず、移動後攻撃・非移動攻撃・反撃の□単押し、○通常開始、取消→再選択を区別して確認する。通常進行・全戦闘結果・報酬・音声の同値性は保証しない。元媒体・MEM8診断CHD・不具合再現用v001を保存したまま、修正版を別名配布した。cache非搭載。
+**v002は今回、本人から仕様逸脱と不足を指摘された制御試作。HPバー/命中結果表示は未実装であり完成版ではない。以下は配布時の試用条件の記録**。8MB有効のコールドブートで、旧savestateを使わず、移動後攻撃・非移動攻撃・反撃の□単押し、○通常開始、取消→再選択を区別して確認する。通常進行・全戦闘結果・報酬・音声の同値性は保証しない。元媒体・MEM8診断CHD・不具合再現用v001を保存したまま、修正版を別名配布した。cache非搭載。

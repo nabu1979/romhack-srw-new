@@ -28,23 +28,25 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 転送・再結合の整合性、`chdman verify`等の媒体検証、エミュレーターでの実ゲーム確認は別々に記録する。媒体検証だけで戦闘・画面・音声・イベントの正常動作を保証しない。
 
-## 現状（2026-10-26）
+## 現在の要件と位置づけ（2026-10-26）
 
-- 本編・Special DiscともColabで4分割ZIPを作成し、dot側へ全8partを取得済み。全part・結合ZIP・展開CHDのSHA-256とZIP CRCが一致した。
-- 両CHDの内部verifyと全track抽出が成功。本編BOOTは`SLPS_005.50`、Specialは`SLPS_007.87`。両盤の音声Track 2は全byteのhashが一致。
-- 共通名69ファイル中56が一致、12が相違、1がTrack 1外。Specialの追加動画と拡大資源を実データで確認した。これは機能移植の成功ではない。
-- [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)。原本・既存成果は保持。
-- 6種のLZBを展開し、各盤の元decoder命令を使った限定CPUモデルとの全byte一致を確認。[戦闘return・overlay cache候補と検証範囲](docs/NATIVE_PATHS.md)。
-- [8 MiB診断候補v001](docs/DIAGNOSTIC_V001.md)を実装。1 byteの引数変更による原版alias／候補独立の差を、同条件のエミュレーターのゲストCPUで確認した。媒体verify・全Track round-trip・34 unit tests・独立レビューPASS。
-- 診断CHDの4分割Drive保存→全part再取得・hash/CRC確認→Colab再結合まで成功。**診断版であり戦闘skip/cache完成版ではない。本人からこの診断CHDで第1話へ進めたとの報告あり（[確認範囲](docs/USER_MEM8_VALIDATION.json)）。**
-- [原版runtimeの未解決事項](docs/RUNTIME_CHECKPOINT.md#spu完了通知の欠落)は、先行DMA error状態の後にSPU DMA完了通知が届かず待機すること。戦闘skip・cache・プレイ可能性は未検証。cache契約の合成モデルを追加し、契約モデル11 tests PASS（実runtime hookではない）。さらに[1 byte強制return診断](docs/NATIVE_PATHS.md#5-局所returnの1-byte診断候補実ゲーム未検証)のprivate BOOT候補を生成し全53 tests PASS。選択式skip・CHD完成版ではない。
+正本は[現行要件](requirements/CURRENT_SCOPE.md)。本人の指摘を受け、[SRW3前例とv002の不足](docs/SKIP_REQUIREMENTS_REVIEW.md)を再点検した。要求する戦闘skipは、**戦闘直前の決定画面で□単押し（自機攻撃・反撃は別経路）→演出省略→元マップ兵器部品を利用したマップ上HPバー・命中結果表示→元結果確定・MAP復帰**まで。局所returnによるアニメーション省略だけでは完成ではない。
 
-## 次に実施すること
+- v001は本人が入力/skip不具合を報告。v002は入力候補と受付寿命を修正したが、**HPバー/命中結果表示を実装しておらず、要求不足の制御試作**。今回本人から挙動と不足の指摘を受けた。完成版・要求適合版として扱わない。
+- v002の入力候補はコード上自機/反撃を区別したが、本人の実際の直前決定画面との対応は未照合。既存資料の`final`表記だけで確定したとは扱わない。
+- 全143件のオフライン試験・独立review・媒体/転送hash照合は限定証拠。HP表示・全戦闘結果・通常進行の受入合格ではない。sourceと旧媒体は再現用に保持する。
+- [v002媒体と配布記録](docs/RUNTIME_CHECKPOINT.md#v002修正版chdの配布検証)は履歴であり、完成版の推奨ではない。新しい試用を要件整理の代わりに依頼しない。
 
-限定したDICR因果診断ではnative SPU完了通知と待機脱出を確認したが、無改変原版の正常baselineは未成立。承認済みDuckStation/Xvfbは取得・hash検証済みだが、現sandboxのlocal socket禁止で仮想画面を起動できず、原版比較はblocked。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。
+## 今回の作業境界と次段階
 
-## 最新試用版
+本人の最新指示は**まず前例を読み本repoを見直すこと**。今回はREADME・要件・不足・次段階の整合と保存まで。追加コード、v003、CHD生成・再配布には進まない。
 
-[単押し修正版v002の配布・確認範囲](docs/RUNTIME_CHECKPOINT.md#v002修正版chdの配布検証)。v001の本人報告「移動後の攻撃が□で開始できない」「反撃は開始するがskipされない」を受け、入力経路と受付の寿命管理を修正した。全143件のオフライン試験と独立レビュー成功。**v002の実ゲーム試用は未確認**であり、オフライン合格を戦闘結果・通常進行の保証とは扱わない。8MB有効・コールドブート、旧savestate不使用。cacheは未搭載。
+次に実装を進める段階では、(1)自機非移動/移動後/反撃の実決定画面と入力・計算・共有後処理・結果確定の対応、(2)『新』の元MAP兵器HP/数字/命中部品と結果形式、(3)task/metadata/palette/VRAMの所有・退役・復元、(4)表示完了後の元結果適用一回を先に確定する。未知分類は安全な元経路へ戻し、通常○、取消、連続戦闘、結果/報酬/イベント、通常UI復帰を分けて検証する。具体的な受入項目は[要件](requirements/CURRENT_SCOPE.md#次段階の順序今回は実施しない)を参照。
 
-単押し版の配布後、[MAP展開cacheの未配布試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)も追加した。通常CD読込みは維持し、nativeモデルで再利用時のCPU命令数は約17.4%減、初回負担の回収は再利用5回。実時間やCD読込み削減の実証ではない。配布済みCHDへの反映はしていない。
+## 保存済みの調査・確認範囲
+
+- [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)：両盤4part/ZIP/CHD照合、track抽出、BOOT識別、音声Track2一致。素材移植成功ではない。
+- [元decoderと戦闘経路](docs/NATIVE_PATHS.md)：LZB展開照合、局所return/結果反映候補。MAP表示部品の完成解析ではない。
+- [MEM8診断](docs/DIAGNOSTIC_V001.md)／[本人の第1話到達](docs/USER_MEM8_VALIDATION.json)：この診断版の限定確認。skip表示完成を意味しない。
+- [runtime制約](docs/RUNTIME_CHECKPOINT.md)：承認済みエミュレーターの表示環境制約を記録。今回この環境調査を再開しない。
+- [未配布MAP展開cache試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)：通常CD読込みを維持したnativeモデル。暖機後命令数約17.4%減、初回負担回収は再利用5回。実時間やCD読込み削減の実証ではなく、配布CHDへ未反映。今回の要件見直しへcache実装を混ぜない。
