@@ -34,3 +34,5 @@
 [表示lease設計](MAP_PRESENTATION_LEASE_PLAN.md)と[素材manifest](MAP_PRESENTATION_ASSET_MANIFEST.json)は元ANIMEの既知resident prefix/必要groupとmetadata範囲を根拠にする。ROM/素材bytesはprivateのみ。原数字で0を生成する[限定試験](MAP_DISPLAY_ZERO_FEASIBILITY.json)、[普通計算の分類監査](COMBAT_DISPLAY_CLASSIFICATION.json)も追加。bit0800は確率成立で立つが特殊modeが後で消すため、単独で全分類をMISSと呼ばない。
 
 [GPU fence](MAP_GPU_FENCE.md)は元APIと通常frame順序を照合した限定根拠。対応class、実資源競合、画面上のMISS/命中0の表示、全退役/復元、元結果一回の一体化はまだ未完成。これらの部品が揃っただけではCHD試用を依頼しない。
+
+[結果admission部品](SKIP_RESULT_PLAN.md)と[素材preflight](MAP_ASSET_PREFLIGHT.md)は未統合の単体実装。初期subsetとcaller必須契約、scene bypass後の拒否が通常fallbackではない点を明記する。入力・分類・素材の各単体PASSを、表示leaseと元結果適用の全体成功へ読み替えない。

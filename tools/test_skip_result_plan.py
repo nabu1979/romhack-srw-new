@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+"""Unintegrated native plan/reference differential; no renderer/game execution."""
+import itertools,unittest
+from native_mips import Machine,words
+from skip_result_plan import ENTRY,MAGIC,generate,reference
+INP,OUT,STOP=0x80260000,0x80260100,0x81234560
+
+def run(snapshot,magic=MAGIC):
+    count,hps,maxima,ids,records=snapshot
+    code,_=generate();r=[0x12340000+i for i in range(32)];r[0]=0;r[4]=INP;r[5]=OUT;r[31]=STOP
+    m=Machine(words(code,ENTRY),ENTRY,r)
+    for addr in range(INP,OUT+64):m.put(addr,0,1)
+    for i,v in enumerate([magic,count,*hps,*maxima,*ids]):m.put(INP+i*4,v)
+    for i,(flags,damage)in enumerate(records):m.put(INP+32+40*i,flags);m.put(INP+40+40*i,damage)
+    before=bytes(m.get(INP+i,1)for i in range(192))
+    for _ in range(1000):
+        if m.pc==STOP:break
+        m.step()
+    else:raise AssertionError('budget')
+    assert before==bytes(m.get(INP+i,1)for i in range(192))
+    assert all(OUT<=addr<OUT+40 for addr,n,v in m.writes)
+    assert all(m.r[i]==r[i]for i in range(16,32))
+    assert not m.load_hazards
+    out=None
+    if m.r[2]:
+        assert m.get(OUT)==1
+        out=[tuple(m.get(OUT+8+16*i+4*j)for j in range(4))for i in range(m.get(OUT+4))]
+    else:assert m.get(OUT)==m.get(OUT+4)==0
+    return out
+
+class PlanTests(unittest.TestCase):
+    def test_native_reference_matrix(self):
+        for count in (1,2):
+            for flags,damage in itertools.product((0,0x800,0xc00,0x200800,0x200c00,0x10000,1,0x200,0x1000),(0,50,1200,1201,0xffffffff)):
+                records=[(flags|(0x40000 if count==1 else 0),damage)]
+                if count==2:records.append((0x40800,100))
+                snapshot=(count,(1000,1200),(1500,1500),(2,5),records)
+                with self.subTest(count=count,flags=flags,damage=damage):self.assertEqual(run(snapshot),reference(snapshot))
+    def test_lethal_counter_and_miss_zero_distinct(self):
+        cases=[(1,(1000,1200),(1500,1500),(2,5),[(0x40c00,1200)]),
+               (2,(1000,1200),(1500,1500),(2,5),[(0,0),(0x40c00,1000)]),
+               (2,(1000,1200),(1500,1500),(2,5),[(0x800,0),(0x40000,0)])]
+        for s in cases:self.assertEqual(run(s),reference(s))
+        self.assertEqual([r[3]for r in run(cases[-1])],[1,2])
+    def test_invalid_snapshot_before_publication(self):
+        base=(1,(1000,1200),(1500,1500),(2,5),[(0x40800,30)])
+        for field,value in [(0,0),(0,3),(1,(0,1200)),(2,(999,1500)),(2,(0x20000,1500)),(3,(2,2)),(3,(2,256)),(4,[(0x800,30)])]:
+            s=list(base);s[field]=value;self.assertIsNone(run(s))
+        self.assertIsNone(run(base,magic=0))
+    def test_late_rejection_never_publishes_partial_plan(self):
+        s=(2,(1000,1200),(1500,1500),(2,5),[(0x200800,100),(0x40801,0)])
+        self.assertIsNone(run(s))
+    def test_native_producer_and_postcalculate_bit21(self):
+        from test_combat_commit_native import BOOT,MAP,run_commit,RETURN,RECORD,ROLE_IDS
+        if not BOOT.is_file() or not MAP.is_file():self.skipTest('private originals unavailable')
+        b,p=BOOT.read_bytes(),MAP.read_bytes()
+        for status in (0,1):
+            flags=[]
+            for role in (0,1):
+                m,_=run_commit(b,p,[(0x800,100,0,0,0),(0x40800,100,0,0,0)],initialize_only=True)
+                m.put(0x80100e44+ROLE_IDS[1]*32,status<<19)
+                m.r[4]=role;m.r[5]=role;m.pc=0x801408c4;m.next_pc=m.pc+4
+                for _ in range(100):
+                    if m.pc==0x80140978:break
+                    m.step()
+                else:self.fail('producer prefix')
+                f=m.get(RECORD+role*40);flags.append(f)
+                self.assertEqual(bool(f&0x200000),(role==0) if status==0 else(role==1))
+                self.assertFalse(m.load_hazards)
+            m,_=run_commit(b,p,[(flags[0],100,0,0,0),(flags[1],100,0,0,0)],initialize_only=True)
+            for u in ROLE_IDS:m.put(0x80100e48+u*32,0)
+            m.pc=0x80141a34;m.next_pc=m.pc+4
+            for _ in range(1000):
+                if m.pc==RETURN:break
+                m.step()
+            else:self.fail('postcalculate')
+            self.assertEqual([m.get(RECORD+i*40)for i in(0,1)],flags)
+            self.assertFalse(m.load_hazards)
+            s=(2,(1000,1200),(1500,1500),ROLE_IDS,list(zip(flags,(100,100))))
+            self.assertEqual(run(s),reference(s));self.assertIsNotNone(run(s))
+if __name__=='__main__':unittest.main()
