@@ -1,6 +1,6 @@
 # 原版runtime・8 MiB診断（2026-10-26）
 
-**8 MiB有効化の機構はエミュレーターのゲストCPUで確認できた。ゲームの表示・戦闘実行はまだ確認できていない。改修CHDは未生成。** 原版・Drive共有設定は変更していない。
+**8 MiB有効化の機構はエミュレーターのゲストCPUで確認できた。ゲームの表示・戦闘実行はまだ確認できていない。診断CHDは生成・往復検証済みだが、戦闘skip/cache完成版ではない。** 原版・Drive共有設定は変更していない。
 
 ## 使用環境
 
@@ -19,12 +19,12 @@
 
 | 試験 | 観測 |
 | --- | --- |
-| OpenBIOS、interpreter、2/8 MiB、debuggerあり | main読込み後のResetGraph付近でDMA bus error、黒画面。後にVsync停止 |
+| OpenBIOS、interpreter、2/8 MiB、debuggerあり | main読込み後のResetGraph付近でDMA bus error、黒画面。初期のframe counter停止は後述の観測不備で判定不可 |
 | ユーザーBIOS、8 MiB、標準shell | main entry前にhostのunknown exceptionで終了。原因未確定 |
 | ユーザーBIOS、8 MiB、fastboot | main entry/SetMemまで到達するが同様のDMA error・黒画面 |
-| ユーザーBIOS、2 MiB、fastboot、debuggerなし、途中capture/breakpointなし | interpreter/dynarecとも同様のDMA error・30秒時点で黒画面。Vsyncは継続 |
+| ユーザーBIOS、2 MiB、fastboot、debuggerなし、途中capture/breakpointなし | interpreter/dynarecとも同様のDMA error・30秒時点で黒画面。後の120秒確認も黒画面 |
 
-したがって、BIOSの差替え・CPU backend切替だけでは解決していない。debugger有効時のVsync停止を、そのまま全条件のgame freezeと一般化しない。表示未成功の原因をゲーム改修や8 MiBだけに帰属させず、CLI/renderer/runtime条件を調査する。これら数条件から「ゲームを検証できない」と結論しない。
+したがって、BIOSの差替え・CPU backend切替だけでは解決していない。初期のLua event listenerがGCで解除され得たため、そのframe counter停止をVsync停止やdebugger起因のfreezeの証拠として使わない。以後はlistener/breakpointを明示的に保持する。表示未成功の原因をゲーム改修や8 MiBだけに帰属させず、CLI/renderer/runtime条件を調査する。これら数条件から「ゲームを検証できない」と結論しない。
 
 初期のaddress-only breakpointはOpenBIOS shellとのアドレス重複を拾ったため、以後は原BOOTのentry・SetMem siteの実byte一致を確認してから診断する。上の全payload照合は実本編entryで実施した。
 
@@ -39,10 +39,23 @@
 
 serialized savestateファイル全byteの一致は主張しない。比較・復元確認の対象は上記RAM/CPU項目。診断の書込みは復元し、ディスクpatchは行っていない。
 
+続いて、disc内の引数1 byteだけを変更した[v001診断候補](DIAGNOSTIC_V001.md)を作成。原版と候補を同条件で起動し、probe自身が`SetMem`を呼ばない比較でも、原版alias／候補独立を確認した。上記の一時的な関数呼出し実験とは別の検証である。
+
 これはこのruntimeでの有効化機構の確認であり、cache用領域の専有、他emulatorの互換性、ゲーム動作、cache実装・高速化の証明ではない。原版の起動heap/stack算術は2 MiBを基準としており、単純に全allocatorを8 MiBへ伸ばす案は採らない。
 
 ## 次の判定
 
-原版表示が正常に進むbaselineを先に確立する。成立したら、同一計算済み戦闘recordから局所returnを使うA/B比較へ進む。cacheは独立RAMと所有範囲を確認し、初回fill・cross-overlay hit・同overlay・音声・skip併用を別々に検証する。既存失敗ログ、snapshot、原版はprivate領域に保持する。
+同一条件の原版を120秒まで観測したところ、60/90/120秒の320×232画面は全byte黒で同じhash、待機関連globalも不変だった。これは当該条件・観測期間の結果であり、永久hangとは断定しない。原版表示が正常に進むbaselineを先に確立する。成立したら、同一計算済み戦闘recordから局所returnを使うA/B比較へ進む。cacheは独立RAMと所有範囲を確認し、初回fill・cross-overlay hit・同overlay・音声・skip併用を別々に検証する。既存失敗ログ、snapshot、原版はprivate領域に保持する。
 
 公式は同buildの[headless GPU-DMAテスト](https://github.com/pcsx-redux/pcsx-redux/blob/c015d426/tests/pcsxrunner/gpu-dma-dreq.cc)を持つため、CLI全般が未対応とは扱わない。最初のDMA linked-list要求を観測した。[共通DMA側の終端検査](https://github.com/pcsx-redux/pcsx-redux/blob/c015d426/src/core/psxhw.h#L79-L124)とGPU側のbit23終端の扱いに差があり、[公式PR396](https://github.com/pcsx-redux/pcsx-redux/pull/396)も広い終端条件を認めている。実観測では正常な要求のheaderは`06FFFFFF`、後の要求は`MADR=000FE738`からheader`00000000`→address 0のheader`00000003`→self-loopとなり、直後にDMA errorが出た。したがって非`FFFFFF`の合法終端による誤警告、という仮説はこの要求には当てはまらない。emulatorの検査を緩める根拠はない。なぜ原版がこのchainを渡すか、黒画面との因果は未確定で、呼出し元・初期化経路を調査する。証拠なしにemulator/原版を修正しない。
+
+## SPU完了通知の欠落
+
+後続のrooted observerによる一回の実待機traceで、黒画面時のpollはCD待ちではなくSPU転送完了待ちと特定した。[機械可読結果](SPU_NOTIFICATION_RESULTS.json)。
+
+- DMA4 callback登録、`OpenEvent(F0000009,20)`、`EnableEvent`は成功。
+- 1,152 byteのSPU DMA4転送を観測。開始後にbusyが消え、DICRのchannel 4完了flag（bit28）が立った。
+- しかしDMA IRQ（I_STAT bit3）が立たず、callback `0x8003DA40`と`DeliverEvent`は0回。15秒・約4.76億guest cycleで`TestEvent`は2,579,333回とも0。
+- 先行GPU error後のDICR bit31が既に1だった。使用buildの`dmaInterrupt<4>`は旧bit31が0の時だけIRQ mask `0x08`を通知し、実測の`84948000`→`94948000`と通知欠落に一致する。原版error ISRはerrorを出力するがDICR bit15をclearしない。
+
+この条件での欠落箇所は「DMA4完了flag→DMA IRQ dispatch」まで絞れた。イベントを強制完了させたりゲームの待機を飛ばしたりして正常baselineとは扱わない。実hardwareに整合する対処・別runtimeでの比較はまだ未実施で、emulatorへのpatchも行っていない。

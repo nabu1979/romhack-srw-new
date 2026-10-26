@@ -1,0 +1,236 @@
+{
+  "diagnostic": {
+    "schema": "srw-new-mem8-diagnostic-v001",
+    "status": "DIAGNOSTIC ONLY: guest-CPU SetMem8 mapping verified; no battle skip/cache; gameplay unverified",
+    "source": {
+      "track1_sha256": "efc65e158032775b711293030f3ac2cd3b48d0c09704accd2dfe25c68b1d909b",
+      "track2_sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50"
+    },
+    "candidate": {
+      "track1_sha256": "ccb1ab853af3f818cebbe6405317fdedd3c05793cc9a45c6c7d25f6db20a6629",
+      "track2_sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "boot_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    },
+    "patch": {
+      "ram_address": "0x80031AF0",
+      "boot_file_offset": 8944,
+      "sector_lba": 28,
+      "raw_track_offset": 66632,
+      "before_hex": "02000434",
+      "after_hex": "08000434",
+      "meaning": "native SetMem call delay slot: ori a0,zero,2 -> ori a0,zero,8",
+      "logical_payload_changed_bytes": 1,
+      "raw_changed_offsets": [
+        66632,
+        67928,
+        67929,
+        67930,
+        67931,
+        68008,
+        68014,
+        68015,
+        68016,
+        68017,
+        68094,
+        68100,
+        68101,
+        68102,
+        68103,
+        68118,
+        68119,
+        68120,
+        68121,
+        68122,
+        68123,
+        68124,
+        68125,
+        68128,
+        68130,
+        68148,
+        68170,
+        68171,
+        68172,
+        68173,
+        68174,
+        68175,
+        68176,
+        68177,
+        68180,
+        68182,
+        68200
+      ],
+      "edc_ecc_regenerated": true
+    },
+    "checks": {
+      "full_original_hashes": true,
+      "full_track_diff_whitelisted": true,
+      "original_sector_edc_ecc": true,
+      "candidate_sector_edc_ecc": true,
+      "audio_identical": true,
+      "candidate_boot_exact": true
+    }
+  },
+  "media": {
+    "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.chd",
+    "bytes": 297764508,
+    "sha256": "8e0daa57e55f81cac09edbbb75d0d4f29cbd0f716a6f3d3f52e6ee7e0d5cba9c",
+    "chdman_verify": "Raw SHA1 and Overall SHA1 successful",
+    "roundtrip_track1_sha256": "ccb1ab853af3f818cebbe6405317fdedd3c05793cc9a45c6c7d25f6db20a6629",
+    "roundtrip_track2_sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+  },
+  "paired_runtime": {
+    "scope": "Native one-byte SetMem8 diagnostic; guest CPU mapping only, not gameplay or cache performance",
+    "status": "PASS",
+    "emulator": "PCSX-Redux build497 c015d426aafb98e03c3cfaa718e5573f42210e87",
+    "bios_sha256": "e900504d1755f021f861b82c8258c5e6658c7b592f800cccd91f5d32ea380d28",
+    "host_setting": "8MiB on both runs",
+    "probe_template_sha256": "ff3eeccb16ed6ae4108d43da0c70a84fce40f092566ba3172b07786f09d953da",
+    "probe_calls_setmem": false,
+    "probe_writes_ram_control": false,
+    "same_harness_logic": true,
+    "loaded_payload_differing_offsets": [
+      6896
+    ],
+    "loaded_payload_change": {
+      "address": "80031AF0",
+      "original_byte": "02",
+      "candidate_byte": "08"
+    },
+    "runs": [
+      {
+        "label": "original",
+        "run_directory": "paired-original8mb-v2",
+        "source_exe_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+        "loaded_payload_bytes": 944128,
+        "loaded_payload_sha256": "5fc3facc829dfe98f69f847482d79619101b555d1ea58c388039199c088c0a3a",
+        "loaded_payload_equal_expected": true,
+        "pc": "80031AF4",
+        "native_argument_instruction": "34040002",
+        "ram_control": "00000888",
+        "expected_mapping": "alias",
+        "cpu_probe_status": "returned",
+        "cpu_probe_v0": "2468ACE0",
+        "cpu_probe_v1": "2468ACE0",
+        "cpu_probe_cycles": 18,
+        "probe_stores_dropped": false,
+        "probe_nonram_accesses": 0,
+        "ram_8mib_restored": true,
+        "cpu_registers_restored": true,
+        "cpu_cycles_restored": true,
+        "ram_control_restored": true,
+        "low_high_original_values_restored": true,
+        "process_exit_code": 0,
+        "log_sha256": "c318b31b77fdec7b545b305bbfe7351225cff7246c0d223ae435854a96f729ac",
+        "invocation_sha256": "d7dbbf3015ca0a4663fcf680176396578c28032f008d83577a17e627bca02c09",
+        "socket_fd_sample_observed": []
+      },
+      {
+        "label": "candidate",
+        "run_directory": "paired-candidate-mem8-v001",
+        "source_exe_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+        "loaded_payload_bytes": 944128,
+        "loaded_payload_sha256": "4f71a902f1a18384f1d192636e529a6f5c11d3301978d05c3aa251509aad9564",
+        "loaded_payload_equal_expected": true,
+        "pc": "80031AF4",
+        "native_argument_instruction": "34040008",
+        "ram_control": "00000B88",
+        "expected_mapping": "distinct",
+        "cpu_probe_status": "returned",
+        "cpu_probe_v0": "13579BDF",
+        "cpu_probe_v1": "2468ACE0",
+        "cpu_probe_cycles": 18,
+        "probe_stores_dropped": false,
+        "probe_nonram_accesses": 0,
+        "ram_8mib_restored": true,
+        "cpu_registers_restored": true,
+        "cpu_cycles_restored": true,
+        "ram_control_restored": true,
+        "low_high_original_values_restored": true,
+        "process_exit_code": 0,
+        "log_sha256": "048c216b7fa03b9054c870c1aba3a571fed2745338ed19eb3d4c8324e3c6a276",
+        "invocation_sha256": "7819312206e112a92d72b3891a1b4693d5436ed2f74a105015dacb542fa880e3",
+        "socket_fd_sample_observed": []
+      }
+    ],
+    "gameplay_baseline": "NOT PASSED: unchanged original remains black in bounded120s test",
+    "cache_speedup": "NOT TESTED",
+    "runner_sha256": "d35d181fedbdd2dbe5ee8ae1e8a82e2bb7727a5afd45188f643011afdefdceee",
+    "exact_run_lua_sha256": {
+      "original": "028e07f048f17a855229813afa4c35a3e9d28179f6ced3e65a240097a074cdf9",
+      "candidate": "4750602b6db71136bfe3f53484516e4b4409e4cfeebefe02662c4c8d9c57d23a"
+    },
+    "archive": "paired-evidence-v001"
+  },
+  "transport": {
+    "scope": "8MiB enable diagnostic only; not battle skip/cache/playable-completion proof",
+    "output_folder": {
+      "id": "1ksfo1UxxLG3bzw2bgSRDTk4FNq1mS_J9",
+      "url": "https://drive.google.com/drive/folders/1ksfo1UxxLG3bzw2bgSRDTk4FNq1mS_J9"
+    },
+    "parts": [
+      {
+        "part": "001",
+        "id": "11yDn2cdK2yqDQWl81iZPlFXfRXcxIUsW",
+        "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.zip.001",
+        "bytes": 74441168,
+        "private": true,
+        "url": "https://drive.google.com/file/d/11yDn2cdK2yqDQWl81iZPlFXfRXcxIUsW/view?usp=drivesdk"
+      },
+      {
+        "part": "002",
+        "id": "1hSxjK7AovtTxASd5Y-8RnBcxmwDv1IX5",
+        "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.zip.002",
+        "bytes": 74441168,
+        "private": true,
+        "url": "https://drive.google.com/file/d/1hSxjK7AovtTxASd5Y-8RnBcxmwDv1IX5/view?usp=drivesdk"
+      },
+      {
+        "part": "003",
+        "id": "1BA_q352JQgAr0jO7TXiSACqHjjVpgAvK",
+        "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.zip.003",
+        "bytes": 74441168,
+        "private": true,
+        "url": "https://drive.google.com/file/d/1BA_q352JQgAr0jO7TXiSACqHjjVpgAvK/view?usp=drivesdk"
+      },
+      {
+        "part": "004",
+        "id": "1MM5Q6ma0bWXD169ARydyb0gErP80VS55",
+        "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.zip.004",
+        "bytes": 74441166,
+        "private": true,
+        "url": "https://drive.google.com/file/d/1MM5Q6ma0bWXD169ARydyb0gErP80VS55/view?usp=drivesdk"
+      }
+    ],
+    "manifest": {
+      "id": "1Kfr6lyJCI4vNJnxImdZhvA2598bZid2a",
+      "url": "https://drive.google.com/file/d/1Kfr6lyJCI4vNJnxImdZhvA2598bZid2a/view?usp=drivesdk"
+    },
+    "joined": {
+      "id": "10ErUPxT42B3WVCQaYOvdyoeJ3F_6slVt",
+      "url": "https://drive.google.com/file/d/10ErUPxT42B3WVCQaYOvdyoeJ3F_6slVt/view?usp=drivesdk",
+      "folder_id": "1bqLGnNapMiwz5oVZCrOYTkqNglExlJev",
+      "name": "SRW_NEW_MEM8_DIAGNOSTIC_v001.chd",
+      "bytes": 297764508,
+      "sha256": "8e0daa57e55f81cac09edbbb75d0d4f29cbd0f716a6f3d3f52e6ee7e0d5cba9c",
+      "md5": "c0853cd771a2197b5e4238469781f9b4",
+      "shared": false
+    },
+    "verification": {
+      "all_four_parts_full_drive_readback": true,
+      "archive_sha256": "81c80fe5c9ca39d0d5e9de94331053636293dfacb61e78e98f02d18152968eee",
+      "zip_crc_pass": true,
+      "chd_hash_pass": true,
+      "colab_join_pass": true,
+      "colab_runtime": "CPU runtime, existing authorized Drive mount; no paid upgrade selected; no new login needed for output join",
+      "drive_joined_file_metadata_confirmed": true,
+      "user_download_observed": false
+    },
+    "notebook_url": "https://colab.research.google.com/drive/1UwbwhAmL-KsBVamnivEf14CSEjr26fQs#scrollTo=srw-new-7"
+  },
+  "tests": {
+    "synthetic_unit_tests": 34,
+    "independent_review": "PASS",
+    "originals_preserved": true
+  }
+}
