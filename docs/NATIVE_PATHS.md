@@ -65,3 +65,12 @@ cache実装・割当アドレス・高速化量は未確定。後続のエミュ
 両盤のnative SEQ offset/length表を照合し、47項目がBGM_SEQ全体を連続して覆うことを確認した。**zero-based index 2のみ相違**（35,584→28,577 byte）、残り46項目はbyte同一。曲名は推定しない。BGM_VAB全体7,950,576 byteは同一で、追加6 MiBに全体を常駐させることはできない。
 
 SpecialのBATTLE差分には描画座標折返し相当の修正がある。戦闘skip実装の証拠ではない。A200の追加資源・SRX動画の存在も、フリーバトル移植の成立を意味しない。
+
+
+## cache契約の合成モデル（2026-10-26）
+
+`tools/overlay_cache_contract.py`と11件の専用unit testを追加した。**ROM hookでもruntime cacheでもない**。合成byteでcold miss、cross-ID復元、同IDのmutable overlay保持、BSS再初期化、sector padding、decoder bookkeeping、busy/失敗/中断/世代・mode・file mapping不一致/破損時のfallbackを検証する。既存を含む45 tests PASS。
+
+実BOOTの追加確認では、MAP/BATTLE/MOVIE wrapperの戻り値は`0x6001`であり、decoderの展開長ではない。hitはnative tail `800BE860 / 800BE8C0 / 800BE920`へ戻す設計とし、BSS初期化・current ID・epilogueを維持する。またreader `80032A18`はbusy `[800785EC]!=0`で即時0を返すのにwrapperはdecoderへ進む。したがってwrapper/decoderの帰還だけでfresh fill成功としない。実I/Oの完全成功とinputを確認してvalidを最後に公開する。`80032C08`のmode `[800FE2D0]&0x20`もguard/keyに含める。
+
+拡張RAMの予約範囲・hook/code配置・初期化/媒体変更の無効化site・命令cache coherency・CD/IRQ/音声への影響は未確定。容量計算やこのモデルの合格を実機能完成・高速化の証拠にしない。

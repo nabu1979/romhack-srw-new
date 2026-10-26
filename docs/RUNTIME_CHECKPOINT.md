@@ -59,3 +59,17 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 - 先行GPU error後のDICR bit31が既に1だった。使用buildの`dmaInterrupt<4>`は旧bit31が0の時だけIRQ mask `0x08`を通知し、実測の`84948000`→`94948000`と通知欠落に一致する。原版error ISRはerrorを出力するがDICR bit15をclearしない。
 
 この条件での欠落箇所は「DMA4完了flag→DMA IRQ dispatch」まで絞れた。イベントを強制完了させたりゲームの待機を飛ばしたりして正常baselineとは扱わない。実hardwareに整合する対処・別runtimeでの比較はまだ未実施で、emulatorへのpatchも行っていない。
+
+
+## 限定した因果試験（08:27 UTC確認）
+
+[機械可読結果](DMA_CAUSAL_RESULTS.json)。最初のDMA error dispatch、`PC=8004B2B8 / DICR=00908000`（完了flagなし）で全状態を保存し、ゲストCPUの通常MMIO書込みで**force-error bit15のみ**を一度clearした。ROM・エミュレーターbinary・ゲームの待機処理は変更せず、完了イベントも注入していない。
+
+- `00908000`→`00900000`を実測。短いprobeのRAM・CPU状態は直ちに戻し、DICR変更だけ残した診断枝で25秒観測。
+- native DMA4 callback、`DeliverEvent`、`TestEvent=1`が各2回成立し、元のSPU待機を脱出した。先行error状態と通知停止との因果を、このruntimeの限定条件で裏付ける。
+- 画面は640×240で非黒になったが、緑系ノイズ状の画像であり、正常タイトルやプレイ可能性の確認ではない。
+- 終了時に元のfull savestateを再読込みし、全8 MiB RAM・CPU registers・cycles・hardware 4 KiBが保存時と一致。DICRも`00908000`へ復元、process exit 0。保存stateのserialized全byte一致は主張しない。
+
+最初の試行ではcallback内のsafe-loadが遅延し、直後比較は復元前を読んだ。次の試行ではpause中のnextTickが進まずtimeout。両ログは保持し、最終試行はpause後の独立timerでloadと比較を分けて復元確認した。これは**状態を変えた因果診断であり、無改変原版の正常baselineではない**。通常MMIOでclearできないという一時的なソース読解仮説は、実測により棄却した。
+
+この区切りでRedux固有の修理追跡は止め、正常baselineは別runtimeでの原版比較を優先する。公式DuckStationのLinux x64 AppImageが公開されているが、新しいソフトの取得・実行は別途承認が必要で、現在の実行環境にはDISPLAY/Xvfbがないため表示経路も確認する。現時点では未取得・未実行。

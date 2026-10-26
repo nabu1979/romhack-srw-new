@@ -37,8 +37,8 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - 6種のLZBを展開し、各盤の元decoder命令を使った限定CPUモデルとの全byte一致を確認。[戦闘return・overlay cache候補と検証範囲](docs/NATIVE_PATHS.md)。
 - [8 MiB診断候補v001](docs/DIAGNOSTIC_V001.md)を実装。1 byteの引数変更による原版alias／候補独立の差を、同条件のエミュレーターのゲストCPUで確認した。媒体verify・全Track round-trip・34 unit tests・独立レビューPASS。
 - 診断CHDの4分割Drive保存→全part再取得・hash/CRC確認→Colab再結合まで成功。**診断版であり戦闘skip/cache完成版ではない。**
-- [原版runtimeの未解決事項](docs/RUNTIME_CHECKPOINT.md#spu完了通知の欠落)は、先行DMA error状態の後にSPU DMA完了通知が届かず待機すること。戦闘skip・cache・プレイ可能性は未検証。
+- [原版runtimeの未解決事項](docs/RUNTIME_CHECKPOINT.md#spu完了通知の欠落)は、先行DMA error状態の後にSPU DMA完了通知が届かず待機すること。戦闘skip・cache・プレイ可能性は未検証。cache契約の合成モデルを追加し、全45 unit tests PASS（実runtime hookではない）。
 
 ## 次に実施すること
 
-原版のSPU完了通知の問題を解決して正常baselineを確立する。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。
+限定したDICR因果診断ではnative SPU完了通知と待機脱出を確認したが、無改変原版の正常baselineは未成立。別runtimeでの原版比較を優先する（新しいソフトの取得・実行は要承認）。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。

@@ -1,0 +1,70 @@
+{
+  "schema": "srw-new-dma-forceerror-causal-v1",
+  "checked": "2026-10-26",
+  "status": "bounded altered-state causal diagnostic; NOT normal original baseline",
+  "emulator": "PCSX-Redux build497 c015d426aafb98e03c3cfaa718e5573f42210e87",
+  "original_full_boot_payload_matched": true,
+  "precondition": {
+    "pc": "8004B2B8",
+    "DICR": "00908000",
+    "completion_flags_pending": false,
+    "cycles": 404112105
+  },
+  "intervention": {
+    "method": "guest SW to BF8010F4 then LW; ram-isolated callGuest, original machine saved first",
+    "requested": "00900000",
+    "observed": "00900000",
+    "only_DICR_bit_changed": 15,
+    "guest_probe_cycles": 12,
+    "nonram_accesses": 2,
+    "no_completion_event_injection": true,
+    "no_ROM_or_emulator_binary_patch": true
+  },
+  "observation": {
+    "seconds": 25,
+    "counts": {
+      "dma_dispatch_enter": 3030,
+      "dma_dispatch_callback": 3032,
+      "dma4_writes": 4,
+      "test_success": 2,
+      "setup_enter": 1,
+      "dicr_writes": 3529,
+      "callback_registered": 1,
+      "open_event_return": 1,
+      "enable_event_return": 1,
+      "dma4_callback_enter": 2,
+      "deliver_event_call": 2,
+      "dma4_callback_exit": 2
+    },
+    "SPU_wait_exited": true,
+    "screen": "640x240 non-black green noise-like image; not validated title/gameplay"
+  },
+  "restore": {
+    "method": "load original full savestate after paused deferred timer; compare after completion",
+    "ram_8mib": true,
+    "cpu_registers": true,
+    "cpu_cycles": true,
+    "hardware_4kib": true,
+    "original_DICR": "00908000",
+    "serialized_state_byte_equality_claimed": false
+  },
+  "process": {
+    "exit_code": 0,
+    "sockets_observed": []
+  },
+  "evidence_sha256": {
+    "observe.lua": "7d2356d4bef11beb6ad69b53902770b5e12eb91c9de2321426784b4b3565caca",
+    "run.log": "739051c730d845616035017ac5c26ccd0c1a0a303a02d41f3d1e6c7091017d52",
+    "invocation.json": "64854387a98035a9d4cff06b5c2ace31131bbc0e704565f7c8ce34c36ad7f402",
+    "before.state": "3ddd60dd857cec8613e2d6ddedbba47d61f89c736ba431689cfd9b8bd99e5ed8",
+    "final.state": "d51b445670817192f9af6eb32146f82b6fa6dfdf8986554311c4204c612dc0ad",
+    "restored.state": "3ddd60dd857cec8613e2d6ddedbba47d61f89c736ba431689cfd9b8bd99e5ed8",
+    "branch-screen.raw": "ad0c9dfeec28a2b19a810110ac4e8aefeb5905770aa8094a2c72223aee8f75c7"
+  },
+  "limitations": [
+    "Not an unmodified successful game baseline",
+    "Does not establish hardware-correct remediation or why malformed GPU list occurs",
+    "Earlier v1 restoration checked too early; v2 nextTick never completed while paused. Both retained privately; v3 fixes deferred restoration verification",
+    "No battle skip/cache gameplay validation or speed claim"
+  ]
+}
