@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Unintegrated native plan/reference differential; no renderer/game execution."""
-import itertools,unittest
+import itertools,unittest,struct
 from native_mips import Machine,words
 from skip_result_plan import ENTRY,MAGIC,generate,reference
 INP,OUT,STOP=0x80260000,0x80260100,0x81234560
@@ -29,6 +29,17 @@ def run(snapshot,magic=MAGIC):
     return out
 
 class PlanTests(unittest.TestCase):
+    def test_relocation_preserves_leaf_words_and_rejects_bad_layout(self):
+        default,_=generate();relocated,a=generate(base=0x80206000)
+        self.assertEqual(len(default),len(relocated))
+        for old,new in zip(struct.unpack('<'+'I'*(len(default)//4),default),struct.unpack('<'+'I'*(len(relocated)//4),relocated)):
+            if old>>26 in (2,3):
+                self.assertEqual(((old&0x3ffffff)<<2)-ENTRY,((new&0x3ffffff)<<2)-0x80206000)
+            else:self.assertEqual(old,new)
+        self.assertEqual(a.base,0x80206000)
+        for base in (0x80100000,0x80200001,0x807ffffc):
+            with self.assertRaises(ValueError):generate(base=base)
+
     def test_native_reference_matrix(self):
         for count in (1,2):
             for flags,damage in itertools.product((0,0x800,0xc00,0x200800,0x200c00,0x10000,1,0x200,0x1000),(0,50,1200,1201,0xffffffff)):

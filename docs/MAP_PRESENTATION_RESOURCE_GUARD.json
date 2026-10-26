@@ -1,0 +1,74 @@
+{
+  "status": "Unintegrated read-only resource guard component; NOT sufficient whole-presentation admission",
+  "files": {
+    "tools/map_presentation_resource_guard.py": "5844375e8dd82852e55d46ce1f6cee4894aabb49fbcd185de612653f6774eaff",
+    "tools/test_map_presentation_resource_guard.py": "8d01d272cc2d212d1217ef331b12c9dcea9b44c6eb5b1c084a8ddb024719ede6"
+  },
+  "generated": {
+    "base": "805B0000",
+    "length": 4720,
+    "sha256": "e8a86d8b25144963ed3f7af98815e5601405669a976e467fcf9d8f7e0ef0ced4",
+    "entry": "0x805b0000",
+    "passing_fixture_instructions": 1169
+  },
+  "ABI": {
+    "arguments": [
+      "a0 expectedoldpool80069504",
+      "a1 expectedpalette source80065504",
+      "a2 expectedpalette dest80061504",
+      "a3 expectedopaqueoriginaltexture source (zero allowed, neverreadthrough)"
+    ],
+    "v0": "boolean1 allimplementedpredicatespass,0 rejection",
+    "clobbers": "v0,t0,t1,t7; caller-saved only",
+    "preserved": "argumentsa0..a3,callee-saved,SP/RA; no memory writes including stack",
+    "ownership_requirement": "Exactrootfield80030A68=80061504 andoriginalinitializer-derived threepointervalues are nowpinned. SeePRESENTATION_ALLOCATION_ORIGIN.json. Alteredrootsreject; texturevalueisopaque, notanallocationclaim."
+  },
+  "implemented_checks": [
+    "Exact16callbacktable:slot0=80124A84,1=800E8AE4,2=80037F84,10=800EAB14,otherszero. Missingexpected orunknowncallbackrejects.",
+    "Restrictedpurepaletteconditions:801576CCbit0=0,801598C0mask30=0,801576D0bit0=0;800FE2D0mask12=0 rejectsdebugandrunnerpause.",
+    "BothDRAWENV andDISPENV VRAMrectangles exactly(0,0,320,240)/(0,240,320,240). DRAWoffsetmatches. BothDISPenvinterlace/RGB24/video fields0.",
+    "frameindex0/1;SDKcachedDRAW/DISPrecteachmatchesoneknownpair;cachedDISPmodefields0. Currentvideostandard8005B88C andSDKtype800612A0 equal0.",
+    "Textureowner0exactflags0B andcachedRECT(322,8,60,240).",
+    "Nativeinitializerroot80061504 pinned;threeoriginalpointers exactlypool80069504/source80065504/dest80061504. Fullspans6000/4000/4000bytes,4bytealignment. Palettebank32equals source. Textureowner sourceequalsa3 butisnotdereferenced andhasno bounds/alignmentrestriction.",
+    "Threenativefixedspans mutuallydisjoint andavoidknownMAPcode,unit/env/control/leasefieldspans. BOOTloadspan isNOT blanketforbidden: theseexplicitnativeinitializerowned data bufferslieinsideit."
+  ],
+  "source_basis": [
+    "CALLBACK_PALETTE_GUARD_FRONTIER.json",
+    "DISPLAY_RECT_LAYOUT_FRONTIER.json",
+    "MAP_DISPLAY_LEASE_MANIFEST.json",
+    "UNIT_RECIPIENT_ADMISSION_FRONTIER.json",
+    "PRESENTATION_ALLOCATION_ORIGIN.json"
+  ],
+  "CLUT_condition": "NoindependentruntimeCLUTrectangle variable wasfound; reviewednativeframeupload code fixes(0,480,256,32). Exactcodeidentity isrequired externally. Leafdoesnotinfer absenceofotherCLUTwriters.",
+  "render_kind_evidence": {
+    "selector": "800380D8..380FC extracts(slotword0>>13)&7 anddispatchestable80030A1C",
+    "special_type7": "table[7]=80038DC8 ->call801187EC; undercurrentMAP thattarget isdata, so unsupportedtype7mustneverreachrenderer.",
+    "native_test": "Actualgraphics2B0(800EE5EC→37E3C),F4(800EFC5C),F7(800EFD6C),F0(800EFBE0) preservebits13..15 forseed0 andseed7. Theseops cannotrepairunexpectedtype.",
+    "still_required": "Dedicatedemptyzeroedpool,authenticatedonlyowned scripts,allsubsequentopcode/childallocationtypepreservation andruntimevisible-slot type0 policy. Thisleafdoesnotinspectredirectedfuturepool orcertifywholegraphicslifecycle."
+  },
+  "not_implemented": [
+    "Liveordinary93state sampling/acceptancerate; passingfixture is whollysynthetic.",
+    "WholeVM/participant/resulttoken validation andpre93admission; priorbridge handlesonlyinputintent.",
+    "GPUqueue/DrawSyncfences,texturebackup,CLUTrestoretiming,leasepublication/retirement.",
+    "Codehash/runtimefunctiontableauthentication beyond callbackpointers andpointerbanks; mustbeprovidedbyloader/controller.",
+    "GuaranteeSDKcachematchesactualGPUscreenphase: metadataonly, pairmembershipnotfence.",
+    "Allrendererpaths/transitivehelpers/childscripts. Unknownconfiguration mustremainnative beforebypass.",
+    "Anyalternate/dynamicrootprofile, allindirectwriters, originaltexturependingproducer exclusion. Fixedprofilemayrejectrealstates; acceptancefrequencyunobserved.",
+    "MAPterrain/unitvisibility: purepalettepredicate suppresses24F64 actualMAPdrawing andotherAddPrim paths. Whole-poolredirect plus thisguard is NOT established as usablefullskipdisplay; seeCALLBACK_PALETTE_GUARD_FRONTIER.json map_visibility_blocker."
+  ],
+  "validation": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_map_presentation_resource_guard.py -v",
+    "tests": 6,
+    "result": "PASS",
+    "cases": [
+      "passbothframeindices/cachepairs",
+      "rejecteachunknowncallbackslot",
+      "rejectpalettehelperactivation/pause/debug/widerorotherrectangle/TVmode/24bit/textureowner",
+      "rejectfullspanoverflow/aliases/unalignedormismatchedpointers/knowncodeorunitoverlap",
+      "nativegraphicssetup preserves type0 butalsopreservesdangeroustype7",
+      "nativepinnedrootchanged rejects;opaqueoldtexture0/nonzero/FFFFFFFF matchingvalue passeswithoutdereference"
+    ],
+    "writes": "Zero onallguardpaths; no loadhazards; argument/callee-saved/SP/RAassertions"
+  },
+  "production": "Noexistingproductionv002/loader/media changed. Componentonly; completeadmission isstillblockedbyexplicitremainingowner/type/GPUcontracts."
+}

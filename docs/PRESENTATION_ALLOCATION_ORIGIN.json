@@ -1,0 +1,62 @@
+{
+  "status": "Native initializer origin established for fixed-root initial subset; live93 not observed",
+  "source_hashes": {
+    "tools/test_presentation_allocation_origin.py": "bef564e802fc8f3527c39cce10b424349cad23f3ab9cb2f5f5accf1faea55be2",
+    "tools/map_presentation_resource_guard.py": "5844375e8dd82852e55d46ce1f6cee4894aabb49fbcd185de612653f6774eaff",
+    "tools/test_map_presentation_resource_guard.py": "8d01d272cc2d212d1217ef331b12c9dcea9b44c6eb5b1c084a8ddb024719ede6"
+  },
+  "root": {
+    "field": "80030A68",
+    "original_word": "80061504",
+    "proposed_policy": "Require exactoriginalword andderivedpointertriple. Anydifferentroot rejects; no inferredgenericallocator support.",
+    "writer_search_limit": "No directSW withmatchingoffset orliteralpointerreference writerfound inboundedBOOT/MAPsource search. Indirectwrites notgloballyruledout; runtimefieldidentitycheck remainsmandatory."
+  },
+  "initialization_evidence": {
+    "palette": "800B7E9C..A8 and800EAA7C..88 loadroot intoa0 androot+4000 intoa1, call800DC874.800DC87C registers source80100E38,800DC88C registersdest800FEBA8; initializer requestsBIOSmemset4000B for each.",
+    "pool": "8014CD0C..24 (MAP2B00) and800EA9F0..AA04 set80116328=root+8000.37D64→E92E0 initializes96slots×100bytes=6000bytes.",
+    "following_workspace": "800B7E84..98 callsDAF44(root+E000);DAF44 registers80103548 andrequests26B8B clear. This is a separate followingworkspace, notpartofpalette/poollease."
+  },
+  "pinned_spans": {
+    "palette_dest": [
+      "80061504",
+      "80065504"
+    ],
+    "palette_source": [
+      "80065504",
+      "80069504"
+    ],
+    "graphics_pool": [
+      "80069504",
+      "8006F504"
+    ],
+    "following_other_workspace": [
+      "8006F504",
+      "80071BBC"
+    ]
+  },
+  "address_alignment": "Originalpoolbase ends04 andis4-bytealigned, not256-bytealigned. Newdedicatedpool256alignment is a placementchoice, not nativeoldpoolrequirement.",
+  "loaded_image_overlap": "Originalsetup explicitly owns/clears these loaded-image data ranges. RejectingentireBOOTloadspan ascode isincorrect. Guard nowpinsnativeorigintriple instead ofbroadcode-spanexclusion.",
+  "dynamic_texture": {
+    "registration": "8003799C storesargumenta2 atowner800851B0 (indexedbyowner). Graphics800EE180..1F4 sources itfromdescriptor80101CAC+24*index fornormaltype; alternateimageformat path50394 existsandisoutsideinitialsubset.",
+    "upload": "80037B70 readsowner source andpassesit toLoadImage;80037D38..48 clearsowner source whenoriginala1nonzero. Zero pointer thereforevalidafterupload.",
+    "descriptor_retirement": "800EE298..2B4 additionally zerosdescriptor+14 andsets801160F4 tooldpointer foroperandbit80.",
+    "contract": "Oldsource is opaque snapshot/restorevalue only, includingzero. Neverdereference/assume28800B allocation forit. StoreImageVRAMbackup avoidsdependencyonretiredCPUsource. Require no originalpending/future uploadproducer andGPUcompletion separately."
+  },
+  "bounded_tests": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_presentation_allocation_origin.py -v",
+    "tests": 4,
+    "result": "PASS",
+    "cases": [
+      "Nativepalettecallarguments andbothmemset4000B arguments; explicitmemsetreturnstub between captures, noBIOSexecution.",
+      "NativeMAP2B00prefix derivesroot+8000, demonstrates4-not256alignment;stopbefore37D64effects.",
+      "Nativepostuploadtail clearsorpreservesopaqueowner sourceaccordingtoa1;startsafterLoadImage, noGPUcompletionclaim.",
+      "Nativedescriptorretirement zerosdescriptor andsets801160F4."
+    ]
+  },
+  "remaining": [
+    "Normal93runtimevalues, callback/palette predicate availability andallindirectwriterlifetime notobserved.",
+    "Fixedrootprofile intentionallyrejectsalternateroots ratherthanguessallocatorownership.",
+    "No claimoldtextureCPUsource remainsallocated; futureproducerexclusion andGPUfence remainmandatory.",
+    "No productionmedia ororiginaldata modified."
+  ]
+}

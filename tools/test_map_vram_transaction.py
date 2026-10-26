@@ -7,7 +7,7 @@ from pathlib import Path
 from native_mips import Machine,words,signed
 from map_vram_transaction import *
 ROOT=Path(__file__).resolve().parents[1];BOOT=ROOT/'private/inputs/main/identity/BOOT.bin'
-BASE=0x80560000;STATE=0x80561000;BUFFER=0x80562000;STOP=0x81234560;SP=0x807fe000
+BASE=0x80560000;STATE=0x80561000;BUFFER=0x80562000;TEXTURE=0x80570000;STOP=0x81234560;SP=0x807fe000
 
 class HardwareModel(Machine):
     inject_queue_on_mask=False;primitive=None;fail_transfer=False;fail_readback=False;readback_command=False;dma_active=False;gpu_busy=False
@@ -25,22 +25,27 @@ class HardwareModel(Machine):
         if p==0x1f801810 and v==0xc0000000:self.readback_command=True
 
 class Fixture:
-    def __init__(self):
+    def __init__(self,texture_source=None):
+        self.texture_source=texture_source
         if not BOOT.is_file():raise unittest.SkipTest('private original unavailable')
         b=BOOT.read_bytes();assert hashlib.sha256(b).hexdigest()=='72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50'
-        blob,self.asm=generate(BASE,STATE,BUFFER);c=words(b[2048:],0x80030000);c.update(words(blob,BASE))
+        blob,self.asm=generate(BASE,STATE,BUFFER,texture_source=texture_source);c=words(b[2048:],0x80030000);c.update(words(blob,BASE))
         self.m=HardwareModel(c,BASE,[0]*32);self.m.memory.update({0x80030000+i:v for i,v in enumerate(b[2048:])})
         self.m.memory.update({BASE+i:v for i,v in enumerate(blob)})
         for p in range(STATE,STATE+32):self.m.put(p,0,1)
         for p,v in GUARDS.items():self.m.put(p,v)
         self.m.put(0x800612a2,0,1);self.m.put(0x800613a4,0);self.m.put(0x800613a8,0)
+        self.texture=bytes((i*13+41)&255 for i in range(BUFFER_BYTES))
+        if texture_source is not None:self.m.memory.update({texture_source+i:v for i,v in enumerate(self.texture)})
         self.m.put(0x1f801074,0x145,2)
         self.events=[];self.pending=None;self.vram=bytes((i*17+3)&255 for i in range(BUFFER_BYTES))
     def hardware_complete(self):
         m=self.m
         if self.pending=='backup':
             for i,v in enumerate(self.vram):m.put(BUFFER+i,v,1)
-        elif self.pending=='restore':self.vram=bytes(m.get(BUFFER+i,1)for i in range(BUFFER_BYTES))
+        elif self.pending in ('restore','upload'):
+            src=self.texture_source if self.pending=='upload' else BUFFER
+            self.vram=bytes(m.get(src+i,1)for i in range(BUFFER_BYTES))
         self.pending=None;m.dma_active=False
     def invoke(self,op,frame,token=7,owner=9):
         m=self.m;m.pc=BASE;m.next_pc=BASE+4;m.r=[(i*0x10203)&0xffffffff for i in range(32)];m.r[0]=0
@@ -51,9 +56,11 @@ class Fixture:
             if m.pc==STOP:break
             if m.pc in (0x80053904,0x800536b0):
                 assert m.get(0x1f801074,2)==0
-                assert m.r[4:6]==[STATE+24,BUFFER]
+                assert m.r[4]==STATE+24
+                expected_source=self.texture_source if op==3 else BUFFER
+                assert m.r[5]==expected_source
                 assert tuple(m.get(STATE+24+i*2,2)for i in range(4))==(2,8,60,240)
-                m.primitive='backup'if m.pc==0x80053904 else'restore'
+                m.primitive='backup'if m.pc==0x80053904 else('upload'if m.r[5]==self.texture_source else'restore')
                 self.events.append(('primitive',m.pc));primitive_return=m.r[31]
             if primitive_return==m.pc:
                 self.events.append(('primitive_return',signed(m.r[2])))
@@ -137,6 +144,37 @@ class VramTransactionTests(unittest.TestCase):
         f=Fixture();f.m.inject_queue_on_mask=True
         self.assertEqual(f.invoke(0,1),0);self.assertFalse(f.events)
         self.assertEqual(f.m.get(0x1f801074,2),0x145)
+    def test_upload_phase_source_backup_preservation_and_restore(self):
+        f=Fixture(TEXTURE);original=f.vram
+        self.assertEqual(f.invoke(3,1),-1);self.assertFalse(f.events)
+        f.invoke(0,2);f.hardware_complete();f.invoke(2,3)
+        backup=bytes(f.m.get(BUFFER+i,1)for i in range(BUFFER_BYTES))
+        self.assertEqual(backup,original)
+        self.assertEqual(f.invoke(3,4),0);self.assertEqual(f.m.get(STATE),UPLOAD_PENDING)
+        self.assertEqual(f.m.get(STATE+16),1);self.assertEqual(f.m.get(0x1f8010a0),TEXTURE)
+        self.assertEqual(f.invoke(3,5),-1);self.assertEqual(f.invoke(1,5),-1)
+        self.assertEqual(f.invoke(2,4),0);self.assertEqual(f.invoke(2,5),0)
+        f.hardware_complete();self.assertEqual(f.invoke(2,6),1)
+        self.assertEqual(f.m.get(STATE),UPLOADED);self.assertEqual(f.vram,f.texture)
+        self.assertEqual(f.m.get(STATE+16),1)
+        self.assertEqual(bytes(f.m.get(BUFFER+i,1)for i in range(BUFFER_BYTES)),backup)
+        self.assertEqual(bytes(f.m.get(TEXTURE+i,1)for i in range(BUFFER_BYTES)),f.texture)
+        self.assertEqual(f.invoke(3,7),-1)
+        self.assertEqual(f.invoke(1,7),0);self.assertEqual(f.m.get(0x1f8010a0),BUFFER)
+        f.hardware_complete();self.assertEqual(f.invoke(2,8),1);self.assertEqual(f.vram,original)
+        self.assertEqual([e[1]for e in f.events if e[0]=='primitive'],[0x80053904,0x800536b0,0x800536b0])
+    def test_upload_negative_is_uncertain_and_optional_source_absence(self):
+        f=Fixture(TEXTURE);f.invoke(0,1);f.hardware_complete();f.invoke(2,2)
+        f.m.fail_transfer=True;self.assertEqual(f.invoke(3,3),-1)
+        self.assertEqual(f.m.get(STATE),UNCERTAIN);self.assertEqual(f.m.get(STATE+16),1)
+        n=len(f.events);self.assertEqual(f.invoke(3,4),-1);self.assertEqual(f.invoke(1,4),-1)
+        self.assertEqual(len(f.events),n)
+        g=Fixture();g.invoke(0,1);g.hardware_complete();g.invoke(2,2)
+        n=len(g.events);self.assertEqual(g.invoke(3,3),-1);self.assertEqual(len(g.events),n)
+        self.assertEqual(g.m.get(STATE),BACKED_UP)
+    def test_texture_compile_alias_contract(self):
+        for source in (BASE,STATE,BUFFER,BUFFER+4,0x80170000,0x807ffffc,TEXTURE+1):
+            with self.assertRaises(ValueError):generate(BASE,STATE,BUFFER,texture_source=source)
     def test_compile_contract(self):
         for args in [(0x80100000,STATE,BUFFER),(BASE,BASE+8,BUFFER),(BASE,STATE,STATE),(BASE,STATE,0x807ffffc)]:
             with self.assertRaises(ValueError):generate(*args)

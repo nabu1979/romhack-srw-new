@@ -1,0 +1,42 @@
+{
+  "schema": "srw-new-narrow-live-snapshot-v1",
+  "status": "unintegrated component; not whole skip/render admission",
+  "tests_pass": 4,
+  "negative_input_cases": 13,
+  "generated_bytes": 984,
+  "generated_sha256": "d6fb18f4aa5b1766506cfcd1e36d1ae5492ad175773af5b00681450ffeaa2cde",
+  "abi": "generate(base,destination)->blob,Asm; entry no arguments; writes fixed owned112B; v0=1 success,0 reject; outputMAGIC clear first/publish last",
+  "native_source": {
+    "participants": "80116188/89 bytes",
+    "unit_base": "[801028B4] must equal801E6000; stride144hex",
+    "bounds": "72 slots; native initialization B9008 size900 for maprecords32B, B9030 size5B20 for units144hex",
+    "map_records": "80100E3C+id*32: firstbyteFF empty; word+8 bits23/24 excluded; word+12 bit21 excluded",
+    "hp": "800F4A44..800F4A8C: current=(unitword0>>13)&1FFFF; max=(unitword4&1FFFF)+(unitword4>>17)",
+    "result": "800FDD00,40B stride; only first terminal record or two records with secondterminal; normal-modeALLOWED flags copied exactly"
+  },
+  "minimal_subset": [
+    "participantIDs distinct and0..71",
+    "canonical unit base, both nonempty/nonexcluded map slots",
+    "0<currentHP<=maxHP<=1FFFF",
+    "count1/2 determined by terminal flag40000, no unsupported resultflags; malformeddamage remains downstream planner rejection",
+    "same112B format as skip_result_plan, second40B zeroed for1record"
+  ],
+  "verification": [
+    "full40/80B raw records copy andheader match",
+    "actual generated result plan consumes snapshot successfully on3 supported cases",
+    "actual native gaugeHP branch matches snapshots at4 current/max/bonus boundaries",
+    "failureMAGIC/count0, no writes outside owned112B",
+    "normal callee-saved/SP/RA preserved,no load-delay hazards",
+    "compile code/output highRAM/alignment/alias guards"
+  ],
+  "limits": [
+    "VMowner, receipt generation, calculation timing, callerpath and UI screen are NOT authenticated here.",
+    "Coordinates, render type, texture/resource availability and task lifetime need separate master admission.",
+    "Snapshot original unit/record writers must be serialized by caller; revalidate sealed snapshot before bypass/presentation/commit.",
+    "Does not apply damage, commit records, charge resources, animate, or authorize bypass by itself."
+  ],
+  "source_sha256": {
+    "tools/skip_live_snapshot.py": "eecf4fb7b2978b5259552907686cffe696645e34f372b529ec19e586099e1d9c",
+    "tools/test_skip_live_snapshot.py": "5cf40c32ddfa6da5bf4819803870717c14b72ebc2f9db40f53fda36579eb96c4"
+  }
+}

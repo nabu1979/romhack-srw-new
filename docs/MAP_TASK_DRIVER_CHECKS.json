@@ -1,0 +1,126 @@
+{
+  "status": "unintegrated original-native model; no GPU/gameplay/93 hook",
+  "tests_passed": 5,
+  "source_sha256": {
+    "tools/map_task_driver.py": "3f194f4fc93a52ed859653149d774c7a09e74d5d17314649d733221db7971483",
+    "tools/test_map_task_driver.py": "12ed8ed07b5b2f8ec638b50d76f150fa99bac041aa310ca805bfbf2d708694a6",
+    "tools/map_display_scripts.py": "759173d4427cf85d4587eb573cd65cd1cabb79275bb1cfcf3a15171174026ec7"
+  },
+  "generated_code_sha256": "4b66abbe7157b6e62cebb1c28319ac1e6dc6068f4a742a88933072832881cb2b",
+  "native_preimages": {
+    "0x8014df98": {
+      "end_exclusive": "0x8014dfec",
+      "sha256": "b8ae1071c5811a7207dd54a849bb3cfd6286df76f05450b02ecf02de53f497b3"
+    },
+    "0x8014cdf0": {
+      "end_exclusive": "0x8014d478",
+      "sha256": "f80209592b3224aca816f6931a406c486a4aa9e6d6d1dbb3c2518f8b8a82834b"
+    },
+    "0x800ea78c": {
+      "end_exclusive": "0x800ea914",
+      "sha256": "bf29be85f8bb8e4286cf917c091cad1e113cb24828b850233b09e1653582e873"
+    },
+    "0x800e8e18": {
+      "end_exclusive": "0x800e9150",
+      "sha256": "1a2b5858791d392488ef96d3a1b286e01d4d89d462379bd88df1c6093ad4cf1a"
+    }
+  },
+  "abi": {
+    "start": "a0 exact lease token, a1 kind0number/1gauge/2zero/3miss,a2 recipient<72,a3 signed delta[-131071,0];v0=1 started/0 rejected or fault",
+    "poll": "a0 exact token;v0=1running/2fullyretired+ready/0rejected or fault",
+    "IP": "DC48 saved before native2B0D/2B01 and restored after each; no08/7F/mainVM frame construction",
+    "preserved": "callee-saved and CPU SP; checked48B VM-neighbor fixture includingDC48; all original writes whitelisted",
+    "queue": "current8B only recipient and signed delta; associatedunit bit0 rejected beforestart",
+    "fault": "state phase3 remains held, not a completed lease; caller must not resume normally"
+  },
+  "runner_cases": {
+    "number": {
+      "frames": 34,
+      "live_slot_checks": 114,
+      "renderer_kinds": [
+        0
+      ],
+      "detached_slots": [
+        33,
+        34,
+        35
+      ],
+      "native_FF_slots": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "memset_sizes": [
+        256
+      ],
+      "all_pool_bytes_zero": true,
+      "all_live_IPs_inside_owned_script_range": true,
+      "secondary_IPs_zero": true
+    },
+    "gauge": {
+      "frames": 22,
+      "live_slot_checks": 21,
+      "renderer_kinds": [
+        0
+      ],
+      "detached_slots": [],
+      "native_FF_slots": [
+        32
+      ],
+      "memset_sizes": [
+        256
+      ],
+      "all_pool_bytes_zero": true,
+      "all_live_IPs_inside_owned_script_range": true,
+      "secondary_IPs_zero": true
+    },
+    "gauge_zero": {
+      "frames": 21,
+      "live_slot_checks": 20,
+      "renderer_kinds": [
+        0
+      ],
+      "detached_slots": [],
+      "native_FF_slots": [
+        32
+      ],
+      "memset_sizes": [
+        256
+      ],
+      "all_pool_bytes_zero": true,
+      "all_live_IPs_inside_owned_script_range": true,
+      "secondary_IPs_zero": true
+    },
+    "miss": {
+      "frames": 21,
+      "live_slot_checks": 20,
+      "renderer_kinds": [
+        0
+      ],
+      "detached_slots": [],
+      "native_FF_slots": [
+        32
+      ],
+      "memset_sizes": [
+        256
+      ],
+      "all_pool_bytes_zero": true,
+      "all_live_IPs_inside_owned_script_range": true,
+      "secondary_IPs_zero": true
+    }
+  },
+  "native_FF_clear": {
+    "linked": "800EA834 loads a2=256;800EA848 calls memset",
+    "self": "800EA8B4 loads a2=256;800EA8C8 calls memset",
+    "proof": "actual runner naturally retires root and detached digit children; all24576poolbyteszero at driverpoll success; no manualpoolclear or injectedready"
+  },
+  "limits": [
+    "Original native runner model stops at800E9150 before GPU renderer callback",
+    "DIV/DIVU/MULTU diagnostic model; only BIOS strlen/memset service models; four native shader bodies and native sprintf execute original instructions",
+    "One numeric fixture250 and gauge1000/2000 delta-250 pluszero/MISS lifecycle; not exhaustive game states",
+    "Each frame all live slots kind0, owned script actualbyte bounds, secondaryIPzero; allrunner writes whitelist and memset destinations inside ownedpool",
+    "Caller still owns positive maxHP, complete result classification, source/callback/VM generation, GPU upload/fence and stagedpalette+pool restoration",
+    "No unitHP/EN/result commit, media modification or playable release"
+  ]
+}

@@ -2,7 +2,9 @@
 """Unintegrated CPU binding lease, NOT a GPU/VRAM transaction.
 
 Caller must authenticate assets and callback/VM owner; drain GPU and back up
-VRAM before setup; restore VRAM and fence before restore. No GPU calls here.
+VRAM before setup. After task/GPU retirement call restore_palette_only, retain
+owned pool through native palette callbacks and next-frame CLUT upload/fence,
+then restore VRAM/fence and call restore. No GPU calls here.
 Caller serializes all phases. Palette callbacks must have independently proved
 compatible source/destination ownership; this module cannot certify that.
 """
@@ -60,7 +62,7 @@ def generate(**overrides):
     # setup(a0=nonzero owner token,a1=expected oldpool,a2=expected palettebase,
     #       a3=expected original texture owner flags). All rejects before write.
     a.label('setup');a.b(4,'a0','zero','reject');check(state,0);check(state+4,0)
-    lowram('a1',POOL_BYTES,256);lowram('a2',512,4)
+    lowram('a1',POOL_BYTES,4);lowram('a2',512,4)
     # Reject dynamic aliases to prevent a binding write from touching oldpool.
     for reg,size in (('a1',POOL_BYTES),('a2',512)):
         for index,(addr,n,_) in enumerate(FIELDS):
@@ -82,7 +84,7 @@ def generate(**overrides):
     read(0x80079BC4);a.b(5,'t0','t4','reject');check(0x80079BC8,(240<<16)|60)
     empty_pool('check_empty_start')
     # Snapshot no original writes until all admission checks complete.
-    write(state+4,'a0');write(state+8,'a1');write(state+12,'a2');write(state+16,'a3')
+    write(state+4,'a0');write(state+8,'a1');write(state+12,'a2');write(state+16,'a3');write(state+20,'zero')
     for addr,size,_ in FIELDS:copy(addr,state+OFFSETS[addr],size,'save_'+hex(addr))
     copy('a2',state+PALETTE_SNAPSHOT,512,'save_palette')
     for addr,key in ((0x801160F8,'palette0'),(0x801160FC,'palette7'),(0x800843D8,'tiles'),(0x80081FC8,'frames'),(0x800851B0,'texture')):
@@ -93,8 +95,11 @@ def generate(**overrides):
     # Only pointer changes oldpool ownership; original pool bytes never touched.
     a.li('t0',pool);write(0x80116328,'t0')
     a.li('v0',1);write(state,'v0');a.jr('ra')
-    # restore(a0=exact owner token). Caller has restored VRAM and fenced.
-    a.label('restore');check(state,1);a.b(4,'a0','zero','reject')
+    # Only the caller can prove intervening native CLUT upload/fence. This
+    # explicit first stage prevents accidental same-call pool return.
+    a.label('restore_palette_only');a.li('t8',1);a.jump('restore_checks')
+    a.label('restore');a.li('t8',0);check(state+20,1)
+    a.label('restore_checks');check(state,1);a.b(4,'a0','zero','reject')
     read(state+4);a.b(5,'t0','a0','reject');check(0x80116328,pool)
     read(state+12,'t4');read(0x80100E38);a.b(5,'t0','t4','reject')
     read(0x80116178);a.b(5,'t0','t4','reject')
@@ -106,9 +111,12 @@ def generate(**overrides):
         read(state+OFFSETS[0x80079BC4]+i,'t4');read(0x80079BC4+i);a.b(5,'t0','t4','reject')
     empty_pool('check_empty_return')
     read(state+12,'t5');copy(state+PALETTE_SNAPSHOT,'t5',512,'restore_palette')
+    a.b(4,'t8','zero','restore_fields')
+    a.li('v0',1);write(state+20,'v0');a.jr('ra')
+    a.label('restore_fields')
     for addr,size,_ in FIELDS[1:]:copy(state+OFFSETS[addr],addr,size,'restore_'+hex(addr))
     copy(state+OFFSETS[0x80116328],0x80116328,4,'restore_pool_last')
-    write(state+4,'zero');write(state,'zero');a.li('v0',1);a.jr('ra')
+    write(state+20,'zero');write(state+4,'zero');write(state,'zero');a.li('v0',1);a.jr('ra')
     a.label('reject');a.li('v0',0);a.jr('ra')
     blob=a.finish()
     if c['base']+len(blob)>c['state']:raise ValueError('code capacity')

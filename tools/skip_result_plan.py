@@ -47,8 +47,10 @@ def reference(snapshot):
         out.append((ids[recipient],before,damage,kind))
     return out
 
-def generate():
-    a=Asm(ENTRY)
+def generate(*, base=ENTRY):
+    if type(base)is not int or base&3 or not 0x80200000<=base<0x80800000-1024:
+        raise ValueError("explicit aligned code ownership")
+    a=Asm(base)
     # Leaf routine: only caller-saved registers; no stack/native state writes.
     a.sw('zero',0,'a1');a.sw('zero',4,'a1')
     a.load('t0',0,'a0');a.li('t1',MAGIC);a.b(5,'t0','t1','fail')

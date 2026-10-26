@@ -1,12 +1,12 @@
 {
-  "schema": "srw-new-vram-transfer-transaction-v3-direct-irq-bracket",
+  "schema": "srw-new-vram-transfer-transaction-v4-owned-upload",
   "status": "unintegrated; native transfer primitives and empty-queue DrawSync run with synthetic MMIO/timer/DMA, not actual GPU",
   "supersedes": "Unsafe wrapper/enqueue acknowledgement design discarded: enqueue discards negative primitive return; old wrapper variant must not be integrated.",
-  "tests_pass": 9,
-  "generated_bytes": 1256,
-  "generated_sha256": "a2fd124a1c858496c3982ba12508b6481bc80376cae267adbc5aed319c26ef87",
+  "tests_pass": 12,
+  "generated_bytes": 1392,
+  "generated_sha256": "7477f05b1be4ddbac1e7707bb0dc721a064c592a22925dc90063246bd8af46d1",
   "entry_abi": {
-    "a0": "0 begin backup /1 begin restore /2 poll",
+    "a0": "0 backup /1 restore /2 poll /3 upload owned texture",
     "a1": "nonzero token",
     "a2": "monotonic frame epoch, must exceed issue epoch to complete",
     "a3": "caller-validated owner/context cookie",
@@ -28,7 +28,9 @@
     "2": "backed up",
     "3": "restore pending",
     "4": "restored",
-    "5": "uncertain terminal, retain all owners"
+    "5": "uncertain terminal, retain all owners",
+    "6": "upload pending, backup retained",
+    "7": "uploaded, backup retained; display may start after caller readiness checks"
   },
   "source_evidence": {
     "discarded_wrapper_problem": "80053DD8..80053E14 ignores transfer primitive return then returns0",
@@ -50,7 +52,10 @@
     "owner/token/RECT/API mismatch andbusy recursion reject",
     "write-set state/stack/native timer scratch/MMIO only; host DMA writes separately explicit",
     "callee-saved/SP/RA preserved; no load-delay hazards",
-    "actual native I_MASK swap executes before queue/GPU sampling and exact restoration on every acquired exit; original return status survives swap"
+    "actual native I_MASK swap executes before queue/GPU sampling and exact restoration on every acquired exit; original return status survives swap",
+    "optional upload absent rejects without altering backed-up state",
+    "upload source28800B bounds/alignment/nonalias compile guards",
+    "native backup->upload->restore order and exact DMA sources, backup/source immutability"
   ],
   "explicit_models": {
     "MMIO": "GPU status and DMA busy synthesized; native MMIO command writes recorded, no GPU hardware",
@@ -64,7 +69,10 @@
     "Native GPU timer globals800613B8/BC are shared side effects, require serialization and appropriate driver ownership.",
     "External original IRQ/mainloop advances any queued work; helper does not drain nonempty queue.",
     "State initialized once only when no prior outstanding GPU use; no status publication or result commit in helper.",
-    "IRQ mask bracket now internal; caller still serializes non-IRQ GPU producers and owns buffers/metadata. No temporary mask may be retained across frames."
+    "IRQ mask bracket now internal; caller still serializes non-IRQ GPU producers and owns buffers/metadata. No temporary mask may be retained across frames.",
+    "Do not start any display before phase7 upload complete; valid backup alone is not upload success.",
+    "Wait for all owned display tasks/packets to retire before requesting restore; helper independently checks GPU idle but cannot prove task retirement.",
+    "Keep texture_source immutable and exclusively owned from addon completion through upload drain."
   ],
   "limits": [
     "No real VRAM backup integrity, hardware DMA, interrupt integration or full GPU driver execution validated.",
@@ -72,8 +80,8 @@
     "MMIO/IRQ behavior is a model; actual interrupt delivery and timeout recovery side effects beyond the injected failure service are not hardware-tested."
   ],
   "source_sha256": {
-    "tools/map_vram_transaction.py": "06f4e0438917a51a4edf0ea51d76cd122d5f8a9f3ff21d40728b292373b33917",
-    "tools/test_map_vram_transaction.py": "750f74a3ec7120a293b18dc764a536599fc8a94c90bb96e8cd06f5a4625ddee0"
+    "tools/map_vram_transaction.py": "6801d0f622562a5fb595eed0428bde72843867e8122882724d49370880bc5036",
+    "tools/test_map_vram_transaction.py": "979326eb479d391831c5b180a1b82e9064b3f71e6247d22745f8722e8af70b7c"
   },
   "irq_bracket": {
     "native_function": "8004ABAC: LHU old I_MASK; SH a0; return oldmask",
@@ -81,5 +89,13 @@
     "sequence": "set busy; native mask0; save oldmask in callee-saved s7; resample queue/DrawSync; optional primitive; save v0; restore exact oldmask using same native function; restore v0; clear busy; return",
     "duration": "within one helper call only; no mask held over frame yield or pending DMA",
     "tests": "every tested exit verifies no I_MASK writes or exact [0,oldmask] pair; explicit masks0,1,145,7FF; negative/pre/postcommand timeout; queue change injected at mask acquisition is seen and refuses transfer"
+  },
+  "generated_example_texture_source": "80570000",
+  "owned_upload": {
+    "generate_argument": "optional texture_source=None preserves backup/restore API and rejects upload; otherwise aligned owned28800B highRAM range nonalias with code,state,backup",
+    "ordering": "0 ->1 backup_pending ->2 backed_up ->6 upload_pending ->7 uploaded ->3 restore_pending ->4 restored;2->3 permits returning untouched backup without upload",
+    "source": "caller preflight+MISS addon must finish first; source immutable throughout pending DMA",
+    "failure": "negative or unknown primitive result ->5 UNCERTAIN; retain valid backup and all buffers, no upload/restore retry",
+    "tests": "native Load DMA source==texture_source; backup bytes unchanged; source unchanged; pending/repeated upload denied; display-ready phase only after separate-frame native poll; restore DMA source==backup and synthetic original bytes recovered"
   }
 }

@@ -124,9 +124,9 @@
   "palette_snapshot_bytes": 512,
   "palette_snapshot_state_offset": 264,
   "state_bytes": 776,
-  "code_bytes": 4512,
-  "generated_sha256": "8d1ae6f681903e3b54172e67c345acf4506d3ccbe947455bb59360d19b6e86ac",
-  "tests": "7 tests PASS (1.351s); palette pointer decoded from pinned original LUI/LW at800EAB30 and8014CDAC; native LoadImage is NOT invoked; native CLUT/texturepage uses synthetic SDK GPU mode0",
+  "code_bytes": 4612,
+  "generated_sha256": "11f10c535519ac89108a1bf106ae3376039b31d1e04aa02e8110366d96e6475e",
+  "tests": "9 tests PASS; original LUI/LW palette binding; root-derived four-byte aligned oldpool; palette-only return preserves bindings. CPU only, no actual GPU.",
   "omitted": [
     "GPU packet buffers/ordering tables",
     "VRAM texture/CLUT contents and GPU fence",
@@ -145,5 +145,12 @@
     ],
     "bank32_call": "0x8014cdb4 -> 0x800dc8e4",
     "bank32_delay_slot": "0x8014cdb8: ori a0,zero,32"
+  },
+  "palette_return_protocol": {
+    "state_offset": 20,
+    "entry": "restore_palette_only",
+    "keeps": "all bindings and dedicated pool ownership",
+    "required_before_final_restore": "native palette recomposition, next-frame CLUT upload and GPU fence; restore texture/fence",
+    "enforcement_limit": "module requires first-stage flag but caller must prove GPU/frame completion"
   }
 }

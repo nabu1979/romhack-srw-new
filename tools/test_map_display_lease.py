@@ -34,6 +34,7 @@ class LeaseTests(unittest.TestCase):
         for addr,size,_ in FIELDS[:8]:
             if addr!=0x80116328:
                 for i in range(size):m.put(addr+i,0,1)
+        self.assertEqual(self.call(m,a,'restore_palette_only',TOKEN),1)
         self.assertEqual(self.call(m,a,'restore',TOKEN),1)
         for addr,value in before.items():self.assertEqual(bytes(m.get(addr+i,1)for i in range(len(value))),value,hex(addr))
         self.assertEqual(bytes(m.get(PALETTE+i,1)for i in range(512)),pal)
@@ -54,6 +55,7 @@ class LeaseTests(unittest.TestCase):
     def test_restore_wrong_owner_busy_or_changed_binding_no_write(self):
         for change in ('token','poolbusy','poolptr','binding','mapping','rect'):
             m,a,c=self.fixture();self.assertEqual(self.call(m,a,'setup',TOKEN,OLDPOOL,PALETTE,11),1)
+            self.assertEqual(self.call(m,a,'restore_palette_only',TOKEN),1)
             token=TOKEN
             if change=='token':token+=1
             elif change=='poolbusy':m.put(c['pool']+4,1)
@@ -62,6 +64,32 @@ class LeaseTests(unittest.TestCase):
             elif change=='mapping':m.put(0x80080DB0,1,1)
             elif change=='rect':m.put(0x80079BC4,0)
             self.assertEqual(self.call(m,a,'restore',token),0,change);self.assertEqual(m.writes,[],change)
+    def test_palette_return_keeps_pool_and_bindings_until_explicit_final_restore(self):
+        m,a,c=self.fixture();original=bytes(m.get(PALETTE+i,1)for i in range(512))
+        self.assertEqual(self.call(m,a,'setup',TOKEN,OLDPOOL,PALETTE,11),1)
+        self.assertEqual(self.call(m,a,'restore',TOKEN),0);self.assertEqual(m.writes,[])
+        bindings={addr:bytes(m.get(addr+i,1)for i in range(n))for addr,n,_ in FIELDS}
+        self.assertEqual(self.call(m,a,'restore_palette_only',TOKEN+1),0);self.assertEqual(m.writes,[])
+        self.assertEqual(self.call(m,a,'restore_palette_only',TOKEN),1)
+        self.assertEqual(bytes(m.get(PALETTE+i,1)for i in range(512)),original)
+        self.assertEqual(m.get(c['state']),1);self.assertEqual(m.get(c['state']+20),1)
+        self.assertEqual(m.get(0x80116328),c['pool'])
+        for addr,n,_ in FIELDS:self.assertEqual(bytes(m.get(addr+i,1)for i in range(n)),bindings[addr])
+        self.assertTrue(all(PALETTE<=addr<addr+n<=PALETTE+512 or addr==c['state']+20 for addr,n,v in m.writes))
+        # Native callbacks/upload/GPU fence remain a mandatory caller step;
+        # this CPU-only test cannot assert that they occurred.
+        self.assertEqual(self.call(m,a,'restore',TOKEN),1)
+        self.assertEqual(m.get(0x80116328),OLDPOOL);self.assertEqual(m.get(c['state']+20),0)
+    def test_original_root_derived_fourbyte_aligned_pool_is_not_rejected(self):
+        m,a,c=self.fixture();old=0x80061504+0x8000
+        for i in range(POOL_BYTES):m.put(old+i,(i*13+5)&255,1)
+        m.put(0x80116328,old)
+        before=bytes(m.get(old+i,1)for i in range(POOL_BYTES))
+        self.assertEqual(self.call(m,a,'setup',TOKEN,old,PALETTE,11),1)
+        self.assertEqual(self.call(m,a,'restore_palette_only',TOKEN),1)
+        self.assertEqual(self.call(m,a,'restore',TOKEN),1)
+        self.assertEqual(m.get(0x80116328),old)
+        self.assertEqual(bytes(m.get(old+i,1)for i in range(POOL_BYTES)),before)
     def test_layout_overlap_bounds(self):
         for kw in ({'pool':0x80584000},{'frames':0x80599000},{'base':0x80100000},{'palette7':0x80800000},{'pool':0x80585004}):
             with self.assertRaises(ValueError):generate(**kw)

@@ -1,0 +1,82 @@
+{
+  "status": "Bounded callback whitelist frontier, not whole renderer certification",
+  "original_BOOT_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "original_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "test_source_sha256": "8b6084bb03e5f605c090b8e836e9ab2146f7fba18a70e74a9a79d872167e8941",
+  "registry": {
+    "base": "80115EAC",
+    "count": 16,
+    "stride": 4,
+    "register": "80032764 writes table[index], no bounds check inside helper",
+    "unregister": "8003277C: index-1 clears all16; native tested exactstores",
+    "schedule": "80031BE8..31C0C runs nonzero entries ascending0..15 after mainVM frame; graphics1 thenrenderer2 thenpalette10"
+  },
+  "proposed_exact_table": {
+    "0": "80124A84 with additionalstate predicates below, orzero only under separatelyvalidatedpaletteproductioncontract",
+    "1": "800E8AE4 mandatory forownedgraphics script",
+    "2": "80037F84 mandatory forownedrender path",
+    "10": "800EAB14 as expectednativepalettecomposition; guard exactbinding",
+    "all_other_slots": "zero; especially8 windowjobs and15 async reader. Unknownnonzero rejects admission; do not silentlydisable."
+  },
+  "callback0": {
+    "entry": "80124A84",
+    "not_palette_only": "Afterpalette stage,24D7C..24EA0 conditionally calls many MAP helpers. No generalworld/VMpurity claim.",
+    "closed_pure_palette_predicates": [
+      "word[801576CC]&1==0",
+      "word[801598C0]&0x30==0",
+      "word[801576D0]&1==0",
+      "word[800FE2D0]&2==0 (debugformatter excluded)"
+    ],
+    "palette_inputs": "source pointer[80100E38], destinationpointer[800FEBA8], fadepair800FDF7C; mode=word[801576CC]>>30",
+    "mode_write_extents": {
+      "0": "directcopy first2000bytes (8192), notentire4000",
+      "1": "DCB04 count2000halfwords ->4000bytes",
+      "2": "DCB04 first700halfwords, directcopy100bytes atoffsetE00, DCB04 fromoffset1000 for1800halfwords; a gap mayremain",
+      "3": "directcopy100bytes, DCB04 fromoffset200 for1F00halfwords; gap100..200 mayremain"
+    },
+    "helper": "800DCB04 writes onlydestinationhalfwords; source/control readonly, no nestedcalls. Memoryownership still depends onvalidatednonalias pointers."
+  },
+  "callback10": {
+    "entry": "800EAB14",
+    "only_calls": "800DCB04 twice",
+    "inputs": "same fullsource[80100E38]/dest[800FEBA8]; fadepairs800FE004,800FE008",
+    "writes": "dest[0..2000)bytes and[3E00..4000)bytes plusnormalstack; NOT justborrowed512B. Doesnotmodify sourcepalette orVM/world fields undervalid pointers."
+  },
+  "composition_and_restore": {
+    "simultaneous0_and10": "Expectednativeascendingcomposition;10 overwritesoverlapping output from0. Neither callbackswapsourcepointer. Fullsource4000B mustremainvalid/owned; borrow/restoreonlyfirst512B andkeeprestunaltered.",
+    "native_model": "For all4 modebranches and fixednonzero fadeparameter128 withcolor3D5A: run0then10 baseline; overwrite first512B source; run0then10; restoresource512; run0then10. Entire4000B output equalsbaseline andfullsource equalsoriginal. CPUonly, noGPU.",
+    "destination_snapshot": "Notnecessary for this restricted repeatableCPU composition in testedfixtures because onlychangedsource512 isrestored andcontrol/pointer/mode invariant. Notaproofall4000destbytesarealwaysrewritten: somebranchesleavegaps, andotherwriters/controlchangesinvalidateequivalence. SnapshotdoesnotreplaceGPUrestorefence."
+  },
+  "mandatory_restore_order": [
+    "Originalframe80031F20 uploadsCLUT RECT0,480,256,32 fromdest before mainVM80032078. Callback0/1/2/10 runafter mainVM.",
+    "Therefore restoringCPU source512 inside93 and immediatelyreturningoldpool isunsafe: sameframe renderer2 canusealreadyuploadedborrowedCLUT.",
+    "Restoreborrowedsource512 whilekeepingdisplaylease/pool/bindings owned andallpaletteguard inputsstable.",
+    "Allow guardednativecallback0then10 to rebuildCPU paletteoutput.",
+    "Retainlease throughnext originalCLUTupload andknownGPUqueue/DrawSynccompletion; onlythen restorebindings/returnoldpool. Ifcallback/framephase/queuecompletion cannotbeproved, rejectbeforebypass orretainlease asuncertain; do notfabricatecompletion.",
+    "AlternativeexplicitCLUT restoretransaction requiresitsownsource/RECT/fenceownershipproof."
+  ],
+  "graphics_and_renderer_frontier": {
+    "graphics1": "800E8AE4 reads redirectedpool80116328; arbitrarygraphicsopcode dispatch via800FCF2C cancall generalhandlers. Whitelistbycallbackaddressalone insufficient: dedicatedpool withonlyreviewedownedscript/descendants andoriginaltableidentity required. FE2D0 bit10 pausesrunner; reject pause forprogress. Debugpathbit2 branches toadditionalrunnerlogic/formatter; pure-subset excludesbit2.",
+    "renderer2": "80037F84 scans96 redirectedslots andcalls manyprimitive/GTE/renderhelpers. Sourcecontains specialbranch80038DC8..38DFC calling801187EC (notnativeMAPcode atthataddress undercurrentoverlay); unsupportedslotrenderkind MUST beexcluded, notassumeallrendererbranchesvalid. This boundedpassdoesnottransitivelycertifyallrenderhelpers.",
+    "no_world_purity_claim": "Only restrictedpalettepaths wereexecutedwithwritewhitelist. Graphics/renderer safeadmission remainsconditional onexisting dedicatedscript/pool/type ownershipcontracts andGPUserialization; unknownreject."
+  },
+  "native_tests": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_callback_palette_guard.py -v",
+    "tests": 4,
+    "result": "PASS",
+    "runtime_seconds": 9.085,
+    "stubs": "None in palettecallback/nativeDCB04 orregistry tests. Syntheticaligned source/dest/control/state only; noGPU."
+  },
+  "limits": [
+    "Purepalettepredicate availability atactual93 notobserved; couldconservativelyrejectrealbattles. Do notclaimcoveragepercentage.",
+    "Noallcallback/renderer/GPUexecution proof, interrupts, livepublication orscriptintegration.",
+    "No production edits/media. Unknowncallback orpredicate mismatch meanspre-admission rejection."
+  ],
+  "map_visibility_blocker": {
+    "status": "Purepalette subset is NOT shown to preserve MAP terrain/units; do not claim usable presentation admission.",
+    "80124F64": "Uses scrollcoords80101878/1880 andframepacket banks8015851C; scansroughly21x16 cells, callsAddPrim80051408 repeatedly andDrawEnvpacket80052D78. Concrete MAPdrawing evidence, notmerelysimulation. Purepalettepredicate801576CCbit0=0 suppressesthispath.",
+    "801259A4": "Copiescurrentframe DRAWENV andcallsAddPrim/DrawEnvpacket. Exactvisibleoverlayrole notclosed.",
+    "80125CD4": "Updatesoscillatingdisplaycounter80159B8C/direction80159888, writesperframeprimitive fields andcallsAddPrim multiple times. Displayanimationinference; not proven unitHP/worldsimulation.",
+    "consequence": "Freezingoldpool andsuppressingcallback0 drawing mayremove terrain/unitpresentation orrejectall normal93 states. Need separatelyreviewed map-render-preserving callback/lease architecture; not broaderpurepaletteallowlist by assumption."
+  }
+}
