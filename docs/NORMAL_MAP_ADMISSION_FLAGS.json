@@ -1,0 +1,36 @@
+{
+  "status": "BOUNDED_STATIC_ADMISSION_FLAGS_NOT_RUNTIME_RATE",
+  "source": "original BOOT and decoded MAP, pinned by existing native audits",
+  "facts": [
+    {
+      "flag": "801576CC mask02000000 cursor",
+      "script": "80074037 opcode22, operand00 at80074038, after dynamic70 before93",
+      "handler": "801368C0; clear801368E8..80136904 via AND FDFFFFFF",
+      "conclusion": "shared3F straight path clears cursor before93"
+    },
+    {
+      "flag": "801576CC bit0 terrain",
+      "handler": "opcode24 80136A78; 00 clears80136AA0..6AB8,01 sets6AC4..6ADC",
+      "conclusion": "no24 in straight3F; existing native state retained"
+    },
+    {
+      "flag": "801576CC masks04000000 MoveImage and08000000 palette",
+      "handler": "opcode27 80136C84, lowNibble0 clears via80136CB4..6CD8; highNibble selects04000000 or08000000",
+      "conclusion": "no27 in straight3F; dynamic70/live state not fully closed"
+    },
+    {
+      "flag": "801598C0 mask2 (bit1) unit draw",
+      "handler": "opcode31 global00 clears8013BA08..BA20; global01 sets8013BA70..BA88",
+      "conclusion": "distinct from per-unit maprecord visibilitybit16; finalprompt to93 does not establish globalmask2"
+    },
+    {
+      "flag": "801576CC mask20000000 secondary",
+      "conclusion": "setter not identified in this bounded audit"
+    }
+  ],
+  "limits": [
+    "No forced flag changes. Existing unknown/unsupported profile falls back before lease.",
+    "Initializer-derived synthetic admission succeeds, but actual native battle hit rate is unmeasured.",
+    "This is source inspection, not a captured runtime trace; dynamic70 paths remain open."
+  ]
+}

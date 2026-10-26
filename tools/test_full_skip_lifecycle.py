@@ -29,7 +29,8 @@ class Trace:
 class LifecycleMachine(HardwareModel,ArithmeticMachine):pass
 
 class Lifecycle:
-    def __init__(self,records):
+    def __init__(self,records,counter=False):
+        self.counter=counter;self.caller_ip=0x80116F9A if counter else 0x80117341
         raw,self.manifest=resident.generate();self.addr=self.manifest['addresses'];self.components=self.manifest['components']
         code=load_code();code.update(words(raw,layout.CODE))
         self.m=m=LifecycleMachine(code,FRAME,[0]*32)
@@ -57,6 +58,16 @@ class Lifecycle:
         for i,(flag,damage) in enumerate(records):
             m.put(RECORD+40*i,flag);m.put(RECORD+40*i+8,damage)
             m.put(RECORD+40*i+0x22,7,1);m.put(RECORD+40*i+0x23,1,1)
+        # Native visible unit/shadow prerequisites (synthetic type/category
+        # tables, not a captured frame or game assets). Pointers/strides audited
+        # from 27644/27B70; visibility bit16 exercises actual packet bodies.
+        for idx in(1,2):m.put(MAPUNIT+idx*32+8,0x10000)
+        for p,v in((0x80123580,0x801F1000),(0x80123584,0x801F1100),(0x801576E8,0x80161A68)):m.put(p,v)
+        for p,n in((0x801F1000,80),(0x801F1100,160),(0x80161A68,2)):
+            for i in range(n):m.put(p+i,0,1)
+        m.put(0x801F0000,0,1)
+        assert m.code[0x80031A98]==0x3C1C8007 and m.code[0x80031A9C]==0x279C2528
+        m.r[28]=0x80072528 # actual BOOT initialization, not arbitrary GP
         # Actual resident cold initializer, including embedded script copy.
         m.r[29]=SP;m.r[31]=STOP;m.pc=self.manifest['init_entry'];m.next_pc=m.pc+4
         initial_saved=m.r[16:32]
@@ -69,12 +80,19 @@ class Lifecycle:
         script_size=next(row['end']-row['start']for row in self.manifest['spans']if row['name']=='data:scripts')
         assert hashlib.sha256(bytes(m.get(self.addr['scripts']+i,1)for i in range(script_size))).hexdigest()==self.manifest['script_sha256']
         # Sealed93 fixture. Real player/counter input adapters tested separately.
-        m.put(IP,0x80074046);m.put(OPCODE,0x93);m.put(DEPTH,3);m.put(CONDITION,0xA5A5A5A1);m.put(OVERLAY,1)
+        m.put(IP,0x80074046);m.put(OPCODE,0x93);m.put(DEPTH,2 if counter else 3);m.put(CONDITION,0xA5A5A5A1);m.put(OVERLAY,1)
         for i in range(16):m.put(STACK+4*i,0x80116000+4*i)
-        m.put(STACK+8,0x80117340)
-        for off,v in ((receipt.GEN,7),(receipt.REQUEST_GEN,7),(receipt.VALID,1),(receipt.STAGE,3),(receipt.CAP_DEPTH,2),(receipt.ANCHOR_DEPTH,3),(receipt.KIND,receipt.PLAYER),(BRIDGE_REQUEST_SEQ,1)):
+        m.put(STACK+4,0x80116F99 if counter else 0x801165B3);m.put(STACK+8,0x80117340)
+        # Source-audited player165B3 ordinary/no-audio-child continuation.
+        # Synthetic native UI/audio context, not completion event injection.
+        m.put(0x80116190,1,2);m.put(0x801571B4,2,2);m.put(0x80156D70,0,1)
+        m.put(0x801598C8,0x801B0000)
+        for p in range(0x801B0000,0x801B1000):m.put(p,255,1)
+        m.put(0x8007808C,1);m.put(0x800FED56,0,1);m.put(0x800814E2+28,0xFF00,2)
+        m.put(0x800FED61,m.get(0x800FED61,1)&~2,1)
+        for off,v in ((receipt.GEN,7),(receipt.REQUEST_GEN,7),(receipt.VALID,1),(receipt.STAGE,3),(receipt.CAP_DEPTH,1 if counter else 2),(receipt.ANCHOR_DEPTH,2 if counter else 3),(receipt.KIND,receipt.COUNTER if counter else receipt.PLAYER),(BRIDGE_REQUEST_SEQ,1)):
             m.put(receipt.STATE+off,v)
-        for i in range(3):m.put(receipt.STATE+receipt.PREFIX+4*i,m.get(STACK+4*i))
+        for i in range(2 if counter else 3):m.put(receipt.STATE+receipt.PREFIX+4*i,m.get(STACK+4*i))
         m.put(self.manifest['ready_address'],1)
         gate=self.components['display_gate']['base'];m.code[0x800C9FD0]=(2<<26)|((gate>>2)&0x3ffffff);m.code[0x800C9FD4]=0
         m.r[29]=SP;m.r[31]=STOP;m.executed=Trace();m.writes=[]
@@ -92,7 +110,7 @@ class Lifecycle:
         m=self.m;m.pc=entry;m.next_pc=entry+4;m.r[31]=STOP
         for _ in range(budget):
             if m.pc==stop:return
-            if m.pc==DISPATCH and m.get(IP)==0x80117341:return
+            if m.pc==DISPATCH and m.get(IP)==self.caller_ip:return
             if m.pc==self.components['task_driver']['labels']['start']:self.task_kinds.append(m.r[5])
             if m.pc in(0x80053904,0x800536B0):
                 assert m.get(0x1F801074,2)==0
@@ -125,13 +143,56 @@ class Lifecycle:
             p=self.manifest['decoded_groups'][0] if self.pending=='upload' else self.addr['backup']
             self.vram=self.capture(p,28800)
         self.pending=None;m.dma_active=False
+    def callback_counts(self):
+        m=self.m
+        counts={hex(p):m.executed.count(p)for p in(0x80124A84,0x800EAB14,0x80124F64,0x80127644,0x801277C0,0x80127B70,0x80127CE0,0x80127904,0x80127AC4,0x80127E50,0x80127F18,0x801259A4,0x80125CD4,0x80050E00,0x80037F84)}
+        counts['executed_COP2_instructions']=sum(n for p,n in m.executed.counts.items()if m.code.get(p,0)>>26==0x12)
+        return counts
+    def prepare_next_miss(self):
+        m=self.m
+        # Runtime states are deliberately NOT reset. Only the next battle's
+        # legitimate resolved record/context/receipt are synthetic fixture input.
+        phases=[m.get(self.addr[k])for k in('controller','transaction','gpu','lease','task','sequence')]
+        assert phases==[ctl.CONSUMED,10,4,0,0,2],phases
+        assert self.pending is None and not m.dma_active
+        for p in range(RECORD,RECORD+160):m.put(p,0,1)
+        m.put(RECORD,0x40000);m.put(RECORD+0x22,7,1);m.put(RECORD+0x23,1,1)
+        m.put(IP,0x80074046);m.put(OPCODE,0x93);m.put(DEPTH,3);m.put(CONDITION,0xA5A5A5A1);m.put(0x800FDCFC,0)
+        m.put(STACK,0x80116000);m.put(STACK+4,0x801165B3);m.put(STACK+8,0x80117340)
+        for off,v in((receipt.GEN,8),(receipt.REQUEST_GEN,8),(receipt.VALID,1),(receipt.STAGE,3),(receipt.CAP_DEPTH,2),(receipt.ANCHOR_DEPTH,3),(receipt.KIND,receipt.PLAYER),(BRIDGE_REQUEST_SEQ,2)):
+            m.put(receipt.STATE+off,v)
+        for i in range(3):m.put(receipt.STATE+receipt.PREFIX+4*i,m.get(STACK+4*i))
+        m.r[29]=SP;m.r[31]=STOP
+        self.original_units=self.capture(UNIT+324,648);self.original_results=self.capture(RECORD,160)
+        self.original_fields={p:self.capture(p,n)for p,n,_ in FIELDS}
+        self.events=[];self.task_kinds=[];m.executed=Trace();m.writes=[]
+        return phases
+    def continue_to_commit(self):
+        # Resume the exact suspended native VM context. No entry jump, VM IP,
+        # stack, receipt, unit or result changes are made here.
+        m=self.m;assert m.pc==DISPATCH and m.get(IP)==self.caller_ip
+        boundaries=[];commit_return=None;reached=False
+        for instructions in range(20000):
+            if commit_return==m.pc:
+                assert m.r[2]==0x6001
+                return dict(boundaries=boundaries,instructions=instructions,return_pc=hex(commit_return))
+            if m.pc==DISPATCH:boundaries.append([hex(m.get(OPCODE)),hex(m.get(IP))])
+            if m.pc==0x80141FB4:
+                assert not reached,'duplicate commit entry'
+                assert self.capture(UNIT+324,648)==self.original_units
+                assert self.capture(RECORD,160)==self.original_results
+                reached=True;commit_return=m.r[31]
+            if m.pc in(STOP,0xA0):raise AssertionError(('unclosed native caller frontier',hex(m.pc),boundaries))
+            m.step()
+        raise AssertionError(('native caller/commit instruction budget',hex(m.pc)))
     def assert_no_gameplay_writes(self):
         protected=((UNIT+324,UNIT+972),(RECORD,RECORD+160),(0x80069504,0x8006F504))
         for p,n,v in self.m.writes:
             assert not any(p<hi and p+n>lo for lo,hi in protected),('presentation wrote protected bytes',hex(p),n)
     def run(self):
-        m=self.m
-        for frame in range(350):
+        m=self.m;start_frame=getattr(self,'next_frame',0)
+        for offset in range(350):
+            frame=start_frame+offset
             self.complete_dma()
             # Explicit GPU CLUT upload model at original main-loop ordering,
             # before VM93. Native palette callbacks execute after VM93 below.
@@ -143,8 +204,8 @@ class Lifecycle:
             assert self.capture(UNIT+324,648)==self.original_units
             assert self.capture(RECORD,160)==self.original_results
             if phase==ctl.CONSUMED:
-                assert m.pc==DISPATCH and m.get(IP)==0x80117341
-                return frame+1
+                assert m.pc==DISPATCH and m.get(IP)==self.caller_ip
+                self.next_frame=frame+1;return offset+1
             assert m.get(IP)==0x80074046,('native fallback',frame,hex(m.get(IP)))
             self.execute(0x80124A84);self.execute(0x800EAB14)
             self.execute(0x800E8E18,0x800E9150)
@@ -166,9 +227,8 @@ class FullLifecycleTests(unittest.TestCase):
                 self.assertEqual(m.executed.count(0x800B72CC),1)
                 self.assertEqual(m.executed.count(0x80140374),0);self.assertEqual(m.executed.count(0x80141FB4),0)
                 self.assertFalse(m.load_hazards)
-                # Separate differential component check: explicitly call original
-                # 3D00 on the preserved records after native08. This does NOT
-                # claim the intervening caller80117341->3D00 VM path was run.
+                # Same-record original baseline followed by continuous native
+                # caller->3D04->3D00 on the actual restored lifecycle context.
                 bm,_=run_commit(BOOT.read_bytes(),MAP.read_bytes(),[(flag,damage,0,7,1)for flag,damage in records],initialize_only=True)
                 for _ in range(10000):
                     if bm.pc==STOP:break
@@ -178,7 +238,7 @@ class FullLifecycleTests(unittest.TestCase):
                 baseline={'hp':[(bm.get(BASELINE_UNITS+i*324)>>13)&0x1ffff for i in BASELINE_IDS],
                           'en':[bm.get(BASELINE_UNITS+i*324+9,1)for i in BASELINE_IDS],
                           'ammo':[bm.get(BASELINE_UNITS+i*324+0x28+r*16,1)for r,i in enumerate(BASELINE_IDS)]}
-                f.execute(0x80141FB4)
+                route=f.continue_to_commit()
                 actual={'hp':[(m.get(UNIT+i*324)>>13)&0x1ffff for i in(1,2)],
                         'en':[m.get(UNIT+i*324+9,1)for i in(1,2)],
                         'ammo':[m.get(UNIT+i*324+0x28+r*16,1)for r,i in enumerate((1,2))]}
@@ -187,8 +247,51 @@ class FullLifecycleTests(unittest.TestCase):
                 self.assertEqual(m.executed.count(0x80141FB4),1)
                 self.assertEqual(m.executed.count(0x80140374),0)
                 REPORT.append(dict(case=name,frames=frames,task_kinds=f.task_kinds,transfers=f.events,
-                    lifecycle_stop='native08 returned to player caller80117341 before commit',
+                    lifecycle_stop='original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path',
                     cold_init_instructions=f.init_steps,resident_code_sha256=f.manifest['code_sha256'],
-                    separate_original_3D00=actual,original_3D00_calls=1,calculation_calls=0,
-                    caller_to_commit_VM_path_executed=False,GPU='explicit DMA/CLUT model, no hardware'))
+                    original_3D00=actual,original_3D00_calls=1,calculation_calls=0,native_caller_route=route,
+                    native_callback_counts=f.callback_counts(),caller_to_commit_VM_path_executed=True,GPU='explicit DMA/CLUT model, no hardware'))
+                self.assertFalse(m.load_hazards)
+                for pc in (0x80127904,0x80127AC4,0x80127E50,0x80127F18):self.assertGreater(m.executed.count(pc),0,hex(pc))
+                self.assertEqual(f.callback_counts()['executed_COP2_instructions'],0)
+                if name=='hit':
+                    old_frame=f.next_frame;phases=f.prepare_next_miss();second_frames=f.run()
+                    self.assertGreater(f.next_frame,old_frame)
+                    self.assertEqual(f.task_kinds,[3,2]);self.assertEqual(f.events,['backup','upload','restore'])
+                    self.assertEqual(f.vram,f.original_vram);self.assertEqual(f.clut,f.expected_clut)
+                    self.assertEqual(f.capture(0x80069504,24576),f.original_pool)
+                    self.assertEqual(f.capture(0x80065504,0x4000),f.original_palette)
+                    for p,n,_ in FIELDS:self.assertEqual(f.capture(p,n),f.original_fields[p],hex(p))
+                    second_route=f.continue_to_commit()
+                    self.assertEqual([(m.get(UNIT+i*324)>>13)&0x1ffff for i in(1,2)],[1000,950])
+                    self.assertEqual([m.get(UNIT+i*324+9,1)for i in(1,2)],[66,80])
+                    self.assertEqual(m.executed.count(0x80141FB4),1);self.assertEqual(m.executed.count(0x80140374),0)
+                    self.assertFalse(m.load_hazards)
+                    print('same-machine second MISS',second_frames,'frames',flush=True)
+                    REPORT.append(dict(case='same_machine_hit_then_miss',frames=second_frames,
+                        initial_runtime_phases=phases,no_runtime_reset=True,GEN=8,SEQ=2,
+                        first_next_epoch=old_frame,second_next_epoch=f.next_frame,native_caller_route=second_route,
+                        native_callback_counts=f.callback_counts(),original_3D00_calls=1,calculation_calls=0))
+    def test_counter_no_audio_child_continuous_lifecycle(self):
+        f=Lifecycle([(0x40800,250)],counter=True);m=f.m;frames=f.run()
+        self.assertEqual(m.get(IP),0x80116F9A);self.assertEqual(m.get(DEPTH),1)
+        self.assertEqual(m.executed.count(0x800B72CC),1)
+        self.assertEqual(f.task_kinds,[0,1]);self.assertEqual(f.events,['backup','upload','restore'])
+        self.assertEqual(f.capture(0x80069504,24576),f.original_pool)
+        self.assertEqual(f.capture(0x80065504,0x4000),f.original_palette)
+        self.assertEqual(f.vram,f.original_vram);self.assertEqual(f.clut,f.expected_clut)
+        for p,n,_ in FIELDS:self.assertEqual(f.capture(p,n),f.original_fields[p],hex(p))
+        route=f.continue_to_commit()
+        self.assertEqual([(m.get(UNIT+i*324)>>13)&0x1ffff for i in(1,2)],[1000,950])
+        self.assertEqual([m.get(UNIT+i*324+9,1)for i in(1,2)],[73,80])
+        self.assertEqual([m.get(UNIT+i*324+0x28+r*16,1)for r,i in enumerate((1,2))],[11,12])
+        self.assertEqual(m.executed.count(0x80141FB4),1);self.assertEqual(m.executed.count(0x80140374),0)
+        self.assertFalse(m.load_hazards)
+        REPORT.append(dict(case='counter_no_audio_child',frames=frames,task_kinds=f.task_kinds,
+            transfers=f.events,cold_init_instructions=f.init_steps,resident_code_sha256=f.manifest['code_sha256'],
+            native_caller_route=route,native_callback_counts=f.callback_counts(),
+            original_3D00_calls=1,calculation_calls=0,caller_to_commit_VM_path_executed=True,
+            receipt='counter KIND,depth2/CAP1/anchor16F99; sealed fixture, not input adapter',
+            audio='native0F no-child branch under explicit audited synthetic context; no I/O completion injection'))
+        print('counter no audio child',frames,'frames',route,flush=True)
 if __name__=='__main__':unittest.main()

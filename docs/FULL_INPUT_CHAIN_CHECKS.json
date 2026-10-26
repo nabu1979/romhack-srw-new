@@ -1,0 +1,32 @@
+{
+  "status": "PASS_BOUNDED_INPUT_TO_ADMISSION",
+  "tests": 3,
+  "positive_contexts": [
+    "player final2A01 outer801165B3",
+    "player final2A01 outer801171CD",
+    "counter final0E03 top80116F71"
+  ],
+  "negative_cases": 11,
+  "core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "test_sha256": "c8340b8ed65de584550de5dd970e708b52c4f562055224322730e50ff6f88c09",
+  "native_execution": [
+    "full resident cold init",
+    "all six BOOT hook sites installed from checked contract; MAP final player hook installed at exact runtime target",
+    "released-prompt hook followed by original input handler and VM choice branch",
+    "bridge creates receipt and request serial; no test writes VALID=1",
+    "old stage ownership advances via actual dispatch, original07 pushes actual return anchor",
+    "original93 redirected to real linked gate/controller; stops at real master admission entry",
+    "root/restore hook and escaped VM path clear actual accepted receipt"
+  ],
+  "explicit_fixtures": [
+    "Original low-RAM/VM ownership fixture; two player outer callers represented, not visual confirmation of moved/stationary screens.",
+    "Postdecode publication success/READY explicitly installed as fixture; actual decoder/CRC/FlushCache covered elsewhere, not executed here.",
+    "UI/audio leaves use enumerated STUBS in test_single_press_vm_path.py.",
+    "Combat setup and 3F prelude intervals advanced using explicit VM opcode/IP/depth boundary fixtures; actual native07 executes, no result/receipt fields manufactured.",
+    "No master admission body, GPU, graphics task, HP commit or gameplay executed."
+  ],
+  "limits": [
+    "This is connected input-to-admission evidence, not end-to-end battle outcome equivalence.",
+    "Negative checks cover Circle, cancel, no released prompt, READY0 for both kinds and root/restore/escape lifetime invalidation."
+  ]
+}

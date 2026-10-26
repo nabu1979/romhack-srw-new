@@ -1,5 +1,8 @@
 # MAP素材の専用buffer事前展開
 
+> 現在は [全要件版](FULL_SKIP_PROGRESS.md) のsource-only residentへ結合済み。以下の「未統合」「仮単体layout」は部品単体時の説明であり、現行RAM配置は [結合layout](SKIP_COMPONENT_LAYOUT.json)、cold init/BOOT契約は [初期化検証](FULL_SKIP_COLD_INIT_CHECKS.json) を参照。実ゲーム受入・新CHD配布の完了を意味しない。
+
+
 2026-10-26。`tools/map_asset_preflight.py` は未統合MIPS部品。hook・loader・媒体・VRAMには未反映。runtime画面は未確認。
 
 ## ABIと所有

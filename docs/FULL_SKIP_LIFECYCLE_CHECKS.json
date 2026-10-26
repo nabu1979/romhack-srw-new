@@ -13,8 +13,10 @@
         "upload",
         "restore"
       ],
-      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
-      "separate_original_3D00": {
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "original_3D00": {
         "hp": [
           1000,
           950
@@ -30,8 +32,147 @@
       },
       "original_3D00_calls": 1,
       "calculation_calls": 0,
-      "caller_to_commit_VM_path_executed": false,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 862,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 70,
+        "0x800eab14": 70,
+        "0x80124f64": 70,
+        "0x80127644": 70,
+        "0x801277c0": 5040,
+        "0x80127b70": 70,
+        "0x80127ce0": 5040,
+        "0x80127904": 140,
+        "0x80127ac4": 140,
+        "0x80127e50": 140,
+        "0x80127f18": 140,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
       "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "same_machine_hit_then_miss",
+      "frames": 56,
+      "initial_runtime_phases": [
+        6,
+        10,
+        4,
+        0,
+        0,
+        2
+      ],
+      "no_runtime_reset": true,
+      "GEN": 8,
+      "SEQ": 2,
+      "first_next_epoch": 70,
+      "second_next_epoch": 126,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 690,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 55,
+        "0x800eab14": 55,
+        "0x80124f64": 55,
+        "0x80127644": 55,
+        "0x801277c0": 3960,
+        "0x80127b70": 55,
+        "0x80127ce0": 3960,
+        "0x80127904": 110,
+        "0x80127ac4": 110,
+        "0x80127e50": 110,
+        "0x80127f18": 110,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0
     },
     {
       "case": "miss",
@@ -45,8 +186,10 @@
         "upload",
         "restore"
       ],
-      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
-      "separate_original_3D00": {
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "original_3D00": {
         "hp": [
           1000,
           1200
@@ -62,7 +205,67 @@
       },
       "original_3D00_calls": 1,
       "calculation_calls": 0,
-      "caller_to_commit_VM_path_executed": false,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 690,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 56,
+        "0x800eab14": 56,
+        "0x80124f64": 56,
+        "0x80127644": 56,
+        "0x801277c0": 4032,
+        "0x80127b70": 56,
+        "0x80127ce0": 4032,
+        "0x80127904": 112,
+        "0x80127ac4": 112,
+        "0x80127e50": 112,
+        "0x80127f18": 112,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
       "GPU": "explicit DMA/CLUT model, no hardware"
     },
     {
@@ -77,8 +280,10 @@
         "upload",
         "restore"
       ],
-      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
-      "separate_original_3D00": {
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "original_3D00": {
         "hp": [
           1000,
           1200
@@ -94,7 +299,67 @@
       },
       "original_3D00_calls": 1,
       "calculation_calls": 0,
-      "caller_to_commit_VM_path_executed": false,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 862,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 59,
+        "0x800eab14": 59,
+        "0x80124f64": 59,
+        "0x80127644": 59,
+        "0x801277c0": 4248,
+        "0x80127b70": 59,
+        "0x80127ce0": 4248,
+        "0x80127904": 118,
+        "0x80127ac4": 118,
+        "0x80127e50": 118,
+        "0x80127f18": 118,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
       "GPU": "explicit DMA/CLUT model, no hardware"
     },
     {
@@ -111,8 +376,10 @@
         "upload",
         "restore"
       ],
-      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
-      "separate_original_3D00": {
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "original_3D00": {
         "hp": [
           930,
           1100
@@ -128,24 +395,199 @@
       },
       "original_3D00_calls": 1,
       "calculation_calls": 0,
-      "caller_to_commit_VM_path_executed": false,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 1013,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 117,
+        "0x800eab14": 117,
+        "0x80124f64": 117,
+        "0x80127644": 117,
+        "0x801277c0": 8424,
+        "0x80127b70": 117,
+        "0x80127ce0": 8424,
+        "0x80127904": 234,
+        "0x80127ac4": 234,
+        "0x80127e50": 234,
+        "0x80127f18": 234,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
       "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "counter_no_audio_child",
+      "frames": 70,
+      "task_kinds": [
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0x20",
+            "0x80116f9a"
+          ],
+          [
+            "0xf",
+            "0x80116f9d"
+          ],
+          [
+            "0x5",
+            "0x80116fa0"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 817,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 70,
+        "0x800eab14": 70,
+        "0x80124f64": 70,
+        "0x80127644": 70,
+        "0x801277c0": 5040,
+        "0x80127b70": 70,
+        "0x80127ce0": 5040,
+        "0x80127904": 140,
+        "0x80127ac4": 140,
+        "0x80127e50": 140,
+        "0x80127f18": 140,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": true,
+      "receipt": "counter KIND,depth2/CAP1/anchor16F99; sealed fixture, not input adapter",
+      "audio": "native0F no-child branch under explicit audited synthetic context; no I/O completion injection"
     }
   ],
-  "test_file_sha256": "204566660f91bbb9df28e8dabb4dcfc670bd52fac6d9269e58c5166984505088",
-  "layout_code_sha256": "b69568a9f13674be511e64715faf604456dadfb7e1614ff27a5d87b5d3c031c1",
+  "test_file_sha256": "3b182c2e14f2369d2dd8170a1664b4f6e6a5c900ea38c44f95bb0c004da4c12c",
   "checks": [
     "Native write trace excludes writes to actor648B, result160B and old pool24576B during presentation",
     "All lease CPU fields, sourcepalette16384B, modeled texture28800B and modeled CLUT16384B restored",
-    "Original calculation entry80140374 not executed; native08 exactly once",
-    "Native3D00 explicitly called once after lifecycle; HP/EN/ammo equal original baseline with same records; accepted-hit native helpers execute without replacement"
+    "Original calculation entry80140374 not executed; native08 exactly once at display return, then another original08 in player caller route",
+    "Native3D00 reached exactly once by continued original player165B3 or counter-no-child VM route, without entry/IP/stack rewriting; HP/EN/ammo equal original baseline; accepted-hit helpers execute natively",
+    "Actual resident cold init clears owned state, copies embedded self-authored script, initializes components, returns1 with READY0; sealed93 fixture subsequently supplies READY1 independently of postdecode",
+    "Same machine hit->MISS next battle preserves controller CONSUMED/transaction DONE/GPU RESTORED/lease0; no cold or pool reset; new receipt and resolved record are explicit next-battle fixtures, epoch monotonic"
   ],
   "limits": [
     "Receipt is sealed93 synthetic fixture; input adapters are separate tests",
     "Normal map RAM is initializer-derived synthetic profile, not captured live battle",
     "GPU DMA/readback/CLUT completion and timer are explicit host models",
-    "Native shader/task runner executes; full renderer callback/GTE and CD I/O do not",
-    "Lifecycle stops after original08 at caller80117341; original3D00 differential is a subsequent explicit component call, not full caller VM continuation",
-    "BIOS strlen/memset services are explicit models; actual native sprintf and decoder execute"
-  ]
+    "Native shader/task runner and normal terrain/visible-unit/shadow packet bodies execute; authored sprite renderer80037F84, COP2/GTE and CD I/O do not. Displayed glyph/HP geometry is still runtime-only validation.",
+    "Continuous caller proof covers player165B3 and counter no-audio-child synthetic contexts; stops when original3D00 returns80141FA4, before later postcommit code; dynamic audio-child and lethal remain separate frontiers",
+    "BIOS strlen/memset services are explicit models; actual native sprintf and decoder execute",
+    "Lifecycle epoch is explicit monotonic fixture and flip bank remains0; guards inspect both banks, but alternating live graphics frames are not simulated"
+  ],
+  "resident_code_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "fixture_profile": {
+    "native_GP": "80072528 derived from BOOT31A98/31A9C",
+    "visible_map_records": "IDs1/2 +8 bit16 set",
+    "scenario": 0,
+    "synthetic_type_table": "80123580 ->801F1000,80 zero bytes",
+    "synthetic_type_terrain_table": "80123584 ->801F1100,160 zero bytes",
+    "synthetic_tile_category": "801576E8 ->80161A68,2 zero bytes",
+    "executed_visible_bodies": [
+      "80127904",
+      "80127AC4",
+      "80127E50",
+      "80127F18"
+    ],
+    "fixture_tables_not_captured_game_state": true
+  },
+  "runs": [
+    {
+      "scope": "visible player hit/MISS/zero/two + same-machine hit->MISS",
+      "seconds": 224.289,
+      "source_sha256": "e104b3a6125669932a023853e49c8af15c7abfc2fb7d27711857082b3e754782"
+    },
+    {
+      "scope": "counter no-audio-child independent added test",
+      "source_sha256": "3b182c2e14f2369d2dd8170a1664b4f6e6a5c900ea38c44f95bb0c004da4c12c",
+      "seconds": 45.734
+    }
+  ],
+  "sprite_renderer_probe": {
+    "scope": "single bounded original80037F84 call after native task start, not part of successful lifecycle",
+    "frame": 7,
+    "active_owned_slots": [
+      33
+    ],
+    "GP": "80072528 pinned from BOOT31A98/31A9C",
+    "stop_pc": "8004FE0C",
+    "instruction": "48C4C000",
+    "reason": "COP2/ctc2 unsupported by existing diagnostic model",
+    "no_GTE_emulator_added": true,
+    "geometry_or_render_success_claim": false
+  }
 }
