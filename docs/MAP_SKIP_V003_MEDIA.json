@@ -1,0 +1,70 @@
+{
+  "status": "local test candidate, runtime NOT verified",
+  "chd": {
+    "name": "SRW_NEW_MAP_SKIP_v003_TEST.chd",
+    "bytes": 297780303,
+    "sha256": "6d99f78846f5e301123d3323c649eb29d5579d089e54f478dabca9ac38628bfe"
+  },
+  "source_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "reviewed_plan_sha256": "ced8e1b356f846d50ab4e82899defcc376c0be264815861568c77fc3a114b834",
+  "changed_sectors": 54,
+  "whole_raw_output_reread": true,
+  "inverse_original_sha256_verified": true,
+  "original_audio_unchanged": true,
+  "named_files_reread": {
+    "NEWBOOT.EXE": {
+      "lba": 276270,
+      "bytes": 38912,
+      "sha256": "a786c006cddf23be69ec02a4e6f81bda23c0f5ce83eb0d67cfb8584d80d4e4a1"
+    },
+    "NEWCORE.BIN": {
+      "lba": 276289,
+      "bytes": 65536,
+      "sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288"
+    },
+    "SLPS_005.50": {
+      "lba": 24,
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "inventory_entries": 77,
+  "all_original_inventory_rows_unchanged": true,
+  "last_original_sector_preserved": true,
+  "limits": [
+    "No independent CHD extraction-to-BIN roundtrip; avoids extra682244640B duplicate raw files",
+    "CHD raw/overall verification, standalone header and full metadata checked; independently streamed source canonical raw SHA1 equals verified CHD Data SHA1",
+    "Not gameplay, real GPU, boot or visual validation; no Drive upload"
+  ],
+  "chd_metadata": [
+    {
+      "tag": "CHT2",
+      "text": "TRACK:1 TYPE:MODE2_RAW SUBTYPE:NONE FRAMES:276420 PREGAP:0 PGTYPE:MODE1 PGSUB:NONE POSTGAP:0"
+    },
+    {
+      "tag": "CHT2",
+      "text": "TRACK:2 TYPE:AUDIO SUBTYPE:NONE FRAMES:13650 PREGAP:150 PGTYPE:VAUDIO PGSUB:NONE POSTGAP:0"
+    }
+  ],
+  "standalone_parent_sha1_zero": true,
+  "chd_raw_sha1": "2539d70198f2e98362bbd245465a2fe7b9e25dbd",
+  "chd_overall_sha1": "42b720411444a0f65abe2b1487f2c81cf744d968",
+  "chd_raw_sha1_verified": true,
+  "chd_overall_sha1_verified": true,
+  "canonical_raw_stream_comparison": {
+    "matched": true,
+    "matching_audio_16bit_byteswap": [
+      "False",
+      "True"
+    ],
+    "computed_sha1": {
+      "False": "2539d70198f2e98362bbd245465a2fe7b9e25dbd",
+      "True": "2539d70198f2e98362bbd245465a2fe7b9e25dbd"
+    },
+    "format": "2352B rawframe+96B zero subchannel, eachtrack paddedto4units; audio variant explicitly recorded",
+    "no_extraction_file_created": true,
+    "audio_byte_pairs_symmetric": true,
+    "note": "Both swap variants match because every original audio16bit bytepair is symmetric; no byte-order inference is claimed."
+  },
+  "evidence_scope": "Local immutable media validation; delivery is recorded separately in MAP_SKIP_V003_DELIVERY.json"
+}

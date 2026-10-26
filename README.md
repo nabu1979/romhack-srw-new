@@ -45,7 +45,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 次に実装を進める段階では、(1)自機非移動/移動後/反撃の実決定画面と入力・計算・共有後処理・結果確定の対応、(2)『新』の元MAP兵器HP/数字/命中部品と結果形式、(3)task/metadata/palette/VRAMの所有・退役・復元、(4)表示完了後の元結果適用一回を先に確定する。未知分類は安全な元経路へ戻し、通常○、取消、連続戦闘、結果/報酬/イベント、通常UI復帰を分けて検証する。具体的な受入項目は[要件](requirements/CURRENT_SCOPE.md#再開後の実施順序)を参照。
 
-[全要件版の現在地](docs/FULL_SKIP_PROGRESS.md)：後段の実決定入力、元MAP数字/HP＋自作MISS、資源退役/復元をsource-only候補へ結合した。限定CPUモデルでは表示から元caller/commitまで連続実行し、同一結果のHP/EN/弾数一致を確認。実GPU・入力画面・全結果/通常進行は未確認で、新媒体はまだ配布していない。
+[全要件版の現在地](docs/FULL_SKIP_PROGRESS.md)：後段の実決定入力、元MAP数字/HP＋自作MISS、資源退役/復元をsource-only候補へ結合した。限定CPUモデルでは表示から元caller/commitまで連続実行し、同一結果のHP/EN/弾数一致を確認。実GPU・入力画面・全結果/通常進行は未確認。HP/MISS込みの [v003試用候補](docs/MAP_SKIP_V003_TRIAL.md) をprivate Driveへ保存し、[配布/再結合](docs/MAP_SKIP_V003_DELIVERY.json)を検証した。完成版ではない。
 
 ## 保存済みの調査・確認範囲
 

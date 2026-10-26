@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-26T14:43:55.070752+00:00",
+  "authorization": [
+    "1793010631.092879 dot\u306e\u5224\u65ad\u3067\u597d\u304d\u306b\u6d88\u3059\u3053\u3068",
+    "1793010667.648869 \u4ed6\u306e\u30d7\u30ed\u30b8\u30a7\u30af\u30c8\u306e\u30d5\u30a1\u30a4\u30eb\u3082\u597d\u304d\u306b\u6d88\u3059\u3053\u3068"
+  ],
+  "scope": "Only regenerable v001/v002 track1 and track2 BIN, retain CHDs/originals/records/Drive",
+  "retained": [
+    {
+      "path": "private/builds/single-press-v001-20261026/SRW_NEW_SINGLE_PRESS_v001.chd",
+      "bytes": 297766438,
+      "sha256": "920863a9bc92cc8d06cad8da6e18a32eb480aa3286430eb94448c1f235047583"
+    },
+    {
+      "path": "private/builds/single-press-v002-20261026/SRW_NEW_SINGLE_PRESS_v002.chd",
+      "bytes": 297767107,
+      "sha256": "60beb8d11f5edc50431c207b0946c71692acf374b08b446e68657b71d338e862"
+    }
+  ],
+  "deleted": [
+    {
+      "path": "private/builds/single-press-v001-20261026/track1.bin",
+      "bytes": 650139840,
+      "sha256": "27e06a72b080cd0eb6f550ab4f9bf3e5c19ad1821dfdf2cefba6f45939bbb790"
+    },
+    {
+      "path": "private/builds/single-press-v001-20261026/track2.bin",
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    },
+    {
+      "path": "private/builds/single-press-v002-20261026/track1.bin",
+      "bytes": 650139840,
+      "sha256": "73ffe10e8f43145a8e898de9a38c35882df97c9bc047c4bb87f4c55ec1b11d96"
+    },
+    {
+      "path": "private/builds/single-press-v002-20261026/track2.bin",
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    }
+  ],
+  "free_before": 408485888,
+  "status": "complete",
+  "free_after": 1772990464
+}

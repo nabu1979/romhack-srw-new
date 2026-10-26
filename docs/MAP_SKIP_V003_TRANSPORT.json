@@ -1,0 +1,39 @@
+{
+  "format": "srw-zip-parts-v1",
+  "source": {
+    "name": "SRW_NEW_MAP_SKIP_v003_TEST.chd",
+    "bytes": 297780303,
+    "sha256": "6d99f78846f5e301123d3323c649eb29d5579d089e54f478dabca9ac38628bfe",
+    "md5": "5e0847fcb7e2276529a80c63faca1b65"
+  },
+  "archive": {
+    "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip",
+    "bytes": 297780477,
+    "sha256": "a21eb0fd8a7703e4bd6b4818f0b6f08e581c1a86e4067f613978cd6d6469518f",
+    "md5": "acc5e6636036560ed8509d85f3a15f6d"
+  },
+  "parts": [
+    {
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.001",
+      "bytes": 74445120,
+      "sha256": "8270199f52375eabc9c409922ba26e5a9b42b206f3bdfd149998a32decbe2963"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.002",
+      "bytes": 74445120,
+      "sha256": "d3dc1583c1bd412b5b9755d3767006a569aee031c7bc277f3f13ff829af6d1b1"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.003",
+      "bytes": 74445120,
+      "sha256": "0977888a92869767ad75b619bf1d7385bce3d8ea60ae4ad1e4c4a73ada961d6b"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.004",
+      "bytes": 74445117,
+      "sha256": "4ebe3fd2fd34026fbabdb44fa9d2922f411311a3ccfcc981076713a4ae30ffe2"
+    }
+  ],
+  "source_checksum_basis": "source bytes stat-stable before/after stream; optional expected checksum compared when supplied",
+  "verification": "all part bytes re-read; virtual ZIP CRC and source hash checked; not gameplay"
+}

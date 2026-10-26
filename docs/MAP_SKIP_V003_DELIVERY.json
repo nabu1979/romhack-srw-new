@@ -1,0 +1,85 @@
+{
+  "status": "PRIVATE_TRIAL_DELIVERY_VERIFIED_NOT_GAMEPLAY",
+  "joined": {
+    "id": "1nBm8hGXonOjhjnlItQcM8kv_QeLnG950",
+    "title": "SRW_NEW_MAP_SKIP_v003_TEST.chd",
+    "mime_type": "application/octet-stream",
+    "size": "297780303",
+    "url": "https://drive.google.com/file/d/1nBm8hGXonOjhjnlItQcM8kv_QeLnG950/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1nBm8hGXonOjhjnlItQcM8kv_QeLnG950/view?usp=drivesdk",
+    "file_or_folder": "file",
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": [
+      "1KOPkkY-MRlNN_uflnWY8qiHyCwkybA7A"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": false,
+    "permissions": null,
+    "source_visibility_status": "not_shared"
+  },
+  "folder": {
+    "id": "1KOPkkY-MRlNN_uflnWY8qiHyCwkybA7A",
+    "name": "JOINED_CHD_20261026T150130Z_045d072b",
+    "url": "https://drive.google.com/drive/folders/1KOPkkY-MRlNN_uflnWY8qiHyCwkybA7A",
+    "parent_id": "16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB",
+    "shared": false
+  },
+  "human_path": "My Drive/Projects/romhack-srw-new/agent-work/JOINED_CHD_20261026T150130Z_045d072b/SRW_NEW_MAP_SKIP_v003_TEST.chd",
+  "parts_folder": {
+    "id": "1uxoOOqlkV_uHJqDc1hCm3ct2fRCNqW9x",
+    "name": "SRW_NEW_MAP_SKIP_v003_TEST_20261026T1451",
+    "parent_id": "16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB",
+    "shared": false
+  },
+  "uploads": [
+    {
+      "id": "1Yar3gxXwXP8w-WH_HCRQkB5ARccJIRxh",
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.001",
+      "url": "https://drive.google.com/file/d/1Yar3gxXwXP8w-WH_HCRQkB5ARccJIRxh/view?usp=drivesdk",
+      "parent_id": "1uxoOOqlkV_uHJqDc1hCm3ct2fRCNqW9x"
+    },
+    {
+      "id": "14yoBRqh0-BRiU2ACb9mrpS1guAOhbN9J",
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.002",
+      "url": "https://drive.google.com/file/d/14yoBRqh0-BRiU2ACb9mrpS1guAOhbN9J/view?usp=drivesdk",
+      "parent_id": "1uxoOOqlkV_uHJqDc1hCm3ct2fRCNqW9x"
+    },
+    {
+      "id": "1mYqruT65sfLqmwIj8f2SV-79NE1-Dju8",
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.003",
+      "url": "https://drive.google.com/file/d/1mYqruT65sfLqmwIj8f2SV-79NE1-Dju8/view?usp=drivesdk",
+      "parent_id": "1uxoOOqlkV_uHJqDc1hCm3ct2fRCNqW9x"
+    },
+    {
+      "id": "1dGcwCjYFjaiI-JI1vsEtYo_7-HAOtAnX",
+      "name": "SRW_NEW_MAP_SKIP_v003_TEST.zip.004",
+      "url": "https://drive.google.com/file/d/1dGcwCjYFjaiI-JI1vsEtYo_7-HAOtAnX/view?usp=drivesdk",
+      "parent_id": "1uxoOOqlkV_uHJqDc1hCm3ct2fRCNqW9x"
+    }
+  ],
+  "manifest_id": "1sy4B3C1nQsiD6f7pSB2WZ680Gjm_3svg",
+  "drive_part_full_readback": {
+    "verified": true,
+    "parts": 4,
+    "archive_sha256": "a21eb0fd8a7703e4bd6b4818f0b6f08e581c1a86e4067f613978cd6d6469518f",
+    "zip_crc_and_chd_member_sha256": true
+  },
+  "colab": {
+    "verified": true,
+    "path": "/content/drive/MyDrive/Projects/romhack-srw-new/agent-work/JOINED_CHD_20261026T150130Z_045d072b/SRW_NEW_MAP_SKIP_v003_TEST.chd",
+    "source_bytes": 297780303,
+    "sha256": "6d99f78846f5e301123d3323c649eb29d5579d089e54f478dabca9ac38628bfe",
+    "md5": "5e0847fcb7e2276529a80c63faca1b65",
+    "seconds": 29.974,
+    "reconnected_by_dot": true,
+    "reauthorization_required": false,
+    "notebook_id": "1UwbwhAmL-KsBVamnivEf14CSEjr26fQs",
+    "cell": "kbVqM9q_uaoc"
+  },
+  "gameplay_verified": false,
+  "scope": "Final-prompt single-press, original MAP HP/numbers, hit-zero and self-authored MISS, owned presentation lifecycle. Narrow supported/fallback subset. No cache.",
+  "user_delivery_message": "slack:D0CB4KXATJS:1792986354.615719:1793027001.558089"
+}
