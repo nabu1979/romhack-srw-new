@@ -1,0 +1,78 @@
+{
+  "kind": "Original native VM/button branch proof and user-report correlation; no live state snapshot",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "bug_reproduced": "At player final opcode21, v001Square80 follows native5008 repoll and does not armreceipt even freshrawedge present",
+  "routes": [
+    {
+      "ui_mode_byte": 0,
+      "mode_setup": "80116553:40 00 00",
+      "choice_reader": "80116577:0E04",
+      "choice_value": 1,
+      "shortcall": "801165B0",
+      "return": "801165B3",
+      "target": "801172B3"
+    },
+    {
+      "ui_mode_byte": 1,
+      "mode_setup": "80117174:40 00 01",
+      "choice_reader": "80117198:0E04",
+      "choice_value": 1,
+      "shortcall": "801171CA",
+      "return": "801171CD",
+      "target": "801172B3"
+    }
+  ],
+  "final_confirmation": {
+    "shortcall": "801172D8:05 FA00",
+    "target": "801173D3",
+    "return": "801172DB",
+    "opcode_address": "801173FA",
+    "operand_ip": "801173FB",
+    "native_handler": "801367E0",
+    "dispatch_pointer": {
+      "address": "800F775C",
+      "preimage": "801367E0"
+    },
+    "input": "800FE030 mapped edge/repeat; 800FDE7C held; 800FED60 bit2 special case",
+    "native_side_effects": "No memory stores; only v0/v1 changed",
+    "buttons": {
+      "Square80": {
+        "return": "5008",
+        "tableword": "80117403",
+        "offset": -15,
+        "target": "801173F4"
+      },
+      "Circle20": {
+        "return": "5002",
+        "tableword": "801173FD",
+        "offset": 28,
+        "target": "80117419"
+      },
+      "Cancel40": {
+        "return": "5004",
+        "tableword": "801173FF",
+        "offset": 45,
+        "target": "8011742C"
+      }
+    }
+  },
+  "accepted_continuation": [
+    "17419:50 07 00; 50 02 02; invalid target loops173F4",
+    "17423:2B05 0000;2200;1101;08 returns172DB",
+    "172DB:12 result1 ->172E0",
+    "172E0:2A17 chooses route; normal branch begins172EA with longcall8011A464",
+    "17331 setupcall17C55,39/50 setup,3C@1733D,073F@1733E returns17340"
+  ],
+  "ui_mode_native_facts": [
+    "800DE64C commandmenu builder receives modebyte after40sub0",
+    "800DE6DC mode!=0 selects additional branch",
+    "800DE6EC..DE74C swaps choiceIDs0/1 when both present; choiceID1 route remains172B3 in both tables"
+  ],
+  "classification_limit": "mode0/1 likely pre/post movement from script route and user report; unit movement coordinate effects not independently traced, so exact movement label remains inference",
+  "tests": "tools/test_square_player_path.py:3 tests PASS, native branch for both outer callers and menu choice shortcalls; no production edits",
+  "script_integrity": {
+    "opcode21_byte": "0x21",
+    "native_dispatch_pointer": "0x801367e0"
+  }
+}

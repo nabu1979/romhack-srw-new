@@ -1,0 +1,221 @@
+{
+  "schema": "srw-new-single-press-v002-native-checks-v1",
+  "status": "Frozen local source and bounded native instruction model validation; no claim of v002 live gameplay",
+  "checked_at": "2026-10-26T10:52:06Z",
+  "source_sha256": {
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/test_single_press_v2_anchors.py": "8bdbdb858788865b426f81b4df8d39d2dcd6d6d0fcc2f9c615c90679153c895f",
+    "tools/test_square_player_repair.py": "f93d3785d30d14f08627747b1d26c0b6399b6a218b328ee9b49e1c44d7a249f8",
+    "tools/test_counter_result0_path.py": "925d46f8d10a9013e3d0481ea06c670bbd6d5deb5868ca4b4f0519a86514fe17",
+    "tools/test_single_press_input_audit.py": "43eea344f6458ac4fbc3bbe08e58000edf9dd047db5617544ade8c1d729c88f7",
+    "tools/test_single_press_vm_path.py": "112b7fc4b441163cf460dedd8b74f293dcf48c0306debb1f2950f66d561d58f9",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "tools/resident_loader.py": "ab6ec42f1fab31681ed481111373174be427690bf6a82fdd53f94a458959324b"
+  },
+  "input_identity": {
+    "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "integrated_mem8_boot_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+    "decoded_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+    "private_assets_stored_in_git": false
+  },
+  "generated_core": {
+    "entry": "0x80200000",
+    "raw_bytes": 6628,
+    "raw_sha256": "6cd7c08ed4fde37418a54ae54be40260d7cbb6aeae3bde3b84529dcbd88b9031",
+    "padded_bytes": 65536,
+    "padded_sha256": "2e3fa9b192a26a4645d369e1af067e70061181c36b54ee47049e8bbb314ee12a",
+    "init": "0x80201814",
+    "metadata_start": "0x80210000",
+    "metadata_end_exclusive": "0x80210100",
+    "entry_labels": {
+      "branch": "0x80200000",
+      "raw": "0x802003f0",
+      "poll": "0x80200520",
+      "root": "0x80200f1c",
+      "restore": "0x80201014",
+      "dispatch": "0x8020110c",
+      "player": "0x802009b0",
+      "init": "0x80201814"
+    }
+  },
+  "publication": {
+    "inline_hooks": {
+      "branch": {
+        "address": "0x800c9fd0",
+        "original_words": [
+          "0x3c028010",
+          "0x8c42174c"
+        ],
+        "destination": "0x80200000",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      },
+      "raw": {
+        "address": "0x800dccfc",
+        "original_words": [
+          "0x8cc20000",
+          "0x8ca30000"
+        ],
+        "destination": "0x802003f0",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      },
+      "poll": {
+        "address": "0x800bf2a8",
+        "original_words": [
+          "0x30620020",
+          "0x3c018010"
+        ],
+        "destination": "0x80200520",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      },
+      "root": {
+        "address": "0x800b6b90",
+        "original_words": [
+          "0x3c028007",
+          "0x8c42253c"
+        ],
+        "destination": "0x80200f1c",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      },
+      "restore": {
+        "address": "0x800b6d3c",
+        "original_words": [
+          "0x27bdfff0",
+          "0x80c021"
+        ],
+        "destination": "0x80201014",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      },
+      "dispatch": {
+        "address": "0x800b6e98",
+        "original_words": [
+          "0x3c028010",
+          "0x8c42dc4c"
+        ],
+        "destination": "0x8020110c",
+        "kind": "J destination; NOP, then replay original pair on fallback"
+      }
+    },
+    "player21_table": {
+      "address": "0x800f775c",
+      "original_pointer": "0x801367e0",
+      "replacement_pointer": "0x802009b0",
+      "MAP_code_modified": false
+    },
+    "loader": "Existing full-target/helper CRC and exact preimage all-before-publication contract; metadata initialized by init; no arbitrary code cave",
+    "cache_changes": false,
+    "v001_production_module_changed": false
+  },
+  "source_facts": [
+    "Native frame80031F7C calls raw processor800DCCFC with a1=800FE050,a2=800FDE14; mapped second call80031FB4 uses different pointers. Native initializer plus both calls tested; second call does not expire raw edge.",
+    "Native21 at801367E0 returns5008 for default-mapped Square80, causing known player confirmation to repoll; Circle20 returns5002 and enters accepted branch. Wrapper returns Circle-equivalent v0=5002,v1=20 with no global input rewrite.",
+    "Counter native0E03 poll800BF2A8 accepts confirm20 and mirrors native0E04 window/row/value lookup for choice0; accepted fresh Square modifies only local v1 before original input store/confirm branch.",
+    "Resident3F first70 at8007402D has FF0B operands:800C61F4 substitutes current scenario index,800C62AC..62E0 selects table0B target into80101754 and returns6002, no VM stack push. Model executes same-scenario selection path without CD substitutes.",
+    "Resident70 FFFB at80074030 unconditionally pushes return80074033 and calls80101754 via800C60E8..6110/61DC. Native FFF8 at80074033 conditionally pushes return80074036 and calls8010175C via800C6044..606C. Return74037 would be wrong: it is operand IP after fetching next7F, not stacked return.",
+    "v001 stage3 IP-only whitelist cleared receipt when either actual scenario child left resident IP range; its branch hook also cleared receipt on any93 before checking ownership. Separate immutable-v001 regression tests reproduce both defects."
+  ],
+  "ownership_contract": {
+    "edge": "Raw rising Square80 in current sample epoch only; EDGE_VALID and USED prevent held/repeat/expired/same-sample reuse. No buffering window extension.",
+    "known_counter_prompt": "MAP1, opcode0E, advancedIP801174D5, depth1..16, topreturn80116F71, choice0, no40 cancel",
+    "known_player_prompt": "MAP1, opcode21, IP801173FB, depth2..16, topreturn801172DB, outerreturn801165B3 or801171CD; native priority/cancel/dpad/special-mode guards retained",
+    "new_prompt_policy": "Exact known final confirmation is identified before old receipt stage/type. Normal Circle, cancel, or no new edge clears any old intent. Fresh Square replaces one pending owner. This applies even to a nested known confirmation.",
+    "unknown_story_policy": "Unknown0E03/21 in authenticated3F descendant executes native input semantics and preserves owner; cannot retarget or consume fresh raw edge. Preparation dispatch validates generation/prefix/path before unrelated player setup polls.",
+    "capture": "KIND32 counter1/player2; CAP_DEPTH36=confirmationdepth-1, bounded0..15. PREFIX64 stores exact surviving stack prefix. Empty counter prefix is supported; generation and exact path remain required.",
+    "preparation": "Exact accepted confirmation bounds, known preparation return paths and child return172EF(longcall)/17334(shortcall); native3C phase then exact07 callsite. Stage1 actualdepth0..16, depth>=CAP_DEPTH.3C/seal require currentdepth==CAP_DEPTH.",
+    "seal": "ANCHOR_DEPTH40=CAP_DEPTH+1, bounded1..16; append known3F return80116F99(counter) or80117340(player).",
+    "stage3": "Generation, MAP1, exact entire anchor prefix, kind-specific parent return and valid depth required. At anchor depth only residentprelude IP8007402C..80074048. Deeper descendants require firstchild stackedreturn80074033 or80074036; native child commands execute normally.",
+    "consume": "Only93/IP80074046 at exact anchor depth consumes once. Unrelated93 or deeper nested3F93 runs native without consuming valid outer receipt. Original local return80074048 selected, no result commit jump or global flag change.",
+    "invalidation": "Root/restore generation change, owner escape, prefix corruption, invalid bounds, unsupported phase, new known prompt or completed consume. Stale same-slot memory cannot rearm VALID."
+  },
+  "tests": {
+    "focused_command": "PYTHONPATH=tools python -m unittest tools/test_single_press_v2_anchors.py tools/test_square_player_repair.py tools/test_counter_result0_path.py -q",
+    "focused_result": "23 tests PASS in11.714s",
+    "tests_by_file": {
+      "tools/test_single_press_v2_anchors.py": [
+        "test_actual_two_child_calls_unrelated93_and_returns_preserve",
+        "test_first70_selects_scenario_without_vm_child_call",
+        "test_counter_full_native_confirmation_return_keeps_prefix",
+        "test_depth1_counter_native_confirmation_call_and_guard",
+        "test_depth16_anchor_and_overflow_fail_closed",
+        "test_anchor_corruption_escape_generation_invalidate",
+        "test_same_slot_reentry_does_not_resurrect_after_parent_escape",
+        "test_deeper_3f_guard_never_consumes_parent_request",
+        "test_target93_full_native_abi_matches_only_operand_retarget",
+        "test_root_restore_always_invalidate_same_prefix",
+        "test_wrong_kind_cannot_seal_counter_route",
+        "test_new_known_prompt_normal_cancel_noedge_clears_old_intent",
+        "test_new_known_square_replaces_old_owner_not_two_receipts",
+        "test_unknown_story21_preserves_owner_without_retargeting",
+        "test_nested_story_poll_keeps_anchored_request"
+      ],
+      "tools/test_square_player_repair.py": [
+        "test_actual_native_raw_remap_frame_then_player_same_sample",
+        "test_square_native_circle_equivalence_both_outer_routes",
+        "test_no_input_normal_circle_cancel_priority_and_context_fallback",
+        "test_actual_final08_operand_boundary_and_precalc_shortcall",
+        "test_cancel_operand_outside_accept_range_invalidates",
+        "test_second_press_same_raw_sample_cannot_rearm"
+      ],
+      "tools/test_counter_result0_path.py": [
+        "test_no_input_result0_reaches_native08_without_reconfirmation",
+        "test_native_input_test_circle_none_cancel_targets"
+      ],
+      "tools/test_single_press_input_audit.py": [
+        "test_both_native_frame_calls_do_not_erase_square_edge",
+        "test_actual_prelude_fffb_subcall_loses_stage3_receipt",
+        "test_unrelated_native93_consumes_receipt_before_context_check",
+        "test_held_not_rising_is_deliberately_not_accepted"
+      ],
+      "tools/test_single_press_vm_path.py": [
+        "test_native_confirmation_close_wait_return_to_combat_setup"
+      ]
+    },
+    "specific_regressions": [
+      "Actual70FFFB -> synthetic child93 -> native08 -> actual70FFF8 -> synthetic child08 returns; owner survives both native calls.",
+      "Final93 full GPR/HI/LO/native-memory comparison against original93 with only temporary branch operand2, excluding declared state/freed helper frame.",
+      "Depth1 actual119-frame counter confirmation and native08 return leaves depth0/CAP0 valid; actual07 seals anchor1; final93 consumes. Combat calculation and remainingprelude services explicitly isolated.",
+      "Depth16 owner supported; depth17 descendant and corruptCAP16/FFFFFFFF rejected.",
+      "Root/restore, same-slot reentry after escape, wrong KIND/callsite, bad prefix/firstchild return/generation, deeper target93 all covered.",
+      "48 combinations of new knownprompt type x oldtype x stage1/3 x Circle/cancel/noedge clear old receipt; two freshSquare cases replace owner.",
+      "Unknown story0E03 preserves authenticated owner; unknown story21 with freshSquare returns native5008, preserves oldtype/stage and does not consume edge.",
+      "Actual input initializer plus native frame raw/mapped calls followed by player handler: fresh current-sample Square captures; held/released/delayed-to-next-sample does not.",
+      "Player final08 operandIP8011742C accepted; cancel operandIP8011742D rejected; preparation shortcall returning17334 retained.",
+      "Counter result0 native release/wait/input-test route reaches08 and next39 with receipt; cancel route can reopen prompt and must reauthorize."
+    ]
+  },
+  "substitution_ledger": {
+    "counter_VM_path_stubs": {
+      "0x80050e00": {
+        "purpose": "poll UI formatting",
+        "returned_v0": "0x0"
+      },
+      "0x80034dfc": {
+        "purpose": "sound effect",
+        "returned_v0": "0x0"
+      },
+      "0x800dfdf4": {
+        "purpose": "menu window action0; native return800DFF00",
+        "returned_v0": "0x6002"
+      },
+      "0x800e2b5c": {
+        "purpose": "menu window action3; native return800E3214",
+        "returned_v0": "0x6002"
+      },
+      "0x800bedb0": {
+        "purpose": "0E00 UI effects omitted; native return800BF078",
+        "returned_v0": "0x6002"
+      }
+    },
+    "native_driver": "Small host MIPS-I model with load/branch delays, not console emulator. BOOT/MAP bytes are hash guarded.",
+    "input": "BIOS/controller electrical reads not executed; active-high input sample supplied before actual frame pipeline.",
+    "scenario_children": "Tiny explicitly synthetic93/08 or08 scripts, not whole real scenario bodies. Same-scenario FF0B path avoids hardware reads; cold scenario read/decode not dynamically tested here.",
+    "combat": "Known3C dispatch phase tested but combat calculation body not executed in anchor regression; final93 entered after explicitly unmodelled remaining7F/22/72/8B services. Product does not bypass those services.",
+    "counter_frames": "Native waits/dispatcher/returns execute; enumerated UI/audio substitutes and external frame scheduling are host-controlled. Result0 tests do not establish all unit-dependent cancel outcomes."
+  },
+  "limits": [
+    "No v002 gameplay, physical button cadence, BIOS/CD/audio/interrupt/I-cache timing, or real post-move combat validation in this report.",
+    "Not a proof of full player pre-combat39/50/3C behavior, all dynamic scenario paths, actor/target identity, damage, rewards, RNG or battle-result equivalence.",
+    "Same-frame input lifetime follows original sampled pipeline; no promise that a press during a non-poll frame is accepted.",
+    "Source/model evidence supports repaired scope and fail-closed lifetime, not performance or cache claims.",
+    "Artifact build, private delivery and user feedback are tracked separately by the parent; this document contains no ROM/ISO/CHD/assets or credentials."
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "schema": "srw-new-single-press-repair-v2",
+  "mode": "single_press_v2",
+  "input_original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "input_map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "58522a4f18295cdc2794f9956325ceb99f86ebfb678e60099b68447a41ba8392"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 65536,
+      "sha256": "2e3fa9b192a26a4645d369e1af067e70061181c36b54ee47049e8bbb314ee12a"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "raw_core_bytes": 6628,
+  "core_labels": {
+    "branch": 2149580800,
+    "prefix2": 2149581024,
+    "prefix_done1": 2149581068,
+    "anchor_counter3": 2149581116,
+    "anchor_kind_done4": 2149581124,
+    "anchor_child5": 2149581308,
+    "anchor_done6": 2149581364,
+    "branch_clear": 2149581660,
+    "branch_fallback": 2149581668,
+    "raw": 2149581808,
+    "raw_done": 2149581972,
+    "poll": 2149582112,
+    "capture7": 2149582472,
+    "capture_done8": 2149582504,
+    "poll_other": 2149582612,
+    "prefix10": 2149582764,
+    "prefix_done9": 2149582808,
+    "anchor_counter11": 2149582856,
+    "anchor_kind_done12": 2149582864,
+    "anchor_child13": 2149583048,
+    "anchor_done14": 2149583104,
+    "poll_other_preparation": 2149583112,
+    "poll_clear": 2149583132,
+    "poll_done": 2149583140,
+    "player": 2149583280,
+    "player_outer_ok": 2149583600,
+    "player_edge": 2149583720,
+    "capture15": 2149583824,
+    "capture_done16": 2149583856,
+    "player_other": 2149584028,
+    "prefix18": 2149584180,
+    "prefix_done17": 2149584224,
+    "anchor_counter19": 2149584272,
+    "anchor_kind_done20": 2149584280,
+    "anchor_child21": 2149584464,
+    "anchor_done22": 2149584520,
+    "player_clear": 2149584528,
+    "player_fallback": 2149584536,
+    "root": 2149584668,
+    "restore": 2149584916,
+    "dispatch": 2149585164,
+    "prefix24": 2149585364,
+    "prefix_done23": 2149585408,
+    "seal_counter": 2149585564,
+    "seal_common": 2149585632,
+    "dispatch_stage3": 2149585716,
+    "prefix26": 2149585832,
+    "prefix_done25": 2149585876,
+    "anchor_counter27": 2149585924,
+    "anchor_kind_done28": 2149585932,
+    "anchor_child29": 2149586116,
+    "anchor_done30": 2149586172,
+    "dispatch_stage1": 2149586180,
+    "counter_base": 2149586384,
+    "counter_next0": 2149586456,
+    "counter_next1": 2149586496,
+    "stage1_player": 2149586504,
+    "player_base": 2149586660,
+    "dispatch_calculate": 2149586740,
+    "dispatch_clear": 2149586816,
+    "dispatch_done": 2149586824,
+    "init": 2149586964
+  },
+  "loader_contract": {
+    "chunks": [
+      {
+        "offset": 0,
+        "size": 32768,
+        "crc": 215419288
+      },
+      {
+        "offset": 32768,
+        "size": 32768,
+        "crc": 18873510
+      }
+    ],
+    "entry": 2147686936,
+    "gp": 0,
+    "load": 2147680256,
+    "size": 944128,
+    "header_crc": 897170186,
+    "body_crc": 2333438054,
+    "aux_crc": 1657913107,
+    "target_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+    "aux_sha256": "2e3fa9b192a26a4645d369e1af067e70061181c36b54ee47049e8bbb314ee12a",
+    "aux_size": 65536,
+    "aux_base": 2149580800,
+    "reserved_end": 2149646336,
+    "header_fields": [
+      2147686936,
+      0,
+      2147680256,
+      944128,
+      0,
+      0,
+      0,
+      0,
+      2149580784,
+      0
+    ],
+    "patches": [
+      [
+        2148310992,
+        1006796816,
+        134742016
+      ],
+      [
+        2148310996,
+        2353141580,
+        0
+      ],
+      [
+        2148388092,
+        2361524224,
+        134742268
+      ],
+      [
+        2148388096,
+        2359492608,
+        0
+      ],
+      [
+        2148266664,
+        811728928,
+        134742344
+      ],
+      [
+        2148266668,
+        1006731280,
+        0
+      ],
+      [
+        2148232080,
+        1006796807,
+        134742983
+      ],
+      [
+        2148232084,
+        2353145148,
+        0
+      ],
+      [
+        2148232508,
+        666763248,
+        134743045
+      ],
+      [
+        2148232512,
+        8437793,
+        0
+      ],
+      [
+        2148232856,
+        1006796816,
+        134743107
+      ],
+      [
+        2148232860,
+        2353192012,
+        0
+      ],
+      [
+        2148497244,
+        2148755424,
+        2149583280
+      ]
+    ],
+    "init_entry": 2149586964,
+    "metadata_ranges": [
+      [
+        2149646336,
+        2149646592
+      ]
+    ],
+    "ownership": {
+      "staging": [
+        2149449728,
+        2149482496
+      ],
+      "wrapper": [
+        2149482496,
+        2149486592
+      ],
+      "core": [
+        2149580800,
+        2149646336
+      ],
+      "core_window": [
+        2149580800,
+        2149646336
+      ],
+      "metadata_window": [
+        2149646336,
+        2149711872
+      ],
+      "metadata": [
+        [
+          2149646336,
+          2149646592
+        ]
+      ],
+      "target": [
+        2147680256,
+        2148624384
+      ]
+    }
+  },
+  "wrapper_code_data_bytes": 2012,
+  "metadata_range": [
+    2149646336,
+    2149646592
+  ],
+  "hooks": {
+    "branch": [
+      2148310992,
+      [
+        1006796816,
+        2353141580
+      ]
+    ],
+    "raw": [
+      2148388092,
+      [
+        2361524224,
+        2359492608
+      ]
+    ],
+    "poll": [
+      2148266664,
+      [
+        811728928,
+        1006731280
+      ]
+    ],
+    "root": [
+      2148232080,
+      [
+        1006796807,
+        2353145148
+      ]
+    ],
+    "restore": [
+      2148232508,
+      [
+        666763248,
+        8437793
+      ]
+    ],
+    "dispatch": [
+      2148232856,
+      [
+        1006796816,
+        2353192012
+      ]
+    ]
+  },
+  "player_dispatch_hook": [
+    2148497244,
+    2148755424
+  ],
+  "fixes": [
+    "Player opcode21 accepts fresh Square as native Circle confirmation in two authenticated caller contexts.",
+    "Per-battle stack anchor retains request through original preparation/scenario child scripts.",
+    "Unrelated native93 does not consume an owned request; intended3F decision consumes once."
+  ],
+  "regression_report": "user1793010347.131739: moved attack Square did not start; user1793010465.205799: counterattack started but did not skip",
+  "user_tested_base": "MEM8 diagnostic reached episode1; user report 1793004846.266839",
+  "runtime_verified": false,
+  "scope": "Two original player confirmation caller modes plus original counter confirmation; only owned VM continuation and native3F guard. Unsupported contexts retain native behavior.",
+  "operation": "Press Square once at supported final player/counter attack confirmation; release before animation is allowed.",
+  "limits": [
+    "v002 repair not gameplay-verified; v001 user-reported failures are not treated as success.",
+    "No actor/target or full game outcome-equivalence claim.",
+    "No read/decode cache implemented in this trial.",
+    "Cold boot with expanded RAM; do not reuse old savestates.",
+    "New boot filename may change emulator game identity; preserve existing memory cards."
+  ],
+  "tests": {
+    "count": 143,
+    "passed": true,
+    "independent_final_review": "PASS bounded source/native-model only"
+  }
+}

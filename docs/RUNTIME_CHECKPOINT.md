@@ -124,3 +124,11 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 修正は単押し機能のみ。計算・シナリオ前処理を省略せず、既知の確認画面とその親stack・世代・処理段階に結びつける。既知の新しい最終確認は旧受付を必ず破棄し、その場の新しい□押下だけを採用する。○や取消で旧受付を次の選択へ継承しない。MAP展開cacheは混ぜない。
 
 [承認済み容量整理](WORKSPACE_CLEANUP_20261026.json)：本人の明示許可後、前に提示したMEM8診断用の生成BINと再展開BIN4本のみをhash再照合して削除し、1,364,489,280 byteを確保した。原版、診断CHD、配布済みCHD、source、検証記録、Drive上の既存成果は保持。許可された他案件ファイルにも不要な追加削除はしていない。
+
+## v002単押し修正の実装・回帰試験
+
+[修正版の元命令検証](SINGLE_PRESS_V002_NATIVE_CHECKS.json)、[生成契約](SINGLE_PRESS_V002_BUILD.json)。v001を改変せず、`skip_single_press_v2.py`と`build_single_press_repair.py`を追加した。自機側はBOOT内opcode21のdispatch pointerを、既知の2 callerと確認IPだけを受け付けるresidentへ差し替える。□受付時の戻り値・registerを元の○確定経路と比較し、通常○・取消・優先入力・押しっぱなし・期限切れのfallbackを確認した。MAP本体は変更しない。
+
+受付は親stackのprefix・世代・counter/player種別と、確認→計算→同一3F入場の段階に結び付ける。元の70前処理とその子scriptはそのまま実行し、親の既知戻り先が残る間だけ保持。対象外93では消さず、同じ3Fの指定93だけで一度消費する。depth1の空prefixも対応し、未知・壊れたstackは元処理へ戻す。既知の新しい最終確認では旧受付を破棄し、○・取消・新しい押下なしを次戦へ持ち越さない。未知の会話入力は受付先にしない。
+
+[自機入力の比較](PLAYER_SQUARE_REPAIR_CHECKS.json)、[反撃result0と3C終了経路](COUNTER_RESULT0_AND_3C_EXIT.json)も検査。全143テスト成功、独立レビュー成功。UI/audio代用、任意の有効な合成子script、計算本体未実行部分などの境界は各JSONに明記しており、全戦闘結果の同値性や実ゲームでの成功を保証しない。cacheは未搭載。既存v001/原版を保存して新規v002媒体を生成する。

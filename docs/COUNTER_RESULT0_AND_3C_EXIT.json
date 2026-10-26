@@ -1,0 +1,53 @@
+{
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "3C_native_exit": {
+    "entry": "0x80140374",
+    "end_exclusive": "0x801408c4",
+    "sha256": "e95f532ca35eda9f12969058be65421b2c7178a5223701431c7cf6c248ecff4f",
+    "only_register_exit": [
+      [
+        "0x801408bc",
+        "0x3e00008"
+      ]
+    ],
+    "final_v0_instruction": "8014088C:3402F000",
+    "all_static_noncall_transfers_stay_before_final_value": true,
+    "calls": [
+      [
+        "0x80140450",
+        "0x80056b84"
+      ],
+      [
+        "0x80140470",
+        "0x801408c4"
+      ],
+      [
+        "0x801405c4",
+        "0x80145574"
+      ],
+      [
+        "0x801406ac",
+        "0x80140e28"
+      ],
+      [
+        "0x80140754",
+        "0x80145b58"
+      ],
+      [
+        "0x801407e4",
+        "0x80141a34"
+      ]
+    ],
+    "claim": "If native3C completes, its only return producesF000; no VM-wait return path found",
+    "limits": "Not full execution of calculations, sideeffects, interrupts or targetfunction termination"
+  },
+  "counter_result0": {
+    "normal_none": "2A0C01 noinput returns5004 ->1754B close/08; nativeVM testPASS through39 withreceiptvalid",
+    "circle": "returns5000 ->1754B close/08",
+    "cancel": "returns5002 ->1752C native2A1D; if0 then17532 native2A1E; if0 setresult1 andjump174C8 to rebuild/pollmenu",
+    "precise_reopen_target": "174C8, correcting earlier speculative174C2",
+    "invalidation_recommendation": "Preserve receipt throughresult0 ordinarywait/close; invalidateon174C8 newconfirmation cycle",
+    "tests": "test_counter_result0_path.py:2 testsPASS incl nativeinput classifier and scriptbranch arithmetic"
+  },
+  "native_frame_player": "test_square_player_repair.py actual31F6C..31FCC raw+mappedcalls acceptfreshsame-sample edge only; held/released/nextsampleexpired do not arm"
+}

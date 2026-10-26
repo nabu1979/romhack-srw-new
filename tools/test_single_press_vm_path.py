@@ -28,11 +28,11 @@ STUBS={
 }
 
 
-def check_confirmation_path(boot,mp):
+def check_confirmation_path(boot,mp,result_byte=1,core_module=None):
     if sha(boot)!=ORIGINAL_SHA or sha(mp)!=MAP_SHA:raise ValueError('Exact BOOT/MAP required')
     m=create(boot[2048:],mp,0x0E,0x801174D4)
     m.code.update(words(mp,0x80116370))
-    core,a=generate();m.code.update(words(core,ENTRY))
+    core,a=(core_module.generate() if core_module else generate());m.code.update(words(core,ENTRY))
     for name,(address,pre) in HOOKS.items():
         assert (m.code[address],m.code[address+4])==pre
         m.code[address]=(2<<26)|((a.labels[name]>>2)&0x3FFFFFF);m.code[address+4]=0
@@ -49,7 +49,7 @@ def check_confirmation_path(boot,mp):
     m.put(OVERLAY,1);m.put(STACK+8,0x80116F71)
     m.put(0x80116180,0,1);m.put(0x80100D2C,0,1);m.put(0x800FDE18,0,1)
     m.put(0x800FE030,0);m.put(0x800FEBEC,0)
-    m.put(0x800FE028,1,1)  # Explicit selected result1 path at native opcode12.
+    m.put(0x800FE028,result_byte,1)  # Explicit result branch state supplied at opcode12.
     boundaries=[];stub_calls=[];frames=0
     m.pc=FRAME_ENTRY;m.next_pc=m.pc+4
     for _ in range(100000):
