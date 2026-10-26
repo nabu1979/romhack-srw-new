@@ -1,0 +1,232 @@
+{
+  "schema": "srw-new-skip-prelude-io-model-v1",
+  "checked_at": "2026-10-26T11:28:43Z",
+  "scope": "Original native70 FF0B scenario selection from operandIP8007402E through next opcode70 operandIP80074031; original versus frozen v002, not entire battle/prelude",
+  "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "decoded_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "frozen_v002_raw_sha256": "6cd7c08ed4fde37418a54ae54be40260d7cbb6aeae3bde3b84529dcbd88b9031",
+  "test_source": "tools/test_skip_prelude_io.py",
+  "test_source_sha256": "54f479e0d8938d35daf98fdeb400ac7597cccfda4a4a56e02e3d4d866760a6b7",
+  "native_model_sha256": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+  "result": "1 unittest /4 native instruction cases PASS; original and v002 callback lists equal in both cache states",
+  "cases": [
+    {
+      "same_scenario": true,
+      "patched_v002": false,
+      "calls": [],
+      "read_wrapper_calls": 0,
+      "decoder_calls": 0,
+      "native_instructions_excluding_stubs": 113,
+      "next_opcode": "0x70",
+      "next_operand_ip": "0x80074031",
+      "depth_before": 3,
+      "depth_after": 3,
+      "selected_script": "0x801e0400",
+      "receipt_valid": true,
+      "load_hazards": []
+    },
+    {
+      "same_scenario": true,
+      "patched_v002": true,
+      "calls": [],
+      "read_wrapper_calls": 0,
+      "decoder_calls": 0,
+      "native_instructions_excluding_stubs": 305,
+      "next_opcode": "0x70",
+      "next_operand_ip": "0x80074031",
+      "depth_before": 3,
+      "depth_after": 3,
+      "selected_script": "0x801e0400",
+      "receipt_valid": true,
+      "load_hazards": []
+    },
+    {
+      "same_scenario": false,
+      "patched_v002": false,
+      "calls": [
+        {
+          "entry": "0x80032a8c",
+          "arguments_a0_a3": [
+            "0xb",
+            "0x801d0000",
+            "0x2400",
+            "0x120"
+          ]
+        },
+        {
+          "entry": "0x800dc570",
+          "arguments_a0_a3": [
+            "0x801d0000",
+            "0x801e0000",
+            "0x2400",
+            "0x120"
+          ]
+        }
+      ],
+      "read_wrapper_calls": 1,
+      "decoder_calls": 1,
+      "native_instructions_excluding_stubs": 147,
+      "next_opcode": "0x70",
+      "next_operand_ip": "0x80074031",
+      "depth_before": 3,
+      "depth_after": 3,
+      "selected_script": "0x801e0400",
+      "receipt_valid": true,
+      "load_hazards": []
+    },
+    {
+      "same_scenario": false,
+      "patched_v002": true,
+      "calls": [
+        {
+          "entry": "0x80032a8c",
+          "arguments_a0_a3": [
+            "0xb",
+            "0x801d0000",
+            "0x2400",
+            "0x120"
+          ]
+        },
+        {
+          "entry": "0x800dc570",
+          "arguments_a0_a3": [
+            "0x801d0000",
+            "0x801e0000",
+            "0x2400",
+            "0x120"
+          ]
+        }
+      ],
+      "read_wrapper_calls": 1,
+      "decoder_calls": 1,
+      "native_instructions_excluding_stubs": 339,
+      "next_opcode": "0x70",
+      "next_operand_ip": "0x80074031",
+      "depth_before": 3,
+      "depth_after": 3,
+      "selected_script": "0x801e0400",
+      "receipt_valid": true,
+      "load_hazards": []
+    }
+  ],
+  "source_spans": {
+    "0x800c5cac": {
+      "end_exclusive": "0x800c6324",
+      "sha256": "a4318145d8b1b95377560f6b5ddcb97408c41d5952af10226539adb949f272ec",
+      "direct_call_instructions": [
+        {
+          "pc": "0x800c5ebc",
+          "kind": "JAL",
+          "target": "0x80056b64"
+        },
+        {
+          "pc": "0x800c5ee8",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5ef4",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f00",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f0c",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f18",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f24",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f30",
+          "kind": "JAL",
+          "target": "0x800cf020"
+        },
+        {
+          "pc": "0x800c5f50",
+          "kind": "JAL",
+          "target": "0x800cee10"
+        },
+        {
+          "pc": "0x800c5f58",
+          "kind": "JAL",
+          "target": "0x800ceec0"
+        },
+        {
+          "pc": "0x800c5f80",
+          "kind": "JAL",
+          "target": "0x80056b64"
+        },
+        {
+          "pc": "0x800c5f94",
+          "kind": "JAL",
+          "target": "0x80056b64"
+        },
+        {
+          "pc": "0x800c5fa8",
+          "kind": "JAL",
+          "target": "0x80056b64"
+        },
+        {
+          "pc": "0x800c6274",
+          "kind": "JAL",
+          "target": "0x80032a8c"
+        },
+        {
+          "pc": "0x800c628c",
+          "kind": "JAL",
+          "target": "0x800dc570"
+        }
+      ]
+    },
+    "0x800eae40": {
+      "end_exclusive": "0x800eaf60",
+      "sha256": "06501776d00625ebbf5312c8e8ccdec9391a6a3e4ab32d270dc02f2537dcc049",
+      "direct_call_instructions": []
+    },
+    "0x800c3fb0": {
+      "end_exclusive": "0x800c4040",
+      "sha256": "94131a262d5a009804f1e15b2eb73ea995142183119c55e8acbd4261aa0a2129",
+      "direct_call_instructions": [
+        {
+          "pc": "0x800c3ff8",
+          "kind": "JAL",
+          "target": "0x800ce9a4"
+        }
+      ]
+    }
+  },
+  "source_facts": {
+    "equal_cached_scenario": "800C621C branches directly to800C62AC: uses existing decoded scenario table and selects script into80101754; no sync read/decoder call on this branch.",
+    "different_cached_scenario": "800C6274 JAL80032A8C: a0=11,a1=801D0000,a2=scenario offset,a3=next offset-current offset.800C628C JAL800DC570: a0=returned read destination pointer,a1=801E0000. Updates decoded size/current scenario/base before table selection.",
+    "later_steps": "70FFFB and conditional70FFF8 execute dynamic scenario scripts before branch93; these script bodies are outside this I/O model.",
+    "7F19": "Reviewed source span800EAE40..800EAF60 has no JAL/JALR instructions; this limited static finding is not a runtime whole-prelude zero-I/O claim.",
+    "72_14": "Handler800C3FB0 includes JAL800CE9A4 at800C3FF8. Helper effects/full downstream call graph remain unclassified in this report."
+  },
+  "substitutions": {
+    "scenario_state": "Synthetic current scenario index3; cached index3 or2; root offset table entries2400/2520; decoded script table0B points400. These values are fixture data, not live captured media offsets.",
+    "read": "At native80032A8C entry, record all four argument registers, assert [11,801D0000,2400,120], substitute v0=801D0000 and return to actual caller. No BIOS/CD/sector read performed.",
+    "decode": "At native800DC570 entry, record registers, assert only a0=801D0000,a1=801E0000, install synthetic table entry at801E002C and return synthetic decoded length600. No decoder or game asset executed/copied.",
+    "decoder_a2_a3": "Recorded a2/a3 survive the deliberately minimal read stub and are incidental; they are NOT asserted as native decoder parameter semantics or real read-wrapper preservation.",
+    "instructions": "Counts include executed native caller/dispatcher and, when enabled, v002 owner checks; exclude stub internals. Not console cycles, disk reads, latency or game performance."
+  },
+  "conclusion": "v002 does not elide this first70 scenario read/decode: same-scenario path invokes neither; changed-scenario path retains one read-wrapper plus one decode invocation. This is a caller-level synthetic differential, not a count of physical disc accesses.",
+  "limitations": [
+    "No actual disk I/O, decoder correctness, read failure/completion, async IRQ/DMA/audio scheduling or wall time tested here.",
+    "Only first70FF0B is exercised; no total pre-animation or whole skipped-battle zero-read claim.",
+    "No new production code, cache implementation, CHD, media, deployment or software installation.",
+    "No ROM/ISO/BIOS/game assets or credentials stored in this report."
+  ]
+}

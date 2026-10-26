@@ -40,3 +40,8 @@
 SRW3担当のread-only独立確認で、選択linker・入力adapter・計算/表示/commit分離・前例のmiss/致死の限界が一致した。NEW担当は監査時remoteの6対象blobをlocalと照合し、表示呼出し不在と実画面照合不足を確認した。単なる文書の不在だけでなく、配布生成元のv002 branch実装が局所returnのみであることを根拠とする。
 
 参考：[SRW3元MAP兵器経路の報告](https://github.com/nabu1979/romhack-srw3-rebuild/blob/6f8c633f5d7e9edb1cf815f1d03f5bf0807ceb45/analysis/linux-native/ps1-map-weapon-flow-20261020/REPORT.md#L145-L176)では表示専用部品とHP適用/撃破処理を分離している。これはNEWの部品位置を確定した証拠ではない。
+
+
+## 読込み回避についての追加指摘
+
+本人 `1793013873.264109` の指摘に対し、[読込み・展開境界監査](SKIP_IO_REVIEW.md)を追加した。演出専用scene/asset/overlayのread/decode/待機回避も受入項目とし、表示非表示だけで済ませない。有効なv002分岐後の経路排除、残る前段scenario読込み、未知の子script/非同期I/O、実測未実施を分ける。元計算やシナリオを省略する新修正はしていない。

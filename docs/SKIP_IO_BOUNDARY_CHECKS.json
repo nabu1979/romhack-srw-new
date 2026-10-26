@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-10-26",
+  "kind": "Actual native MIPS bounded branch/return with synthetic valid VM/receipt state; NOT gameplay or full I/O differential",
+  "source_main_audited": "28ca188350d9bac1822132f4fa653512713e88db",
+  "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "original_decoded_map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "source_sha256": {
+    "tools/test_skip_io_boundary.py": "08a0b116820e58f821cd92d6eab4fbb589a1fef09e692a4bb2cad0c63d8c7849",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/test_single_press_v2_anchors.py": "8bdbdb858788865b426f81b4df8d39d2dcd6d6d0fcc2f9c615c90679153c895f",
+    "tools/verify_battle_guard.py": "17997c5596a42aaac13b6b3b6e0b86472d745b79f7a5dd479a885634e8d86494",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5"
+  },
+  "reader_decoder_entry_watchlist": [
+    "80032A18",
+    "80032A8C",
+    "80032AF8",
+    "80032BBC",
+    "800DC570",
+    "800BE888",
+    "800BE828"
+  ],
+  "cases": [
+    {
+      "kind": "counter",
+      "receipt_valid": false,
+      "start_operand_ip": "80074046",
+      "stop_operand_ip": "8007404A",
+      "instructions": 168,
+      "stock08_executed": false,
+      "observed_reader_decoder_entries": [],
+      "load_delay_hazards": 0
+    },
+    {
+      "kind": "counter",
+      "receipt_valid": true,
+      "start_operand_ip": "80074046",
+      "stop_operand_ip": "80116F9A",
+      "instructions": 549,
+      "stock08_executed": true,
+      "observed_reader_decoder_entries": [],
+      "load_delay_hazards": 0
+    },
+    {
+      "kind": "player",
+      "receipt_valid": false,
+      "start_operand_ip": "80074046",
+      "stop_operand_ip": "8007404A",
+      "instructions": 168,
+      "stock08_executed": false,
+      "observed_reader_decoder_entries": [],
+      "load_delay_hazards": 0
+    },
+    {
+      "kind": "player",
+      "receipt_valid": true,
+      "start_operand_ip": "80074046",
+      "stop_operand_ip": "80117341",
+      "instructions": 559,
+      "stock08_executed": true,
+      "observed_reader_decoder_entries": [],
+      "load_delay_hazards": 0
+    }
+  ],
+  "static_excluded_normal_suffix": [
+    {
+      "script": "80074049",
+      "command": "7F12",
+      "handler": "800EA984",
+      "role": "Resource descriptor/pool initialization"
+    },
+    {
+      "script": "8007404B",
+      "command": "7F0C",
+      "handler": "800EC1BC",
+      "role": "Build resource descriptors using computed battle record fields; includes file IDs5/6/7"
+    },
+    {
+      "script_range": "8007404D..80074078",
+      "command": "Fourteen7F02 commands, indices6C/6D/75/76/6E/6F/60..67; interleaved7F0D at8007405F",
+      "handler": "800EAB7C ->800EDB60",
+      "role": "Conditional resource reads. Sync call800EDD10 ->80032A8C; async call800EDC6C ->80032AF8 and poll800EDBC8 ->80032BBC. Zero-length/mode branches prevent equating14 commands with14 reads"
+    },
+    {
+      "script": "80074082",
+      "command": "0D0E",
+      "handler": "800BE888",
+      "role": "BATTLE overlay: currentMAP1 takes file9 sync80032A18 at800BE8A8, decoder800DC570 at800BE8B8, then BSS80032340"
+    },
+    {
+      "script": "80074087",
+      "command": "06 longcall",
+      "target": "80116450",
+      "role": "BATTLE script execution"
+    },
+    {
+      "script": "80074094",
+      "command": "0D0D",
+      "handler": "800BE828",
+      "role": "MAP file8 reload after visual path"
+    }
+  ],
+  "limitations": [
+    "Starts at93/IP80074046 after prelude; does not execute earlier confirmation, calculation,7F19,70 scenario scripts,22 or72.",
+    "Receipt absent cases stop at first normal7F operandIP8007404A BEFORE executing resource setup/read. Both sides report zero watched entries within different bounded segments: NOT measured whole-path I/O reduction.",
+    "Receipt present cases execute stock08 and stop at first caller command. Outcome, later reads and rewards not executed.",
+    "No CD/GPU/SPU/concurrency/timing model. Already queued asynchronous I/O and total disk reads/wait time remain unmeasured.",
+    "Static skipped suffix is control-flow evidence only; no claim all pre-animation I/O is absent or all14 resource commands issue physical reads."
+  ]
+}
