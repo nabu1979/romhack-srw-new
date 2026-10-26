@@ -97,3 +97,12 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 `tools/resident_loader.py` は元ファイルと常駐コードをCRC確認し、拡張RAM検査、初期化成功、全フックの元命令照合後に公開する。`tools/build_single_press_trial.py` が元BOOT/MAPの完全SHAを要求し、専用 `NEWBOOT.EXE` と `NEWCORE.BIN` を生成する。元BOOTは本人確認済みMEM8版と同一で、常時skipの診断パッチは使わない。`tools/new_media.py` は元トラック完全SHA・空き領域所有・XA整合・音声不変を検査して媒体を構成する。
 
 89件のオフライン試験が成功。実際の元命令を使ったモデルで、単押し→確認→離す→既知経路→一度だけskip、通常入力、キャンセル、世代変更、別経路、押下端の周回条件を確認した。BIOS/CDはモデル化しており、統合起動、実ゲーム戦闘結果、RNG、音声、全操作の同等性は未確認。読み込みキャッシュはまだこの試用版に入らない。媒体生成・本人試用は別段階として結果を追記する。
+
+## 単押し試用CHDの配布検証
+
+[生成媒体の差分・ハッシュ](SINGLE_PRESS_MEDIA.json)、[Colab再結合とDrive確認](SINGLE_PRESS_DELIVERY.json)。`SRW_NEW_SINGLE_PRESS_v001.chd` は297,766,438 B、SHA-256 `920863a9bc92cc8d06cad8da6e18a32eb480aa3286430eb94448c1f235047583`。原版54 sector以外と音声の不変、逆差分の原版SHA、全raw出力読戻し、CHD raw/overall SHA1 verifyが成功した。容量節約のためCHD全展開の重複コピーは作らず、未実施として区別する。
+
+`split_trial_zip.py` は結合ZIPの中間コピーを作らず4partへ直接書き、仮想連結でZIP CRCと原CHDハッシュを照合する。全95オフライン試験成功。全4part・manifestを非公開Driveへ保存後、Colabで全part/ZIP/CHDを再照合し、同じSHA-256/MD5の単一CHDを生成した。既存ランタイムは通常再接続で復帰し、Drive再認証は不要だった。
+
+場所：`マイドライブ / Projects / romhack-srw-new / agent-work / JOINED_CHD_20261026T093632Z_18cab8a5 / SRW_NEW_SINGLE_PRESS_v001.chd`。
+[試用CHD](https://drive.google.com/file/d/13dVdt9ZSPlCX2fYuSctUvY5I3135ZXg_/view?usp=drivesdk)。8MB有効でコールドブートし、旧savestateは使わない。既知のプレイヤー攻撃の最終確認で□単押し後に離せる設計。新BOOT名によるゲーム識別の変化があり得るため既存メモリーカードを保持する。**統合版の本人試用待ち。実ゲームの戦闘結果・報酬・演出・入力は未確認。cache未搭載。**

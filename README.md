@@ -42,3 +42,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 ## 次に実施すること
 
 限定したDICR因果診断ではnative SPU完了通知と待機脱出を確認したが、無改変原版の正常baselineは未成立。承認済みDuckStation/Xvfbは取得・hash検証済みだが、現sandboxのlocal socket禁止で仮想画面を起動できず、原版比較はblocked。その上で通常戦闘scriptの局所returnのA/B比較、予約領域を明確にしたpacked＋pristine overlay cache、音声・報酬・イベント・連続skipを検証する。ゲームの待機や結果反映を根拠なく迂回しない。
+
+## 最新試用版
+
+[単押し試用CHDの場所・確認範囲](docs/RUNTIME_CHECKPOINT.md#単押し試用chdの配布検証)。MEM8診断版の第1話到達は本人確認済みだが、今回の単押し統合版は本人試用待ち。全95件のオフライン試験・媒体/転送ハッシュを確認し、cacheは未搭載。
