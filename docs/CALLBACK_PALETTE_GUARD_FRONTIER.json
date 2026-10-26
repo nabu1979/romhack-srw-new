@@ -77,6 +77,7 @@
     "80124F64": "Uses scrollcoords80101878/1880 andframepacket banks8015851C; scansroughly21x16 cells, callsAddPrim80051408 repeatedly andDrawEnvpacket80052D78. Concrete MAPdrawing evidence, notmerelysimulation. Purepalettepredicate801576CCbit0=0 suppressesthispath.",
     "801259A4": "Copiescurrentframe DRAWENV andcallsAddPrim/DrawEnvpacket. Exactvisibleoverlayrole notclosed.",
     "80125CD4": "Updatesoscillatingdisplaycounter80159B8C/direction80159888, writesperframeprimitive fields andcallsAddPrim multiple times. Displayanimationinference; not proven unitHP/worldsimulation.",
-    "consequence": "Freezingoldpool andsuppressingcallback0 drawing mayremove terrain/unitpresentation orrejectall normal93 states. Need separatelyreviewed map-render-preserving callback/lease architecture; not broaderpurepaletteallowlist by assumption."
+    "consequence": "Freezingoldpool andsuppressingcallback0 drawing mayremove terrain/unitpresentation orrejectall normal93 states. Need separatelyreviewed map-render-preserving callback/lease architecture; not broaderpurepaletteallowlist by assumption.",
+    "guard_behavior": "Current resource guard only returns false when purepalette predicates fail. It does NOT modify native field flags or disable native rendering. Therefore ordinary MAP states may be rejected, not certified as a usable full-skip presentation subset."
   }
 }

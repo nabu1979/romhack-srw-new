@@ -1,0 +1,236 @@
+{
+  "status": "Source-only bounded classification; NOT a full callback write-set proof or usable admission implementation",
+  "checked_date": "2026-10-26",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "caller": "80124D7C..80124EA0; CC=[801576CC]. CC bit0 must be set to execute these eight direct callees. Otherwise259A4/25CD4 alternate branch applies.",
+  "helpers": [
+    {
+      "entry": "80124F64",
+      "end_exclusive": "80125508",
+      "gate": "always when CC bit0 set",
+      "classification": "Terrain tile drawing",
+      "source_observations": "Scroll80101878/1880; MAP tile pointers801576E0/E4/EC; frame packets via8015851C; DRAWENV80115DCC and OT800FE338+frame*400. Packet/OT/stack writes; no direct unit HP or VM write identified.",
+      "direct_jal": [
+        {
+          "site": "801250E4",
+          "target": "80051408"
+        },
+        {
+          "site": "80125184",
+          "target": "80051408"
+        },
+        {
+          "site": "801251FC",
+          "target": "80051408"
+        },
+        {
+          "site": "80125274",
+          "target": "80051408"
+        },
+        {
+          "site": "80125390",
+          "target": "80052D78"
+        },
+        {
+          "site": "801253B8",
+          "target": "80051408"
+        },
+        {
+          "site": "80125434",
+          "target": "80051444"
+        },
+        {
+          "site": "8012547C",
+          "target": "80052D78"
+        },
+        {
+          "site": "801254A8",
+          "target": "80051408"
+        }
+      ],
+      "native_span_sha256": "6abd2cd5a9a63f351052b5c0fea83d8eaf0c6a5628f27d311dfb2ddf1a3fde0b"
+    },
+    {
+      "entry": "80125508",
+      "end_exclusive": "801259A4",
+      "gate": "CC &20000000",
+      "classification": "Secondary tiled overlay / boundary drawing",
+      "source_observations": "801576D1/D2 coordinates; tile pointer801576E0/EC and inline packet workspace80158524 onward; DRAWENV/OT. Exact onscreen meaning inferred; packet/OT writes.",
+      "direct_jal": [
+        {
+          "site": "8012573C",
+          "target": "80051408"
+        },
+        {
+          "site": "8012578C",
+          "target": "80052D78"
+        },
+        {
+          "site": "801257C4",
+          "target": "80051408"
+        },
+        {
+          "site": "80125884",
+          "target": "80051408"
+        },
+        {
+          "site": "801258D4",
+          "target": "80052D78"
+        },
+        {
+          "site": "8012590C",
+          "target": "80051408"
+        }
+      ],
+      "native_span_sha256": "3f095b56fbd9fb1e0b8de7f622c7a6518a83500e3240d6152d8cce969c674a53"
+    },
+    {
+      "entry": "80126130",
+      "end_exclusive": "8012638C",
+      "gate": "[800FECA0]&8",
+      "classification": "Grid/line primitive color and source-palette edit",
+      "source_observations": "Reads scenario table[80122AC4], ID800F76D5; writes source palette[80100E38]+3FFE halfword and primitive RGB bytes at8015807C/8015831C indexed by[800FE024]&1. AddPrims via80159BEC/current OT. Not palette-source read-only; outside borrowed first512B.",
+      "direct_jal": [
+        {
+          "site": "80126374",
+          "target": "80051444"
+        }
+      ],
+      "native_span_sha256": "c7ab937350356305eb80bd4272bf6bcdc1e0f129836ff62e21cdfda9635986a9"
+    },
+    {
+      "entry": "8012638C",
+      "end_exclusive": "80126768",
+      "gate": "CC &02000000",
+      "classification": "Cursor/selection and marker drawing; non-packet mutable state",
+      "source_observations": "Calls26768 cursor-grid lookup via[801598C8]; writes selectedID80116190,80156D64/65,800F76D6. Writes maprecord[80100E44+ID*20] bit16 at2642C/264AC/2652C/266D4. Reads mapped held800FDE7C. Marker packets801596E0 and OT. No unit HP write identified, but cannot preserve all maprecord bytes as immutable while allowing this helper.",
+      "direct_jal": [
+        {
+          "site": "801263B4",
+          "target": "80126768"
+        },
+        {
+          "site": "80126530",
+          "target": "80126768"
+        },
+        {
+          "site": "8012674C",
+          "target": "80051408"
+        }
+      ],
+      "native_span_sha256": "4ca04ee8be8aad1cacd829305fd69c04dc795a5b720a51c6050d4122c01a293e"
+    },
+    {
+      "entry": "80127644",
+      "end_exclusive": "80127B70",
+      "gate": "[801598C0]&2",
+      "classification": "Unit sprite drawing, 72 slots",
+      "source_observations": "Reads maprecord80100E3C+ID*20 and unit[801028B4]+ID*144 (unitword low type bits, not HP update). Packet pointer[80159B64+frame*4],16B per slot; DRAWENV packet801599E4+frame*40, TPage from8015995C. Metadata/unit flags select visibility/position. Calls only primitive helpers514BC/51408/52D78; direct stores packet/stack, no unit/maprecord/VM stores identified.",
+      "direct_jal": [
+        {
+          "site": "80127764",
+          "target": "80052D78"
+        },
+        {
+          "site": "80127790",
+          "target": "80051408"
+        },
+        {
+          "site": "80127904",
+          "target": "800514BC"
+        },
+        {
+          "site": "80127AC4",
+          "target": "80051408"
+        },
+        {
+          "site": "80127B10",
+          "target": "80052D78"
+        },
+        {
+          "site": "80127B34",
+          "target": "80051408"
+        }
+      ],
+      "native_span_sha256": "c2f3e93d9a009d52fdd5ac5b5d4a4de1ed42e0943ab2a0f7352a8cceef05cb23"
+    },
+    {
+      "entry": "80127B70",
+      "end_exclusive": "80127FB4",
+      "gate": "[801598C0]&2",
+      "classification": "Second unit-associated overlay/shadow drawing, 72 slots",
+      "source_observations": "Reads maprecord flags/coordinates and selection80116190; packet pointer[80159B6C+frame*4],16B per slot; DRAWENV packets80159AE4/80159A64+frame*40, TPage80159960. Calls only514BC/51408/52D78. Exact visible role not proven; direct stores packet/stack.",
+      "direct_jal": [
+        {
+          "site": "80127C80",
+          "target": "80052D78"
+        },
+        {
+          "site": "80127CA8",
+          "target": "80051408"
+        },
+        {
+          "site": "80127E50",
+          "target": "800514BC"
+        },
+        {
+          "site": "80127F18",
+          "target": "80051408"
+        },
+        {
+          "site": "80127F5C",
+          "target": "80052D78"
+        },
+        {
+          "site": "80127F80",
+          "target": "80051408"
+        }
+      ],
+      "native_span_sha256": "a3a2a4e82f3e88c0fdba8793e3c69ff79d0a41b227b439fc935aff29f5d0660e"
+    },
+    {
+      "entry": "801267F4",
+      "end_exclusive": "80126B9C",
+      "gate": "CC &04000000",
+      "classification": "Texture animation / VRAM-to-VRAM MoveImage producer",
+      "source_observations": "List80159BC8 (FF terminator), descriptor pointer[80122ACC] stride7, mapping801598B0, counters8015CF4C. Calls80052218 at269D0/26AD4 with dynamically assembled source RECT/destination fromCC bits and descriptors. Increments/resets counters. Must prove source/dest disjoint borrowed VRAM or reject active animation; cannot allow merely because terrain initial TPages are disjoint.",
+      "direct_jal": [
+        {
+          "site": "801269D0",
+          "target": "80052218"
+        },
+        {
+          "site": "80126AD4",
+          "target": "80052218"
+        }
+      ],
+      "native_span_sha256": "a9d4792530148d632c72dfb12b7ab2b5539a6e3af54f7402187b58b5237cfae4"
+    },
+    {
+      "entry": "80126B9C",
+      "end_exclusive": "80126E00",
+      "gate": "CC &08000000",
+      "classification": "Palette animation source writer",
+      "source_observations": "List80159860 (FF terminator),descriptor[80122AD0] stride5,counters80159B94,source animation colors8015BCE0. Copies32B into[80100E38]+1C00+page*200+row*20 (page formula depends mapping801598B0); increments/resets counters. Native descriptor bounds required before asserting destination never aliases borrowed first512B; no nested calls.",
+      "direct_jal": [],
+      "native_span_sha256": "34404b9ea1bf8a2ae2b6569123e026ad4e22bc0229a2cc2161da52e0a3b27372"
+    }
+  ],
+  "shared_contract": {
+    "native_map_draw": "Preserve native callback0 map drawing rather than replacing background with screenshot. Unit packets use separate native buffers, not an identified graphics-task-pool80116328 dereference in these helpers. Pointer-derived aliasing still needs runtime bounds.",
+    "world_write": "2638C changes maprecord visibility bit16 and selection UI fields. Do not equate no HP write with immutable world state. No direct battle-record/HP/VM writes found in this bounded scan; indirect SDK helper effects not exhaustively executed.",
+    "palette": "26130 writes source+3FFE;26B9C writes indexed source palette. These invalidate a blanket full-palette-source-immutable contract. First512B borrow may remain disjoint only after native descriptor/range validation. Preserve unrelated native animation, not restore an old fullpalette over legitimate changes.",
+    "gpu": "267F4 submits MoveImage and therefore adds a native VRAM producer beyond LoadImage/CLUT upload. Exact descriptor-derived source/destination ranges and pending queue fences must be admitted.",
+    "unit_resources": "Unit TPage/CLUT actual initialized packet fields still require dedicated verification; terrain TPages19..1E/CLUT494..511 evidence alone does not prove unit-resource non-overlap."
+  },
+  "limits": [
+    "No production code changes, no media, no live gameplay, no GPU execution.",
+    "This audit lists eight callees and known effects, not all dynamic data bounds or transitive SDK safety.",
+    "Current purepalette guard rejects unsupported flags without mutating them; it is not practical complete admission. Unknown state must remain native fallback before bypass."
+  ],
+  "selection_commit_boundary": {
+    "input": "2638C reads mapped held800FDE7C at26640 maskedF000; no FE030 edge read in2638C..26768. SelectedID16190 is separate from participants16188/89.",
+    "direct_commit": "Original3D00 main41FB4..424B8 has no direct maprecord+8/bit16 load. It calls131E84 and424B8;424B8 reads maprecord+8 bits19..20 at42594/425FC/4261C and beyond. This bounded audit does NOT certify all transitive commit consumers independent ofbit16.",
+    "ownership": "Allowing nativecursorblink means lease must not restore old maprecord/selection state over native updates, and resultfingerprint must not reject solely displaybit16 unless justified. Complete effect contract still required."
+  }
+}

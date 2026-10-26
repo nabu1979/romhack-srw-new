@@ -19,7 +19,7 @@ def generate(**overrides):
     if set(c)!=set(DEFAULT):raise ValueError('unknown layout field')
     if any(v&3 or not 0x80200000<=v<0x80800000 for v in c.values()):raise ValueError('highRAM alignment')
     if not c['base']<c['state'] or not c['state']+32<=c['scripts']<c['scripts_end']:raise ValueError('code/state/script overlap')
-    spans=[(c['base'],c['state']),(c['state'],c['state']+32),(c['scripts'],c['scripts_end']),(c['lease_state'],c['lease_state']+LEASE_STATE_BYTES),(c['pool'],c['pool']+24576)]
+    spans=[(c['base'],c['base']+4),(c['state'],c['state']+32),(c['scripts'],c['scripts_end']),(c['lease_state'],c['lease_state']+LEASE_STATE_BYTES),(c['pool'],c['pool']+24576)]
     if any(hi>0x80800000 for lo,hi in spans) or any(x<d and y>z for i,(x,y)in enumerate(spans)for z,d in spans[i+1:]):raise ValueError('owner overlap')
     script,sa=scripts_generate(c['scripts'],c['scripts_end']);a=Asm(c['base']);state=c['state'];pool=c['pool']
     def read(addr,r='t0'):
@@ -83,4 +83,6 @@ def generate(**overrides):
     a.label('reject');a.li('v0',0);a.jr('ra')
     blob=a.finish()
     if c['base']+len(blob)>state:raise ValueError('code capacity')
+    spans[0]=(c['base'],c['base']+len(blob))
+    if any(x<d and y>z for i,(x,y)in enumerate(spans)for z,d in spans[i+1:]):raise ValueError('actual code owner overlap')
     return blob,a,script,sa,c

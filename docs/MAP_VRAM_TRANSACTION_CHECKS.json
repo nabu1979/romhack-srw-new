@@ -1,12 +1,12 @@
 {
-  "schema": "srw-new-vram-transfer-transaction-v4-owned-upload",
+  "schema": "srw-new-vram-transfer-transaction-v5-fence-only",
   "status": "unintegrated; native transfer primitives and empty-queue DrawSync run with synthetic MMIO/timer/DMA, not actual GPU",
   "supersedes": "Unsafe wrapper/enqueue acknowledgement design discarded: enqueue discards negative primitive return; old wrapper variant must not be integrated.",
-  "tests_pass": 12,
-  "generated_bytes": 1392,
-  "generated_sha256": "7477f05b1be4ddbac1e7707bb0dc721a064c592a22925dc90063246bd8af46d1",
+  "tests_pass": 14,
+  "generated_bytes": 1484,
+  "generated_sha256": "09e536a362e167a33fcc408e64f30e684b984a388ee8c62c956ea5df9805315f",
   "entry_abi": {
-    "a0": "0 backup /1 restore /2 poll /3 upload owned texture",
+    "a0": "0 backup /1 restore /2 poll /3 upload owned texture /4 fence-only",
     "a1": "nonzero token",
     "a2": "monotonic frame epoch, must exceed issue epoch to complete",
     "a3": "caller-validated owner/context cookie",
@@ -61,7 +61,8 @@
     "MMIO": "GPU status and DMA busy synthesized; native MMIO command writes recorded, no GPU hardware",
     "VSync8004A84C": "returns fixed timestamp100 for -1 query",
     "timeout80054564": "only failure injection returns1; native primitive itself takes real -1 branch",
-    "hardware_complete": "separate test action models DMA and copies synthetic VRAM bytes, then clears DMA busy; helper never synthesizes completion"
+    "hardware_complete": "separate test action models DMA and copies synthetic VRAM bytes, then clears DMA busy; helper never synthesizes completion",
+    "negative_DrawSync_fault": "optional defensive injected -1 return at543E8 for fence failure test; ordinary tests execute actual native polling"
   },
   "caller_requirements": [
     "Verify original native code identity externally and true owner/context identity, not just cookie equality.",
@@ -80,8 +81,8 @@
     "MMIO/IRQ behavior is a model; actual interrupt delivery and timeout recovery side effects beyond the injected failure service are not hardware-tested."
   ],
   "source_sha256": {
-    "tools/map_vram_transaction.py": "6801d0f622562a5fb595eed0428bde72843867e8122882724d49370880bc5036",
-    "tools/test_map_vram_transaction.py": "979326eb479d391831c5b180a1b82e9064b3f71e6247d22745f8722e8af70b7c"
+    "tools/map_vram_transaction.py": "e4daae409cfbaf0d544e46153964b94b83eb8a4e29e525085e19af71fd1ea4ce",
+    "tools/test_map_vram_transaction.py": "655d1c054acfc1e97cb16aa40d15218ecaa63fb53bd7dc358ce589dad9736163"
   },
   "irq_bracket": {
     "native_function": "8004ABAC: LHU old I_MASK; SH a0; return oldmask",
@@ -97,5 +98,16 @@
     "source": "caller preflight+MISS addon must finish first; source immutable throughout pending DMA",
     "failure": "negative or unknown primitive result ->5 UNCERTAIN; retain valid backup and all buffers, no upload/restore retry",
     "tests": "native Load DMA source==texture_source; backup bytes unchanged; source unchanged; pending/repeated upload denied; display-ready phase only after separate-frame native poll; restore DMA source==backup and synthetic original bytes recovered"
+  },
+  "fence_only": {
+    "allowed_phases": [
+      "BACKED_UP2",
+      "UPLOADED7",
+      "RESTORED4"
+    ],
+    "required": "exacttoken/owner/RECT; validbackup1 for2/7,0for4; same original I_MASK bracket and queueempty DrawSync1",
+    "return": "1 idle,0 busy,-1 reject/uncertain",
+    "effects": "no transfer emission and no successful phase/backupvalid changes; negative poll causesUNCERTAIN",
+    "tests": "all3allowed phases, all3inflight phases rejected, no added primitive calls, GPUbusy, wrongowner, negative-return fault injection and I_MASK restoration"
   }
 }

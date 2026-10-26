@@ -1,0 +1,66 @@
+{
+  "status": "UNINTEGRATED standalone resourceguard; no game runtime coverage claim",
+  "checked_date": "2026-10-26",
+  "sources": [
+    "NORMAL_MAP_PRESENTATION_PROFILE_PLAN.json",
+    "CALLBACK0_MAP_DRAW_HELPERS.json",
+    "PRESENTATION_ALLOCATION_ORIGIN.json"
+  ],
+  "files": {
+    "tools/map_normal_presentation_guard.py": "d928451ca7e24a7509b7533fc8ebbd49c1e2367df9270d4d2de61967cb7badd0",
+    "tools/test_map_normal_presentation_guard.py": "f4cfb90910587d525b058316e225c0e5ef1061958acb780bbc902a50bc58e66d"
+  },
+  "generated": {
+    "base": "805B0000",
+    "bytes": 4936,
+    "sha256": "d1c3ae0a0f1cb0d3556c19019de9f8dd336ba0a5b2807cc4c0affc8cfef9ecca",
+    "admit": "805B0000",
+    "shared_live": "805B00FC",
+    "read_only_table": [
+      "805B0EC8",
+      "805B1348"
+    ],
+    "table_bytes": 1152,
+    "code_bytes": 3784
+  },
+  "abi": {
+    "admit": "a0=80069504 originalpool,a1=80065504 source,a2=80061504 destination,a3=opaque originaltexture (zero allowed).",
+    "shared_live": "No arguments. Does not inspect originalpool/taskemptiness/texture source, sincelease swaps these. Preserves arguments andsavedregs/SP/RA.",
+    "result": "v0=boolean; v1,t0..t9 scratch permitted; no stores/calls. Bothentries usefailclosedreject, never mutate nativeflags."
+  },
+  "native_model": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_map_normal_presentation_guard.py -v",
+    "tests": 9,
+    "result": "PASS",
+    "seconds": 2.16,
+    "instruction_counts_synthetic_full_view": {
+      "admit": 76506,
+      "shared_live": 74828
+    },
+    "coverage": [
+      "Exact root/callbacks/video/layout/texturerect/fullpalette pointers",
+      "Old96slots activebit31 andbothIP F0/F4 zero; arbitraryotherbytes allowed",
+      "Normalterrain+unit branches retained; optionalcursor/MoveImage/paletteanimation/secondarytile/gridwriter reject",
+      "6TPage and288initializedCLUTs bothbanks; uninitializedholes untouched",
+      "Bothterrainpacketbanks2244nativeSPRT16 headers andunit/shadow288packetheaders+CLUTs",
+      "22x17actualview: border,mapbounds0..63,scroll0..63,gridpin,each6Bdescriptor bound,all3halves,page6/7 andCLUT hole rejection",
+      "Lastvisiblecell andlastpacket negative tests",
+      "Shared_live permitsleasepool/texture swap;admit rejects them",
+      "Alternatecodebase relocates embeddedROtable; no loadhazards, memorywrites orABIviolations"
+    ],
+    "stubs": "None for generatedguard. All runtime memoryfixtures synthetic; noGPU/BIOS/display completion simulated."
+  },
+  "new_primary_source": {
+    "terrain_packets": "8013A82C..84C stores roots8016B9E0/801673C0.8013A858..9A8 initializes22columns*17rows*3sprites,16B each, bothbanks. Eachspan4620B;adjacentend80170000. NativeSDK515C0 sets length3/opcode7C,init OR1 andoptionalblendbit2→7D/7F.",
+    "unit_packets": "80144880..44A64 initializes TPage1F/1E,72CLUTentries at801598CC,shadow499,32,4roots.449D8/449F8 writepacket+0E,72*16B perbank.",
+    "terrain_view": "24F64loop50xx..52A8:y=scrollY-1..<scrollY+16,x=scrollX-1..<scrollX+21;outsideinclusiveD7..DA usesborderDE;insidefetchgrid64wide then3descriptorhalfwords."
+  },
+  "external_contracts_still_required": [
+    "Admission atomically bindsresourcechecks toleasepublication andoriginalVMowner;shared_live runbeforeeachdisplayframe doesnotitselfpreventconcurrentwriters.",
+    "Unitbase/typeclassification/othernativeworldreadbounds notfullycertifiedhere; originalvalidgame state pluscallerunit/resultguards required.",
+    "Otheroriginalcallback effects,SDKglobalpacketallocatorcapacity/OT andGPUpendingqueue/fences remain separate contracts.",
+    "Nativeanimation/control bits may changeafteradmission;driver mustnotclaim visualfallbackafter93 bypass.",
+    "Actual93 admissionfrequency, MAPvisualresult andwallclockcost areunmeasured. ~75kmodelinstructions/livecheck isnotfree andnotaperformanceclaim.",
+    "StaticROtable integrity reliesonownedimmutablecode/corehashcontract; no selfCRC."
+  ]
+}

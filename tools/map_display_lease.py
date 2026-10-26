@@ -97,6 +97,7 @@ def generate(**overrides):
     a.li('v0',1);write(state,'v0');a.jr('ra')
     # Only the caller can prove intervening native CLUT upload/fence. This
     # explicit first stage prevents accidental same-call pool return.
+    a.label('validate_active');a.li('t8',2);a.jump('restore_checks')
     a.label('restore_palette_only');a.li('t8',1);a.jump('restore_checks')
     a.label('restore');a.li('t8',0);check(state+20,1)
     a.label('restore_checks');check(state,1);a.b(4,'a0','zero','reject')
@@ -109,6 +110,7 @@ def generate(**overrides):
         a.li('t6',0x80080DB0);a.load('t0',i,'t6',1);a.b(5,'t0','zero','reject')
     for i in (0,4):
         read(state+OFFSETS[0x80079BC4]+i,'t4');read(0x80079BC4+i);a.b(5,'t0','t4','reject')
+    a.li('t0',2);a.b(4,'t8','t0','validate_success')
     empty_pool('check_empty_return')
     read(state+12,'t5');copy(state+PALETTE_SNAPSHOT,'t5',512,'restore_palette')
     a.b(4,'t8','zero','restore_fields')
@@ -117,6 +119,7 @@ def generate(**overrides):
     for addr,size,_ in FIELDS[1:]:copy(state+OFFSETS[addr],addr,size,'restore_'+hex(addr))
     copy(state+OFFSETS[0x80116328],0x80116328,4,'restore_pool_last')
     write(state+20,'zero');write(state+4,'zero');write(state,'zero');a.li('v0',1);a.jr('ra')
+    a.label('validate_success');a.li('v0',1);a.jr('ra')
     a.label('reject');a.li('v0',0);a.jr('ra')
     blob=a.finish()
     if c['base']+len(blob)>c['state']:raise ValueError('code capacity')

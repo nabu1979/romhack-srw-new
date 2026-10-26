@@ -36,10 +36,12 @@ GPU packet/ordering table、callback registrations、palette fade globals、full
 
 ## モデルの証拠
 
-9 tests PASS（CPU限定）。CPU setup/restoreの全fieldとpalette512Bはbyte完全復元、元pool24576Bは全byte不変。busy/未知pointer/不正RECT/type/alias/owner mismatch/未退役/変更されたbindingを無書込みで拒否。
+10 tests PASS（CPU限定）。CPU setup/restoreの全fieldとpalette512Bはbyte完全復元、元pool24576Bは全byte不変。busy/未知pointer/不正RECT/type/alias/owner mismatch/未退役/変更されたbindingを無書込みで拒否。
 
 private原BOOT全体をpinし、元 `80037B70` が5種類のtype0 flagsからRECT `(pageX*64+2,pageY*256+8,60,240)` を生成する命令を実行、`80052150` LoadImage入口直前で止める。元 `80037E3C` とGetClut/GetTpageも実行し、mapping0・page5・SDK GPU mode0 fixtureからCLUT7800/texturepage5を得ることを確認。GPU送信・描画・実機動作を確認したものではない。
 
 元palette base pointerの所在は `80100E38`。原callback `800EAB30/34` と原2B00 `8014CDAC/B0` のLUI/LWからeffective addressを機械復元し、後続DC8E4のbank32設定もregressionで照合する。fixture自己整合だけではaddressの証明としない。
 
 元poolはroot+8000で4byte alignment。専用poolの256byte alignmentは自分の配置制約に過ぎず、元poolには要求しない。原root出自・予約領域は別admissionで照合する。
+
+`validate_active(token)` はsame-owner/current bindingsのみをread-onlyで照合し、表示task実行中も使用できる。task退役やGPU完了を示すものではなく、最終restoreのempty-pool条件を緩めない。

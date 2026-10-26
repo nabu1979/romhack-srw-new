@@ -1,0 +1,75 @@
+{
+  "status": "unintegrated cacheless MAP installer; no BOOTcontract/media/runtime change",
+  "tests": "6 PASS in48.829s; additional final layout-only2 PASS",
+  "code_bytes": 6008,
+  "code_sha256": "6254de927f04b9ee4fff49f41da4c7850a6c390fe565dc8bceb6a1a3ebd7d222",
+  "source_sha256": {
+    "tools/map_postdecode_hook.py": "00d6d82605527a02a854d5154799f9fa0ad508328adf52d18604c73378cfb97f",
+    "tools/test_map_postdecode_hook.py": "5ee2f2464347ebfdfa295b1d7b158c1c75ae36b6b473f0c3839e8d0dd442f296"
+  },
+  "native_preimages": {
+    "0x800be828": {
+      "end_exclusive": "0x800be888",
+      "sha256": "8692e770853de303fcaac674ac0571bdfafb49d13bea03ca794bd8236c995e67"
+    },
+    "0x800dc570": {
+      "end_exclusive": "0x800dc874",
+      "sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d"
+    },
+    "0x8005748c": {
+      "end_exclusive": "0x80057498",
+      "sha256": "86f1abc250b24950310dd74d53b0758baaa3393ae55aec766cc049a592b17cba"
+    }
+  },
+  "boot_hook": {
+    "address": "0x800be858",
+    "preimage": "0xc03715c",
+    "delay_slot_unchanged": "0x3c048019",
+    "return": "0x800be860"
+  },
+  "MAP_patch": {
+    "address": "0x801381cc",
+    "preimage": [
+      "0x10400008",
+      "0x30820020"
+    ],
+    "replacement": "J explicit player_target; NOP; allidentity/preimages checked beforebothstores"
+  },
+  "state": {
+    "base_default": "0x8021d000",
+    "bytes": 32,
+    "key": 0,
+    "ready": 4,
+    "busy": 8,
+    "cold_init": "0x80207660",
+    "both_input_adapters_required": "Player AND counter must reject acceptance unlessREADY==1. Integration gate not implemented bythismodule."
+  },
+  "identity": {
+    "source": "0x80190000",
+    "packed_bytes": 122135,
+    "packed_crc32": "0x684c0225",
+    "destination": "0x80116370",
+    "decoded_bytes": 266448,
+    "decoded_crc32": "0xf1309eee",
+    "CRC_limit": "trusted-original corruption/mismatch only, not authentication"
+  },
+  "verified_cases": [
+    "exact original decode once\u21928byte patch\u2192original FlushCache thunk\u2192READY1",
+    "all32GPR andHI/LO atBE860 equal original decoder path despite aggressive BIOS modelclobber",
+    "sameID skipsread/decode/helper andkeepspatchedliveoverlay",
+    "crossID freshdecode restorespristine andpatches/flushedagain",
+    "valid unknowncompressed CRC runsnativeonce withunpatchedoutput/READY0/noFlush",
+    "injecteddecodedbytecorruption failswholedecodedCRC withunpatchedpair/READY0/noFlush",
+    "coldinit clearsready/busy"
+  ],
+  "publication": "Everyhelperentry clearsREADY. Only afterpatchstores andreturnfromFlushCache setsREADY1. Unsupportedcontext preservesnative result and neverpublishesREADY.",
+  "limits": [
+    "CDread isexplicitservice fixture; BIOS I-cachehardware effect unmodelled",
+    "OriginalNative decoder andwholeloader/BSS tail actuallyexecute inMIPS model; only MTHI/MTLO adapter addedlocally",
+    "Frame144 bytes belowcaller SP; no allocations/cache copies/decoder bypass",
+    "BSSzero andcurrentID1/6001 native tail unchanged; patch liesbeforeBSS",
+    "Knownfile8 loaderBE858 only. Otherdirect decoder calls aredifferent assets/overlays; unknownindirect reloadpaths notexhaustivelyclosed",
+    "No timeout/BIOSfailurehardware injection; returningfromoriginalvoidFlushCache ispublicationboundary",
+    "Finalcore/state address ownership andREADYgates/BOOTJAL publication belongtointegration"
+  ]
+}

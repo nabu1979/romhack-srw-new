@@ -1,0 +1,89 @@
+{
+  "schema": "srw-new-presentation-transaction-v1",
+  "status": "unintegrated source component; real CPU lease and original GPU primitives exercised under explicit MMIO/DMA/frame fixtures",
+  "tests_pass": 7,
+  "code_bytes": 2108,
+  "code_sha256": "2b65cc68978dcf4671a487f86eac4c3aea02e8bf08ff6cd624f48a04c3bac160",
+  "state_bytes": 64,
+  "ABI": "a0=0acquire/1restore,a1=nonzeroSEQtoken,a2=nonzeroGEN+1cookie,a3=monotonic real frame;v0=1complete,0pending,-1cleanreject,-2reject/faultretain",
+  "entries": {
+    "gpu": 2153119744,
+    "setup": 2153316352,
+    "palette_only": 2153319392,
+    "restore": 2153319404
+  },
+  "phases": {
+    "0": "IDLE",
+    "1": "BACKUP",
+    "2": "SETUP",
+    "3": "UPLOAD",
+    "4": "ACQUIRE_WAIT",
+    "5": "ACQUIRED",
+    "6": "RESTORE_FENCE",
+    "7": "PALETTE_WAIT",
+    "8": "RESTORE_GPU",
+    "9": "RESTORE_CPU",
+    "10": "DONE",
+    "11": "CLEAN_RETIRE",
+    "12": "CLEAN_DONE",
+    "15": "FAULT"
+  },
+  "normal_trace": [
+    [
+      1,
+      "backup"
+    ],
+    [
+      3,
+      "setup"
+    ],
+    [
+      4,
+      "upload"
+    ],
+    [
+      7,
+      "palette_only"
+    ],
+    [
+      9,
+      "restore"
+    ],
+    [
+      11,
+      "restore"
+    ]
+  ],
+  "normal_acquired_frame": 6,
+  "normal_restored_frame": 11,
+  "guarantees_in_model": [
+    "actual GPU helper+Store/Load transfer primitives and native DrawSync/I_MASK execute, not opaque acquire/restore success callbacks",
+    "actual CPU lease setup/palette-only/restore execute",
+    "GPU phase inspected to distinguish begin from pending poll, no blind reissue",
+    "palette-only and final CPU restore occur in distinct normal-frame calls",
+    "setup rejection issues no LoadImage: backup-only fence then own GPU metadata retirement",
+    "negative GPU or active lease failure retains FAULT; wrong owner/same frame/busy do not mutate another owner",
+    "only completed DONE/CLEAN_DONE permits fresh new owner, with GPU/lease terminal preconditions",
+    "native fields and512Bpalette restore exactly, original24576Bpool never changed",
+    "stores limited to declared transaction/GPU/lease state,lease fields/palette,stack,native timer/MMIO",
+    "callee-saved/SP/RA and original IRQ mask preserved"
+  ],
+  "explicit_models": [
+    "GPU status/DMA completion and pixel copies are synthetic from test_map_vram_transaction; no hardware DMA integrity claim.",
+    "VSync(-1) timestamp and explicit timeout failure services are modeled.",
+    "frame() logs intended palette callbacks and models pending DMA drain; it does not execute native palette compose/CLUT upload or prove real callback ownership.",
+    "Task pool is empty fixture except deliberate dirty-task rejection; graphics task execution is independently tested elsewhere."
+  ],
+  "caller_obligations": [
+    "VM/receipt and true resource ownership admission before entry; module never changes original VM or commits results.",
+    "Use real frame counter and run validated normal palette/frame callbacks between calls; barrier alone is not evidence callbacks executed.",
+    "All display tasks must naturally retire before restore; native lease rejects dirty pool.",
+    "Root controller must wait its final NORMAL_FRAME after this transaction returns complete.",
+    "FAULT retains owners and must not be reset/retried blindly; no clean fallback after uncertain mutation."
+  ],
+  "setup_reject_reason": "StoreImage backup never changes VRAM. A failed lease setup may indicate owner change; restoring the old backup would corrupt the new owner. Therefore only fence + private metadata retirement is allowed.",
+  "source_sha256": {
+    "tools/map_presentation_transaction.py": "8532145dfab9bd68a0df611e5f1e4c0cdd6ae552855b3c462f6e2eb0cf9f5ba6",
+    "tools/test_map_presentation_transaction.py": "86ae1ff608d589fbacc7ff3a9f6543f512af64cc02d708f9cf5a8200621b0284"
+  }
+}

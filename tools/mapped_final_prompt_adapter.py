@@ -17,9 +17,12 @@ HOOKS={'player':(0x801381CC,(0x10400008,0x30820020)),
 SAVED=['at','v0','v1','a0','a1','a2','a3']+[f't{i}'for i in range(8)]
 FRAME=64
 
-def generate(base,state):
+def generate(base,state,ready_address=None):
     need(base%4==0 and state%4==0,'Aligned explicit ownership addresses')
     need(0x80200000<=base<0x80210000 and 0x80210000<=state<0x80800000-STATE_SIZE,'Expanded RAM symbolic bounds')
+    if ready_address is not None:
+        need(ready_address%4==0 and 0x80210000<=ready_address<0x80800000-4,'Owned MAP readiness word')
+        need(not state<=ready_address<state+STATE_SIZE,'Readiness/state alias')
     a=Asm(base);seq=[0]
     def label(stem):seq[0]+=1;return stem+str(seq[0])
     def save(name):
@@ -57,6 +60,7 @@ def generate(base,state):
         a.li('t0',1);a.sw('t0',ARMED,'t6');a.sw('zero',EVENT,'t6')
     for name,kind,ip,opcode,inputreg in [('player',PLAYER,0x8011731F,0x2A,'a0'),('counter',COUNTER,0x801174D5,0x0E,'v1')]:
         save(name);fail=name+'_clear';done=name+'_done';arm=name+'_arm'
+        if ready_address is not None:equal(ready_address,1,fail)
         equal(IP,ip,fail);equal(OPCODE,opcode,fail);top(kind,fail)
         if kind==PLAYER:
             a.li('t0',1);a.b(5,'a2','t0',fail)  # exact mode01, not heldmode41
@@ -89,6 +93,7 @@ def generate(base,state):
             for word in pre:a.emit(word,'native counter preimage')
             a.jump(address+8)
     save('observe')
+    if ready_address is not None:equal(ready_address,1,'observe_clear')
     a.load('t0',KIND,'t6');a.li('t1',PLAYER);a.b(4,'t0','t1','observe_player')
     a.li('t1',COUNTER);a.b(5,'t0','t1','observe_clear')
     top(COUNTER,'observe_clear');owner(COUNTER,'observe_clear')

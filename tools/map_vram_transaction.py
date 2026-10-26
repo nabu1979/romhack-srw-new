@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Unintegrated native GPU transfer transaction; no real-GPU success claim.
 
-Entry ABI a0=0 begin backup /1 begin restore /2 poll /3 upload owned texture, a1=nonzero token,
+Entry ABI a0=0 begin backup /1 begin restore /2 poll /3 upload owned texture /4 fence-only, a1=nonzero token,
 a2=monotonic frame epoch, a3=nonzero caller-validated owner/context cookie.
 v0=-1 rejected/uncertain,0 pending,1 completed. Calls native Store/Load transfer primitives directly and DrawSync(1).
 Primitive zero means issued, never completed; wrapper enqueue is deliberately bypassed
@@ -39,7 +39,7 @@ def generate(base,state,backup,rect=(2,8,60,240),texture_source=None):
     a.li('s0',state);a.mov('s1','a0');a.mov('s2','a2');a.mov('s3','a1');a.mov('s4','a3');a.li('s6',0)
     a.load('t0',20,'s0');a.b(5,'t0','zero','reject')
     a.b(4,'s3','zero','reject');a.b(4,'s4','zero','reject')
-    a.i(11,'t0','s1',4,'sltiu');a.b(4,'t0','zero','reject')
+    a.i(11,'t0','s1',5,'sltiu');a.b(4,'t0','zero','reject')
     for p,v in GUARDS.items():
         a.li('t6',p);a.load('t0',0,'t6');a.ck('t0',v,'reject')
     a.li('t6',0x800612a2);a.load('t0',0,'t6',1);a.b(5,'t0','zero','reject') # exclude native debug callbacks
@@ -49,11 +49,16 @@ def generate(base,state,backup,rect=(2,8,60,240),texture_source=None):
     a.load('t0',8,'s0');a.b(5,'t0','s4','reject')
     a.load('t0',24,'s0');a.ck('t0',x|(y<<16),'reject')
     a.load('t0',28,'s0');a.ck('t0',w|(h<<16),'reject')
+    a.li('t0',4);a.b(4,'s1','t0','fence')
     a.li('t0',1);a.b(4,'s1','t0','restore')
     a.li('t0',3);a.b(4,'s1','t0','upload')
     a.li('t0',BACKUP_PENDING);a.b(4,'s5','t0','poll')
     a.li('t0',UPLOAD_PENDING);a.b(4,'s5','t0','poll')
     a.ck('s5',RESTORE_PENDING,'reject');a.jump('poll')
+    a.label('fence');a.li('t0',RESTORED);a.b(4,'s5','t0','fence_restored')
+    a.li('t0',BACKED_UP);a.b(4,'s5','t0','require_backup')
+    a.li('t0',UPLOADED);a.b(4,'s5','t0','require_backup');a.jump('reject')
+    a.label('fence_restored');a.load('t0',16,'s0');a.b(5,'t0','zero','reject');a.jump('acquire')
     a.label('begin');a.b(5,'s5','zero','reject');a.jump('acquire')
     a.label('restore');a.li('t0',UPLOADED);a.b(4,'s5','t0','require_backup')
     a.ck('s5',BACKED_UP,'reject');a.jump('require_backup')
@@ -76,6 +81,7 @@ def generate(base,state,backup,rect=(2,8,60,240),texture_source=None):
     a.li('a0',1);a.call(0x80051f28)
     a.rr(42,'t0','v0','zero','slt');a.b(5,'t0','zero','uncertain')
     a.b(5,'v0','zero','wait')
+    a.li('t0',4);a.b(4,'s1','t0','done')
     a.li('t0',2);a.b(4,'s1','t0','complete')
     a.li('t0',3);a.b(4,'s1','t0','issue_upload')
     a.b(5,'s1','zero','issue_restore')

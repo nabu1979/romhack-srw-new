@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];BOOT=ROOT/'private/inputs/main/identity
 BASE=0x80560000;STATE=0x80561000;BUFFER=0x80562000;TEXTURE=0x80570000;STOP=0x81234560;SP=0x807fe000
 
 class HardwareModel(Machine):
-    inject_queue_on_mask=False;primitive=None;fail_transfer=False;fail_readback=False;readback_command=False;dma_active=False;gpu_busy=False
+    poll_fault=False;inject_queue_on_mask=False;primitive=None;fail_transfer=False;fail_readback=False;readback_command=False;dma_active=False;gpu_busy=False
     def get(self,p,n=4):
         if p==0x1f801814:
             if self.gpu_busy or (self.primitive and self.fail_transfer):return 0
@@ -69,6 +69,9 @@ class Fixture:
             if m.pc==0x800543e8:
                 assert m.get(0x1f801074,2)==0
                 self.events.append(('native_poll',m.r[4]))
+                if m.poll_fault:  # explicit defensive negative-return fault injection
+                    m.r[2]=0xffffffff;m.pc=m.r[31];m.next_pc=m.pc+4
+                    continue
             if m.pc in (0x80053ccc,0x80052150,0x800521b4):raise AssertionError('unsafe wrapper/enqueue reached')
             if m.pc==0x8004a84c: # VSync(-1) time query only; real wait/IRQ absent
                 assert m.r[4]==0xffffffff;m.r[2]=100;m.pc=m.r[31];m.next_pc=m.pc+4
@@ -172,6 +175,30 @@ class VramTransactionTests(unittest.TestCase):
         g=Fixture();g.invoke(0,1);g.hardware_complete();g.invoke(2,2)
         n=len(g.events);self.assertEqual(g.invoke(3,3),-1);self.assertEqual(len(g.events),n)
         self.assertEqual(g.m.get(STATE),BACKED_UP)
+    def test_fence_only_complete_states_no_transfer_or_phase_change(self):
+        f=Fixture(TEXTURE)
+        self.assertEqual(f.invoke(4,0),-1)
+        f.invoke(0,1);self.assertEqual(f.invoke(4,2),-1)
+        f.hardware_complete();f.invoke(2,3)
+        for phase,frame in [(BACKED_UP,4),(UPLOADED,8),(RESTORED,12)]:
+            self.assertEqual(f.m.get(STATE),phase)
+            n=sum(e[0]=='primitive'for e in f.events);valid=f.m.get(STATE+16)
+            f.m.gpu_busy=True;self.assertEqual(f.invoke(4,frame),0)
+            f.m.gpu_busy=False;self.assertEqual(f.invoke(4,frame),1)
+            self.assertEqual(f.m.get(STATE),phase);self.assertEqual(f.m.get(STATE+16),valid)
+            self.assertEqual(sum(e[0]=='primitive'for e in f.events),n)
+            self.assertEqual(f.invoke(4,frame,owner=99),-1)
+            if phase==BACKED_UP:
+                f.invoke(3,5);self.assertEqual(f.invoke(4,6),-1)
+                f.hardware_complete();f.invoke(2,7)
+            elif phase==UPLOADED:
+                f.invoke(1,9);self.assertEqual(f.invoke(4,10),-1)
+                f.hardware_complete();f.invoke(2,11)
+    def test_fence_negative_poll_is_uncertain_with_mask_restored(self):
+        f=Fixture();f.invoke(0,1);f.hardware_complete();f.invoke(2,2)
+        f.m.poll_fault=True;self.assertEqual(f.invoke(4,3),-1)
+        self.assertEqual(f.m.get(STATE),UNCERTAIN);self.assertEqual(f.m.get(STATE+16),1)
+        self.assertEqual(f.invoke(4,4),-1)
     def test_texture_compile_alias_contract(self):
         for source in (BASE,STATE,BUFFER,BUFFER+4,0x80170000,0x807ffffc,TEXTURE+1):
             with self.assertRaises(ValueError):generate(BASE,STATE,BUFFER,texture_source=source)

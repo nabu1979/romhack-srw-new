@@ -1,0 +1,214 @@
+{
+  "status": "unintegrated presentation sequencer; no realGPU/93hook/commit/media",
+  "tests_passed": 6,
+  "code_bytes": 2972,
+  "code_sha256": "b205fd5855c029f38fcd599b51bdbb411939d092673f44b9c84540c92d55c5da",
+  "source_sha256": {
+    "tools/map_event_sequencer.py": "3da613bc4f1dcea62d23b8dc322c0c86314d1cd00da46ae4bdd87860f0c21e60",
+    "tools/test_map_event_sequencer.py": "d259ecb43f2338180c14395e5689fa07b91e9ff714b9d6a3bed27ca971feb1a1"
+  },
+  "ABI": {
+    "start": "a0 owner token,a1 generation; compile-bound plan40 and masterseal32;returns1pending/0rejected",
+    "step": "same token/generation;1pending,2done once,0reject/fault;done cannot restart until explicit init after complete prior lease return",
+    "fence": "DrawSync(1)-compatible0idle,positivebusy,negativefault. Root GPU transaction1idle/0busy requires explicit adapter. Tests GPU is fixture only.",
+    "state": "160B; phase0idle/1active/2done/3fault; activefault retains outerlease responsibility",
+    "seal32": "valid,token,generation,id0,id1,hp0,hp1,unitbase; stable copy and native participantIDs/unitbase/HP checked eachstage",
+    "plan40": "valid,count,up to2 recipient/beforeHP/damage/kind events; copied privately beforeanytask",
+    "init": "Caller only: cold start or reset for next battle after all previous battle leases have been returned; forbidden while active or unresolved fault."
+  },
+  "validation": [
+    "count1/2;recipient expectedopposite participant and<72; distinct participants; beforeHP matchesseal/liveunit",
+    "unitbase aligned lowRAM and full72unit extent;HPpositive<=max<=131071; nativeHP untouched",
+    "kind1 damage<HP includeszero;kind2 damage0;kind3 damage==HP lastonly; unsupportedkind rejected",
+    "task transition onlyactualtaskdriver.poll2 withallnaturalpoolzero thenfenceidle;masterseal/liveHP rechecked afterfence immediatelybeforelaunch",
+    "start/step oneshot; owner/generation drift ornegativefence faults withoutnexttask",
+    "Actual generated code extent, state160, plan40 and seal32 must be pairwise disjoint and within end; compact integration layout permits seal before state without treating the code-to-state gap as code."
+  ],
+  "actual_native_cases": [
+    {
+      "events": [
+        [
+          2,
+          1200,
+          250,
+          1
+        ]
+      ],
+      "frames": 58,
+      "task_start_kinds": [
+        0,
+        1
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    },
+    {
+      "events": [
+        [
+          2,
+          1200,
+          0,
+          1
+        ]
+      ],
+      "frames": 47,
+      "task_start_kinds": [
+        0,
+        2
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    },
+    {
+      "events": [
+        [
+          2,
+          1200,
+          0,
+          2
+        ]
+      ],
+      "frames": 44,
+      "task_start_kinds": [
+        3,
+        2
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    },
+    {
+      "events": [
+        [
+          2,
+          1200,
+          1200,
+          3
+        ]
+      ],
+      "frames": 83,
+      "task_start_kinds": [
+        0,
+        1
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    },
+    {
+      "events": [
+        [
+          2,
+          1200,
+          100,
+          1
+        ],
+        [
+          1,
+          1000,
+          1000,
+          3
+        ]
+      ],
+      "frames": 135,
+      "task_start_kinds": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    },
+    {
+      "events": [
+        [
+          2,
+          1200,
+          0,
+          2
+        ],
+        [
+          1,
+          1000,
+          0,
+          1
+        ]
+      ],
+      "frames": 91,
+      "task_start_kinds": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "fence_fixture_returns": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "unit_HP_unchanged": true,
+      "one_shot": true
+    }
+  ],
+  "limits": [
+    "GPU callback is explicitbusy/idle/fault fixture, not hardware validation",
+    "Native taskdriver andoriginal graphicsrunner/shader/sprintf code actuallyexecute; BIOS strlen/memset anddiagnostic arithmetic model unchanged",
+    "No fullrenderer callback/GTE/VRAM/CLUT transaction execution; rootmasterhandlesboth-READYgates and stagedresource restoration",
+    "Master must independentlyseal completeoriginalresultrecord bytes/calculationowner; thiscomponent doesnot reconstruct resultsemantics",
+    "Native93 dispatch owner and VM return integration remainrootresponsibility",
+    "Faultdoesnot restorelease orcommit;outerowner must hold/recover, not silentlyresume"
+  ],
+  "layout_regression": {
+    "base": "80208000",
+    "state": "80211D00",
+    "plan": "80212100",
+    "seal": "80211C00",
+    "end": "80213000",
+    "overlap_capacity_rejections": 6,
+    "fixed_callback_default_sha256": "f913e70b5b3245dd658745d13d6fab8382a32a6e429e77132089f7a9f3aff8ae",
+    "fixed_callbacks": [
+      "805B0000",
+      "805B1000",
+      "80603F00"
+    ],
+    "default_binary_unchanged": true
+  }
+}

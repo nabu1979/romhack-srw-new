@@ -72,3 +72,12 @@
 後続allocation監査では、元initのroot80061504からpalette dest=root、source=root+4000、pool=root+8000という出自を実命令で確認した。[元allocation](PRESENTATION_ALLOCATION_ORIGIN.json)。旧texture sourceはupload後0に退役することがあるため、元VRAMをStoreImageで保管する設計では旧sourceを参照せずopaque値として復元する。[資源guard部品](MAP_PRESENTATION_RESOURCE_GUARD.json)はこの限定契約へ修正したが、purepalette-onlyのpredicateは完成版の通常MAP描画を保証しない。
 
 **新たに確定した統合課題**：callback0の24F64は約21×16セルのMAP描画、259A4もDrawEnv/packet処理を行う。これらを実行しない条件だけを受理しても、通常MAP背景/ユニットを残す実用条件とはいえない。元のterrain描画を維持したcallback資源契約が必要。現guardはflagを変更して描画を止めるものではなく、不一致を拒否する研究部品である。HP表示部品の局所PASSから、この描画継続を満たしたと判断しない。
+
+
+## 普通MAP profileとmaster結合
+
+[normal-map guard](NORMAL_MAP_PRESENTATION_GUARD_CHECKS.json)は元terrain＋unitのdrawingを維持する別profileとして実装した。元init由来TPage/CLUT/packet、実表示22×17セルの全descriptor、旧96task退役を照合。特殊cursor/MoveImage/palette animation等はflagを変えず元経路fallbackとする。fixtureでadmissionを通過することは確認したが、実93での受理率/画面は未確認。
+
+[master](SKIP_PRESENTATION_MASTER.md)で全real部品を結ぶ作業へ進んだ。[MAP postdecode](MAP_POSTDECODE_HOOK_CHECKS.json)は再読込みごとに新player局所hookを適用し、不一致時はREADYを出さない。両adapter/bridgeのREADY失効モデルも追加した。[sequencer](MAP_EVENT_SEQUENCER_CHECKS.json)は元runnerまで接続し、数字/HP/MISS/0/致死と2eventsの自然退役を確認。[transaction](MAP_PRESENTATION_TRANSACTION_CHECKS.json)は実CPU leaseと元GPU primitiveを接続し、二段返却とfault保持を確認。ただしDMA/frameやGPU completionのモデルと実ハードは区別する。
+
+現在は入口→real master→表示→復元→元08/commitの一連モデルを構築中で、個別PASSの足し算を全体成功とはしていない。初期化/BOOT公開・CHD生成にはまだ進んでいない。

@@ -8,6 +8,6 @@ controllerが全表示/退役/復元/normal-frame完了を返した時だけrece
 
 ## 確認範囲
 
-`tools/test_skip_display_gate.py` の3testsは、実BOOT/MAP VM＋新gate＋新controllerを実命令で接続。player/counterそれぞれ複数frame待機→元08を一回だけ通過、record/HP/participants/prefix不変、3C再計算/3D00先行呼出し無しを確認した。○相当の未受付/古い世代/壊れたprefixは原93へ、active整合喪失はcommitにも原演出にも進まない。
+`tools/test_skip_display_gate.py` の4testsは、実BOOT/MAP VM＋新gate＋新controllerを実命令で接続。player/counterそれぞれ複数frame待機→元08を一回だけ通過、record/HP/participants/prefix不変、3C再計算/3D00先行呼出し無しを確認した。○相当の未受付/古い世代/壊れたprefixは原93へ、active整合喪失はcommitにも原演出にも進まない。
 
-**表示callback・integrity・frame epochは明示fixture**。この試験はGPU/表示成功やlive frame counter位置を証明しない。実callbackへ結合し、自己完了fixtureを残さないことが媒体化の必須条件。実行時停止のUI/復旧方法も未完成で、FAULTは安全な通常復帰を保証しない。
+native frame counterは800FE024で、元80031C18..31C3Cがcallbacks後に一度増加し下位bitをdoublebuffer indexへ反映する命令を確認した。**表示callback・integrityと各testでのframe進行は明示fixture**。この試験はGPU/表示成功やframe進行を伴う実GPU完了を証明しない。実callbackへ結合し、自己完了fixtureを残さないことが媒体化の必須条件。実行時停止のUI/復旧方法も未完成で、FAULTは安全な通常復帰を保証しない。

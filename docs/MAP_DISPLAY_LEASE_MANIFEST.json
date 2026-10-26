@@ -124,9 +124,9 @@
   "palette_snapshot_bytes": 512,
   "palette_snapshot_state_offset": 264,
   "state_bytes": 776,
-  "code_bytes": 4612,
-  "generated_sha256": "11f10c535519ac89108a1bf106ae3376039b31d1e04aa02e8110366d96e6475e",
-  "tests": "9 tests PASS; original LUI/LW palette binding; root-derived four-byte aligned oldpool; palette-only return preserves bindings. CPU only, no actual GPU.",
+  "code_bytes": 4648,
+  "generated_sha256": "32496509288722d7a588ba6cf583de0f073b2c4f3f9e05c49b24f7458b94d8ef",
+  "tests": "10 tests PASS; original address binding, 4-byte oldpool, two-stage palette return and read-only active binding validation. Actual GPU not tested by this module.",
   "omitted": [
     "GPU packet buffers/ordering tables",
     "VRAM texture/CLUT contents and GPU fence",

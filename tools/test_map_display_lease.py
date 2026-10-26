@@ -90,6 +90,13 @@ class LeaseTests(unittest.TestCase):
         self.assertEqual(self.call(m,a,'restore',TOKEN),1)
         self.assertEqual(m.get(0x80116328),old)
         self.assertEqual(bytes(m.get(old+i,1)for i in range(POOL_BYTES)),before)
+    def test_active_validation_is_readonly_and_allows_owned_live_task(self):
+        m,a,c=self.fixture();self.assertEqual(self.call(m,a,'setup',TOKEN,OLDPOOL,PALETTE,11),1)
+        m.put(c['pool']+32*256+0xf0,0x80212200)
+        self.assertEqual(self.call(m,a,'validate_active',TOKEN),1);self.assertEqual(m.writes,[])
+        self.assertEqual(self.call(m,a,'validate_active',TOKEN+1),0);self.assertEqual(m.writes,[])
+        m.put(0x800843D8,c['tiles']+4)
+        self.assertEqual(self.call(m,a,'validate_active',TOKEN),0);self.assertEqual(m.writes,[])
     def test_layout_overlap_bounds(self):
         for kw in ({'pool':0x80584000},{'frames':0x80599000},{'base':0x80100000},{'palette7':0x80800000},{'pool':0x80585004}):
             with self.assertRaises(ValueError):generate(**kw)

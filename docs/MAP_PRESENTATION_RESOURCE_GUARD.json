@@ -70,5 +70,6 @@
     ],
     "writes": "Zero onallguardpaths; no loadhazards; argument/callee-saved/SP/RAassertions"
   },
-  "production": "Noexistingproductionv002/loader/media changed. Componentonly; completeadmission isstillblockedbyexplicitremainingowner/type/GPUcontracts."
+  "production": "Noexistingproductionv002/loader/media changed. Componentonly; completeadmission isstillblockedbyexplicitremainingowner/type/GPUcontracts.",
+  "purepalette_admission_limit": "Read-only rejection predicate, NOT an implementation that changes native flags. Requiring MAP draw off is not sufficient practical full-skip admission: normal terrain/units must remain visible. Native callback0 map draw continuation requires additional packet, palette, VRAM producer and selection-state ownership contracts."
 }

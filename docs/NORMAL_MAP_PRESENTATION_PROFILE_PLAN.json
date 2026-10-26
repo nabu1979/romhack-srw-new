@@ -1,0 +1,66 @@
+{
+  "status": "Implemented unintegrated standalone native-MIPS normal guard; synthetic9tests PASS, actual93 acceptance not observed",
+  "checked_date": "2026-10-26",
+  "separate_from": "map_presentation_resource_guard.generate remains purepalette research profile; do not silently widen its contract. Proposed separate generate_normal_map_profile entry.",
+  "existing_checks_to_keep": [
+    "Exact initializer root80061504 and fullpalette pointers checked bybothentries; originalpool/opaqueoldtexture onlyadmit. Pureprofile remains unchanged.",
+    "16 callback table exact allowlist, standard DRAW/DISP/SDK mode, owner0 flags0B/RECT322,8,60,240, highRAM owned lease disjointness.",
+    "FE2D0 pause/debug exclusions and all external admission/GPU lifetime requirements."
+  ],
+  "normal_callback_predicate": {
+    "require": "[801576CC]&1==1; [801598C0]&2==2",
+    "reject": "[801576CC]&2E000000 !=0 (secondaryoverlay bit29,cursor bit25,MoveImage bit26,paletteanimation bit27); [800FECA0]&8 !=0 (grid palettewriter).",
+    "behavior": "Read-only reject and native fallback before bypass. Never clear flags to force compliance. Keep other native offset/display bits; do not assume all598C0 equals2. D0bit0 belongs alternate CCbit0-clear path, so no need to force it absent once normal branch is proven.",
+    "intended_live_callees": [
+      "80124F64 terrain",
+      "80127644 unit sprite",
+      "80127B70 secondary unit overlay"
+    ],
+    "not_claimed": "Actual normal93 flag values and acceptance rate have not been observed."
+  },
+  "empty_oldpool": {
+    "range": "96 slots at80069504 + index*100, size6000",
+    "minimum_conservative_checks": [
+      "For every slot, word0 bit31==0 (native renderer380C0..D4 combines this with slotword+4 bit0).",
+      "For every slot, primaryIP+F0==0 AND secondaryIP+F4==0. Do not require entire slot zero.",
+      "Proposed additional [800FEB9C]==0 to exclude outstanding pool-independent runner fade counters before scratch lease; main runner9150..91E4 modifiesEBA0/EBA4 based on this."
+    ],
+    "evidence": "Native runnerE8E4C tests primaryF0; zero jumps9130 (skips secondary and motion updates), secondaryF4 readE8EEC. 96loop9134..9140 stride100. Renderer reads pool116328; live mapsprites use separate packet buffers.",
+    "limits": "No asynchronous producer exclusion inferred just from empty scan. Admission must bind check and publication in controlled phase, retain original VM owner and producer guards."
+  },
+  "terrain_live_profile": {
+    "initializer": "8013A550..8013A82C MAP overlay, not BOOT8003A550",
+    "pin_pointers": {
+      "801576E0": "80164FC0 tile grid",
+      "801576E4": "801627C0 tile triples",
+      "801576EC": "80166FC0 CLUT table"
+    },
+    "tpage": "Six halfwords801576F0..76FA expected19..1E under standard SDK0; remaining selector6/7 not initialized by this loop.",
+    "clut_initialized_domain": "For each bank b=0,1 atbase+200*b: indices0..95 plus128+16*j+k for j0..5,k0..7. 288 initialized entries total. First group x=16*(i%16),y=494+9*b+floor(i/16); second x=16*((8*j+k)%16),y=500+9*b+floor((8*j+k)/16).",
+    "guard_algorithm": "Compare only native initialized domain against exact profile. Separately validate every terrain descriptor actually consumed by live24F64: page=(descriptor>>12)&7 must be<6; if descriptor bit15 is set, low palette nibble=(descriptor>>8)&15 must be<8. Tile flip bit15 ofgridID selects second CLUT bank. Authenticate pointers and bounds before dereferencing actual view tile triples. Border descriptor801576DE included.",
+    "remaining_frontier": "Current implementation traverses all374 cells in actual native22x17view, validates border or3tile descriptors. Each6B descriptor fetch is conservatively bounded in initializer reservation[801627C0,80164FC0); no inferred record count or coverage beyond that bound. Future mutable world/producer ownership remains external."
+  },
+  "unit_live_profile": {
+    "peer_native_evidence": "Independent reviewer /root/review_srw_skip_design: native80144880..80144A64 with real SDK helpers, no stubs,6496instructions,loadhazards0. Source copied facts below still require repository test/evidence integration.",
+    "tpages": {
+      "8015995C": "1F=(960,256),4bpp",
+      "80159960": "1E=(896,256),4bpp"
+    },
+    "packet_pointers": {
+      "80159B64": "8015FC68",
+      "80159B68": "8015F7E8",
+      "80159B6C": "8015F368",
+      "80159B70": "8015EEE8"
+    },
+    "packets": "Each bank72 records stride10; native output packetopcode7D. First pair CLUT x0..240,y489..493; second pair CLUT(32,499). These are disjoint borrowed row480. Live CLUT field and packet opcode must be checked, not rely on initial values only.",
+    "storage_contract": "Pin original pointer profile as firstsubset; eachpacketspan480B. Reject unexpected pointer, not merely broad lowRAM. Require no alias with lease state/palette/metadata/highRAM pool; keep primitive fields mutable by native callback0.",
+    "remaining": "Native initializer448A8..48DC confirms CLUT((489+slot//16)<<6)|(slot%16);449D8/449F8 confirm packet+0E. Initialized actualgame state and futurewriters still unobserved at93.",
+    "field_source_confirmation": "Independently read native8014499C..44A04: s0/s1=packetbase+0E;449D8 stores unitCLUT from801598CC+2*slot,449F8 stores shadowCLUT from8015995E. Stride10,72slots,2framebanks. Opcodebyte+7 OR1 follows native515C0 sprite initializer."
+  },
+  "ordering": "Keep original callback0 then graphics1 then renderer2 then palette10 and native shared OT. No screenshot background. Palette restore requires CPU-source restore, native composition, next CLUT upload and GPU completion before oldpool return.",
+  "limits": [
+    "Standalone4936B normalguard and9syntheticnative tests added; no production integration/media.",
+    "Terrain initial and unit initial profiles are non-overlap evidence, not proof of all future native writers. Unsupported animation gates reject rather than modifying world.",
+    "Renderer scripted child domain, externalGPU producers, result ownership and actual gameplay acceptance remain separate requirements."
+  ]
+}

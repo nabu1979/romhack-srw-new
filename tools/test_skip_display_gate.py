@@ -8,7 +8,7 @@ import skip_display_gate as g
 import skip_single_press_v2 as r
 import skip_presentation_controller as c
 from mapped_prompt_receipt_bridge import BRIDGE_REQUEST_SEQ
-BASE,CTRL,ENTRY,INTEGRITY,FRAMEVAR=0x80208000,0x80211100,0x80207000,0x8020f100,0x80101500
+BASE,CTRL,ENTRY,INTEGRITY,FRAMEVAR=0x80208000,0x80211100,0x80207000,0x8020f100,0x800FE024
 CALLS=dict(zip(c.NAMES,range(0x8020f000,0x8020f050,16)))
 
 @unittest.skipUnless(BOOT.is_file()and MAP.is_file(),'private originals unavailable')
@@ -37,6 +37,15 @@ class GateTests(unittest.TestCase):
             else:m.step()
         else:self.fail('frame budget')
         self.assertFalse(m.load_hazards);return calls
+    def test_native_frame_epoch_increment_and_buffer_parity(self):
+        m=self.setup_machine();m.put(0x800FE024,10);m.put(0x800FEC00,0,1)
+        m.pc=0x80031C18;m.next_pc=m.pc+4
+        for _ in range(30):
+            if m.pc==0x80031C40:break
+            m.step()
+        else:self.fail('native frame epoch budget')
+        self.assertEqual(m.get(0x800FE024),11);self.assertEqual(m.get(0x800FE334),1)
+        self.assertFalse(m.load_hazards)
     def test_native_wait_then_display_controller_completion_original08(self):
         for caller in(0x80117340,0x80116F99):
             m=self.setup_machine(caller);before=protected(m)
