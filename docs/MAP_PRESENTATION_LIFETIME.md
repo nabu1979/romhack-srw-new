@@ -52,3 +52,40 @@
 ## 次に必要な証明
 
 表示開始前にqueue・slot・descriptor・共有counter・palette/VRAMの既存ownerを検査し、表示後はgraphics task/子孫/packetの使用終了を照合して復元する。判断不能時は通常経路へ戻す。HP/EN適用は元commit所有のまま保ち、MAP兵器queue全体を再実行しない。
+
+## HP/数字限定のlease候補（追加の静的確認）
+
+「minimal」は現時点では実測確定ではなく、元rootをそのまま動かす場合に少なくとも触る範囲の下限。taskが参照する実asset内容と通常MAPの既存ownerはまだ照合が必要。
+
+| 対象 | 元処理で確認した範囲 | 注意 |
+|---|---|---|
+| palette RAM | HP task前置graphics28が `*800F0E38 + [0,1024)`、数字は先頭512B | 通常type枝。動的ゲージ更新だけの32B保存では前置の上書きを戻せない |
+| palette bank pointers | `801160F8` のindex0/1 | graphics28が再登録。index32は元palette backingへのpointerとして保持を確認する |
+| sprite metadata pointers | `800843D8` index0/1、`80081FC8` index0/1 | graphics26/27がdescriptorの展開済みpointerを登録 |
+| sprite mapping | `80080DB0` のindex0/1（各3B） | graphics29→80037E08 |
+| resource descriptors | `80101C98` のindex0..4（各24B）をまず監査対象 | root前置2B02は全24Bをzero後再設定。graphics22はdecodeとarena更新、23は退役。一部未使用fieldだけの保存では足りない |
+| arenas | `801160F0/801160F4` と実decode/copy先 | pointer復元だけでは先の旧contentsを戻せない。独自owned RAMへのredirect候補だが、全参照の証明前に実装しない |
+| texture metadata | `800851AC` index0/1（各8B）、occupancy `80081498` 32B、rect cache `80079BC4` index0/1（各8B） | owner状態を保存してもVRAM旧内容は戻らない |
+| graphics task | `*80116328` slot0とそのlinked descendants、共有handshake/counters | FFは子孫もzeroする。開始時に既存親子関係がないことを検査する必要 |
+
+### palette更新とVRAM転送の切分け
+
+`800F55A4` はpalette keyを `800DC900` で解決し `800DC8BC` で**RAM halfword copy**するだけで、GPU uploadではない。解決式は `table801160F8[key>>13] + 2*(key&0x1FFF)`。
+
+原HP config28とdescriptor bytesから、widthが0..16の正常範囲なら動的更新先はpalette bank32のoffset `0xE2..0xF1` と `0x102..0x111`（各16B）。一方、task前置graphics28はbank0/1の256halfwordsずつをpalette backingへcopyするため、root再利用では1024Bが対象になる。実VRAM palette転送はmain frameの `80031F20`→`80052150` に別途存在する。
+
+### texture領域の算出
+
+graphics24→`800EE17C` は `8003799C` でtexture ownerを探し、`80037B70` でRECTを作り `80052150` へ渡す。allocatorは既存owner一致を優先し、なければoccupancyのFF空きを探す。既存owner一致は「元imageと同一」の保証ではなく、同じtexture pageを上書きし得る。
+
+- packed ownerのpageXはbits1..4、pageYはbit5、texture typeはbits6..7。
+- type0かつ通常sprite：x=pageX*64+2、y=pageY*256+8、width60、height240。
+- type1：xに+4、width120。type2：xに+8、width240。他は同じy/height。
+- sprite render type5/7の場合はx=pageX*64、y=pageY*256、width64、height256。
+- 元2B00のowner0→page5/owner1→page6/type0設定が現在も成立し、通常sprite枝なら2RECT合計57,600B。ただし**この旧初期化値だけをlive所有権にしない**。
+
+### 最小構成の設計判断
+
+HP数字のみなら50の追加effect等を避け、数字EC8C・ゲージED38の限定機能を利用する余地がある。だが元rootの前置を残せば上記metadata/palette/texture書込みも残る。前置を省く場合は、同じ形式の素材・metadataを独自領域に用意し、slot/descriptor/bank参照を一貫してredirectする必要がある。palette bankやsprite番号だけ変更して完了とはならない。
+
+開始条件は固定原版/overlay、計算済みrecord、empty queue、未使用task/子孫、元callback登録、texture/palette ownerが照合できること。復元条件は全描画task退役、packet/GPUが旧leaseを参照しないこと、先にmetadataとVRAMの旧内容が再現されること。現段階でGPU fenceとVRAM旧内容の保存復元経路を閉じていないため、これを満たすproduction hookはまだ作らない。不一致時は元の通常演出へ戻す方針を保持する。

@@ -57,18 +57,18 @@ def gauge(code,hp,maximum,delta,associated=False):
             'initial_gauge_steps':m.get(0x800FDC14,1),'animation_steps':m.get(0x800FEB40,2),
             'unit_state_unchanged':True,'instructions':len(m.executed)}
 
-def queue_case(code,hit,damage):
+def queue_case(code,display_gate,damage):
     r=[0]*32;r[29]=0x801FF000;r[31]=STOP
     m=Machine(code,0x801438E4,r)
     for a,v,n in [(0x80116188,1,1),(0x80116189,2,1),(0x801028B4,UNIT,4),
                   (0x80100E30,0,1),(UNIT+0x144+0x22,1,2),
                   (0x80095738,0x80180000,4),(0x80180004,0x100,4),
-                  (0x80180104,0,1),(0x800FDD00,0x800 if hit else 0,4),
+                  (0x80180104,0,1),(0x800FDD00,0x800 if display_gate else 0,4),
                   (0x800FDD08,damage,4),(0x8015BA98,0,1),
                   (UNIT+2*0x144,1000<<13,4),(0x8015BCDC,0,4)]:m.put(a,v,n)
     before=m.get(UNIT+2*0x144)
     run(m)
-    expected=bool(hit and damage)
+    expected=bool(display_gate and damage)
     assert m.get(0x8015BCDC)==int(expected)
     assert m.get(UNIT+2*0x144)==before
     if expected:
@@ -76,7 +76,7 @@ def queue_case(code,hit,damage):
         assert m.get(0x8015BAA6,1)==0x54
         assert signed(m.get(0x8015BAA8))==-damage
     assert not m.load_hazards
-    return {'hit_bit0800':hit,'damage':damage,'queued':expected,
+    return {'display_gate0800':display_gate,'damage':damage,'queued':expected,
             'queue_type': '54' if expected else None,'unit_hp_unchanged':True,
             'instructions':len(m.executed)}
 

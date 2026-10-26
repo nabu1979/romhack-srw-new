@@ -41,7 +41,7 @@
       "sha256": "6d8ceabed2c92b74eaa20361b166d95ac01f6aeedbc917bd7c688c0d12ca2f96"
     }
   ],
-  "test_source_sha256": "fa4e3e7dafd405ae6f0d69b1328d8a48306d8ae1a91827031ab641b815049d11",
+  "test_source_sha256": "5039c501662ff71bc3d703dbba785b68974d815b146cbe6ade801276c89a49ae",
   "native_model_results": {
     "gauge": [
       {
@@ -107,7 +107,7 @@
     ],
     "queue": [
       {
-        "hit_bit0800": false,
+        "display_gate0800": false,
         "damage": 0,
         "queued": false,
         "queue_type": null,
@@ -115,7 +115,7 @@
         "instructions": 36
       },
       {
-        "hit_bit0800": true,
+        "display_gate0800": true,
         "damage": 0,
         "queued": false,
         "queue_type": null,
@@ -123,7 +123,7 @@
         "instructions": 41
       },
       {
-        "hit_bit0800": true,
+        "display_gate0800": true,
         "damage": 250,
         "queued": true,
         "queue_type": "54",
@@ -131,7 +131,7 @@
         "instructions": 120
       },
       {
-        "hit_bit0800": true,
+        "display_gate0800": true,
         "damage": 1500,
         "queued": true,
         "queue_type": "54",
@@ -152,7 +152,7 @@
     "dangerous_writer": "2B11→8014E6A0 appliesqueue delta to liveHP(mode0),EN(mode1),morale(mode2); must not accidentally execute alongside3D00."
   },
   "hit_zero_miss_frontier": [
-    "3D08 omits queue for hit-bit false OR damage0. Current common numeric/gauge shortroots also skip delta0. This stock behavior does NOT satisfy requested visible hit/miss/zero outcome.",
+    "3D08 omits queue when display-gate bit0800 is clear OR damage0. Whether bit0800 encodes actual hit/miss in ordinary calculated records is UNVERIFIED; do not use it as the hit classifier. Common numeric/gauge shortroots also skip delta0. Stock behavior alone does NOT meet visible result requirements.",
     "Decimal formatter could represent0, but direct0-root visual integration not tested. A miss-specific original display root or texture/text path has not yet been identified; no invented MISS asset or address.",
     "Critical/defend/dodge categories and multi-hit mapping require original calculated record flags; preserve actual actor-role transitions rather than assume record parity."
   ],

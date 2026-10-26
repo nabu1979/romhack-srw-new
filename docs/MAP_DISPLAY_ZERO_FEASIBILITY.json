@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-10-26",
+  "kind": "Actual native numeric-glyph zero feasibility, not visible UI integration",
+  "test_sha256": "ef53cefde74947f75f910fb55ebd01971924f52c461b542e9282948f4663e29e",
+  "dependency_sha256": "5039c501662ff71bc3d703dbba785b68974d815b146cbe6ade801276c89a49ae",
+  "cases": [
+    {
+      "amount": 0,
+      "digit_count": 1,
+      "counter": 1,
+      "glyph_index": 53,
+      "instructions": 226,
+      "real_native_sprintf": true,
+      "load_delay_hazards": 0
+    },
+    {
+      "amount": -123,
+      "digit_count": 3,
+      "counter": 3,
+      "glyph_index": 54,
+      "instructions": 273,
+      "real_native_sprintf": true,
+      "load_delay_hazards": 0
+    },
+    {
+      "amount": -123,
+      "digit_count": 3,
+      "counter": 2,
+      "glyph_index": 55,
+      "instructions": 273,
+      "real_native_sprintf": true,
+      "load_delay_hazards": 0
+    },
+    {
+      "amount": -123,
+      "digit_count": 3,
+      "counter": 1,
+      "glyph_index": 56,
+      "instructions": 273,
+      "real_native_sprintf": true,
+      "load_delay_hazards": 0
+    }
+  ],
+  "proven": "Original7C0A handler800F4800 calls original sprintf80056BA4 on abs(800FDC18), selects ASCII digit plus5 into sprite halfword+6. Zero produces glyph0035 with real formatter, no substituted BIOS or text renderer.",
+  "minimal_design_basis": "For confirmed hit-zero, a dedicated guarded presentation path can bypass stock nonzero2A160100 while providing numeric-state digitcount1/counter1/delta0 and reusing original glyph material. It must own/configure task,palette,resources and keep unitHP/commit untouched. This diagnostic is not that implementation.",
+  "miss_frontier": "No explicit miss root/text/glyph identified in this bounded source pass. Zero alone cannot distinguish miss from hit-zero; ordinary record classification must be proven separately. Bit0800 display gate is not yet a proven ordinary hit flag.",
+  "limits": [
+    "No GPU rendering, asset label visual validation, complete7C09 initialization, palette lease or task lifecycle executed.",
+    "Diagnostic-only subclass adds MULTU on states without pending loads; primitive unsigned-highword case tested. Shared model unchanged.",
+    "Only native glyph writes and stack writes asserted; whole presentation scripts may alter map visibility/shared state."
+  ]
+}
