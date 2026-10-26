@@ -35,6 +35,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - 共通名69ファイル中56が一致、12が相違、1がTrack 1外。Specialの追加動画と拡大資源を実データで確認した。これは機能移植の成功ではない。
 - [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)。原本・既存成果は保持。
 - 6種のLZBを展開し、各盤の元decoder命令を使った限定CPUモデルとの全byte一致を確認。[戦闘return・overlay cache候補と検証範囲](docs/NATIVE_PATHS.md)。
+- [実runtime診断](docs/RUNTIME_CHECKPOINT.md)で、8 MiB設定だけでは原版`SetMem(2)`後にRAMがaliasし、可逆な`SetMem(8)`で独立することをエミュレーターのゲストCPUで確認。原版表示はCLI実行時のDMA errorでまだ成功していない。
 - 戦闘スキップ・8 MiB最適化の実装、実ゲーム検証、改修成果のColab再結合は未実施。
 
 ## 次に実施すること

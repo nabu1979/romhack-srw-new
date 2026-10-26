@@ -38,6 +38,12 @@ script `3F`には、BATTLE読込みより前の**既存return `0x80074048`**が�
 
 この段階ではパッチbyte・操作button・戦闘途中の中断処理は確定していない。必要な検証は、同一初期状態での通常/スキップ後のrecord、unit、RNG、報酬、event、VM stack比較と、命中/回避/反撃/防御/撃墜/複数攻撃の確認。
 
+追加確認: 共通結果処理`0x80117794`の後半から、XP残量の減算、資金相当の2つの値（`0x800FEC94`/`0x800FEC9C`）、レベル99上限・次レベル必要量加算を行う処理へ進む。flags 9/14/15の後始末もvisual `3F`の外側。これらは静的な経路確認であり、全シナリオイベントの同値性までは証明しない。
+
+`tools/verify_battle_guard.py`は原BOOTと展開MAPのhashを検証し、元MIPS命令でcall/branch/returnを4ケース確認する。[結果](BATTLE_GUARD_RESULTS.json)。局所的なVM condition bit変更で既存returnを通る2つの呼出し元は、それぞれ元の戻り先へ戻った。格納event flagsとreturn stackのbyte列は不変。前処理・戦闘結果・報酬はこのモデルでは実行していない。
+
+実runtimeのA/B診断候補は、opcode`92`・operand IP`0x80074040`のdispatchで、一度だけtransient condition `0x8010174C:0`をclearするもの。これは操作仕様や配布パッチではない。また本編は時間に基づいてRNGを再seedするため、短縮後のframe/seed全一致を要求するのは不適切。同一の計算済み戦闘recordから現在の結果・報酬・eventを比較し、時間/seed差を別記する。
+
 ## 3. 8 MiB候補はoverlayのpacked＋展開済みcache
 
 本編loaderはMAP `0x800BE828`、BATTLE `0x800BE888`、MOVIE `0x800BE8E8`。current ID `0x8010289C`が異なるとfile 8/9/10を`0x80190000`へ同期読込みし、共通領域へ展開する。同IDでは元から読込み・展開を省くが、**BSS zero-initは毎回実行する**。
@@ -52,7 +58,7 @@ script `3F`には、BATTLE読込みより前の**既存return `0x80074048`**が�
 - 非同期busy、異なる入力/mode、不正cache、未確立RAMでは元経路へ戻す。汎用CD managerや非同期callbackを成功扱いで迂回しない。
 - CD位置/IRQ/経過frame/音声stream等はコピーでは再現されない。MAP↔BATTLE/MOVIE、音声中、連続skip、cold/warm restartを実runtimeで確認する。
 
-cache実装・割当アドレス・高速化量は未確定。
+cache実装・割当アドレス・高速化量は未確定。後続のエミュレーターのゲストCPU診断で、原版`SetMem(2)`後は8 MiB設定でもaliasし、可逆な`SetMem(8)`呼出しで独立することを確認した。[runtime記録](RUNTIME_CHECKPOINT.md)。
 
 ## 4. Special比較の追加確証
 

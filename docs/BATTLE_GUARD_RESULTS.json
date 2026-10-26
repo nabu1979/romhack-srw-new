@@ -1,0 +1,57 @@
+{
+  "kind": "original-native VM instruction synthetic verification, NOT gameplay",
+  "model": "tools/native_mips.py",
+  "model_sha256": "09304f839f4801c76f8d1d9fa8daa9bfe0fd6f1dee8126d8233849a0b910f8d7",
+  "main_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "main_map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "limitations": "No GPU/SPU/CD/timing/interrupts/RNG/outcomes modelled; arbitrary synthetic valid VM stack/state. Only executed supported opcodes; fail on missing memory/opcode or1000-instruction budget. Prelude, flagtest, animation, commit, rewards NOT executed here.",
+  "results": [
+    {
+      "case": "original07_3F_dispatch",
+      "instructions": 59,
+      "depth_before": 3,
+      "depth_after": 4,
+      "callee_opcode": "0x7f",
+      "callee_operand_ip": "0x8007402c",
+      "saved_return": "0x80116f99",
+      "load_hazards": []
+    },
+    {
+      "case": "original92_falseflag14",
+      "instructions": 44,
+      "next_opcode": "0x8b",
+      "next_operand_ip": "0x80074043",
+      "depth": 3,
+      "condition": "0xa5a5a5a1"
+    },
+    {
+      "case": "one_shot_local_condition_override",
+      "instructions": 102,
+      "next_opcode": "0x20",
+      "next_operand_ip": "0x80116f9a",
+      "depth_before": 3,
+      "depth_after": 2,
+      "condition": "0xa5a5a5a0",
+      "event_flags_unchanged": true,
+      "return_stack_bytes_unchanged": true,
+      "native_store_addresses": [
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdcf4",
+        "0x800fdcfc"
+      ],
+      "original_08_executed": true,
+      "load_hazards": []
+    },
+    {
+      "case": "second_observed_3F_caller_return",
+      "instructions": 102,
+      "next_opcode": "0xf",
+      "next_operand_ip": "0x80117341",
+      "depth_before": 3,
+      "depth_after": 2,
+      "saved_return": "0x80117340",
+      "load_hazards": []
+    }
+  ]
+}

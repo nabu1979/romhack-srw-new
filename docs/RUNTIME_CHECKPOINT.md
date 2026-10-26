@@ -1,0 +1,48 @@
+# 原版runtime・8 MiB診断（2026-10-26）
+
+**8 MiB有効化の機構はエミュレーターのゲストCPUで確認できた。ゲームの表示・戦闘実行はまだ確認できていない。改修CHDは未生成。** 原版・Drive共有設定は変更していない。
+
+## 使用環境
+
+本人の明示承認を受け、[公式PCSX-Redux Linux配布](https://distrib.app/pub/org/pcsx-redux/project/dev-linux-x64) build 497（`c015d426`）をこの作業の`private/runtime/`へ取得・展開した。システム全体のインストール・追加依存パッケージ導入なし。
+
+- ZIP: `PCSX-Redux-c015d426-linux-x86_64.zip`、91,395,540 byte、SHA-256 `0979f7bb97d01bdfe22558bad81178d006d2c42894799ca25c5501027b23994e`。公開MD5/SHA1/SHA3-256と一致、ZIP entry CRC正常。配布metadataのCRC32欄はzlib値と異なり、同欄の方式は未確認。
+- AppImage: 92,051,960 byte、SHA-256 `0b3dfd53b9ebbeeea9b96c119abacabaea3655a2162ecc03277ae18e521ec4e7`。
+- bundled OpenBIOS: SHA-256 `bc36eb489efc42a08559e50daf5d9307056fc6f31253f37b1b912ff28fb731c9`。
+- 既存の非公開SRW3 project入力からread-onlyで取得した`scph7000.bin`（524,288 byte）: SHA-256 `e900504d1755f021f861b82c8258c5e6658c7b592f800cccd91f5d32ea380d28`。公開配布サイトからBIOSを取得していない。GitへBIOS本体を保存しない。
+
+実行ごとに新規directory・設定・memory cardsを使う。CLI/software GPUを使用し、更新確認、GDB、web server、PCdrvを無効化。GDBは公式実装で全interfaceへのbindとなるため使わず、ローカルLuaで観測する。最小controlのsocket FD監視でsocketは観測されなかったが、監視は全ネットワーク動作の証明ではない。
+
+## 原版の読込み・未解決の表示
+
+本編CUEの両trackが認識され、原版entry`0x80031A18`へ到達した。entryで読んだ`0x80030000..0x80116800`の944,128 byteは、検証済みBOOTのpayloadと**全byte一致、mismatch 0**。両SHA-256は`5fc3facc829dfe98f69f847482d79619101b555d1ea58c388039199c088c0a3a`。この試験では実行ファイルの部分読込み破損はなかった。
+
+| 試験 | 観測 |
+| --- | --- |
+| OpenBIOS、interpreter、2/8 MiB、debuggerあり | main読込み後のResetGraph付近でDMA bus error、黒画面。後にVsync停止 |
+| ユーザーBIOS、8 MiB、標準shell | main entry前にhostのunknown exceptionで終了。原因未確定 |
+| ユーザーBIOS、8 MiB、fastboot | main entry/SetMemまで到達するが同様のDMA error・黒画面 |
+| ユーザーBIOS、2 MiB、fastboot、debuggerなし、途中capture/breakpointなし | interpreter/dynarecとも同様のDMA error・30秒時点で黒画面。Vsyncは継続 |
+
+したがって、BIOSの差替え・CPU backend切替だけでは解決していない。debugger有効時のVsync停止を、そのまま全条件のgame freezeと一般化しない。表示未成功の原因をゲーム改修や8 MiBだけに帰属させず、CLI/renderer/runtime条件を調査する。これら数条件から「ゲームを検証できない」と結論しない。
+
+初期のaddress-only breakpointはOpenBIOS shellとのアドレス重複を拾ったため、以後は原BOOTのentry・SetMem siteの実byte一致を確認してから診断する。上の全payload照合は実本編entryで実施した。
+
+## エミュレーターのゲストCPUでのRAM alias・有効化試験
+
+原版`SetMem(2)`の復帰直後で一時停止し、元状態を保存。ローカル`PCSX.callGuest`のfull isolation内で短いMIPSコードを実行し、低位`0x80080000`/高位`0x80280000`へ異なる値を書いてCPUで読み戻した。デバッガの8 MiB配列が存在するだけでは判定しない。
+
+1. emulatorの`-8mb`だけでは両読み戻しが`0x2468ACE0`となり、**同じRAMへのalias**だった。
+2. 別の可逆診断で、元のBIOS stub`0x800574BC`へ`a0=8`を渡す。RAM controlは`0x00000888`→`0x00000B88`、BIOS戻り値1。
+3. 同じCPU probeの読み戻しが`0x13579BDF`/`0x2468ACE0`となり、**独立したRAM**を確認した。
+4. 元状態を復元すると同probeは再びaliasする。全8 MiB RAM、CPU registers、CPU cycle値が診断前と一致した。
+
+serialized savestateファイル全byteの一致は主張しない。比較・復元確認の対象は上記RAM/CPU項目。診断の書込みは復元し、ディスクpatchは行っていない。
+
+これはこのruntimeでの有効化機構の確認であり、cache用領域の専有、他emulatorの互換性、ゲーム動作、cache実装・高速化の証明ではない。原版の起動heap/stack算術は2 MiBを基準としており、単純に全allocatorを8 MiBへ伸ばす案は採らない。
+
+## 次の判定
+
+原版表示が正常に進むbaselineを先に確立する。成立したら、同一計算済み戦闘recordから局所returnを使うA/B比較へ進む。cacheは独立RAMと所有範囲を確認し、初回fill・cross-overlay hit・同overlay・音声・skip併用を別々に検証する。既存失敗ログ、snapshot、原版はprivate領域に保持する。
+
+公式は同buildの[headless GPU-DMAテスト](https://github.com/pcsx-redux/pcsx-redux/blob/c015d426/tests/pcsxrunner/gpu-dma-dreq.cc)を持つため、CLI全般が未対応とは扱わない。最初のDMA linked-list要求を観測した。[共通DMA側の終端検査](https://github.com/pcsx-redux/pcsx-redux/blob/c015d426/src/core/psxhw.h#L79-L124)とGPU側のbit23終端の扱いに差があり、[公式PR396](https://github.com/pcsx-redux/pcsx-redux/pull/396)も広い終端条件を認めている。実観測では正常な要求のheaderは`06FFFFFF`、後の要求は`MADR=000FE738`からheader`00000000`→address 0のheader`00000003`→self-loopとなり、直後にDMA errorが出た。したがって非`FFFFFF`の合法終端による誤警告、という仮説はこの要求には当てはまらない。emulatorの検査を緩める根拠はない。なぜ原版がこのchainを渡すか、黒画面との因果は未確定で、呼出し元・初期化経路を調査する。証拠なしにemulator/原版を修正しない。

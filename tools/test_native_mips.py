@@ -3,6 +3,7 @@ import unittest
 
 from native_mips import Machine, words
 from verify_lzb_native import verify
+from verify_battle_guard import run as verify_battle_guard
 
 
 class NativeModelTests(unittest.TestCase):
@@ -42,6 +43,10 @@ class NativeModelTests(unittest.TestCase):
     def test_unknown_boot_rejected_before_execution(self):
         with self.assertRaisesRegex(ValueError, "unrecognized BOOT"):
             verify(b"not a known boot", b"")
+
+    def test_battle_guard_unknown_boot_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unrecognized main BOOT"):
+            verify_battle_guard(b"not a known boot", b"")
 
 
 if __name__ == "__main__":
