@@ -1,0 +1,592 @@
+{
+  "schema": "srw-new-disc-comparison-v1",
+  "same": [
+    {
+      "name": "BGM_VAB.BIN",
+      "main_size": 7950576,
+      "special_size": 7950576,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "0ec3b34083f5e288cad9539a273b3ca504a76296022cb71f025adc865ca1b7d5",
+      "special_sha256": "0ec3b34083f5e288cad9539a273b3ca504a76296022cb71f025adc865ca1b7d5"
+    },
+    {
+      "name": "BTT/A000_0FF.BIN",
+      "main_size": 21164115,
+      "special_size": 21164115,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "ffbc09ebabee5a44735d0f2c15813dbfc1ed3bd84d83347c89b167befa080a15",
+      "special_sha256": "ffbc09ebabee5a44735d0f2c15813dbfc1ed3bd84d83347c89b167befa080a15"
+    },
+    {
+      "name": "BTT/A100_1FF.BIN",
+      "main_size": 14977872,
+      "special_size": 14977872,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "d46c790c8091e0b5618c531da4e44fa4ba1b185dfc1970aadc2add9f172be6f6",
+      "special_sha256": "d46c790c8091e0b5618c531da4e44fa4ba1b185dfc1970aadc2add9f172be6f6"
+    },
+    {
+      "name": "BTT/BTTBG.BIN",
+      "main_size": 4354487,
+      "special_size": 4354487,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "4110256bf94b0b56732565d2344dd0054dd4bcd8afc5ea02bc29030255d452ee",
+      "special_sha256": "4110256bf94b0b56732565d2344dd0054dd4bcd8afc5ea02bc29030255d452ee"
+    },
+    {
+      "name": "BTT/UNTDATA.BIN",
+      "main_size": 5176353,
+      "special_size": 5176353,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "b7e5b4d21198af2d4811836a03b47c326b63fc13aa8e214790868c7c010d36b6",
+      "special_sha256": "b7e5b4d21198af2d4811836a03b47c326b63fc13aa8e214790868c7c010d36b6"
+    },
+    {
+      "name": "MAP/ANIME.DAT",
+      "main_size": 49381,
+      "special_size": 49381,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "3e84355e6f8af80f3d67bad02a6f6f260d884cacca3450c1d572bd35d922c858",
+      "special_sha256": "3e84355e6f8af80f3d67bad02a6f6f260d884cacca3450c1d572bd35d922c858"
+    },
+    {
+      "name": "MAP/BANKDAT.BIN",
+      "main_size": 1022068,
+      "special_size": 1022068,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "83044fc33e2761a3ed39d05957660dd783fdfd92a9e246b203a79b234cceebd2",
+      "special_sha256": "83044fc33e2761a3ed39d05957660dd783fdfd92a9e246b203a79b234cceebd2"
+    },
+    {
+      "name": "MAP/BOM0_0.DAT",
+      "main_size": 35761,
+      "special_size": 35761,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "f2d4842d24d262a2862a23b344549bc4fb89b7c9b0dde0ba4d1c6b49e56f525a",
+      "special_sha256": "f2d4842d24d262a2862a23b344549bc4fb89b7c9b0dde0ba4d1c6b49e56f525a"
+    },
+    {
+      "name": "MAP/EVENT.DAT",
+      "main_size": 59169,
+      "special_size": 59169,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "efb50f888a91a0f388260e3e89adc55f5b2b72e66cad385dddfcb05042a054ee",
+      "special_sha256": "efb50f888a91a0f388260e3e89adc55f5b2b72e66cad385dddfcb05042a054ee"
+    },
+    {
+      "name": "MAP/EVENT2.DAT",
+      "main_size": 34854,
+      "special_size": 34854,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "3256bb8496c22ecea3c33106db669053cb4b885a5a91bc99874bbe71c24c36ea",
+      "special_sha256": "3256bb8496c22ecea3c33106db669053cb4b885a5a91bc99874bbe71c24c36ea"
+    },
+    {
+      "name": "MAP/FACEDAT.BIN",
+      "main_size": 434528,
+      "special_size": 434528,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "3d50f4955e04403aa4ed269a23a93976347162783e5cc6c58e581b54f5b02423",
+      "special_sha256": "3d50f4955e04403aa4ed269a23a93976347162783e5cc6c58e581b54f5b02423"
+    },
+    {
+      "name": "MAP/MAPDAT.BIN",
+      "main_size": 876077,
+      "special_size": 876077,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "9b9f6b334bb2b0bcc1a346ed9c8dc7b7c4f67a29c8658f9c750a6d54db457ddb",
+      "special_sha256": "9b9f6b334bb2b0bcc1a346ed9c8dc7b7c4f67a29c8658f9c750a6d54db457ddb"
+    },
+    {
+      "name": "MAP/ME3_0.DAT",
+      "main_size": 42860,
+      "special_size": 42860,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "773f2e91a6c7f2d0c998699388f8dd961566fa0ec5a5ea3d9f393d983755f98f",
+      "special_sha256": "773f2e91a6c7f2d0c998699388f8dd961566fa0ec5a5ea3d9f393d983755f98f"
+    },
+    {
+      "name": "MAP/ME4_0.DAT",
+      "main_size": 10228,
+      "special_size": 10228,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "ef8bbefe68574a157a78efa2729db193e10c651a2e3df6b71fd8b380b7b44db3",
+      "special_sha256": "ef8bbefe68574a157a78efa2729db193e10c651a2e3df6b71fd8b380b7b44db3"
+    },
+    {
+      "name": "MAP/OBJECT.B04",
+      "main_size": 32768,
+      "special_size": 32768,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "e9c294e3d48d36657b440d7cf0500488469b7a826d4c77af02f8f46dfd7f1eeb",
+      "special_sha256": "e9c294e3d48d36657b440d7cf0500488469b7a826d4c77af02f8f46dfd7f1eeb"
+    },
+    {
+      "name": "MAP/OBJECT.CLT",
+      "main_size": 8192,
+      "special_size": 8192,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "3696fddae5fea0ef1e03ae548510f135b80e78b76a143394ddd37245a42553f8",
+      "special_sha256": "3696fddae5fea0ef1e03ae548510f135b80e78b76a143394ddd37245a42553f8"
+    },
+    {
+      "name": "MAP/REMAP.DAT",
+      "main_size": 20254,
+      "special_size": 20254,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "8e8b9e2f6f600a10e81797923f855c2d805aa0bc2b14fa08f41ffb63ee2931a1",
+      "special_sha256": "8e8b9e2f6f600a10e81797923f855c2d805aa0bc2b14fa08f41ffb63ee2931a1"
+    },
+    {
+      "name": "MAP/SBTI0.DAT",
+      "main_size": 14681,
+      "special_size": 14681,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "91371910fa4d39b8b86cd9ae5d8379bc26802d656b1db67c5518bc458aaccb31",
+      "special_sha256": "91371910fa4d39b8b86cd9ae5d8379bc26802d656b1db67c5518bc458aaccb31"
+    },
+    {
+      "name": "MAP/SBTI1.DAT",
+      "main_size": 14734,
+      "special_size": 14734,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "616338c357ecdf6bdb86d864f24989718b74bf9e30e9e8d29ea21306e085545c",
+      "special_sha256": "616338c357ecdf6bdb86d864f24989718b74bf9e30e9e8d29ea21306e085545c"
+    },
+    {
+      "name": "MAP/SBTI2.DAT",
+      "main_size": 15534,
+      "special_size": 15534,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "5071acb639a53621ec69d75139b248b399d5bdf12a3949247401063699cb1864",
+      "special_sha256": "5071acb639a53621ec69d75139b248b399d5bdf12a3949247401063699cb1864"
+    },
+    {
+      "name": "MAP/SBTI3.DAT",
+      "main_size": 15520,
+      "special_size": 15520,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "05e52006ffcfe42ac2c60357c12cbd4a5be773b6e18ca179b2f5deed675a8dde",
+      "special_sha256": "05e52006ffcfe42ac2c60357c12cbd4a5be773b6e18ca179b2f5deed675a8dde"
+    },
+    {
+      "name": "MAP/SBTI4.DAT",
+      "main_size": 15523,
+      "special_size": 15523,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "b7a2061c4e0abb5695ee82185e1abb1b843c92e6581a11d04c7c27024be89714",
+      "special_sha256": "b7a2061c4e0abb5695ee82185e1abb1b843c92e6581a11d04c7c27024be89714"
+    },
+    {
+      "name": "MAP/SBTI5.DAT",
+      "main_size": 15314,
+      "special_size": 15314,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "fcbd79cd4dba229e0ad82584604e68beb3963e332b67b6dc99c8413694c04fc2",
+      "special_sha256": "fcbd79cd4dba229e0ad82584604e68beb3963e332b67b6dc99c8413694c04fc2"
+    },
+    {
+      "name": "MAP/SBTI6.DAT",
+      "main_size": 15955,
+      "special_size": 15955,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "568c2ab1df8404bc407c1983ca2d1e83d2fd38b5ecee816cad5bc1be49674cc1",
+      "special_sha256": "568c2ab1df8404bc407c1983ca2d1e83d2fd38b5ecee816cad5bc1be49674cc1"
+    },
+    {
+      "name": "MAP/SBTI7.DAT",
+      "main_size": 15966,
+      "special_size": 15966,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "049ea0e8c894c07f9f12e19b1dd55400b2493ec8896b28f6a4a9c76caf30932a",
+      "special_sha256": "049ea0e8c894c07f9f12e19b1dd55400b2493ec8896b28f6a4a9c76caf30932a"
+    },
+    {
+      "name": "MAP/SBTI8.DAT",
+      "main_size": 11462,
+      "special_size": 11462,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "3bfc2c662fc4b4d8cc93b1d767a73f1229c96fa6e33922cb0b0d07c2480fbb1d",
+      "special_sha256": "3bfc2c662fc4b4d8cc93b1d767a73f1229c96fa6e33922cb0b0d07c2480fbb1d"
+    },
+    {
+      "name": "MAP/SYU1_0.DAT",
+      "main_size": 11332,
+      "special_size": 11332,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "11767baf9c44e668418a61611daa89b56f2d749641f17a89808142672af5fc6c",
+      "special_sha256": "11767baf9c44e668418a61611daa89b56f2d749641f17a89808142672af5fc6c"
+    },
+    {
+      "name": "MAP/UNIT.B04",
+      "main_size": 32768,
+      "special_size": 32768,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "e398aa2298b45f570b347c1901cc6ff4e2a5415bb9f091d2a654d268dae89e12",
+      "special_sha256": "e398aa2298b45f570b347c1901cc6ff4e2a5415bb9f091d2a654d268dae89e12"
+    },
+    {
+      "name": "MAP/UNIT.CLT",
+      "main_size": 2048,
+      "special_size": 2048,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "144599d54eff78bade61a6159b7a2f1986ee4331975fdfa625d780b14c5a86f5",
+      "special_sha256": "144599d54eff78bade61a6159b7a2f1986ee4331975fdfa625d780b14c5a86f5"
+    },
+    {
+      "name": "MOV/BAM_E.STR",
+      "main_size": 24754176,
+      "special_size": 24754176,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "d63b6b9d02a6f6825f7ed5b2310797074161fd671d609f3e429d05c5f5a42314",
+      "special_sha256": "d63b6b9d02a6f6825f7ed5b2310797074161fd671d609f3e429d05c5f5a42314"
+    },
+    {
+      "name": "MOV/LOGO.STR",
+      "main_size": 3110912,
+      "special_size": 3110912,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "a49bfe1de422b0d61e9c9f850541996b9f406c9b806c8f08a2a6be80e4126c4f",
+      "special_sha256": "a49bfe1de422b0d61e9c9f850541996b9f406c9b806c8f08a2a6be80e4126c4f"
+    },
+    {
+      "name": "MOV/MYU.STR",
+      "main_size": 54360064,
+      "special_size": 54360064,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "9bed85fe895f6f3142e6a137f7b40f5284ae5180433e08a00b2a88090bdf5425",
+      "special_sha256": "9bed85fe895f6f3142e6a137f7b40f5284ae5180433e08a00b2a88090bdf5425"
+    },
+    {
+      "name": "MOV/OPEN.STR",
+      "main_size": 49207296,
+      "special_size": 49207296,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "4563be79d0e3ef7087ae0fbcc1477cc4955f53fc819833c00deddfc91485af98",
+      "special_sha256": "4563be79d0e3ef7087ae0fbcc1477cc4955f53fc819833c00deddfc91485af98"
+    },
+    {
+      "name": "MWA/MW0_0.DAT",
+      "main_size": 10222,
+      "special_size": 10222,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "60fe448a75264d2ccc89ac4ae07cc6bf44f058ede30f6a6363075805a7a3dc6d",
+      "special_sha256": "60fe448a75264d2ccc89ac4ae07cc6bf44f058ede30f6a6363075805a7a3dc6d"
+    },
+    {
+      "name": "MWA/MW1_0.DAT",
+      "main_size": 7397,
+      "special_size": 7397,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "a77a8d696047b9f482a54c79a8498639a1aa635f09e77b006ccd9d06565d726f",
+      "special_sha256": "a77a8d696047b9f482a54c79a8498639a1aa635f09e77b006ccd9d06565d726f"
+    },
+    {
+      "name": "MWA/MW2_0.DAT",
+      "main_size": 21865,
+      "special_size": 21865,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "1c7173362156658a67eb8c9dab060e64e3b12c17fd788f58fe0338bda3f5e3b7",
+      "special_sha256": "1c7173362156658a67eb8c9dab060e64e3b12c17fd788f58fe0338bda3f5e3b7"
+    },
+    {
+      "name": "MWA/MW3_0.DAT",
+      "main_size": 12206,
+      "special_size": 12206,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "fb2e9b588de9d1752f9df9e091ddfcf4092479769035b36f8c101c555ae8bbac",
+      "special_sha256": "fb2e9b588de9d1752f9df9e091ddfcf4092479769035b36f8c101c555ae8bbac"
+    },
+    {
+      "name": "MWA/MW4_0.DAT",
+      "main_size": 8923,
+      "special_size": 8923,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "694ff7d04641f157ce4f0011a3927ad511577209cb7bf2105d2482afd0309b72",
+      "special_sha256": "694ff7d04641f157ce4f0011a3927ad511577209cb7bf2105d2482afd0309b72"
+    },
+    {
+      "name": "MWA/MW5_0.DAT",
+      "main_size": 13319,
+      "special_size": 13319,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "8521bac20155c4a4d3e04fca2008abd9a48bd2b5d85034089fe862681a3451ea",
+      "special_sha256": "8521bac20155c4a4d3e04fca2008abd9a48bd2b5d85034089fe862681a3451ea"
+    },
+    {
+      "name": "MWA/MW6_0.DAT",
+      "main_size": 58813,
+      "special_size": 58813,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "24ec391779b9d3ee387a48df0ff487a13dbe76472cf487a9b70550884a332338",
+      "special_sha256": "24ec391779b9d3ee387a48df0ff487a13dbe76472cf487a9b70550884a332338"
+    },
+    {
+      "name": "MWA/MW7_0.DAT",
+      "main_size": 33911,
+      "special_size": 33911,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "9bdef9dfe3a601eeebc0112396f6622bda67ef6585129e17414f344671b4e837",
+      "special_sha256": "9bdef9dfe3a601eeebc0112396f6622bda67ef6585129e17414f344671b4e837"
+    },
+    {
+      "name": "MWA/MW8_0.DAT",
+      "main_size": 2640,
+      "special_size": 2640,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "b59fba8a17498bbef7b5de9bfaa0fad17c41b8fbcdded28dea7f789a2464f773",
+      "special_sha256": "b59fba8a17498bbef7b5de9bfaa0fad17c41b8fbcdded28dea7f789a2464f773"
+    },
+    {
+      "name": "MWA/MW9_0.DAT",
+      "main_size": 11944,
+      "special_size": 11944,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "2ac569dd65a4227afecd41cfff581b5eaefd278a99f79ef55cedd1f93a884131",
+      "special_sha256": "2ac569dd65a4227afecd41cfff581b5eaefd278a99f79ef55cedd1f93a884131"
+    },
+    {
+      "name": "MWA/MWA_0.DAT",
+      "main_size": 6505,
+      "special_size": 6505,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "cc11aa4c2b47ef7d0f853c28730f4a4e39e6795f857a1910f6d593f6dab54575",
+      "special_sha256": "cc11aa4c2b47ef7d0f853c28730f4a4e39e6795f857a1910f6d593f6dab54575"
+    },
+    {
+      "name": "MWA/MWB_0.DAT",
+      "main_size": 39937,
+      "special_size": 39937,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "1a86d5b4223729c8347b3f86acd04ea8b10896e5283789fc2f8461581502d417",
+      "special_sha256": "1a86d5b4223729c8347b3f86acd04ea8b10896e5283789fc2f8461581502d417"
+    },
+    {
+      "name": "MWA/MWC_0.DAT",
+      "main_size": 23818,
+      "special_size": 23818,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "0c84f24127532d81f5388d9eeb7028d126d7e2f5f24fe76c2328659679760a9a",
+      "special_sha256": "0c84f24127532d81f5388d9eeb7028d126d7e2f5f24fe76c2328659679760a9a"
+    },
+    {
+      "name": "SE_SEQ.BIN",
+      "main_size": 22639,
+      "special_size": 22639,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "8cfd753bd1c0327207b179de85f20376b0d4bf364f909508e45f857ab79029d3",
+      "special_sha256": "8cfd753bd1c0327207b179de85f20376b0d4bf364f909508e45f857ab79029d3"
+    },
+    {
+      "name": "SE_VAB.BIN",
+      "main_size": 2112528,
+      "special_size": 2112528,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "0b9467ee80747a35ec1f7af2cdd09dc3bffaa1e6e47edccc07d5ffda4407f543",
+      "special_sha256": "0b9467ee80747a35ec1f7af2cdd09dc3bffaa1e6e47edccc07d5ffda4407f543"
+    },
+    {
+      "name": "VCE/XA0.STR",
+      "main_size": 17989632,
+      "special_size": 17989632,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "d3aaf1b382db992708e15da67f8514179bb3a5f93850e561b88b09304269cc8a",
+      "special_sha256": "d3aaf1b382db992708e15da67f8514179bb3a5f93850e561b88b09304269cc8a"
+    },
+    {
+      "name": "VCE/XA1.STR",
+      "main_size": 20480000,
+      "special_size": 20480000,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "f96c4f00009cf9197c08b97ec1d4168ba87fb67602976d84770493ced5268738",
+      "special_sha256": "f96c4f00009cf9197c08b97ec1d4168ba87fb67602976d84770493ced5268738"
+    },
+    {
+      "name": "VCE/XA2.STR",
+      "main_size": 23330816,
+      "special_size": 23330816,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "a6d70a061d9a08773a52921b2f098a37ca2c6ed8b73ae69b60b928a7b6e0e872",
+      "special_sha256": "a6d70a061d9a08773a52921b2f098a37ca2c6ed8b73ae69b60b928a7b6e0e872"
+    },
+    {
+      "name": "VCE/XA3.STR",
+      "main_size": 26968064,
+      "special_size": 26968064,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "67514e4eea1811de3d676b4be29ecb331c5a1bde31b65c4562f61e2c981565fa",
+      "special_sha256": "67514e4eea1811de3d676b4be29ecb331c5a1bde31b65c4562f61e2c981565fa"
+    },
+    {
+      "name": "VCE/XA4.STR",
+      "main_size": 33816576,
+      "special_size": 33816576,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "5d71acfba05edd35d974fcc9017540dcab20e6b2712b3c726ad2833b1ab56ee2",
+      "special_sha256": "5d71acfba05edd35d974fcc9017540dcab20e6b2712b3c726ad2833b1ab56ee2"
+    },
+    {
+      "name": "VCE/XA5.STR",
+      "main_size": 43646976,
+      "special_size": 43646976,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "682d1cd9943e1f728e603a89c5b8233e134da5d240cd14cdf781f991ecb15299",
+      "special_sha256": "682d1cd9943e1f728e603a89c5b8233e134da5d240cd14cdf781f991ecb15299"
+    },
+    {
+      "name": "VCE/XA6.STR",
+      "main_size": 53837824,
+      "special_size": 53837824,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "e4c7c91960b90cec419ccbc62b39aff09074a69b91c5e4da2e9ec7ba82b92d97",
+      "special_sha256": "e4c7c91960b90cec419ccbc62b39aff09074a69b91c5e4da2e9ec7ba82b92d97"
+    },
+    {
+      "name": "VCE/XA7.STR",
+      "main_size": 126058496,
+      "special_size": 126058496,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "397ff449209ad54e40c2073048944b3c2f09140ed74f39b272c7e9c7593556e9",
+      "special_sha256": "397ff449209ad54e40c2073048944b3c2f09140ed74f39b272c7e9c7593556e9"
+    }
+  ],
+  "changed": [
+    {
+      "name": "BATTLE.LZB",
+      "main_size": 26880,
+      "special_size": 26879,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "7ba7f28481e8c525397578b9279aa1f78940f1b6e9e8410802b542b278fdbcab",
+      "special_sha256": "4e693d84bf742b1c538137634fbbf8936ff2ec79455aa4fa03ca45966380bf42"
+    },
+    {
+      "name": "BGM_SEQ.BIN",
+      "main_size": 767507,
+      "special_size": 760500,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "d232161c453fee0fc94a294d9f22af84da8b2786626f07008609bef190962f5a",
+      "special_sha256": "6c5f79716b283dfb0b1ecf7aca393ddef13a1a5a427c33b2e0af7ae034c0876c"
+    },
+    {
+      "name": "BTT/A200_2FF.BIN",
+      "main_size": 1361920,
+      "special_size": 4221469,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "d24f21fae7930e6cb96fcca267721482a21c7a5c0368b39d873e62639305130a",
+      "special_sha256": "7d06378312f9a5ec8d2f3587c84dddaf5dc81d85bec1f7de2725aec5f43982ed"
+    },
+    {
+      "name": "BTT/BTTMES.BIN",
+      "main_size": 346112,
+      "special_size": 346112,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "4e426df83b8e110e34c21a5a3a6b413322c1cd1cb68400884daa033a064bc6a3",
+      "special_sha256": "820c7a78143695c4785c0084b4adff6d88ba3e92e7bc42c4d7759db955b5e879"
+    },
+    {
+      "name": "MAP.LZB",
+      "main_size": 122135,
+      "special_size": 122187,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "775c29bd79817f4d45f0c486cf9deef0d85be43463272bfb3fb7467c6f0b3545",
+      "special_sha256": "90f508129ec019d4b386a431071d6d354295b5227d45308ef45e0f86fe6941a9"
+    },
+    {
+      "name": "MOV/BAM_S.STR",
+      "main_size": 24754176,
+      "special_size": 24754176,
+      "comparison": "normalized_xa_extent_sha256",
+      "main_sha256": "633ba79491f7ee8d70d1d5036f20f327fa552cc47f1ee6b00876f10d6c2dbe37",
+      "special_sha256": "25d236558011f88f907fa02e6fddda9f3b8491331485bdd3005a8d43f8ea1c45"
+    },
+    {
+      "name": "MOVIE.LZB",
+      "main_size": 13953,
+      "special_size": 13951,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "f8c8ab24b38ebfdc8756c144b08e2eb2457e339ebe855dd42f83dd43f3637ad8",
+      "special_sha256": "7b330021acbefead38d0b5ae164002573fb86ea35c6c3ad2c54b0644ed1de482"
+    },
+    {
+      "name": "PILOTDIC.BIN",
+      "main_size": 36610,
+      "special_size": 37146,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "ced6634ea4e4645f89a3d05ad6274adc399c6e25b6c78afa927a519644076e64",
+      "special_sha256": "4f0fe7a3579e321cbf2729c7c91a439722fa5189faab7353befebd08fc041edc"
+    },
+    {
+      "name": "ROBOTDIC.BIN",
+      "main_size": 21693,
+      "special_size": 23334,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "17841c88e2ec58dfe66b80177b68ff18a7cdd049660443033655e30e449f03ba",
+      "special_sha256": "28b3719ee33789bf5744228311ba773344c7438f589d7a73bae49c250d0627ac"
+    },
+    {
+      "name": "SBDATA.BIN",
+      "main_size": 277360,
+      "special_size": 277340,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "90ac199216aad23364955d72b643e2e9a44e4a0f03764e55078e1f51ec251af2",
+      "special_sha256": "0ecfa815e52e2ef344c98855ad6881ba036af8d373218e4b1bbd83c84d38d264"
+    },
+    {
+      "name": "SCEDATA.BIN",
+      "main_size": 641323,
+      "special_size": 639423,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "9f1f6559fe66d496e79c9754b6d00942050f8ba61e5c6f90cfd579b9c89f2299",
+      "special_sha256": "6439e0b8152f02cf4a201f29fd1d451b867bcb6dd0e0117c7a567f9ce6328616"
+    },
+    {
+      "name": "SYSTEM.CNF",
+      "main_size": 61,
+      "special_size": 60,
+      "comparison": "logical_file_sha256",
+      "main_sha256": "b284fee0fe22a9c8074e4779743460a46163cb9caa07b4869e6379b70838da4b",
+      "special_sha256": "a1393bc526441e97b4e197a5e700e6ff5c183c5a7dfae42ac0b10220ad42e0e9"
+    }
+  ],
+  "main_only": [
+    "SLPS_005.50"
+  ],
+  "special_only": [
+    "MOV/SRX_MOV.STR",
+    "SLPS_007.87"
+  ],
+  "outside_track1": [
+    "NULL.DA"
+  ],
+  "limits": "Raw-address bytes omitted only for normalized XA hashes. No runtime/free-battle/transplant success claimed.",
+  "main_boot": {
+    "name": "SLPS_005.50",
+    "sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "size": 946176,
+    "pc": 2147686936,
+    "gp": 0,
+    "load": 2147680256,
+    "load_size": 944128
+  },
+  "special_boot": {
+    "name": "SLPS_007.87",
+    "sha256": "6b0a81934f031098e54d3058eddb5623b2f411e9f50f99cf573aaee1fd71b83b",
+    "size": 964608,
+    "pc": 2147686936,
+    "gp": 0,
+    "load": 2147680256,
+    "load_size": 962560
+  },
+  "audio_track2": {
+    "main": {
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    },
+    "special": {
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    },
+    "identical": true
+  },
+  "method": "Form1: hash ISO-length logical 2048-byte payload. XA/Form2: hash extent sectors in order as form byte + duplicated 8-byte subheader + complete 2048/2324-byte payload; exclude raw MSF/address/EDC/ECC."
+}

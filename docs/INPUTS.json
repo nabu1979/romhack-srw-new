@@ -1,0 +1,188 @@
+{
+  "schema": "srw-new-verified-inputs-v1",
+  "verified_at_utc": "2026-10-26T05:50:00Z",
+  "notebook_id": "1UwbwhAmL-KsBVamnivEf14CSEjr26fQs",
+  "workflow": "Colab mounted Drive -> four ZIP parts -> Drive connector -> dot local reconstruction",
+  "source_folder_id": "1NEoXeO4FuLSEcWD8dVgv7va5hpcjXcP2",
+  "output_parent_id": "16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB",
+  "scope": {
+    "sources_unchanged": true,
+    "shared": false,
+    "output_side_colab_join": "not_yet_run",
+    "gameplay": "not_run"
+  },
+  "discs": {
+    "main": {
+      "original": {
+        "drive_id": "13EUUDyqJqI-bWUStel9rpH-zDmUitwOh",
+        "name": "Shin Super Robot Taisen (JP).chd",
+        "bytes": 297583058,
+        "sha256": "18e1e2df0e4f16f69f1a8a681397ad60522ca3017e1553dfd4ea23e10732b810",
+        "md5": "c0717d549a6fb4ba51f59e2144540cd0"
+      },
+      "split_folder_id": "1erht5F2DHiMEFC3xKJrzMxHtmmdo57tl",
+      "manifest_id": "14z1YA44LMT6iZT7Ke1dIqzdbyHiOe-lH",
+      "archive": {
+        "name": "Shin Super Robot Taisen (JP).zip",
+        "bytes": 297583220,
+        "sha256": "1c830a59de3dbc5c2af7a161c31187561b6a88ca62270c899f23ab3b0bf48350",
+        "md5": "430b815290ddf45c797483ac3d102abd"
+      },
+      "parts": [
+        {
+          "name": "Shin Super Robot Taisen (JP).zip.001",
+          "bytes": 74395805,
+          "sha256": "1fc4668d03b065b1db14d309bd110f07cde8cc4c95393a3e8b9b0c64b7d61c19",
+          "drive_id": "1zq-Zqi3TMso6YpkHDVlZPWQ2_g2RBRvM"
+        },
+        {
+          "name": "Shin Super Robot Taisen (JP).zip.002",
+          "bytes": 74395805,
+          "sha256": "2f8a62b2c3bcdd69325131b684264906f5e52ef372c27ca5c72cd6ef1010077f",
+          "drive_id": "1b5ofDFUdvR_0gXYBsvswt-K8yGSzh7r2"
+        },
+        {
+          "name": "Shin Super Robot Taisen (JP).zip.003",
+          "bytes": 74395805,
+          "sha256": "beabe232a37cc967b69b502d1ab259ab78dfbe8a2b52a9a8e1dfbea9a995301b",
+          "drive_id": "16PV6ZkfyBsUloo0m6QmkYceQsiTyulUv"
+        },
+        {
+          "name": "Shin Super Robot Taisen (JP).zip.004",
+          "bytes": 74395805,
+          "sha256": "681e1a9755352269decd245069a5e279953b76ca660577155ddd170cd76e7636",
+          "drive_id": "19eGReWXU8NFEbw3HCVVJhCQYIIIYfLb7"
+        }
+      ],
+      "tracks": [
+        {
+          "number": 1,
+          "type": "MODE2/2352",
+          "bytes": 650139840,
+          "frames_2352": 276420,
+          "sha256": "efc65e158032775b711293030f3ac2cd3b48d0c09704accd2dfe25c68b1d909b",
+          "index00_to_index01_frames": 0
+        },
+        {
+          "number": 2,
+          "type": "AUDIO",
+          "bytes": 32104800,
+          "frames_2352": 13650,
+          "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+          "index00_to_index01_frames": 150
+        }
+      ],
+      "identity": {
+        "volume_id": "SLPS_00550",
+        "raw_sector_count": 276420,
+        "iso_volume_sectors": 290070,
+        "boot": {
+          "name": "SLPS_005.50",
+          "sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+          "size": 946176,
+          "pc": 2147686936,
+          "gp": 0,
+          "load": 2147680256,
+          "load_size": 944128
+        }
+      },
+      "checks": {
+        "all_4_connector_part_sizes_and_sha256": true,
+        "joined_zip_sha256": true,
+        "zip_crc": true,
+        "expanded_chd_sha256": true,
+        "chdman_raw_sha1": true,
+        "chdman_overall_sha1": true,
+        "iso_directory_and_boot_format": true,
+        "all_sector_edc_ecc": "not_run",
+        "gameplay": "not_run"
+      }
+    },
+    "special": {
+      "original": {
+        "drive_id": "1QmO_wuxQWFc2CcKGiLU6dQSGXnHb4Hwx",
+        "name": "Shin Super Robot Taisen - Special Disc (JP).chd",
+        "bytes": 318490244,
+        "sha256": "71425b6fb9e516c5c98f139208a136ddb71a3c7b58fa622c0683c1ff53ba9254",
+        "md5": "858863f3b6cf9dea0de3bcefede6a9a4"
+      },
+      "split_folder_id": "1SY_27bCO5Ink47nGLOs2kRKhHd98EZOn",
+      "manifest_id": "1GxId78dNLKMS25uh0A3AlrVgpI3la9PD",
+      "archive": {
+        "name": "Shin Super Robot Taisen - Special Disc (JP).zip",
+        "bytes": 318490436,
+        "sha256": "740735760c76a5df0a41680cc924631a7b44d423bb92cb7a766488f972cba860",
+        "md5": "816dbad726f4c06c3c37842aaa0b793e"
+      },
+      "parts": [
+        {
+          "name": "Shin Super Robot Taisen - Special Disc (JP).zip.001",
+          "bytes": 79622609,
+          "sha256": "7e7eb94edfcf7688660dd938f06c8c8d00646b3587ede734ee8ecea0764dbd64",
+          "drive_id": "1l36Wd3zH-ZbSGUAhs_g5m1gnk0jjHJAF"
+        },
+        {
+          "name": "Shin Super Robot Taisen - Special Disc (JP).zip.002",
+          "bytes": 79622609,
+          "sha256": "68446e793ea79e2f592111995062d59709df12834c070b8a9f70d54cbea0d0a1",
+          "drive_id": "1sZUZGcUW0byKczMpb18M7d__ZnVZSWiX"
+        },
+        {
+          "name": "Shin Super Robot Taisen - Special Disc (JP).zip.003",
+          "bytes": 79622609,
+          "sha256": "bd876f52f2405ad36d467455ec43c5fc86b8e3cdb20a78d5411e962ae943cdd2",
+          "drive_id": "1r_aAfdrC9rlY53geLBrQVn7km-rYJ_rK"
+        },
+        {
+          "name": "Shin Super Robot Taisen - Special Disc (JP).zip.004",
+          "bytes": 79622609,
+          "sha256": "38347cd8696f7d335ebc0158b7313d7365cb058e84d6807bde5c994d239fe5c5",
+          "drive_id": "1OGZDFcx75BA1sVPq-sHnJlQeKEoqy6um"
+        }
+      ],
+      "tracks": [
+        {
+          "number": 1,
+          "type": "MODE2/2352",
+          "bytes": 677074944,
+          "frames_2352": 287872,
+          "sha256": "006ecdef10797fbd13c143038116e77c8acce438e683f91014f457f666a5b527",
+          "index00_to_index01_frames": 0
+        },
+        {
+          "number": 2,
+          "type": "AUDIO",
+          "bytes": 32104800,
+          "frames_2352": 13650,
+          "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+          "index00_to_index01_frames": 150
+        }
+      ],
+      "identity": {
+        "volume_id": "SLPS_00787",
+        "raw_sector_count": 287872,
+        "iso_volume_sectors": 301522,
+        "boot": {
+          "name": "SLPS_007.87",
+          "sha256": "6b0a81934f031098e54d3058eddb5623b2f411e9f50f99cf573aaee1fd71b83b",
+          "size": 964608,
+          "pc": 2147686936,
+          "gp": 0,
+          "load": 2147680256,
+          "load_size": 962560
+        }
+      },
+      "checks": {
+        "all_4_connector_part_sizes_and_sha256": true,
+        "joined_zip_sha256": true,
+        "zip_crc": true,
+        "expanded_chd_sha256": true,
+        "chdman_raw_sha1": true,
+        "chdman_overall_sha1": true,
+        "iso_directory_and_boot_format": true,
+        "all_sector_edc_ecc": "not_run",
+        "gameplay": "not_run"
+      }
+    }
+  }
+}

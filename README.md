@@ -19,6 +19,8 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 第3次・EXと同様、**ZIPを4分割した `.zip.001` ～ `.zip.004`** を接続済みDriveで受け渡す。各partはコネクターの上限256 MiB未満とし、本編とSpecial Discは別の組にする。
 
+**dotがColabを操作してDrive上の原本を分割し、dotの作業環境で取得・改修する。改修成果も分割してDriveへ保存し、Colabで再結合したCHDを本人がダウンロードする。** [作業ノートブック](https://colab.research.google.com/drive/1UwbwhAmL-KsBVamnivEf14CSEjr26fQs)。必要なログイン・アクセス許可は、その時点の確認に従う。
+
 1. 入力の全4partを取得し、番号・サイズ・SHA-256を確認する。`.001`から`.004`の順にバイナリ結合し、ZIPのCRCと展開後のCHDのサイズ・SHA-256を照合する。各partを単独のZIPとして扱わない。
 2. 原本を保持した作業領域でCHDを解析・改修する。CHD内部検証、ディスク構造・版識別、差分検証を行う。
 3. 成果CHDをZIPにまとめて4分割し、版を付けた別名で`agent-work`へ保存する。各part・結合ZIP・収録CHDのサイズとSHA-256を記録する。
@@ -28,10 +30,12 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 現状（2026-10-26）
 
-- 本編・Special Discの名前、サイズ、親フォルダ、非公開状態をDriveメタデータから確認済み。
-- 現在の原本CHDはどちらもコネクターの256 MiB上限を超える。解析用の4分割入力はまだ受領していない。
-- 原版識別・ディスク解析、Special Disc比較、戦闘スキップ・8 MiB最適化の実装、実ゲーム検証は未実施。
+- 本編・Special DiscともColabで4分割ZIPを作成し、dot側へ全8partを取得済み。全part・結合ZIP・展開CHDのSHA-256とZIP CRCが一致した。
+- 両CHDの内部verifyと全track抽出が成功。本編BOOTは`SLPS_005.50`、Specialは`SLPS_007.87`。両盤の音声Track 2は全byteのhashが一致。
+- 共通名69ファイル中56が一致、12が相違、1がTrack 1外。Specialの追加動画と拡大資源を実データで確認した。これは機能移植の成功ではない。
+- [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)。原本・既存成果は保持。
+- 戦闘スキップ・8 MiB最適化の実装、実ゲーム検証、改修成果のColab再結合は未実施。
 
 ## 次に実施すること
 
-本編・Special Discの4分割ZIPを受領し、取得・結合・展開後の整合性を確認する。その後、原版とディスク構造を識別し、本編とSpecial Discの実データ比較、戦闘スキップと8 MiB拡張RAMの利用箇所の調査を進める。
+本編のLZB展開と戦闘の開始・結果確定・復帰経路を調べ、戦闘計算を維持したスキップ方法を特定する。同時に、Specialの差分資源・実行コードと、8 MiBで再利用可能な読み込みの範囲・寿命を確認する。
