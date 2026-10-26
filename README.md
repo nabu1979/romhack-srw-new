@@ -1,47 +1,40 @@
 # 新スーパーロボット大戦（PS1）改修
 
-## 目的と対象
+PS1版『新スーパーロボット大戦』の戦闘・育成・シナリオを維持し、**戦闘スキップ**と**8 MiB拡張RAMを利用する再読込み・再展開の削減**を検討・実装する。先行する[第3次](https://github.com/nabu1979/romhack-srw3-rebuild)・[EX](https://github.com/nabu1979/romhack-srwex-rebuild)・[第2次](https://github.com/nabu1979/romhack-srw2-rebuild)のCHD単体改修を設計・検証手順の参照元とするが、アドレス・VM命令・画像形式の一致を仮定しない。
 
-オリジナルの戦闘・育成・シナリオを保持したまま、戦闘スキップと8 MiB RAMを利用する再読込削減を研究・実装する。フレームとBGMの差替えは別途素材の選定後に扱う。
+- フレームとBGMの差し替えは素材を別途選定した後に扱う。現時点の作業をその選定で止めない。
+- Special Disc（ファンディスク）も解析対象。フリーバトル等を含む収録データと本編を比較し、素材・コードの移植可能性を**実データで検証する**。流用できると確定したわけではない。
+- 第3次の正規化画像常駐は実装・試作まで進んだが、実ゲームで不具合があり完成版では不採用。『新』で自動的に成功するとみなさない。初回読込み、繰返し利用、実画面、VRAM/GPU/非同期寿命、戦闘skipとの併用を区別する。
 
-- 本編：`Shin Super Robot Taisen (JP).chd` — 297,583,058 bytes
-- ファンディスク：`Shin Super Robot Taisen - Special Disc (JP).chd` — 318,490,244 bytes
+## 原版・作業場所
 
-両方とも所有者の非公開Google Drive `Projects/romhack-srw-new/game-images` に配置済み。ファンディスクもデータ形式・素材・戦闘処理の比較対象とする。収録物の本編移植可否は未検証。
+| 用途 | Google Drive（非公開） | 内容 |
+| --- | --- | --- |
+| 原本 | [Projects/romhack-srw-new/game-images](https://drive.google.com/drive/folders/1NEoXeO4FuLSEcWD8dVgv7va5hpcjXcP2) | 本編 `Shin Super Robot Taisen (JP).chd`（297,583,058 B）、Special Disc `Shin Super Robot Taisen - Special Disc (JP).chd`（318,490,244 B） |
+| 作業・成果 | [Projects/romhack-srw-new/agent-work](https://drive.google.com/drive/folders/16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB) | 診断用・改修済みの**単一CHD**および検証結果。既存ファイルは保存し、版ごとに別名とする |
 
-## 単一CHDの受け渡し
+CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存しない。原本、既存成果、Drive共有権限を暗黙に変更・削除しない。
 
-- 元データ：`game-images`（原本は不変）
-- 成果データ：`agent-work`（別名で新規保存）
-- `tools/drive_chd_io.py`：任意のPython実行環境から、**Google Drive APIへ直接接続**して単一CHDを転送・検証する。Colab限定ではない。
-- 使用API：`files.get(..., alt=media)`、`files.create` の resumable upload。転送は8 MiBチャンクだが、Drive上では単一ファイルのまま。
-- 実行者のGoogle OAuth/ADC権限が必要。ChatGPTの接続済みDriveコネクターの認証は、このPython実行環境に自動では引き渡されない。
-- 実行環境の一時ディスクへCHDを読み、処理後にDriveへ保存する。Google Drive内のコピーだけなら実行環境は不要だが、CHDバイナリの解析・改修までDriveのストレージAPIだけで完了するものではない。
+## Drive入出力の正式運用
 
-```sh
-python -m pip install google-api-python-client google-auth
-# Google Driveにアクセス可能なApplication Default Credentialsを用意する。
-# ローカル環境の例（gcloud CLIがある場合）：
-# gcloud auth application-default login --scopes https://www.googleapis.com/auth/drive
-python tools/drive_chd_io.py inspect
-python tools/drive_chd_io.py pull --disc both --workdir /tmp/srw-new
-python tools/drive_chd_io.py roundtrip --disc main --workdir /tmp/srw-new
-# 完成した独自改修CHDは別名で新規保存
-python tools/drive_chd_io.py push --input /tmp/srw-new/new_release.chd --output-name SRWNEW_MOD_v1.chd
-```
+**ファイルの分割・結合と、アップロード後の全量再ダウンロードを標準手順から外す。** Colabに限定せず、Driveへの認証を持つ任意のPython実行環境で `tools/drive_chd_io.py` を動かす。
 
-`roundtrip`は原CHDを一時領域へ取得し、Drive側の元MD5と照合した後、別名で`agent-work`へresumable uploadする。**保存後はGoogle Driveが算出したMD5とサイズを照合し、全ファイルの読み戻しは行わない。** 転送用のchunk分割はDrive上の分割ファイルを意味しない。`push`も同じ保存検証方式を用いる。既存名を上書きせず、衝突時は拒否する。
+1. `game-images`からCHDを単一ファイルのまま取得し、ローカル作業領域で解析・改修する。元ファイルのサイズとDriveのチェックサムを照合する。
+2. 新しい名前の単一CHDを、Drive APIのresumable uploadで`agent-work`へ保存する。送信をチャンクに分けてもDrive上のファイルは1本。
+3. 完了応答後、**Drive側のファイルサイズとチェックサム（SHA-256が返ればそれを優先し、MD5にも対応）**をローカル値と突き合わせる。全量読み戻しは通常行わず、不一致・異常時だけ追加調査する。
+4. 転送整合性、CHD内部の整合性（`chdman verify`等）、エミュレーター上の実動確認を**別の検証項目**として記録する。
 
-これは意図しない転送欠損・破損の確認であり、CHDの内部構造の整合性・動作確認まで代替しない。MD5がDriveのメタデータに出ない場合は保存を検証済みと扱わず失敗にする。SHA-256はローカルで記録し、ソースや完成イメージの識別に用いる。疑義・MD5不一致があった場合だけ別途調査する。
+Drive APIは保管先であり、CHD内部を直接編集する計算環境ではない。ローカル作業領域はdotのクラウドコンピューター、Colab、その他の実行環境でよい。**dotがPythonを動かせることと、そのプロセスがGoogle Driveに認証済みであることは別**。ChatGPTのDrive接続認証がADC/OAuthとして自動的に引き継がれるとは仮定しない。まず`inspect`で実行環境・権限を確認する。
 
-### 2026-10-26 確認状況
+実行例と停止・検証条件は **[docs/DRIVE_OPERATIONS.md](docs/DRIVE_OPERATIONS.md)** が正本。転送ツール：[`tools/drive_chd_io.py`](tools/drive_chd_io.py)。
 
-- 2枚ともファイル名・サイズ・非公開配置をDriveメタデータで確認。
-- ChatGPTのDriveコネクターによる本編の直接取得は **256 MiBの上限**により失敗。ストリーミングオプションでも同じ。
-- Driveのサーバー側コピーにより、本編CHDを `agent-work/IO_TEST_DRIVE_COPY_ORIGINAL_MAIN_20261026.chd` へ**単一ファイルのまま複製成功**。コピーのサイズ297,583,058 bytes、所有者のみの権限、保存先を再確認。原本は変更していない。
-- このコピーは**Drive内複製の検証**であり、内容SHA照合でもColab/任意Pythonからのダウンロード・再アップロード検証でもない。
-- `drive_chd_io.py` はコード・構文検査まで。認証された外部Python実行環境がこのチャットのツールにはないため、実データの `roundtrip` **未実行**。
+## 現状（2026-10-26）
 
-## Git管理
+- 本編・Special Discの**名前、サイズ、親フォルダ、非公開状態**をDriveメタデータから確認。
+- ChatGPTのDriveコネクター経由の本編取得は256 MiB上限で失敗。これはDrive APIそのものの上限ではなく、試したコネクター経路の制限。
+- **Driveサーバー側コピーは成功**：本編297,583,058 Bを`agent-work/IO_TEST_DRIVE_COPY_ORIGINAL_MAIN_20261026.chd`へ単一ファイルで作成し、保存先・サイズ・非公開を確認。元ファイルは不変。これはコピー試験であり、内容ハッシュの独立照合やPython経由の往復ではない。試験コピーは明示承認なく削除しない。
+- Pythonコードの構文・ローカル単体テストは可能だが、**認証済みの外部Python環境での`pull`・`roundtrip`・`push`は未実行**。実行結果が確認されるまで、dot経由の転送成立・CHD解析成立・ゲーム実動成立とは記録しない。
 
-公開・非公開を問わずGitへROM/CHD/BIN/BIOS・抽出素材・raw RAM・認証情報を置かない。自作コード、検証手順、hash、集約結果だけを保存。元画像・既存成果物・共有権限は明示なしに上書き・変更・削除しない。
+## 次に実施すること
+
+まず、dot側の利用可能な実行環境でDrive API認証と`inspect`を確認する。成立すれば本編・Special Discを単一CHDとして取得し、原版識別・CHD/ディスク構造を解析する。外部実行環境のDrive認証が不成立なら、接続済みDriveでの**サーバー側コピーだけが確認済み**であることを明示し、無許可の認証情報要求や公開共有による迂回はしない。これらができるまで完了扱いにしない。
