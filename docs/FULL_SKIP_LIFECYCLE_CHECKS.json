@@ -1,0 +1,151 @@
+{
+  "status": "source-only linked native CPU lifecycle; explicit DMA/CLUT model, not playable build or hardware proof",
+  "cases": [
+    {
+      "case": "hit",
+      "frames": 70,
+      "task_kinds": [
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
+      "separate_original_3D00": {
+        "hp": [
+          1000,
+          950
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": false,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "miss",
+      "frames": 56,
+      "task_kinds": [
+        3,
+        2
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
+      "separate_original_3D00": {
+        "hp": [
+          1000,
+          1200
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": false,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "zero",
+      "frames": 59,
+      "task_kinds": [
+        0,
+        2
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
+      "separate_original_3D00": {
+        "hp": [
+          1000,
+          1200
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": false,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "two",
+      "frames": 117,
+      "task_kinds": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "native08 returned to player caller80117341 before commit",
+      "separate_original_3D00": {
+        "hp": [
+          930,
+          1100
+        ],
+        "en": [
+          73,
+          73
+        ],
+        "ammo": [
+          11,
+          11
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": false,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    }
+  ],
+  "test_file_sha256": "204566660f91bbb9df28e8dabb4dcfc670bd52fac6d9269e58c5166984505088",
+  "layout_code_sha256": "b69568a9f13674be511e64715faf604456dadfb7e1614ff27a5d87b5d3c031c1",
+  "checks": [
+    "Native write trace excludes writes to actor648B, result160B and old pool24576B during presentation",
+    "All lease CPU fields, sourcepalette16384B, modeled texture28800B and modeled CLUT16384B restored",
+    "Original calculation entry80140374 not executed; native08 exactly once",
+    "Native3D00 explicitly called once after lifecycle; HP/EN/ammo equal original baseline with same records; accepted-hit native helpers execute without replacement"
+  ],
+  "limits": [
+    "Receipt is sealed93 synthetic fixture; input adapters are separate tests",
+    "Normal map RAM is initializer-derived synthetic profile, not captured live battle",
+    "GPU DMA/readback/CLUT completion and timer are explicit host models",
+    "Native shader/task runner executes; full renderer callback/GTE and CD I/O do not",
+    "Lifecycle stops after original08 at caller80117341; original3D00 differential is a subsequent explicit component call, not full caller VM continuation",
+    "BIOS strlen/memset services are explicit models; actual native sprintf and decoder execute"
+  ]
+}

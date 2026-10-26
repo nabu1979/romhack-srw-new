@@ -1,0 +1,32 @@
+{
+  "status": "UNVERIFIED_HARDWARE_CANDIDATE",
+  "tests_passed": 4,
+  "core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "init_entry": 2149628480,
+  "init_bytes": 592,
+  "remaining_code_bytes": 17264,
+  "init_calls": [
+    2149586964,
+    2149590356,
+    2149594512,
+    2149620896
+  ],
+  "source_sha256": {
+    "skip_full_resident.py": "c1547fb7c1ab4e9dad00158d44e49f36e6076915368995b3ec34998c0be6e49a",
+    "build_full_skip_candidate.py": "4cf213fc8ca6e58ed089f88e683566c9121466b3a0a943fa095878df95e7ec53",
+    "test_full_skip_candidate.py": "e816331bb9df3d5e7e5c1de2cba30b5071f0b7f8f31c29dbd0a9c2fe61ed518f"
+  },
+  "checks": [
+    "Actual generated init clears only owned metadata/data plus ordinary stack frame; preserves callee registers and SP; exact self-authored scripts and postdecode KEY/READY0.",
+    "Each of four component init return failures propagates 0.",
+    "Existing loader fault matrix: init failure, two-MiB alias, CRC/short reads/preimage faults never publish hooks. BIOS and CRC fixture explicitly synthetic.",
+    "Exact private BOOT/MEM8/MAP identity and all six hook sites; eleven patched words; decode JAL delay preserved.",
+    "Private temporary wrapper/core builder readback and no-overwrite; bad inputs create no output."
+  ],
+  "limits": [
+    "No CHD or Drive output created.",
+    "No actual GPU, gameplay, palette timing or full result-equivalence acceptance.",
+    "Cold initialization only, not savestate migration.",
+    "Loader wrapper regression uses synthetic BIOS/CRC rather than actual BIOS/CD."
+  ]
+}

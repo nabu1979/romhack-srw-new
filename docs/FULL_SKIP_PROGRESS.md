@@ -1,6 +1,18 @@
 # 全要件版skip：再開時の実証checkpoint
 
-本人 `1793015300.055669` により実装作業を再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。未達のv002を修正完了扱いにせず、元コードから表示・入力・結果境界を確定している。今回のcheckpointは根拠調査と未統合MIPS部品/モデル。production hookと新CHDは未変更。
+本人 `1793015300.055669` により実装作業を再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。未達のv002を修正完了扱いにせず、元コードから表示・入力・結果境界を確定している。現在は18部品のsource結合と限定lifecycleモデルまで進んだ。cold init/BOOT契約の候補builderも追加したが、新CHD・配布は未実施。以下の旧調査段階の記述より、直下の現在地と受入表を優先する。
+
+## 現在地：統合lifecycleとcold init（2026-10-26 14:25 UTC）
+
+[統合証跡](FULL_SKIP_LIFECYCLE_CHECKS.json)は命中/MISS/命中0/2recordの4ケースを、実master・normal guard・snapshot/plan・素材decode・元graphics task/palette callbacks・二段退役復元・元08まで接続して実行した。表示中actor/result/旧poolは無書込み、CPU fields/source paletteとモデル上VRAM/CLUTの返却が一致。モデルframe数は70/56/59/117で、実待ち時間ではない。受付済み93をfixtureとして開始し、GPU/DMA/CLUT転送は明示モデル、実terrain/GTE描画ではない。
+
+元08後、原3D00を別componentとして一回実行し、同一recordの通常側baselineとHP/EN/弾数が一致した。**caller80117341から3D00までの連続VM経路をこの試験で通したわけではない**。元計算を起動しないことと、計算から全結果確定までの一体的な同値性も区別する。撃墜/報酬/イベントの全副作用は未確認。
+
+[cold init/BOOT契約](FULL_SKIP_COLD_INIT_CHECKS.json)は4 tests PASS。全owned RAM初期化、自己作成scripts転送、READY0、callee/SP、6 sites/11 wordsのpreimageと失敗時非公開を確認。source-only候補builderは元BOOT/MAP hashを要求し、private bundleのみ生成する。これはCD実bootやICache/GPUの証明ではない。
+
+残りはreal initと入力→receipt→93→元caller→commitの接続、通常○/取消/連続戦闘の統合回帰、支持class/拒否class一覧、全受入表の実ゲーム確認。normal-map guardの初期profileはfixtureで通るが、実MAPの受理率・見た目は未測定。入力だけの再配布はしない。
+
+## これまでの根拠と段階別記録
 
 ## 入力：自機の後段決定待ちを発見
 

@@ -47,10 +47,10 @@ v001は本人が入力/skip不具合を報告。v002はその入力候補・受�
 |---|---|---|
 | 決定画面と□単押し | 自機非移動/移動後/反撃の各実画面で、○追加押下なしに決定＋skip。通常○と手動反撃選択を保持 | 旧自機受付より後段の決定待ちを実命令で確認。mapped局所adapterとreceipt bridgeを部品実装、実画面/統合は未確認 |
 | 取消・持越し防止 | 取消→再選択/新戦闘/押しっぱなし/連続skipで古い□を誤適用しない | release→単押し、世代/sequence/prefixと通常○/取消の部分モデル確認。統合/実操作未確認 |
-| HPと命中結果の可視性 | マップ上で元MAP兵器部品によるHPバーと、当たった/当たらなかったが分かる結果。命中0・回避等を混同しない | 元数字/HP・静止HPの命中0・自作MISS表示scriptを部品実装。普通攻撃subsetのみ、統合/実GPU可視性は未確認 |
-| 結果適用一回 | 同一計算済み結果から通常/skipでHP/EN/弾数/経験値/資金/撃墜/イベントを比較。表示側が再計算/再適用しない | 元commitとVM待機の8限定モデル。全結果同値性/統合未検証 |
-| 表示終了と通常復帰 | 元task/子task/queueの退役、metadata/palette/packet/VRAMの整合、次の通常UI/戦闘/保存/Continueに異常なし | 専用pool/script退役とCPU leaseの部品、93 waitを限定確認。GPU排他/復元・表示統合未確認 |
-| 非対応・失敗時 | 未対応分類の元経路fallbackを明示。表示開始前拒否と開始後異常を区別し、他owner復元/二重commitをしない | 結果planとcontrollerの事前拒否/active FAULTを部品実装。実callback結合と全資源admission未完 |
+| HPと命中結果の可視性 | マップ上で元MAP兵器部品によるHPバーと、当たった/当たらなかったが分かる結果。命中0・回避等を混同しない | 普通攻撃subsetの命中/MISS/命中0/2recordをmasterから元task・復元へ結合した限定CPUモデルPASS。実GPU可視性/全classは未確認 |
+| 結果適用一回 | 同一計算済み結果から通常/skipでHP/EN/弾数/経験値/資金/撃墜/イベントを比較。表示側が再計算/再適用しない | 統合表示中actor/result不変更。続く原3D00単体比較で同一recordのHP/EN/弾数一致。入力/計算/callerからの連続経路と全結果副作用は未確認 |
+| 表示終了と通常復帰 | 元task/子task/queueの退役、metadata/palette/packet/VRAMの整合、次の通常UI/戦闘/保存/Continueに異常なし | master→元task自然退役→二段返却→元08を4ケース接続。CPU/paletteとモデルVRAM/CLUT一致。実GPU/通常UI/次戦/保存は未確認 |
+| 非対応・失敗時 | 未対応分類の元経路fallbackを明示。表示開始前拒否と開始後異常を区別し、他owner復元/二重commitをしない | normal MAP profileと実部品を結合。事前拒否/active FAULTは区別、未知classは事前fallback。実profile受理率とactive faultからの復旧は未確認 |
 | 演出専用I/Oの回避 | 通常○と有効□でscene/assets/overlayのread・decode・待機を比較し、演出専用だけを回避。必要loadとfallbackを区別。実I/O数/時間は実測した範囲だけ記す | 後段の分岐根拠あり、実I/O・時間未測定 |
 | 証拠の分離 | source/model、媒体/転送、実ゲーム本人確認の対象と未確認範囲を別記 | 分離記録はあるが要求全体未達 |
 
