@@ -1,0 +1,186 @@
+{
+  "schema": "srw-new-ordinary-combat-commit-frontier-v1",
+  "checked_at": "2026-10-26T11:55:49Z",
+  "status": "Original native-source and bounded host MIPS-model proof; no live gameplay/production hook/CHD",
+  "input_sha256": {
+    "original_boot": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "decoded_MAP": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "source_sha256": {
+    "tools/test_combat_commit_native.py": "97a254dbb243d06a184fdb17f0abf85b50c9e229735e9582c5c82637ce460071",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5"
+  },
+  "native_spans": {
+    "0x801407e4": {
+      "end_exclusive": "0x801408c4",
+      "sha256": "113bff8d9d36eb3a41ac27a459752c1dafc96bea01971f47f98cb80b1ad11887"
+    },
+    "0x80141a34": {
+      "end_exclusive": "0x80141f70",
+      "sha256": "526362664204ce13bc085f5e2cb7e133fc11f5d2305541181a8094b6117638a4"
+    },
+    "0x80141f70": {
+      "end_exclusive": "0x80141fb4",
+      "sha256": "b578178e6c431e4e83006af0e31bc973d8a740a00f08bb5fbb0c8e8468c1cf66"
+    },
+    "0x80141fb4": {
+      "end_exclusive": "0x801424b8",
+      "sha256": "8deae81d8304cf182e0a3da83987672acd0c811270a816198e7e4308d4c14867"
+    },
+    "0x801424b8": {
+      "end_exclusive": "0x8014250c",
+      "sha256": "3ee86e1b1991f1fbcd9abc71d5d25f463b6ede8ab8780285ee9bfffa94f7b441"
+    }
+  },
+  "record_layout": {
+    "records": "800FDD00, stride40 bytes, calculated producer bound up to4",
+    "primary_participants": "bytes80116188/80116189; role0/role1, not assumed ally/enemy or actor-side screen position",
+    "unit_table": "base pointer[801028B4], stride0x144, index participant byte",
+    "HP": "unitword0 bits13..29; mask3FFFE000, otherbits preserved",
+    "record_flags": "word+0; only source-proven bitfields below named",
+    "target_damage": "word+8 subtracts opposite role HP on ordinary non-kill path",
+    "mode4_self_damage": "word+4 subtracts acting role HP when(flags&15)==4",
+    "kill": "flags bit10 selects original killing helper801424B8; helper clears targetHP and has further morale/pilot side effects",
+    "group_and_role": "actorrole starts0. flagsbits16..17==1 continues nextrecord with same actor and bypasses ordinary EN/ammo charge. Otherwise role increments; bit18 terminates that branch. Renderer must reproduce this chain, not alternate by recordindex.",
+    "other_flags": "bit11 invokes participant-related helper side effects; bits12..13==2 skip ordinary EN/ammo branch. Their high-level names not established here.",
+    "costs": "byte+22 actorEN subtraction; byte+23 actor ammo subtraction atunit+28+selectedslot*16. Selectedslot bytes80100E30/31; modes10/11 additionally subtract5 from opposite roleEN.",
+    "display_copies": "3C finaltail copies records0/1 to800FDC50/800FDC7C; these copies alone cannot represent all4 records."
+  },
+  "finalization_and_snapshot": {
+    "native_3C": "Primary3C invokes80140374, ending with80141A34 adjustment then recordcopy and returnF000. Entire random/calculation body not modeled here.",
+    "postcalculate_model": "Actual80141A34 with ordinary fixtureHP1000/1200 andrawdamage1600 clamps targetdamage to1200 andsets flags040400(kill+stop), leaving both liveunit HPwords unchanged. Only resultrecord/freedstack writes in modeled path.",
+    "snapshot_preference": "For a before-commit display, snapshot and validate participant IDs, unit-table pointer, currentHP, complete result records and relevant flags at owned ordinary3D00 boundary. This is later than scenario prelude and avoids assuming dynamic scenario code cannot change records after3C.",
+    "not_yet_proven": "MaximumHP source, critical/dodge/defend display labels and every recordmode not established; do not infer them from damage or undocumented bits."
+  },
+  "commit_boundary": {
+    "native_entry": "80141FB4 (3D subtable00); full non-kill tests execute original instructions without helper stubs and preserve calleeABI",
+    "native_dispatch": "Primary3D80141F70 reads subopcode atcurrentIP without incrementing it, invokes table8015712C entry; 3D00 returns6001.",
+    "common_script_boundary": "Known ordinary common outcome subopcodeIP8011779D (3D00); nextdispatch8B operandIP8011779F follows native6001 action once.",
+    "pending_model": "One explicitly substituted pending callback returningv0=0 leaves opcode3D/IP8011779D andHP unchanged across nativeVM frame return. Restoring original3D00 on nextframe executes once and advances to8B withHP1200->970. This proves VM return contract, NOT implementation of asynchronous display ownership.",
+    "non_idempotent": "Original3D00 executed twice withsame result damages1200->970->740 andsubtractsEN/ammo twice. Display must not call commit early and then allow original script to commit again.",
+    "safe_integration_proposal": "Keep original calculations and resultcommit. A future owned display phase may wait using nativeVM return0 at exactvalidated3D00, then tailcall original once and let original6001 advance. Alternatively a verified pure display subroutine before untouched3D00. No such hook implemented here.",
+    "owner_requirements": "Bind generation/kind, exactscript+VM stack, participants, record snapshot and displaytask lifetime; revalidate beforecommit. Unknown/context loss must not manufacture commit or resume unrelated receipt. Live timing/concurrency unresolved."
+  },
+  "MAP_weapon_distinction": {
+    "do_not_conflate": "MAP multi-target UI/queue has distinct handlers; ordinary3D00 record commit is not interchangeable with a queue-item HP writer.",
+    "independent_source_audit_from_controller_agent": "3D08=801438E4 enqueues result notifications via8014F030 before original3D00; separate2B11=8014E6A0 applies queued amounts toHP/EN/morale. Renderer reuse must exclude or neutralize neither writer blindly; require pure task-root proof from queue audit.",
+    "proof_limit": "These MAP-queue facts are separately audited by controller_path/new_media; this test file does not execute MAPweapon queue handlers."
+  },
+  "tests": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_combat_commit_native.py -v",
+    "result": "8 tests PASS in1.737s",
+    "test_names": [
+      "test_one_record_target_not_actor_and_costs",
+      "test_counter_role_and_multiple_records_are_not_index_parity",
+      "test_miss_zero_damage_still_follows_native_cost_path",
+      "test_mode4_self_damage_is_additional_separate_field",
+      "test_native_commit_is_not_idempotent_do_not_call_for_display",
+      "test_native_postcalculate_clamps_lethal_damage_without_hp_commit",
+      "test_vm_pending_return0_then_original_commit_once",
+      "test_four_record_chain_roles_and_stop"
+    ],
+    "synthetic_fixture_roles": [
+      2,
+      5
+    ],
+    "synthetic_initial_HP": [
+      1000,
+      1200
+    ],
+    "measured_non_kill_commits": {
+      "single_hit": [
+        {
+          "hp": [
+            1000,
+            970
+          ],
+          "en": [
+            73,
+            80
+          ],
+          "ammo": [
+            11,
+            12
+          ],
+          "instructions": 162
+        }
+      ],
+      "zero_damage": [
+        {
+          "hp": [
+            1000,
+            1200
+          ],
+          "en": [
+            73,
+            80
+          ],
+          "ammo": [
+            11,
+            12
+          ],
+          "instructions": 162
+        }
+      ],
+      "same_actor_extra_then_counter": [
+        {
+          "hp": [
+            900,
+            1080
+          ],
+          "en": [
+            73,
+            71
+          ],
+          "ammo": [
+            11,
+            10
+          ],
+          "instructions": 397
+        }
+      ],
+      "mode4_self_damage": [
+        {
+          "hp": [
+            960,
+            1110
+          ],
+          "en": [
+            80,
+            80
+          ],
+          "ammo": [
+            12,
+            12
+          ],
+          "instructions": 204
+        }
+      ],
+      "four_records": [
+        {
+          "hp": [
+            930,
+            1170
+          ],
+          "en": [
+            76,
+            75
+          ],
+          "ammo": [
+            11,
+            11
+          ],
+          "instructions": 492
+        }
+      ]
+    },
+    "stubs": "No helpers stubbed in six ordinary commit cases. Full commit path restricted to80141FB4..801424B8. Postcalculate test executes80141A34 withoutstubs then originalcommit untilkillhelper andonlyHP-clear prefix. VMpending test temporarily replaces originalentry withjrra/v0=0 foroneframe, then restores exact originalwords."
+  },
+  "limits": [
+    "Not live game, controller/UI, GPU/SPU/CD/IRQ, wallclock timing, or damage/RNG calculation verification.",
+    "Killing helper only tested throughHPclear; remainingmorale/pilot/rewards/events notexecuted.",
+    "Zero-damage fixture is not proof of every actual miss/defend/critical outcome flag encoding.",
+    "No production binary modification, displayqueue integration, cache/media build, external deployment or newsoftware.",
+    "No ROM/ISO/game assets/BIOS/credentials in this sanitized report."
+  ]
+}

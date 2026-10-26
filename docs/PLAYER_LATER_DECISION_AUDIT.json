@@ -1,0 +1,90 @@
+{
+  "schema": "srw-new-player-later-decision-audit-v1",
+  "kind": "Original native branch plus v002 regression; not rendered-screen verification",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "source": {
+    "tools/test_player_decision_boundary.py": "41e00f9b3a09993f472f58c8de13959aa4484347604997db8ab4283ae1d3834f"
+  },
+  "facts": [
+    "Existing v002 player hook21/IP801173FB is earlier than another actual input predicate in same accepted continuation.",
+    "Player script80117312 runs menuC action3 (0E02/03/0C) then one-frame wait80117319 and 2A0C01 at8011731C.",
+    "Native2A0C handler80138184 reads mapped input800FE030 for mode01; checks Circle20 then Cancel40, notSquare80.",
+    "Circle follows shortcall80117331 target80117C55 then preparation39/50 and compute3C8011733D,visual3F8011733E.",
+    "Cancel reaches80117325 preparation reset then shortjump801172C2; no-input/Square returns80117319 wait.",
+    "menuC action3 resolves800E2B5C via table80085448 index0C and800FCE8C sub3; it formats both sides, selected weapon strings at800E30DC..E3104 and numeric result of MAP80128A78 at800E3168..317C. Visible pixel/label meaning remains not independently observed."
+  ],
+  "rows": [
+    {
+      "v002": false,
+      "mapped_input": "0x0",
+      "next_opcode": "0xa",
+      "next_operand_ip": "0x8011731a",
+      "instructions": 103,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": false,
+      "mapped_input": "0x20",
+      "next_opcode": "0x5",
+      "next_operand_ip": "0x80117332",
+      "instructions": 83,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": false,
+      "mapped_input": "0x40",
+      "next_opcode": "0x39",
+      "next_operand_ip": "0x80117326",
+      "instructions": 88,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": false,
+      "mapped_input": "0x80",
+      "next_opcode": "0xa",
+      "next_operand_ip": "0x8011731a",
+      "instructions": 103,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": true,
+      "mapped_input": "0x0",
+      "next_opcode": "0xa",
+      "next_operand_ip": "0x8011731a",
+      "instructions": 160,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": true,
+      "mapped_input": "0x20",
+      "next_opcode": "0x5",
+      "next_operand_ip": "0x80117332",
+      "instructions": 140,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": true,
+      "mapped_input": "0x40",
+      "next_opcode": "0x39",
+      "next_operand_ip": "0x80117326",
+      "instructions": 145,
+      "load_delay_hazards": 0
+    },
+    {
+      "v002": true,
+      "mapped_input": "0x80",
+      "next_opcode": "0xa",
+      "next_operand_ip": "0x8011731a",
+      "instructions": 160,
+      "load_delay_hazards": 0
+    }
+  ],
+  "limits": [
+    "Mode0/1 player callers not yet visually matched to moved/unmoved paths.",
+    "The later input boundary is source-confirmed but actual final screen identity still requires screen/runtime correspondence.",
+    "No UI/audio/render/scenario/calculation/outcome execution in this test; original predicate/VM branch only.",
+    "Fresh edge metadata supplied for v002 regression, not physical controller capture.",
+    "Production v002 and CHD unchanged; no replacement hook implemented."
+  ]
+}
