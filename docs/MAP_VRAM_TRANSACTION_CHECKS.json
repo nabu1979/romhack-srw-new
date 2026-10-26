@@ -1,0 +1,85 @@
+{
+  "schema": "srw-new-vram-transfer-transaction-v3-direct-irq-bracket",
+  "status": "unintegrated; native transfer primitives and empty-queue DrawSync run with synthetic MMIO/timer/DMA, not actual GPU",
+  "supersedes": "Unsafe wrapper/enqueue acknowledgement design discarded: enqueue discards negative primitive return; old wrapper variant must not be integrated.",
+  "tests_pass": 9,
+  "generated_bytes": 1256,
+  "generated_sha256": "a2fd124a1c858496c3982ba12508b6481bc80376cae267adbc5aed319c26ef87",
+  "entry_abi": {
+    "a0": "0 begin backup /1 begin restore /2 poll",
+    "a1": "nonzero token",
+    "a2": "monotonic frame epoch, must exceed issue epoch to complete",
+    "a3": "caller-validated owner/context cookie",
+    "v0": "-1 rejected/uncertain;0 pending;1 completed"
+  },
+  "state_words": [
+    "phase",
+    "token",
+    "owner",
+    "issued_epoch",
+    "backup_valid",
+    "busy",
+    "RECT x/y",
+    "RECT w/h"
+  ],
+  "phases": {
+    "0": "fresh caller-zeroed",
+    "1": "backup pending",
+    "2": "backed up",
+    "3": "restore pending",
+    "4": "restored",
+    "5": "uncertain terminal, retain all owners"
+  },
+  "source_evidence": {
+    "discarded_wrapper_problem": "80053DD8..80053E14 ignores transfer primitive return then returns0",
+    "primitive_ABI": "80053904(Store),800536B0(Load): a0 mutable RECT,a1 buffer; zero issued, -1 empty or timeout",
+    "primitive_bounds": "Store8005392C..800539C4 and Load800536DC..80053774 clamp w/h to800612A4/A6; helper requires limits1024x512 and verifies RECT unchanged",
+    "store_readback_failure": "80053AA4..80053AF4 waits GPU statusbit27, timeoutreturns-1 even after GPU C0 command issued",
+    "async_DMA_setup": "Store80053B34..80053B78 and Load80053894..800538D8 set DMA2 address/block/control and return0 before transfer completes",
+    "timer_side_effects": "80054530 writes800613B8 deadline and800613BC counter; these are declared native GPU scratch",
+    "original_irq_serialization": "80053D38 calls8004ABAC(0) before immediate primitive,80053E08 restores prior value; direct caller must provide equivalent exclusion"
+  },
+  "runtime_guards": "native API table including Store/Load/DrawSync/enqueue, GPU/MMIO DMA pointers,1024x512 limits,debug0,queue indices0..63 and empty,owner/token/retainedRECT",
+  "checks": [
+    "actual native primitives executed, not mocked return functions",
+    "exact DMA buffer and450blocks*16words=28800B",
+    "Store pre-command and post-command read-ready timeout -1 reaches helper, no backupvalid, no retry",
+    "Load timeout keeps old backup but terminalUNCERTAIN forbids reissue/release",
+    "native empty-queue DrawSync sees modeled DMA busy and GPU ready/not-ready",
+    "same/older frame cannot complete",
+    "owner/token/RECT/API mismatch andbusy recursion reject",
+    "write-set state/stack/native timer scratch/MMIO only; host DMA writes separately explicit",
+    "callee-saved/SP/RA preserved; no load-delay hazards",
+    "actual native I_MASK swap executes before queue/GPU sampling and exact restoration on every acquired exit; original return status survives swap"
+  ],
+  "explicit_models": {
+    "MMIO": "GPU status and DMA busy synthesized; native MMIO command writes recorded, no GPU hardware",
+    "VSync8004A84C": "returns fixed timestamp100 for -1 query",
+    "timeout80054564": "only failure injection returns1; native primitive itself takes real -1 branch",
+    "hardware_complete": "separate test action models DMA and copies synthetic VRAM bytes, then clears DMA busy; helper never synthesizes completion"
+  },
+  "caller_requirements": [
+    "Verify original native code identity externally and true owner/context identity, not just cookie equality.",
+    "Maintain code/state/RECT/buffer ownership through pending and uncertain states; never reset to retry uncertain transfer.",
+    "Native GPU timer globals800613B8/BC are shared side effects, require serialization and appropriate driver ownership.",
+    "External original IRQ/mainloop advances any queued work; helper does not drain nonempty queue.",
+    "State initialized once only when no prior outstanding GPU use; no status publication or result commit in helper.",
+    "IRQ mask bracket now internal; caller still serializes non-IRQ GPU producers and owns buffers/metadata. No temporary mask may be retained across frames."
+  ],
+  "limits": [
+    "No real VRAM backup integrity, hardware DMA, interrupt integration or full GPU driver execution validated.",
+    "A post-command timeout may leave GPU transfer mode/state uncertain even without DMA launched; not normal fallback.",
+    "MMIO/IRQ behavior is a model; actual interrupt delivery and timeout recovery side effects beyond the injected failure service are not hardware-tested."
+  ],
+  "source_sha256": {
+    "tools/map_vram_transaction.py": "06f4e0438917a51a4edf0ea51d76cd122d5f8a9f3ff21d40728b292373b33917",
+    "tools/test_map_vram_transaction.py": "750f74a3ec7120a293b18dc764a536599fc8a94c90bb96e8cd06f5a4625ddee0"
+  },
+  "irq_bracket": {
+    "native_function": "8004ABAC: LHU old I_MASK; SH a0; return oldmask",
+    "pointer_guard": "[8005B830]==1F801074",
+    "sequence": "set busy; native mask0; save oldmask in callee-saved s7; resample queue/DrawSync; optional primitive; save v0; restore exact oldmask using same native function; restore v0; clear busy; return",
+    "duration": "within one helper call only; no mask held over frame yield or pending DMA",
+    "tests": "every tested exit verifies no I_MASK writes or exact [0,oldmask] pair; explicit masks0,1,145,7FF; negative/pre/postcommand timeout; queue change injected at mask acquisition is seen and refuses transfer"
+  }
+}

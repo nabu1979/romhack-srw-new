@@ -1,0 +1,221 @@
+{
+  "status": "PASS: bounded native VM wait/reentry mechanics only; not integrated",
+  "original_inputs": {
+    "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "decoded_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "sources": {
+    "tools/test_skip93_wait_contract.py": "83a16d9678b1b600f6451f2fed9c1803c69620296f1023e5828fd56c21d6e96d",
+    "tools/test_combat_commit_native.py": "97a254dbb243d06a184fdb17f0abf85b50c9e229735e9582c5c82637ce460071",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a"
+  },
+  "boundary": {
+    "opcode": "0x93",
+    "operand_IP": "0x80074046",
+    "native_handler": "0x800C9FD0",
+    "first_two_original_words_le": "1080023c4c17428c",
+    "native_frame": "0x800B6E90",
+    "dispatch": "0x800B6E98",
+    "original_08_handler": "0x800B72CC"
+  },
+  "model_substitutions": [
+    {
+      "site": "original93 handler, model instruction dictionary only",
+      "pending": "v0=0; return via ra, no memory writes",
+      "completed": "Externally selected synthetic testfixture; IP=80074048,v0=F000,v1=2,a0=0,a1=80074048,at=80100000; return via ra. Mirrors frozen v002 local93 return, not a display completion event."
+    }
+  ],
+  "results": [
+    {
+      "caller": "0x80116f99",
+      "depth": 1,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0x20",
+          "0x80116f9a"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    },
+    {
+      "caller": "0x80116f99",
+      "depth": 3,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0x20",
+          "0x80116f9a"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    },
+    {
+      "caller": "0x80116f99",
+      "depth": 16,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0x20",
+          "0x80116f9a"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    },
+    {
+      "caller": "0x80117340",
+      "depth": 1,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    },
+    {
+      "caller": "0x80117340",
+      "depth": 3,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    },
+    {
+      "caller": "0x80117340",
+      "depth": 16,
+      "pending_frames": 3,
+      "pending_frame_instructions": [
+        22,
+        22,
+        22
+      ],
+      "completion_instructions": 95,
+      "boundaries": [
+        [
+          "0x93",
+          "0x80074046"
+        ],
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ]
+      ],
+      "protected_state_unchanged": true,
+      "all_GPR_equal_to_no_wait_local_return": true,
+      "original_08_executed": true,
+      "calculation_3C_reexecution": false
+    }
+  ],
+  "ABI_assertions": [
+    "Each pending frame returns v0=0 and preserves original frame callee-saved s0..s7/gp/sp/fp.",
+    "Every pending frame dispatches93 exactly once; IP/opcode/depth and complete 16-slot return stack unchanged.",
+    "All 32 GPR plus HI/LO and VM IP/opcode/depth/result-state match same local-return callback without waits at next caller boundary.",
+    "Result bank160B, participant role IDs, both unit HP words, all256 eventflag bytes and transientcondition unchanged across wait and return.",
+    "Original08 executes exactly on completion path; no original3C entry in any tested path; no load hazards."
+  ],
+  "limits": [
+    "No GPU/SPU/CD, interrupts, frame timing or live gameplay. Synthetic initialized result/unit state; six valid stack fixtures do not prove actual runtime depths.",
+    "Pending/completed callbacks are explicit test-only replacements, not production code, renderer, completion detection, or fabricated native events.",
+    "No display lease acquisition/retirement, resource restoration, owner admission/cancellation, generation checks, or resume-driver implementation. These remain mandatory integration contracts.",
+    "Only next caller boundary reached. Source audit POST3F_COMMIT_ROUTE_AUDIT.json separately covers qualified subsequent routes; enabled audio child remains unclosed.",
+    "Wait does not validate admission. Before93 visual bypass, complete resource/owner admission must be established; later mismatch cannot be described as fallback to the original visual path.",
+    "No production hooks, existing v002 artifacts, private originals, media, or loader changed."
+  ],
+  "proposed_integration_only": "At owned93, complete pre-bypass admission; yield while lease-owned display is actually pending; restore/retire lease before localreturn and original08. Do not retain borrowed display resources through subsequent audio child. This test establishes only native VM mechanics."
+}

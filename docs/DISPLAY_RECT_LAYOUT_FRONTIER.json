@@ -1,0 +1,81 @@
+{
+  "status": "Source-backed framebuffer/common-CLUT layout frontier; no GPU/runtime integration",
+  "input_hashes": {
+    "BOOT": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "MAP": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "test_source_sha256": "63ad713611ee21f724f105184051e4797feb438b190505a5977cf354e28a4e89",
+  "environments": {
+    "draw_env_array": {
+      "base": "80115DCC",
+      "stride": 92,
+      "count": 2,
+      "rectangle": "signed16 x/y/w/h at +0/+2/+4/+6",
+      "draw_offset": "signed16 at+8/+A",
+      "cached_last_submitted_copy": "800612B0,92bytes; copied at80052594..5A0"
+    },
+    "display_env_array": {
+      "base": "80115E84",
+      "stride": 20,
+      "count": 2,
+      "VRAM_rectangle": "signed16 x/y/w/h at+0/+2/+4/+6",
+      "screen_timing_rectangle": "at+8..+E; NOT VRAM rectangle",
+      "flags": {
+        "+10": "interlace",
+        "+11": "RGB24",
+        "+12": "video standard from8005B88C",
+        "+13": "padding"
+      },
+      "cached_last_submitted_copy": "8006130C,20bytes; copied at80052B50..60"
+    },
+    "frame_index": "word800FE334; source uses index and index XOR1, require0 or1"
+  },
+  "original_source": {
+    "initialization": "800324B4..80032668 calls actualSetDefDrawEnv80050634 andSetDefDispEnv80050704 for both rectangles(0,0,320,240),(0,240,320,240). This is initialization evidence, not permission to assume current mode.",
+    "setdefdraw_fields": "8005066C..69C writes x/y/w/h at0/2/4/6, then offsets8/A.",
+    "setdefdisp_fields": "80050704..73C writes x/y/w/h at0/2/4/6 and clearsmode flags.",
+    "frame_swap": "80031E40..EA0 callsPutDispEnv800526D8 with80115E84+20*index, thenPutDrawEnv80052500 with80115DCC+92*(index XOR1).",
+    "screen_timing_updates": "80031EA4..EE8 updates nextDISPENV+8/+A from800F0D24/28; these are screen timings, not framebufferVRAM x/y.",
+    "current_video_mode": "8004B528 returns word8005B88C; PutDispEnv stores it toenv+12 and assemblesGPUmode bits at80052A68..52B4C. SDKtype byte800612A0 also changescoordinate encoding paths; initial guard should require already-reviewedtype0.",
+    "non_sources": "80032094 isvsync/debugstats path, notframebufferenv;80037F84 initialcalls8004FE04/FE24 areGTE projection settings, notDRAWENV."
+  },
+  "common_CLUT": {
+    "upload": "80031EFC..80031F24 constructs RECT(0,480,256,32), sourcepointer800FEBA8, callsLoadImage80052150.",
+    "primitive_mapping": "Relatedtest_map_display_lease.py proves mapping0 CLUT7800 usingnativeGetClut; decodesx0,y480 andliesinsidecommonpalette block.",
+    "limit": "This proves commonpalette block, NOT all activeCLUTs in everygraphics path or absence of directGPU/LoadClut writers."
+  },
+  "candidate_texture": {
+    "expected_ownerflags": "0B(page5,type0), separately established lease contract",
+    "RECT": [
+      322,
+      8,
+      60,
+      240
+    ],
+    "geometry": "x range[322,382),y[8,248). Both320-wide framebuffer rectangles occupyx[0,320), so disjoint even thoughtexturecrossesy240. CommonCLUT occupiesy[480,512), also disjoint."
+  },
+  "proposed_minimal_initial_caller_guard": [
+    "Require reviewedBOOT/MAP/nativeGPUcode/API identities andstableMAP/leaseowner context before anybackup/upload.",
+    "Read BOTH original DRAWENV and DISPENV VRAM RECTs, notonlydisplayedbuffer. Require exact reviewedpair(0,0,320,240),(0,240,320,240); requireframeindex0/1. Unknownwider,shifted,interlaced,RGB24 orotherlayout mustremainoriginalvisual.",
+    "Require DISPenvironments+10/+11==0, reviewedstandard0 at8005B88C andSDKtype0 at800612A0. Rejectunknownrather than derivepixel/VRAMword conversion for24bit modes.",
+    "Validate SDKcachedlastsubmitted DRAWENV RECT at800612B0 and DISPENV RECT at8006130C eachmatches one reviewedpair; actualframephase/index relationship mustbeclosed by caller scheduling, notassumed fromcachedmetadata.",
+    "Recheck exacttextureownerflags/source/cachedRECT from leasecontract and rectangle geometry against BOTH framebuffer rectangles plusknownCLUTblock. Protectenvironment identity acrosslease, notjustatbegin.",
+    "Commonpalette blocknonoverlap doesnotestablishallVRAMownership. Othertexture/CLUT/directGPUpublishers mustbeexcludedbycaller serialization/owner contract; this source audit alonecannotapprovewholelease.",
+    "CachedSDKenv is lastsubmission metadata, notGPUcompletion fence. Require originalGPUqueue/DrawSync fence separately andno concurrentenv changer."
+  ],
+  "native_model": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_display_rect_layout.py -v",
+    "tests": 3,
+    "result": "PASS",
+    "cases": [
+      "ActualSetDefDrawEnv/SetDefDispEnv fieldwrites for y0/y240, width320,height240, noGPU.",
+      "Actualframe swap argument selection forindex0/1;PutDispEnv explicitreturnstub solely toreachnextPutDrawEnv entry; neitherGPUserviceexecuted.",
+      "ActualcommonpaletteRECTconstruction stopsbeforeLoadImage; geometricnonoverlap checks, wider384 framebuffer andarbitraryoverlapCLUT negatives."
+    ]
+  },
+  "limits": [
+    "No wholeframe renderer/GPU/MMIO execution orruntimecapture.",
+    "No proof that all producers respectcommonCLUTallocation orSDKenvcache.",
+    "No guardimplementation orproduction/loader/media changes; source-backedcandidateconditions only."
+  ]
+}

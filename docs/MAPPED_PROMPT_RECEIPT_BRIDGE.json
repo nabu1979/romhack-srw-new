@@ -1,0 +1,69 @@
+{
+  "status": "Unintegrated input-to-receipt bridge, native model PASS; no full battle skip/media",
+  "sources": {
+    "tools/mapped_prompt_receipt_bridge.py": "1d7f40c8a0c4e1fb03bbe77e127c91709132ac3953300f2311bd289b552a3980",
+    "tools/test_mapped_prompt_receipt_bridge.py": "b2d14a04b1ac61675021bc3bea351ccdff22ab773393ab38ccd6ad1853ee09da",
+    "tools/mapped_final_prompt_adapter.py": "01fa4881c496e53ffd94a814dd3439c61f7cb240e92f7b87122beb446442054f",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5"
+  },
+  "generated": {
+    "base": "80208000",
+    "length": 2116,
+    "end_exclusive": "0x80208844",
+    "sha256": "4a7ba849aaa8c1402ac122d2ebb6ebea45b95b00c11ae5c3cae4fb7093784a67",
+    "labels": {
+      "dispatch": "0x80208000",
+      "root": "0x80208674",
+      "restore": "0x8020875c"
+    },
+    "adapter_base": "80206000",
+    "adapter_state": "80211000..80211080",
+    "old_core_base": "80200000",
+    "old_core_sha256": "6cd7c08ed4fde37418a54ae54be40260d7cbb6aeae3bde3b84529dcbd88b9031",
+    "old_state": "80210000..80210100",
+    "layout": "Provisional synthetic owned addresses; wrapper initialization/loader contract not integrated."
+  },
+  "publication_surface": [
+    "Only bridge dispatch/root/restore wrappers and new mapped player/counter adapters are intended for future binding.",
+    "Old raw/poll/earlyplayer21 entries remain dead/unpublished. Tests do NOT install old branch bypass; renderer driver must independently replace it."
+  ],
+  "contract": {
+    "dispatch_order": "consume/validate/transfer EVENT -> adapter.observe -> old dispatch",
+    "player_transfer": "native successful next OP05/IP80117332; same full prefix and top165B3 or171CD; CAP_DEPTH=currentdepth, max15",
+    "counter_transfer": "native successful next OP0F/IP801174E2; same full prefix and top16F71; CAP_DEPTH=currentdepth-1, confirmationdepth1..16",
+    "event_authentication": "EVENT=KIND in{1,2}, ARMED=0, adapterGEN=adapterOWNER_GEN=oldGEN, exactCOUNT/currentDEPTH/fullprefix andMAP1; otherwise consume event and clear oldreceipt",
+    "new_prompt": "Exact recognized wait/poll plus proper topreturn/MAP clears previousintent before normal processing. Unknown addresses cannot create event transfer.",
+    "sequence": "BRIDGE_REQUEST_SEQ=44 in unused oldstate gap; increment once only for successful transfer. Increment-to0 rejects capture and retainsFFFFFFFF until cold initialization. Root/restore retainsequence but increment bothgenerations. Stable intent identity=(oldGEN,REQUEST_SEQ).",
+    "state_publication": "oldREQUEST_GEN=currentGEN, KIND/CAP/prefix, ANCHOR_DEPTH=0, STAGE1, VALID1 last",
+    "root_restore": "adapter.reset then corresponding old reset/replay; all volatile scratch/ra preserved by wrapper; cold initialization must initialize both state regions independently."
+  },
+  "native_model_tests": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_mapped_prompt_receipt_bridge.py -v",
+    "tests": 6,
+    "result": "PASS",
+    "cases": [
+      "Actual newadapter quiet release then mappedSquare, native handler/VM successfulbranch on bothpaths, consumeEVENT once, captureprefix andkind.",
+      "Depth1/3 player/counter with explicit3C boundary fixture then actual07->3F push andseal.",
+      "Counter depth1 acceptedprompt through119 native VM yields and original08 to39; CAP0 survives.",
+      "Player actual05->preparation child with firstreturn17334 retainsreceipt.",
+      "Malformed event generation/prefix/kind/ARMED/address rejected withoutsequenceincrement.",
+      "Knownprompt reentry plus normalCircle/cancel clearsold withoutnewintent.",
+      "Root/restore resetbothgenerations; sameprefix/slot reuse withoutfreshEVENT does not resurrect.",
+      "Same-root secondfreshrelease/press yieldssequence2; FFFFFFFF wrap rejects."
+    ]
+  },
+  "explicit_substitutions": {
+    "UI_audio_stubs": "Same enumerated STUBS in tools/test_single_press_vm_path.py; formatter80050E00,sound80034DFC,menuactions800DFDF4/800E2B5C,0E00 UI800BEDB0. No successfulinput branch, VMdispatch,07/08 or wait control-flow stub.",
+    "stage_boundary_fixture": "After capture, one test explicitly sets known3C boundary anddepth without executing intervening setup/combat calculation; actual07 tested afterward. Not whole-path-equivalence proof.",
+    "synthetic_state": "No live screenshot/inputtiming; synthetic release/heldbank and exactprefix/unit/UI context."
+  },
+  "limits": [
+    "No rendering, pre93 admission, displaylease, outcome snapshot or commit integration. This bridge only conveys authorized-input intent, not permission to skip arbitrary effects.",
+    "Substantive playerpreparation23/09 reaches BSS read801576E0 in native8013BEC8. BSS/resource fixture not established; stopped without fabricating missingmemory. Need integration fixture/review, not claim allsetup executed.",
+    "Counter39/50/3C substantive effects and player3C not executed here. Existing prelude anchored lifetime tests are separate.",
+    "Wrapperinit not integrated; bothstates must initialize consistently. No productionv002/loader/core/media edits.",
+    "Old exact3F-anchor engine is reused unchanged; old branch bypass must not be published as finishedfullskip.",
+    "No hardware/emulator/runtime GPU/SPU/CD/frame-scheduling claim."
+  ]
+}

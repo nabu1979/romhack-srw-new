@@ -1,6 +1,6 @@
 # 全要件版skip：再開時の実証checkpoint
 
-本人 `1793015300.055669` により実装作業を再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。未達のv002を修正完了扱いにせず、元コードから表示・入力・結果境界を確定している。今回のcheckpointは調査/モデル、production hookと新CHDは未変更。
+本人 `1793015300.055669` により実装作業を再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。未達のv002を修正完了扱いにせず、元コードから表示・入力・結果境界を確定している。今回のcheckpointは根拠調査と未統合MIPS部品/モデル。production hookと新CHDは未変更。
 
 ## 入力：自機の後段決定待ちを発見
 
@@ -21,7 +21,7 @@
 
 [元commitモデル](COMBAT_COMMIT_NATIVE_FRONTIER.json)では8testsで通常HP/EN/弾数更新、actor継続を含む最大4recordの役割追跡、元補正の致死damage clamp、VM待機→元commit一回の境界を確認した。二回呼出しは実際に二重適用になる。撃墜helper後半/報酬/イベント全部を実行したわけではなく、統合同値性は未証明。
 
-表示のsnapshotは計算直後の不変性を仮定せず、後段の動的シナリオを経た正規3D00直前のownerと元recordを照合する必要がある。beforeHPと実際のcommit対象recordの対応を保ち、単純な「敵味方2本固定」にしない。
+表示のsnapshotは計算直後の不変性を仮定せず、93までの動的シナリオを経たownerと元recordを照合し、表示完了後の元帰路から正規3D00まで保たれることを検証する必要がある。beforeHPと実際のcommit対象recordの対応を保ち、単純な「敵味方2本固定」にしない。
 
 ## 未達を保持する
 
@@ -43,3 +43,19 @@
 [MISS表示の専用copy部品](MAP_MISS_ARTWORK_CHECKS.json)は自作5×7白字/黒縁bitmapを元renderer形式の専用素材コピーへ追加する。元HP/数字のpixels/CLUT/metadataを保ち、元素材bytesはGitへ含めない。元glyphから抽出したMISSではなく今回作った文字である。MIPS addonはpreflight成功後のowned decoded bufferだけに書く。GPU表示/座標/lease統合は未検証。
 
 統合位置は93で全admission→表示lease完了/退役/復元→元08 return、その後に元帰路とcommitを維持する案を検証中。後続音声子へ借用資源を持ち越さないための案で、93の再入・表示中の結果不変・失敗処理が閉じるまでは完成ではない。
+
+
+## 表示部品checkpoint（13時台、未統合）
+
+- [mapped prompt bridge](MAPPED_PROMPT_RECEIPT_BRIDGE.json)：実決定受付のEVENTを次の正規VM境界でdurable receiptへ渡す。世代だけでなくrequest sequenceを用い、旧raw/早期21hookは公開しない。
+- [表示script](MAP_DISPLAY_SCRIPT_COMPONENT.md)：元数字とHP task、命中0用静止bar、自作MISSを専用scriptへ構成。原task runnerで子の退役まで限定実行し、HP適用命令は含めない。実GPU renderingではない。
+- [93 wait](SKIP93_WAIT_CONTRACT.json)：元VMが同じ93で待ち、再計算せず元returnへ戻る限定実命令確認。表示を93内で完結させ、後続反撃audio childへ共有資源を持ち越さない設計。
+- [unit admission](UNIT_RECIPIENT_ADMISSION_FRONTIER.json)：元unit容量72、未使用sentinelとrenderer除外bit・linked recipientを確認。linked/未対応は初期subsetから拒否する。単にbyte幅256件で受理しない。
+- [VRAM layout](DISPLAY_RECT_LAYOUT_FRONTIER.json)：実doublebufferと共通CLUTの位置を確認。対象RECTとの非重複は通常layout限定であり、全GPU producer排他を証明したわけではない。
+- [controller](SKIP_PRESENTATION_CONTROLLER.md)：事前拒否・一戦owner・active fault・退役復元後normal frame・完了一回の状態機械。callback fixtureの成功は実lease成功ではない。
+
+### 現在の統合阻害
+
+[VRAM transfer部品](MAP_VRAM_TRANSACTION_CHECKS.json)は原primitiveと原I_MASK swapを使い、短時間IRQ排他/全exit復元・負返値保持をモデル確認した。実GPU転送の成功確定と全callback/packetの所有契約は未閉鎖で、master93へはまだ接続しない。StoreImage/LoadImageの元enqueueは直接実行時のprimitive負返値を捨てるため、wrapper返値0とqueue idleだけでbackup成功としてはいけない。転送が不確実ならbackup有効化・blind再発行・scene skip完了をしない。CPU leaseとVRAM転送部品は別責任で、片方のPASSを全体復元の証明にしない。
+
+結果planと実unit/renderer admissionをscene bypassより前に統合し、未対応特殊mode/同recipient連撃は元経路へ戻す。これは最終要件の削減ではなく段階実装の安全境界。完成には実画面・全受入表の統合確認が依然必要。

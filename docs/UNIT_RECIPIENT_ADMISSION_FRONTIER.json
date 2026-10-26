@@ -1,0 +1,102 @@
+{
+  "status": "Source-backed capacity and conservative subset proposal; not integrated admission",
+  "input_hashes": {
+    "BOOT": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "MAP": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "source_hashes": {
+    "tools/test_unit_admission_source.py": "6c2083c8142a4a5488e36262124d8bae54372f37e4ca34211710f368fa974001",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "tools/test_combat_commit_native.py": "97a254dbb243d06a184fdb17f0abf85b50c9e229735e9582c5c82637ce460071"
+  },
+  "confirmed_layout": {
+    "slot_count": 72,
+    "slot_ID_range_inclusive": [
+      0,
+      71
+    ],
+    "map_slot_base": "80100E3C",
+    "map_slot_stride": 32,
+    "map_slot_bytes": "900",
+    "unit_base_pointer": "801028B4",
+    "expected_original_unit_base": "801E6000",
+    "unit_stride": "144",
+    "unit_bytes": "5B20",
+    "unit_end_exclusive": "801EBB20",
+    "map_flags_word_address": "80100E44 + ID*32 (slot+8), NOT slot base"
+  },
+  "capacity_evidence": [
+    {
+      "span": "800B8FFC..800B9050",
+      "facts": [
+        "BIOS memset call arguments map base80100E3C,length900",
+        "BIOS memset call arguments unit pointer[801028B4],length5B20",
+        "Original initialization loop writesFF to slot+0 for offsets8E0 down to0, step20; exactly72 slots."
+      ]
+    },
+    {
+      "span": "800BDEDC..800BDF34",
+      "facts": [
+        "Independent initialization repeats same lengths and72-slot FF sentinel loop."
+      ]
+    },
+    {
+      "span": "8013D608..8013D87C",
+      "facts": [
+        "Counter starts0; increments1 and slti72; map pointer increments32."
+      ]
+    },
+    {
+      "span": "8014C724..8014CC24",
+      "facts": [
+        "Render scan visits72 slots twice for two passes, NOT144 unit slots."
+      ]
+    },
+    {
+      "span": "80153978..80153A48",
+      "facts": [
+        "Scan visits72 slots; skips slot+0==FF and (word at slot+12)>>21&1."
+      ]
+    }
+  ],
+  "base_evidence": [
+    "800BD0D8..800BD0F0 stores801E6000 to801028B4.",
+    "800BD1A8..800BD1B8 repeats same base. Require exactpointer for initial subset rather than trust arbitrary pointer."
+  ],
+  "presence_and_exclusion_facts": [
+    "slot+0==FF is explicitly initialized empty sentinel, and native scans skip it. Its nonFF inverse alone is NOT a universal active/combat-valid guarantee.",
+    "Native render scan8014C770..8014C7E8 additionally skips slot+12 bit21, slot+8 bit24, and slot+8 bit23. These are source-backed exclusion bits; not all are semantically named.",
+    "Scan801539CC..801539D4 also excludes halfword slot+6==0 before following data-table indirection. This is not a proven global type-ID range."
+  ],
+  "linked_recipient": {
+    "reader": "8014E6A0..8014E6D8",
+    "rule": "Read queue ID from8015BA9C. If byte[80100E47+ID*32]&1 (slot+11 bit0 / flagsword slot+8 bit24), replace ID with byte[80100E49+ID*32] (slot+13).",
+    "writer_evidence": "8012CC1C..8012CC68 stores linked ID at E49, ORs flagsword E44 with01000000, and sets slot+0 to40.",
+    "initial_subset": "Reject linked bit24 for BOTH participant slots, even when linked target also lies in0..71. Do not silently remap or equate display-ID and commit-ID. Pure-display ownership remains separately required."
+  },
+  "proposed_fail_closed_subset": [
+    "Validate integer ID0..71 before computing ANY slot/unit address; participant ID byte width alone is insufficient.",
+    "Require expected current MAP identity, exact unit base801E6000, two distinct participant IDs, and stable participant bytes/snapshot under independent owner contract.",
+    "Require neither slot empty (slot+0!=FF); reject slot+12 bit21 and slot+8 bits23 or24, following native render exclusions.",
+    "Existing HP/maxHP, result-chain actor mapping and outcome guards remain separately mandatory. These slot checks alone are not complete admission.",
+    "If matching to actual on-map grid is required, derive/validate coordinate and grid ownership in a separate bounded check. Do not infer bounds from byte width or rename unknown flags active."
+  ],
+  "bounded_native_tests": {
+    "command": "PYTHONPATH=tools python -m unittest tools/test_unit_admission_source.py -v",
+    "tests": 3,
+    "result": "PASS",
+    "cases": [
+      "Exact original initialization sentinel loop writes72 slots and no adjacent canary; memset sizes asserted from native argument instructions.",
+      "Original72-slot scan with all-empty fixture and separately all-bit21-excluded fixture reaches end; no helper calls needed.",
+      "Original linked recipient prefix atID71 leavesID71 withoutbit or maps to70 withbit, including load delay completion; no writes."
+    ]
+  },
+  "limits": [
+    "No BIOS memset executed; source call arguments asserted and subsequent sentinel loop executed directly.",
+    "Synthetic unit table fixture; live map/state/graphics/audio not exercised.",
+    "72 bounds establish original allocated/initialized domains, not existence or validity of arbitrary slot.",
+    "All inactive-scan tests intentionally avoid active record transitive helpers.",
+    "Full meaning of all state bits, type table ranges, coordinate/grid validity and live availability not proven here.",
+    "No production hook, loader, CHD, cache or private assets modified; no game data embedded."
+  ]
+}

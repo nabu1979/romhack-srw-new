@@ -25,9 +25,18 @@ GROUPS=((0,4,15434,28800,0xe8a1bebb),(1,15442,590,2048,0xcd549eaf),
 DECODED_BYTES=sum(g[3] for g in GROUPS)
 # STATE+0 valid,+4 busy,+8 saved return,+12..31 saved decoder globals.
 
-def generate(packed_capacity=0x5000, decoded_capacity=0xb000):
+def generate(packed_capacity=0x5000, decoded_capacity=0xb000, *,
+             base=ENTRY, state=STATE, packed=PACKED, decoded=DECODED,
+             end=0x80522000):
+    # Explicit builder parameters; defaults retain the standalone diagnostic.
+    # Final integration must also exclude all other resident owners.
+    ENTRY,STATE,PACKED,DECODED=base,state,packed,decoded
+    if any(x&3 for x in (base,state,packed,decoded,end)):
+        raise ValueError('aligned ownership')
+    if not 0x80200000<=base<state or not state+32<=packed<decoded<end<=0x80800000:
+        raise ValueError('ordered bounded highRAM ownership')
     if not PREFIX<=packed_capacity<=DECODED-PACKED:raise ValueError('packed capacity/overlap')
-    if not DECODED_BYTES<=decoded_capacity<=0x80522000-DECODED:raise ValueError('decoded capacity/owner')
+    if not DECODED_BYTES<=decoded_capacity<=end-DECODED:raise ValueError('decoded capacity/owner')
     if any(off+n>PREFIX for _,off,n,_,_ in GROUPS):raise ValueError('packed group bounds')
     a=Asm(ENTRY)
     def read(addr,r='t0'):
