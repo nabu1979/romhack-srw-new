@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-26T10:31:39.727977+00:00",
+  "authorization": "slack:D0CB4KXATJS:1792986354.615719:1793010631.092879",
+  "scope": "Only four specifically proposed regenerable MEM8 build/roundtrip BINs; no other deletions",
+  "deleted": [
+    {
+      "path": "private/builds/mem8-diagnostic-v001-20261026/SRW_NEW_MEM8_DIAGNOSTIC_v001 (Track 1).bin",
+      "bytes": 650139840,
+      "sha256": "ccb1ab853af3f818cebbe6405317fdedd3c05793cc9a45c6c7d25f6db20a6629"
+    },
+    {
+      "path": "private/builds/mem8-diagnostic-v001-20261026/SRW_NEW_MEM8_DIAGNOSTIC_v001 (Track 2).bin",
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    },
+    {
+      "path": "private/builds/mem8-diagnostic-v001-20261026/roundtrip/verified (Track 1).bin",
+      "bytes": 650139840,
+      "sha256": "ccb1ab853af3f818cebbe6405317fdedd3c05793cc9a45c6c7d25f6db20a6629"
+    },
+    {
+      "path": "private/builds/mem8-diagnostic-v001-20261026/roundtrip/verified (Track 2).bin",
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    }
+  ],
+  "retained_verified": [
+    {
+      "path": "private/builds/mem8-diagnostic-v001-20261026/SRW_NEW_MEM8_DIAGNOSTIC_v001.chd",
+      "sha256": "8e0daa57e55f81cac09edbbb75d0d4f29cbd0f716a6f3d3f52e6ee7e0d5cba9c"
+    },
+    {
+      "path": "private/builds/single-press-v001-20261026/SRW_NEW_SINGLE_PRESS_v001.chd",
+      "sha256": "920863a9bc92cc8d06cad8da6e18a32eb480aa3286430eb94448c1f235047583"
+    },
+    {
+      "path": "private/inputs/main/disc/original (Track 1).bin",
+      "sha256": "efc65e158032775b711293030f3ac2cd3b48d0c09704accd2dfe25c68b1d909b"
+    },
+    {
+      "path": "private/inputs/main/disc/original (Track 2).bin",
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    }
+  ],
+  "retained_other": "all original inputs, BIOS, source, logs, manifests, current trial raw, all Drive files",
+  "free_before": 336515072,
+  "free_after": 1701023744
+}

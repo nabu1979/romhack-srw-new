@@ -1,0 +1,33 @@
+{
+  "reported_at": "2026-10-26",
+  "artifact": "SRW_NEW_SINGLE_PRESS_v001.chd",
+  "sha256": "920863a9bc92cc8d06cad8da6e18a32eb480aa3286430eb94448c1f235047583",
+  "reports": [
+    {
+      "slack": "1793010347.131739",
+      "statement": "□ボタンで戦闘開始できない。今回試したのは自機を移動させてから敵を攻撃するパターン"
+    },
+    {
+      "slack": "1793010465.205799",
+      "statement": "反撃時は□で戦闘開始できたがスキップされなかった"
+    }
+  ],
+  "facts_confirmed_in_source": [
+    "Player final input uses opcode21 at801173FA, operandIP801173FB, native801367E0; v001 does not hook this handler.",
+    "Native player Square80 returns5008 and actual table branch returns801173F4 to repoll; Circle20 returns5002 and branches80117419 to acceptance.",
+    "Two original player menu callers165B3/171CD share final confirmation return172DB; exact identification of menu-mode numbers as movement state is not assumed solely from their values.",
+    "Native resident3F prelude70FFFB pushes80074033 and calls actual scenario target; every checked128 scenario table0B target lies outside v001 resident-only dispatch whitelist. v001 therefore clears receipt on that transition.",
+    "v001 native93 hook clears receipt before checking intendedIP; an unrelated child93 also destroys it.",
+    "Raw/mapped input pointer/filter and Square80 mapping match native code; model verifies second mapped call does not clear raw edge."
+  ],
+  "reproduction_tests": [
+    "../tools/test_square_player_path.py",
+    "../tools/test_single_press_input_audit.py"
+  ],
+  "limits": [
+    "User report is runtime evidence of symptoms, not an emulator trace proving each internal cause.",
+    "Native models and exact script branch analysis reproduce supported failure mechanisms; complete gameplay/outcome equivalence remains unverified.",
+    "Repair must preserve original scenario/preparation scripts; do not bypass70 or inject completion events."
+  ],
+  "next": "v002 scoped single-press repair only; no MAP cache integration."
+}
