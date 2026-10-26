@@ -20,6 +20,21 @@ class NativeModelTests(unittest.TestCase):
             machine.step()
         self.fail("primitive instruction budget exceeded")
 
+    def test_sllv_masks_shift_and_result(self):
+        registers = [0] * 32
+        registers[8], registers[9] = 0x80000001, 35
+        machine = self.run_words([0x01285004, 0x03E00008, 0], registers)
+        self.assertEqual(machine.r[10], 8)
+        self.assertEqual(machine.r[0], 0)
+
+    def test_sllv_obeys_pending_load_delay(self):
+        registers = [0] * 32
+        registers[4], registers[8], registers[9] = 0x80020000, 1, 1
+        machine = self.run_words([0x90890000, 0x01285004, 0x01285804, 0x03E00008, 0],
+                                 registers, {0x80020000: 3})
+        self.assertEqual((machine.r[10], machine.r[11]), (2, 8))
+        self.assertEqual(machine.load_hazards, [(0x80010004, 9)])
+
     def test_load_delay(self):
         registers = [0] * 32
         registers[4], registers[8] = 0x80020000, 99

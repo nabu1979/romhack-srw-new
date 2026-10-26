@@ -74,3 +74,16 @@ SpecialのBATTLE差分には描画座標折返し相当の修正がある。戦�
 実BOOTの追加確認では、MAP/BATTLE/MOVIE wrapperの戻り値は`0x6001`であり、decoderの展開長ではない。hitはnative tail `800BE860 / 800BE8C0 / 800BE920`へ戻す設計とし、BSS初期化・current ID・epilogueを維持する。またreader `80032A18`はbusy `[800785EC]!=0`で即時0を返すのにwrapperはdecoderへ進む。したがってwrapper/decoderの帰還だけでfresh fill成功としない。実I/Oの完全成功とinputを確認してvalidを最後に公開する。`80032C08`のmode `[800FE2D0]&0x20`もguard/keyに含める。
 
 拡張RAMの予約範囲・hook/code配置・初期化/媒体変更の無効化site・命令cache coherency・CD/IRQ/音声への影響は未確定。容量計算やこのモデルの合格を実機能完成・高速化の証拠にしない。
+
+
+## 5. 局所returnの1 byte診断候補（実ゲーム未検証）
+
+`tools/build_skip_diagnostic.py`で既知本編BOOT/MAP hashを確認し、BOOT `0x44846`／RAM `0x80074046`の`03`を`02`に変更する候補BOOTをprivateに生成した。[検証結果](SKIP_DIAGNOSTIC_RESULTS.json)。script opcode `93`のsigned16分岐量だけを変え、元のflag14・flag1判定と既存`80074048`の`08` returnを維持する。先に検討した`92→03`案ではなく、条件wordも維持できる小さい差分を採用した。
+
+元native MIPSのflag14判定から開始する8組（両flagの4組×2つの既知caller）の原版／候補比較で、保存event flags・VM return stack内容・transient conditionを確認。原版も早期returnする6組は、patch byte以外のモデル全memoryとCPU registersが一致。演出へ進む2組は、候補だけnative returnでcallerへ戻るという意図した差を確認した。必要なSLLVを限定CPUモデルへ追加し、shift幅・32bit結果・load-delay primitive testsと旧guard4ケース、native BATTLE decoderを再検証。全53 unit tests PASS（private入力を要する実byte比較1testは、入力のない環境ではskip）。
+
+**このBOOTは全resident 3F演出経路を強制returnする診断物であり、ユーザー選択式スキップではない。** ボタン・呼出元guard・セクタ更新・CHD化・実ゲームの結果/報酬/イベント/音声比較は未実施。候補を完成版として配布しない。builderは新規private directoryのみへBOOTとmanifestを出力し、未知hash・既存出力・path escapeを拒否する。
+
+次の選択式実装は、exact BOOT/MAP、MAP overlay ID、valid VM depth、既知caller `80116F99`、明示的なskip入力を全て確認し、他条件では元のopcode93処理へ戻す方針。[実BOOTのpad経路と6モデルケース](CONTROLLER_NATIVE_CHECKS.json)ではheld `800FDE14`とedge/repeat `800FDEE0`を区別する必要がある。後者は設定によりauto-repeatを含み、純粋な押下edgeとは扱わない。物理ボタン名との対応・入力寿命・hook/code領域の安全性は別途確認する。計算済みrecord、commit回数、unit/pilot/資金/event、正常MAP復帰を実ゲームで比較するまで、returnだけで機能正常とはしない。
+
+確認時入力と3F内の入力は同一時点ではない。前処理がframeを進め得るため、「戦闘確定時に押す」仕様にはその時点での明示latchと消費/取消/再実行時の破棄が必要。現時点ではlatch位置を確定していない。

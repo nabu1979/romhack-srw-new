@@ -63,6 +63,7 @@ class Machine:
             if fn == 0: save(rd, reg(rt) << sa)
             elif fn == 2: save(rd, reg(rt) >> sa)
             elif fn == 3: save(rd, signed(reg(rt)) >> sa)
+            elif fn == 4: save(rd, reg(rt) << (reg(rs) & 31))
             elif fn in (32, 33): save(rd, reg(rs) + reg(rt))
             elif fn in (34, 35): save(rd, reg(rs) - reg(rt))
             elif fn == 36: save(rd, reg(rs) & reg(rt))

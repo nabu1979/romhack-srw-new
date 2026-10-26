@@ -1,0 +1,145 @@
+{
+  "kind": "offline experimental skip BOOT, not runtime verification",
+  "limitations": "Synthetic native instruction model only. Prelude, outcomes, rewards, RNG, CD/GPU/SPU, CPU caches, timing and interrupts untested. Forces every resident3F visual route to return: no optional input or caller filter. No button/control specification. Not a playable mod or CHD.",
+  "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "candidate_boot_sha256": "77e26be3ba1478cc973b03209d7d95cad6079cade07fc2fbe19a081324ad3699",
+  "patch": {
+    "file_offset": 280646,
+    "ram_address": "0x80074046",
+    "before": "03",
+    "after": "02",
+    "meaning": "opcode93 operand +3 -> +2; target stock return80074048"
+  },
+  "model_sha256": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+  "cases": [
+    {
+      "flag14": false,
+      "flag1": false,
+      "caller_return": "0x80116f99",
+      "original_boundary": "visual",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        266,
+        314
+      ]
+    },
+    {
+      "flag14": false,
+      "flag1": false,
+      "caller_return": "0x80117340",
+      "original_boundary": "visual",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        266,
+        314
+      ]
+    },
+    {
+      "flag14": false,
+      "flag1": true,
+      "caller_return": "0x80116f99",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        308,
+        308
+      ]
+    },
+    {
+      "flag14": false,
+      "flag1": true,
+      "caller_return": "0x80117340",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        308,
+        308
+      ]
+    },
+    {
+      "flag14": true,
+      "flag1": false,
+      "caller_return": "0x80116f99",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        188,
+        188
+      ]
+    },
+    {
+      "flag14": true,
+      "flag1": false,
+      "caller_return": "0x80117340",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        188,
+        188
+      ]
+    },
+    {
+      "flag14": true,
+      "flag1": true,
+      "caller_return": "0x80116f99",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        188,
+        188
+      ]
+    },
+    {
+      "flag14": true,
+      "flag1": true,
+      "caller_return": "0x80117340",
+      "original_boundary": "return",
+      "candidate_boundary": "return",
+      "condition_equal": true,
+      "entry": "native flag14 test8B at8007403C; flag1 test follows when14false",
+      "stored_flags_unchanged": true,
+      "stack_bytes_unchanged": true,
+      "native_return_executed": true,
+      "instructions": [
+        188,
+        188
+      ]
+    }
+  ]
+}

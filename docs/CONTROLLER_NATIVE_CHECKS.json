@@ -1,0 +1,168 @@
+{
+  "verification": "Read-only actual original BOOT plus bounded MIPS input-function synthetic execution; NOT live controller/gameplay test",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "model_sha256": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+  "code_spans": {
+    "pad_init": {
+      "start": "0x8004a7ac",
+      "end_exclusive": "0x8004a7fc",
+      "sha256": "c9b48fb4344d69f3a0a17912db88d40749b4dac5c6ec39fdf8797205b95251e7"
+    },
+    "pad_read": {
+      "start": "0x8004a7fc",
+      "end_exclusive": "0x8004a82c",
+      "sha256": "a1b82400b081d856888c2ac5940a67c927cdec59fceef260a7c2a6a8a6867305"
+    },
+    "frame_input_pipeline": {
+      "start": "0x80031f64",
+      "end_exclusive": "0x80031fcc",
+      "sha256": "7dd55a6fee2d17470b61c2328a1cc4cf2fd99601be6eee2b45bd4b66197aef4c"
+    },
+    "press_repeat_processor": {
+      "start": "0x800dccfc",
+      "end_exclusive": "0x800dcd68",
+      "sha256": "58de16bb71999767c06c5c7577f2243de3c22a5faeadc3decf63a69b71538ac0"
+    },
+    "input_initializer": {
+      "start": "0x800dcc54",
+      "end_exclusive": "0x800dccfc",
+      "sha256": "d8152ec165b935c3fb379874bdf22d82402cf86cfa2c7df537349287a4e8dd93"
+    },
+    "button_remapper": {
+      "start": "0x800dcd68",
+      "end_exclusive": "0x800dcdbc",
+      "sha256": "c610ff15fab3292f15eaf7caf238bec66524e11318e3c70ec711aee22c42d9b0"
+    },
+    "native93": {
+      "start": "0x800c9fd0",
+      "end_exclusive": "0x800ca028",
+      "sha256": "bf84736cb867e64e73f86594cbdba690802368c5df2ff2e6fb4200d623fa324b"
+    }
+  },
+  "native_path": {
+    "BIOS_initializer": "8004A7DC calls B0/15 with a0=20000001 and a1=8007A40C",
+    "read": "8004A804 calls B0/16 then 8004A818 returns NOT32([8007A40C])",
+    "polarity": "Game processed input active-high after NOT; raw BIOS buffer active-low",
+    "frame": "80031F64 ->8004A7FC; 80031F7C ->800DCCFC(a0=raw,a1=800FE050,a2=800FDE14)",
+    "held": "800FDE14",
+    "edge_or_repeat": "800FDEE0",
+    "remapped_held": "800FDE7C",
+    "remapped_edge_or_repeat": "800FE030",
+    "remapper": "Receives raw HELD from80031F88, not edge; preservesF000F000 and remaps configured masks",
+    "default_remap_table_first8": [
+      "0x10",
+      "0x40",
+      "0x80",
+      "0x20",
+      "0x8",
+      "0x4",
+      "0x2",
+      "0x1"
+    ]
+  },
+  "repeat_semantics": {
+    "expression": "new & ~old, OR repeat subset when repeat countdown expires",
+    "state": "800FE050 mask;800FE054 previous_masked;800FE058 countdown",
+    "initial_delay": "24 stored8011618C at800DCC94",
+    "repeat_delay": "4 stored800FDDB0 at800DCCA0",
+    "default_mask": "0 at800DCCE0",
+    "dynamic_mask_examples": [
+      {
+        "site": "800C1C1C",
+        "value": "F0"
+      },
+      {
+        "site": "800D33EC",
+        "value": "A000"
+      }
+    ]
+  },
+  "model_cases": [
+    {
+      "old": 0,
+      "new": 128,
+      "repeat_mask": 0,
+      "previous_masked": 0,
+      "countdown": 0,
+      "return": 128,
+      "stored_held": 128,
+      "stored_countdown": 24,
+      "native_instructions": 14,
+      "load_delay_hazards": [],
+      "passed": true
+    },
+    {
+      "old": 128,
+      "new": 128,
+      "repeat_mask": 0,
+      "previous_masked": 0,
+      "countdown": 0,
+      "return": 0,
+      "stored_held": 128,
+      "stored_countdown": 24,
+      "native_instructions": 14,
+      "load_delay_hazards": [],
+      "passed": true
+    },
+    {
+      "old": 128,
+      "new": 0,
+      "repeat_mask": 0,
+      "previous_masked": 0,
+      "countdown": 0,
+      "return": 0,
+      "stored_held": 0,
+      "stored_countdown": 24,
+      "native_instructions": 14,
+      "load_delay_hazards": [],
+      "passed": true
+    },
+    {
+      "old": 0,
+      "new": 128,
+      "repeat_mask": 128,
+      "previous_masked": 0,
+      "countdown": 0,
+      "return": 128,
+      "stored_held": 128,
+      "stored_countdown": 24,
+      "native_instructions": 18,
+      "load_delay_hazards": [],
+      "passed": true
+    },
+    {
+      "old": 128,
+      "new": 128,
+      "repeat_mask": 128,
+      "previous_masked": 128,
+      "countdown": 2,
+      "return": 0,
+      "stored_held": 128,
+      "stored_countdown": 1,
+      "native_instructions": 19,
+      "load_delay_hazards": [],
+      "passed": true
+    },
+    {
+      "old": 128,
+      "new": 128,
+      "repeat_mask": 128,
+      "previous_masked": 128,
+      "countdown": 1,
+      "return": 128,
+      "stored_held": 128,
+      "stored_countdown": 4,
+      "native_instructions": 25,
+      "load_delay_hazards": [],
+      "passed": true
+    }
+  ],
+  "guard_design": "Candidate taken-93-path hook may require operandIP80074046, MAP currentID1, validdepth and topVMreturn80116F99, explicit rawheld mask; only select displacement2 instead of3. Unsupported/missing inputs must use original displacement. Native93 itself reads but does not modify transientcondition or eventflags. No hook code/cave allocation verified.",
+  "limitations": [
+    "Physical button-name mapping including square not independently proved in actual controller runtime or UI",
+    "800FDEE0 can repeat; it is not always pure rising-edge",
+    "Held-at-branch is not necessarily held-at-final-confirm; resident3F prelude can consume frames, so intended button operation still needs latching/timing design",
+    "No game/emulator execution or assets saved by this check",
+    "Known-caller guard proposed, not implemented or gameplay verified"
+  ]
+}
