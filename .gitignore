@@ -29,5 +29,4 @@ outputs/
 # Python cache and local tool outputs
 __pycache__/
 *.py[cod]
-*.UNVERIFIED
-roundtrip_*_proof.json
+
