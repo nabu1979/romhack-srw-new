@@ -105,7 +105,7 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 `split_trial_zip.py` は結合ZIPの中間コピーを作らず4partへ直接書き、仮想連結でZIP CRCと原CHDハッシュを照合する。全95オフライン試験成功。全4part・manifestを非公開Driveへ保存後、Colabで全part/ZIP/CHDを再照合し、同じSHA-256/MD5の単一CHDを生成した。既存ランタイムは通常再接続で復帰し、Drive再認証は不要だった。
 
 場所：`マイドライブ / Projects / romhack-srw-new / agent-work / JOINED_CHD_20261026T093632Z_18cab8a5 / SRW_NEW_SINGLE_PRESS_v001.chd`。
-[試用CHD](https://drive.google.com/file/d/13dVdt9ZSPlCX2fYuSctUvY5I3135ZXg_/view?usp=drivesdk)。8MB有効でコールドブートし、旧savestateは使わない。既知のプレイヤー攻撃の最終確認で□単押し後に離せる設計。新BOOT名によるゲーム識別の変化があり得るため既存メモリーカードを保持する。**統合版の本人試用待ち。実ゲームの戦闘結果・報酬・演出・入力は未確認。cache未搭載。**
+[試用CHD](https://drive.google.com/file/d/13dVdt9ZSPlCX2fYuSctUvY5I3135ZXg_/view?usp=drivesdk)。8MB有効でコールドブートし、旧savestateは使わない。既知のプレイヤー攻撃の最終確認で□単押し後に離せる設計。新BOOT名によるゲーム識別の変化があり得るため既存メモリーカードを保持する。**このv001は後の本人試用で入力・skip不具合が判明した旧版。最新のv002修正・試用状況は下記を参照。cache未搭載。**
 
 ## 配布後の単押し経路検証と未配布cache試作
 
@@ -132,3 +132,11 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 受付は親stackのprefix・世代・counter/player種別と、確認→計算→同一3F入場の段階に結び付ける。元の70前処理とその子scriptはそのまま実行し、親の既知戻り先が残る間だけ保持。対象外93では消さず、同じ3Fの指定93だけで一度消費する。depth1の空prefixも対応し、未知・壊れたstackは元処理へ戻す。既知の新しい最終確認では旧受付を破棄し、○・取消・新しい押下なしを次戦へ持ち越さない。未知の会話入力は受付先にしない。
 
 [自機入力の比較](PLAYER_SQUARE_REPAIR_CHECKS.json)、[反撃result0と3C終了経路](COUNTER_RESULT0_AND_3C_EXIT.json)も検査。全143テスト成功、独立レビュー成功。UI/audio代用、任意の有効な合成子script、計算本体未実行部分などの境界は各JSONに明記しており、全戦闘結果の同値性や実ゲームでの成功を保証しない。cacheは未搭載。既存v001/原版を保存して新規v002媒体を生成する。
+
+## v002修正版CHDの配布検証
+
+[媒体の差分・ハッシュ](SINGLE_PRESS_V002_MEDIA.json)、[Drive/Colab配布記録](SINGLE_PRESS_V002_DELIVERY.json)。`SRW_NEW_SINGLE_PRESS_v002.chd` は297,767,107 B、SHA-256 `60beb8d11f5edc50431c207b0946c71692acf374b08b446e68657b71d338e862`。54 sectorの変更、音声不変、raw全読戻し・逆差分の原版SHA、CHD raw/overall SHA1 verify、4part仮想ZIP CRC/CHD hash、Colab再結合後のSHA-256/MD5が一致。容量節約のためCHD全展開の重複コピー検証は未実施。
+
+[修正版CHD](https://drive.google.com/file/d/1hh0MiKOfylMX4O-54oOl8Dt_bqWxUXCB/view?usp=drivesdk)。場所：`マイドライブ / Projects / romhack-srw-new / agent-work / JOINED_CHD_20261026T110258Z_ab1f3ab2 / SRW_NEW_SINGLE_PRESS_v002.chd`。既存Colab接続で結合し、Drive再認証は不要だった。全4part・manifest・結合CHDのmetadataを再取得し、サイズ・親folder・非共有を確認した。
+
+**本人のv002試用は未確認**。8MB有効のコールドブートで、旧savestateを使わず、移動後攻撃・非移動攻撃・反撃の□単押し、○通常開始、取消→再選択を区別して確認する。通常進行・全戦闘結果・報酬・音声の同値性は保証しない。元媒体・MEM8診断CHD・不具合再現用v001を保存したまま、修正版を別名配布した。cache非搭載。

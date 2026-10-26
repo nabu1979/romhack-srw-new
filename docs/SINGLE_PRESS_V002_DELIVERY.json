@@ -1,0 +1,156 @@
+{
+  "joined": {
+    "id": "1hh0MiKOfylMX4O-54oOl8Dt_bqWxUXCB",
+    "title": "SRW_NEW_SINGLE_PRESS_v002.chd",
+    "mime_type": null,
+    "size": "297767107",
+    "url": "https://drive.google.com/file/d/1hh0MiKOfylMX4O-54oOl8Dt_bqWxUXCB/view?usp=drivesdk",
+    "display_url": "https://drive.google.com/file/d/1hh0MiKOfylMX4O-54oOl8Dt_bqWxUXCB/view?usp=drivesdk",
+    "file_or_folder": null,
+    "created_time": null,
+    "modified_time": null,
+    "parent_ids": [
+      "192JNBxRy6SXeT-sY7SPSrf0fgRPlroFE"
+    ],
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": false,
+    "permissions": null,
+    "source_visibility_status": "not_shared"
+  },
+  "folder": {
+    "id": "192JNBxRy6SXeT-sY7SPSrf0fgRPlroFE",
+    "title": "JOINED_CHD_20261026T110258Z_ab1f3ab2",
+    "mime_type": "application/vnd.google-apps.folder",
+    "size": null,
+    "url": "https://drive.google.com/drive/folders/192JNBxRy6SXeT-sY7SPSrf0fgRPlroFE",
+    "display_url": "https://drive.google.com/drive/folders/192JNBxRy6SXeT-sY7SPSrf0fgRPlroFE",
+    "file_or_folder": "folder",
+    "created_time": "2026-10-26T11:02:59.038Z",
+    "modified_time": "2026-10-26T11:02:59.038Z",
+    "parent_ids": null,
+    "drive_id": null,
+    "current_user_can_share": null,
+    "has_augmented_permissions": null,
+    "shared": false,
+    "permissions": null,
+    "source_visibility_status": "not_shared",
+    "can_download": true,
+    "can_list_children": true
+  },
+  "uploads": [
+    {
+      "id": "1Ctswh1AHTKNQytDWgV6H2SLIPFBiwlPZ",
+      "title": "SRW_NEW_SINGLE_PRESS_v002.zip.001",
+      "mime_type": null,
+      "size": "74441820",
+      "url": "https://drive.google.com/file/d/1Ctswh1AHTKNQytDWgV6H2SLIPFBiwlPZ/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1Ctswh1AHTKNQytDWgV6H2SLIPFBiwlPZ/view?usp=drivesdk",
+      "file_or_folder": null,
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1cq8iwPdMviEqhwxgd4s1pmPrU2k2R5dF"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    {
+      "id": "1dD5dH-IT8w6nQ7JFyDcnIKtCWIfgCHfD",
+      "title": "SRW_NEW_SINGLE_PRESS_v002.zip.002",
+      "mime_type": null,
+      "size": "74441820",
+      "url": "https://drive.google.com/file/d/1dD5dH-IT8w6nQ7JFyDcnIKtCWIfgCHfD/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1dD5dH-IT8w6nQ7JFyDcnIKtCWIfgCHfD/view?usp=drivesdk",
+      "file_or_folder": null,
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1cq8iwPdMviEqhwxgd4s1pmPrU2k2R5dF"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    {
+      "id": "1jFtHWFbjmByRKWKji-YKQcEHCs0fEB1w",
+      "title": "SRW_NEW_SINGLE_PRESS_v002.zip.003",
+      "mime_type": null,
+      "size": "74441820",
+      "url": "https://drive.google.com/file/d/1jFtHWFbjmByRKWKji-YKQcEHCs0fEB1w/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1jFtHWFbjmByRKWKji-YKQcEHCs0fEB1w/view?usp=drivesdk",
+      "file_or_folder": null,
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1cq8iwPdMviEqhwxgd4s1pmPrU2k2R5dF"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    {
+      "id": "1QKS1-WyjAzfoMbnjFloyBPM8FwwTgoY8",
+      "title": "SRW_NEW_SINGLE_PRESS_v002.zip.004",
+      "mime_type": null,
+      "size": "74441819",
+      "url": "https://drive.google.com/file/d/1QKS1-WyjAzfoMbnjFloyBPM8FwwTgoY8/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1QKS1-WyjAzfoMbnjFloyBPM8FwwTgoY8/view?usp=drivesdk",
+      "file_or_folder": null,
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1cq8iwPdMviEqhwxgd4s1pmPrU2k2R5dF"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    },
+    {
+      "id": "18QKqaRJrHvlfcvUX9yCtG7GEUHK7LskU",
+      "title": "manifest.json",
+      "mime_type": null,
+      "size": "1398",
+      "url": "https://drive.google.com/file/d/18QKqaRJrHvlfcvUX9yCtG7GEUHK7LskU/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/18QKqaRJrHvlfcvUX9yCtG7GEUHK7LskU/view?usp=drivesdk",
+      "file_or_folder": null,
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1cq8iwPdMviEqhwxgd4s1pmPrU2k2R5dF"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": false,
+      "permissions": null,
+      "source_visibility_status": "not_shared"
+    }
+  ],
+  "colab": {
+    "verified": true,
+    "source_bytes": 297767107,
+    "sha256": "60beb8d11f5edc50431c207b0946c71692acf374b08b446e68657b71d338e862",
+    "md5": "3962bb60b8d29d8c0a3dff67388404e4",
+    "path": "/content/drive/MyDrive/Projects/romhack-srw-new/agent-work/JOINED_CHD_20261026T110258Z_ab1f3ab2/SRW_NEW_SINGLE_PRESS_v002.chd",
+    "seconds": 25.873,
+    "reauthorization_required": false
+  },
+  "offline_tests": 143,
+  "gameplay_verified": false,
+  "scope": "single-press repair only; no cache"
+}
