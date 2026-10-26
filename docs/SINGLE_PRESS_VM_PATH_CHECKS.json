@@ -1,0 +1,128 @@
+{
+  "kind": "Native VM and exact MAP bytecode with explicit UI/audio substitutes; not live gameplay",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "initial_state": {
+    "opcode": "0E",
+    "operand_ip": "801174D4",
+    "caller_top": "80116F71",
+    "depth": 3,
+    "choice": 0,
+    "result_byte_800FE028": 1,
+    "raw_edge": "synthetic fresh edge record; raw hook verified separately"
+  },
+  "stub_ledger": {
+    "0x80050e00": {
+      "description": "poll UI formatting",
+      "returned_v0": "0x0",
+      "replacement": "jr ra; ori v0,zero,result in delay slot; model-only"
+    },
+    "0x80034dfc": {
+      "description": "sound effect",
+      "returned_v0": "0x0",
+      "replacement": "jr ra; ori v0,zero,result in delay slot; model-only"
+    },
+    "0x800dfdf4": {
+      "description": "menu window action0; native return800DFF00",
+      "returned_v0": "0x6002",
+      "replacement": "jr ra; ori v0,zero,result in delay slot; model-only"
+    },
+    "0x800e2b5c": {
+      "description": "menu window action3; native return800E3214",
+      "returned_v0": "0x6002",
+      "replacement": "jr ra; ori v0,zero,result in delay slot; model-only"
+    },
+    "0x800bedb0": {
+      "description": "0E00 UI effects omitted; native return800BF078",
+      "returned_v0": "0x6002",
+      "replacement": "jr ra; ori v0,zero,result in delay slot; model-only"
+    }
+  },
+  "native_return_proof": {
+    "0x800dff00": "0x34026002",
+    "0x800e3214": "0x34026002",
+    "0x800bf078": "0x34026002"
+  },
+  "original_v0_overwrite_proof": {
+    "poll_formatter": "800BF280 LUIv0,8010 before lateruse",
+    "sound": "800C0C88 ORIv0,zero,6002 before functionreturn"
+  },
+  "result": {
+    "frames_returned": 119,
+    "boundaries": [
+      {
+        "opcode": "0xe",
+        "operand_ip": "0x801174d4"
+      },
+      {
+        "opcode": "0xf",
+        "operand_ip": "0x801174e2"
+      },
+      {
+        "opcode": "0xe",
+        "operand_ip": "0x801174e5"
+      },
+      {
+        "opcode": "0x12",
+        "operand_ip": "0x80117519"
+      },
+      {
+        "opcode": "0xe",
+        "operand_ip": "0x8011753e"
+      },
+      {
+        "opcode": "0xe",
+        "operand_ip": "0x80117542"
+      },
+      {
+        "opcode": "0xa",
+        "operand_ip": "0x80117546"
+      },
+      {
+        "opcode": "0xc",
+        "operand_ip": "0x80117549"
+      },
+      {
+        "opcode": "0xe",
+        "operand_ip": "0x8011754c"
+      },
+      {
+        "opcode": "0x8",
+        "operand_ip": "0x8011754f"
+      },
+      {
+        "opcode": "0x3",
+        "operand_ip": "0x80116f72"
+      },
+      {
+        "opcode": "0x39",
+        "operand_ip": "0x80116f8e"
+      }
+    ],
+    "stub_calls": [
+      "0x80050e00",
+      "0x80034dfc",
+      "0x800dfdf4",
+      "0x800e2b5c",
+      "0x800bedb0"
+    ],
+    "instructions": 17744
+  },
+  "receipt_at_stop": {
+    "valid": 1,
+    "stage": 1,
+    "depth": 2,
+    "condition": "0xa5a5a5a1"
+  },
+  "load_hazards": [],
+  "limits": [
+    "Substitutes omit UI/audio side effects; their successful native return codes are verified, not their success conditions",
+    "External game frame scheduler replaced by re-entry into native800B6E90; no IP/opcode/counter/VMstack modifications between frames",
+    "Input released after first frame; native30frame wait followedby90frame inputtimeout yields119 frame returns",
+    "Result1/choice0 state is supplied; result0 alternatives untested",
+    "Stops before substantive39 combatsetup at80116F8E; no39/50/3C/70 behavior fabricated",
+    "No damage/outcome/RNG/reward validation",
+    "Current media/core unchanged; test-only source change"
+  ],
+  "test_sha256": "4cec99d6db4eff2c4c4eecf4ec204f41ab6bc1e0268ff0bdd73de21c66eef928"
+}

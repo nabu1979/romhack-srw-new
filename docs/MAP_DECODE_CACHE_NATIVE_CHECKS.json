@@ -1,0 +1,163 @@
+{
+  "checked_at": "2026-10-26T09:59:00Z",
+  "status": "LOCAL_NATIVE_MODEL_PASS_ONLY; no media integration, upload or gameplay validation by this checkpoint",
+  "purpose": "MAP decode-only cache after unchanged native synchronous read; not CD read elision",
+  "sources": [
+    "CACHE_NATIVE_READ_FRONTIER.json",
+    "NATIVE_DECODER_RESULTS.json",
+    "../tools/map_decode_cache.py",
+    "../tools/test_map_decode_cache.py"
+  ],
+  "code": {
+    "generator_sha256": "7f9993ca9a4e1f16779a8fb731ece5a9875433431b7a9c55a50c9c72ae01a369",
+    "tests_sha256": "87a1691e3bf22d52f689c47dadd679a26a7c24e91424b1ce18272bb41c55e989",
+    "native_model_sha256": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "core_base": "0x80201000",
+    "core_bytes": 7376,
+    "core_end_exclusive": "0x80202CD0",
+    "core_sha256": "be4ddd44b01520ed9af6e3ade5b82f0f69e1f85316200a6cff9d37fd23def66d",
+    "entry": "0x80201000",
+    "init": "0x80201968",
+    "crc_entry": "0x80201BF8",
+    "crc_table_ranges": [
+      [
+        "0x80201CD0",
+        "0x802020D0"
+      ],
+      [
+        "0x802020D0",
+        "0x802024D0"
+      ],
+      [
+        "0x802024D0",
+        "0x802028D0"
+      ],
+      [
+        "0x802028D0",
+        "0x80202CD0"
+      ]
+    ]
+  },
+  "hook": {
+    "address": "0x800BE858",
+    "preimage": "0C03715C",
+    "replacement": "0C080400",
+    "delay_slot_address": "0x800BE85C",
+    "delay_slot_unchanged": "3C048019",
+    "caller_return": "0x800BE860",
+    "meaning": "Replace only MAP callsite JAL to decoder with JAL to cache helper; original decoder remains the miss/fallback callee. Existing six single-press hooks are untouched."
+  },
+  "owned_ranges": {
+    "metadata": [
+      "0x80210200",
+      "0x80210300"
+    ],
+    "decoded_image": [
+      "0x80220000",
+      "0x802610D0"
+    ],
+    "declared_payload_reservation": [
+      "0x80220000",
+      "0x80280000"
+    ],
+    "additional_temporary_stack_bytes": 128,
+    "packed_cache": false,
+    "original_allocators_changed": false
+  },
+  "identity": {
+    "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "required_integrated_target_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+    "packed_length": 122135,
+    "packed_sha256": "775c29bd79817f4d45f0c486cf9deef0d85be43463272bfb3fb7467c6f0b3545",
+    "packed_crc32": "684C0225",
+    "decoded_length": 266448,
+    "decoded_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+    "decoded_crc32": "F1309EEE"
+  },
+  "implemented_contract": [
+    "Each call sees the freshly native-read logical packed input. Fixed expected CRC32 is checked, not merely the returned destination pointer. Sector padding is ignored and never restored.",
+    "Hit requires supported caller/layout, source/destination, active/busy/mode guards, initialized metadata and valid pristine image whose CRC32 matches the fixed expected decoded output.",
+    "No packed cache or memcmp is needed with both fixed input/output CRC guards. CRC is ordinary corruption detection, not cryptographic authentication.",
+    "Miss runs the actual original decoder, checks return length/end pointers and five bookkeeping words, captures before BSS/overlay execution, verifies stored image CRC, publishes valid last.",
+    "Hit copies pristine decoded bytes and reproduces five bookkeeping words and the exact native decoder final volatile registers for the known MAP. Native BSS/current-ID/6001 tail is unchanged.",
+    "Same-ID native path never calls the helper: live modified overlay is retained and native BSS clearing still occurs.",
+    "Unsupported/reentrant contexts fall back to the original decoder. Invalid input clears cache validity; corrupted cached output causes native decode and recapture."
+  ],
+  "native_abi": {
+    "same_32_final_registers_as_original_MAP_wrapper": true,
+    "observed_load_delay_hazards": 0,
+    "decoder_final_registers": {
+      "at": "0x80100000",
+      "v0": "0x000410D0",
+      "v1": "0x80155440",
+      "a0": "0x801ADD17",
+      "a1": "0x80157440",
+      "a2": "0x00000000",
+      "a3": "0x00001500",
+      "t0": "0x00000010",
+      "t1": "0x000000FF",
+      "t2": "0x000000FF"
+    },
+    "bookkeeping": [
+      "0x80116370",
+      "0x80190000",
+      "0x80157440",
+      "0x801ADD17",
+      "0x000410D0"
+    ],
+    "memory_comparison": "Exact equality outside resident metadata, decoded-cache range and freed helper stack frame beneath the original MAP wrapper frame. Original input staging, decoded target, BSS, current-ID and original stack state match.",
+    "hi_lo_check": "Generated helper uses no HI/LO-writing instructions. The automated whole-wrapper comparison asserts all32GPR and allowed memory, not a separate HI/LO assertion."
+  },
+  "measurements": {
+    "unit": "executed MIPS model instructions, not cycles or wall time",
+    "scope": "Full native MAP wrapper and BSS; all cache/CRC/copy instructions and actual original decoder when invoked. CD I/O is explicitly stubbed and excluded from instruction counts.",
+    "baseline": {
+      "instructions": 3078407,
+      "native_read_calls": 1,
+      "native_decoder_calls": 1
+    },
+    "cold_miss": {
+      "instructions": 5585175,
+      "native_read_calls": 1,
+      "native_decoder_calls": 1
+    },
+    "warm_hit": {
+      "instructions": 2541703,
+      "native_read_calls": 1,
+      "native_decoder_calls": 0
+    },
+    "same_id": {
+      "native_read_calls": 0,
+      "native_decoder_calls": 0,
+      "dirty_live_overlay_preserved": true,
+      "BSS_reset": true
+    },
+    "warm_instruction_saving": 536704,
+    "warm_instruction_saving_percent": 17.4345,
+    "cold_extra_instructions": 2506768,
+    "warm_hits_to_amortize_first_miss": 5,
+    "total_cross_id_loads_at_break_even": 6,
+    "crc_word_loop_instructions": 24,
+    "copy_block_instructions_per_32_bytes": 21
+  },
+  "tests": {
+    "focused_tests": 6,
+    "focused_status": "PASS",
+    "focused_python_elapsed_seconds": 21.37,
+    "full_repo_suite_at_checkpoint": 104,
+    "full_repo_status": "PASS",
+    "full_repo_python_elapsed_seconds": 29.039,
+    "crc_primitives": "Actual emitted slicing-by-four CRC instructions compared with independent zlib for lengths0,1,2,3,4,5,15,16,257,2048. Full native normal-path runs also verify actual MAP packed/output CRCs.",
+    "normal_differential": "Actual original MAP loader/decoder/BSS and actual cache helper instructions execute for one cold miss, one warm hit and same-ID path; only synchronous disk operation is stubbed.",
+    "corruption_tests": "CRC return values are deliberately stubbed to isolate corrupted-input and corrupted-cache invalidation/fallback branches. These are not physical RAM fault-injection tests. CRC arithmetic separately executes natively against zlib.",
+    "guard_tests": "Wrong caller, failed read-return pointer, destination/layout, metadata key, active I/O, mode, reentrant busy and forced same-ID context reach original decoder with entry registers/state preserved; native decoder itself is not repeatedly executed in these guard tests."
+  },
+  "limitations": [
+    "No live gameplay, BIOS/CD completion, audio, GPU, instruction-cache coherency, interrupts, concurrent ownership or physical controller validation.",
+    "Read count is unchanged; measured instruction reduction does not imply equivalent elapsed-time reduction.",
+    "Cold fill increases work. With this model, five subsequent warm cross-ID MAP loads are needed to recover the first-miss overhead.",
+    "Saved-state/reset lifetime and reserved memory ownership require integrated runtime verification.",
+    "CRC32 accepts collisions and is not a defense against adversarial content or coordinated corruption.",
+    "This checkpoint does not authorize changing the delivered single-press trial or deploying the cache."
+  ]
+}

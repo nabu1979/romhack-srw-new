@@ -46,3 +46,5 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 ## 最新試用版
 
 [単押し試用CHDの場所・確認範囲](docs/RUNTIME_CHECKPOINT.md#単押し試用chdの配布検証)。MEM8診断版の第1話到達は本人確認済みだが、今回の単押し統合版は本人試用待ち。全95件のオフライン試験・媒体/転送ハッシュを確認し、cacheは未搭載。
+
+単押し版の配布後、[MAP展開cacheの未配布試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)も追加した。通常CD読込みは維持し、nativeモデルで再利用時のCPU命令数は約17.4%減、初回負担の回収は再利用5回。実時間やCD読込み削減の実証ではない。配布済みCHDへの反映はしていない。

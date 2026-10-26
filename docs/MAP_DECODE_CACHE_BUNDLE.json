@@ -1,0 +1,211 @@
+{
+  "schema": "srw-new-map-decode-cache-bundle-v1",
+  "mode": "single_press_plus_map_decode_cache",
+  "delivered": false,
+  "media_generated": false,
+  "gameplay_verified": false,
+  "native_cd_reads_preserved": true,
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "366bcbc3849a1a6b96f30cd58baf084b14ffb6473883f58d7ffec1c1ed48c67d"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 65536,
+      "sha256": "c51454221d355dfc52c4782725c169cedc2f126c85b507a65fa7fa1d9e9fff2c"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "loader_contract": {
+    "chunks": [
+      {
+        "offset": 0,
+        "size": 32768,
+        "crc": 35523627
+      },
+      {
+        "offset": 32768,
+        "size": 32768,
+        "crc": 2209294995
+      }
+    ],
+    "entry": 2147686936,
+    "gp": 0,
+    "load": 2147680256,
+    "size": 944128,
+    "header_crc": 897170186,
+    "body_crc": 2333438054,
+    "aux_crc": 2275770404,
+    "target_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+    "aux_sha256": "c51454221d355dfc52c4782725c169cedc2f126c85b507a65fa7fa1d9e9fff2c",
+    "aux_size": 65536,
+    "aux_base": 2149580800,
+    "reserved_end": 2149646336,
+    "header_fields": [
+      2147686936,
+      0,
+      2147680256,
+      944128,
+      0,
+      0,
+      0,
+      0,
+      2149580784,
+      0
+    ],
+    "patches": [
+      [
+        2148310992,
+        1006796816,
+        134742016
+      ],
+      [
+        2148310996,
+        2353141580,
+        0
+      ],
+      [
+        2148388092,
+        2361524224,
+        134742174
+      ],
+      [
+        2148388096,
+        2359492608,
+        0
+      ],
+      [
+        2148266664,
+        811728928,
+        134742250
+      ],
+      [
+        2148266668,
+        1006731280,
+        0
+      ],
+      [
+        2148232080,
+        1006796807,
+        134742386
+      ],
+      [
+        2148232084,
+        2353145148,
+        0
+      ],
+      [
+        2148232508,
+        666763248,
+        134742448
+      ],
+      [
+        2148232512,
+        8437793,
+        0
+      ],
+      [
+        2148232856,
+        1006796816,
+        134742510
+      ],
+      [
+        2148232860,
+        2353192012,
+        0
+      ],
+      [
+        2148264024,
+        201552220,
+        201851904
+      ]
+    ],
+    "init_entry": 2149642240,
+    "metadata_ranges": [
+      [
+        2149646336,
+        2149646592
+      ],
+      [
+        2149646848,
+        2149647104
+      ]
+    ],
+    "ownership": {
+      "staging": [
+        2149449728,
+        2149482496
+      ],
+      "wrapper": [
+        2149482496,
+        2149486592
+      ],
+      "core": [
+        2149580800,
+        2149646336
+      ],
+      "core_window": [
+        2149580800,
+        2149646336
+      ],
+      "metadata_window": [
+        2149646336,
+        2149711872
+      ],
+      "metadata": [
+        [
+          2149646336,
+          2149646592
+        ],
+        [
+          2149646848,
+          2149647104
+        ]
+      ],
+      "target": [
+        2147680256,
+        2148624384
+      ],
+      "data": [
+        [
+          2149711872,
+          2150105088
+        ]
+      ],
+      "data_window": [
+        2149711872,
+        2155872256
+      ]
+    },
+    "data_ranges": [
+      [
+        2149711872,
+        2150105088
+      ]
+    ]
+  },
+  "core_segments": {
+    "skip": [
+      2149580800,
+      2149583900
+    ],
+    "cache": [
+      2149584896,
+      2149592272
+    ],
+    "init": [
+      2149642240,
+      2149642308
+    ]
+  },
+  "packed_sha256": "775c29bd79817f4d45f0c486cf9deef0d85be43463272bfb3fb7467c6f0b3545",
+  "decoded_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "limits": [
+    "CRC32 detects ordinary corruption; it is not cryptographic authentication.",
+    "Model instruction counts are not wall time, CD waits, audio or gameplay validation.",
+    "Existing delivered single-press CHD remains unchanged."
+  ]
+}

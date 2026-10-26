@@ -82,7 +82,7 @@ def exe(body,base,entry,stack=0x801fff00):
     struct.pack_into('<IIII',h,0x10,entry,0,base,len(body));struct.pack_into('<I',h,0x30,stack)
     return bytes(h)+body
 
-def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=()):
+def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=(), data_ranges=()):
     need(expected_sha == MEM8_SHA and sha(target)==expected_sha,'Reviewed SetMem8 NEW BOOT required for resident publication')
     need(target[:8]==b'PS-X EXE','PS-X EXE header')
     entry,gp,load,size=struct.unpack_from('<IIII',target,0x10)
@@ -103,14 +103,27 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
     for i,(start,end) in enumerate(ranges):
         need(0x80210000<=start<end<=0x80220000 and start%4==end%4==0,'Explicit bounded metadata ownership')
         need(i==0 or ranges[i-1][1]<=start,'Non-overlapping metadata ranges')
+    data=sorted(tuple(r) for r in data_ranges)
+    need(init_entry is not None or not data, 'Resident data requires explicit initialization')
+    for i,(start,end) in enumerate(data):
+        need(0x80220000<=start<end<=0x80800000 and start%4==end%4==0, 'Explicit bounded data ownership')
+        need(i==0 or data[i-1][1]<=start, 'Non-overlapping data ranges')
     need(1<=len(out)<=40 and len(set(p[0]for p in out))==len(out),'Bounded unique patch set')
     chunks=[dict(offset=i,size=len(aux[i:i+0x8000]),crc=zlib.crc32(aux[i:i+0x8000])) for i in range(0,len(aux),0x8000)]
-    return dict(chunks=chunks,entry=entry,gp=gp,load=load,size=size,header_crc=zlib.crc32(target[:2048]),
+    contract = dict(chunks=chunks,entry=entry,gp=gp,load=load,size=size,header_crc=zlib.crc32(target[:2048]),
         body_crc=zlib.crc32(target[2048:]),aux_crc=zlib.crc32(aux),target_sha256=sha(target),aux_sha256=sha(aux),aux_size=len(aux),aux_base=aux_base,reserved_end=reserved_end,
         header_fields=[word(target,o)for o in range(0x10,0x38,4)],patches=out,init_entry=init_entry,metadata_ranges=ranges,
         ownership=dict(staging=[STAGING,BASE],wrapper=[BASE,BASE+4096],core=[aux_base,reserved_end],
                        core_window=[0x80200000,0x80210000],metadata_window=[0x80210000,0x80220000],
                        metadata=ranges,target=[load,load+size]))
+
+    # Descriptive ownership only: resident init owns initialization and validity.
+    # Empty ranges preserve the established contract and wrapper byte-for-byte.
+    if data:
+        contract['data_ranges']=data
+        contract['ownership']['data']=data
+        contract['ownership']['data_window']=[0x80220000,0x80800000]
+    return contract
 
 def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     need(guard_mode == 'full', 'Full original-body CRC required')

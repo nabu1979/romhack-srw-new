@@ -106,3 +106,13 @@ serialized savestateファイル全byteの一致は主張しない。比較・�
 
 場所：`マイドライブ / Projects / romhack-srw-new / agent-work / JOINED_CHD_20261026T093632Z_18cab8a5 / SRW_NEW_SINGLE_PRESS_v001.chd`。
 [試用CHD](https://drive.google.com/file/d/13dVdt9ZSPlCX2fYuSctUvY5I3135ZXg_/view?usp=drivesdk)。8MB有効でコールドブートし、旧savestateは使わない。既知のプレイヤー攻撃の最終確認で□単押し後に離せる設計。新BOOT名によるゲーム識別の変化があり得るため既存メモリーカードを保持する。**統合版の本人試用待ち。実ゲームの戦闘結果・報酬・演出・入力は未確認。cache未搭載。**
+
+## 配布後の単押し経路検証と未配布cache試作
+
+[実bytecode経路の追加検証](SINGLE_PRESS_VM_PATH_CHECKS.json)：元MAPと元VMを使い、確認選択→閉じる→30＋90frame待機→stock return→jump→戦闘準備39入口まで、IPやcounterを手動で進めず検証した。119回のVM-frame復帰後も単押し要求を保持。UI/audioの5箇所のみ明記して代用した。39/50/3C/70の戦闘処理は代用して通過したことにせず、未検証境界として残す。配布済みCORE/CHDのSHAは不変。
+
+[読込み関数の調査](CACHE_NATIVE_READ_FRONTIER.json)で、同期読込みの戻り値がbyte数ではなくdestination pointerと確認。読込み省略の根拠にはしない。次の[MAP展開cacheのnativeモデル](MAP_DECODE_CACHE_NATIVE_CHECKS.json)は**毎回の通常CD読込みを残したまま**、既知MAPの入力CRC・保存したpristine展開像のCRC・文脈/領域条件が一致した場合だけ展開を省略する。CRCは通常破損の検出で、暗号学的認証ではない。
+
+元MAPローダーとBSS処理を含めた命令数は通常3,078,407、初回保存5,585,175、再利用2,541,703。暖機後約17.4%少ないが初回は重く、5回の再利用で初回増分を回収するモデル結果。CD読込みは全て1回であり、ディスク読込み削減や実際の待ち時間短縮とは表現しない。全registerと許可領域外メモリ、same-ID時のlive overlay/BSS、通常miss/hitを比較済み。破損分岐試験のCRC結果代用など検証上の限界はJSONに明記した。
+
+[小さい統合bundle](MAP_DECODE_CACHE_BUNDLE.json)は単押し＋cache＋両初期化を64KiB常駐へ配置し、13 patch word、metadata・payload所有範囲を検査した。元12 wordの単押しhookとdelay命令は維持。合成initは実MIPSモデルで両状態初期化・ABI保持・失敗時拒否を確認した。**ローカル未配布bundleのみ。新CHDは作っていない。配布済み単押し版は差し替えない。** 統合後のI-cache、CD/audio、実ゲーム結果・実時間は未検証。

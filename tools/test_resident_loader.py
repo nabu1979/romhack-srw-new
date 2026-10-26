@@ -170,6 +170,33 @@ class ResidentLoaderTests(unittest.TestCase):
         before=l.word(target,0x800+0x80074044-0x80030000)
         args=(bytes(target),l.MEM8_SHA,bytes(4),[(0x80074044,before,before)],0x80200000,0x80200004)
         c=l.make_contract(*args,init_entry=0x80200000,metadata_ranges=[(0x80210000,0x80210100)])
+        # Baselines captured before optional data ownership was introduced.
+        self.assertEqual(l.sha(json.dumps(c,sort_keys=True,separators=(',',':')).encode()),
+                         '2856af15602cf494faafbc6eba6c208fb37bcbf6400d4e1e350527d9d86ec3a4')
+        self.assertEqual(l.sha(l.generate(c)['exe']),
+                         '87f1ef589ba488357eada1435d7ac156c2f727d56a89a72f9288b740654d36aa')
+        empty=l.make_contract(*args,init_entry=0x80200000,
+                              metadata_ranges=[(0x80210000,0x80210100)],data_ranges=())
+        self.assertEqual(c,empty)
+        self.assertNotIn('data_ranges',empty)
+        populated=l.make_contract(*args,init_entry=0x80200000,
+                                  metadata_ranges=[(0x80210000,0x80210100)],
+                                  data_ranges=[(0x80220000,0x80280000)])
+        self.assertEqual(populated['data_ranges'],[(0x80220000,0x80280000)])
+        self.assertEqual(populated['ownership']['data'],populated['data_ranges'])
+        self.assertEqual(populated['ownership']['data_window'],[0x80220000,0x80800000])
+        self.assertEqual(l.generate(populated)['exe'],l.generate(c)['exe'])
+        for invalid in ([(0x80210000,0x80220000)],[(0x80220000,0x80800004)],
+                        [(0x80220001,0x80280000)],[(0x80220000,0x80280002)],
+                        [(0x80220000,0x80220000)],[(0x80280000,0x80220000)],
+                        [(0x80220000,0x80280000),(0x80270000,0x80290000)]):
+            with self.subTest(data_ranges=invalid),self.assertRaises(ValueError):
+                l.make_contract(*args,init_entry=0x80200000,data_ranges=invalid)
+        with self.assertRaises(ValueError):
+            l.make_contract(*args,data_ranges=[(0x80220000,0x80280000)])
+        adjacent=l.make_contract(*args,init_entry=0x80200000,
+                                 data_ranges=[(0x80280000,0x80800000),(0x80220000,0x80280000)])
+        self.assertEqual(adjacent['data_ranges'],[(0x80220000,0x80280000),(0x80280000,0x80800000)])
         self.assertEqual((c['entry'],c['load'],c['size']),(0x80031A18,0x80030000,0xE6800))
         self.assertEqual(c['header_fields'][8],0x801FFFF0)
         g=l.generate(c)

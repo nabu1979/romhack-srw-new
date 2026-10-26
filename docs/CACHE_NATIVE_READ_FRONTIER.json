@@ -1,0 +1,109 @@
+{
+  "checked_at": "2026-10-26T10:02:00Z",
+  "status": "SOURCE_FRONTIER_WITH_SEPARATE_LOCAL_IMPLEMENTATION: see MAP_DECODE_CACHE_NATIVE_CHECKS.json; no CD/BIOS/runtime speedup claim",
+  "scope": "Main SLPS_005.50 MAP overlay; initial deployment proposal is decode reuse after normal native read, NOT CD read elision",
+  "original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "sources": [
+    "NATIVE_PATHS.md",
+    "NATIVE_DECODER_RESULTS.json",
+    "RUNTIME_CHECKPOINT.md",
+    "../tools/test_native_read_frontier.py",
+    "MAP_DECODE_CACHE_NATIVE_CHECKS.json",
+    "MAP_DECODE_CACHE_BUNDLE.json"
+  ],
+  "exact_spans": {
+    "sync_read": {
+      "start": "0x80032A18",
+      "end_exclusive": "0x80032A8C",
+      "sha256": "5be95e0efaff1f7339722eef87b644773a4d1b8cf6516b7ff158444945ceea04"
+    },
+    "request_setup": {
+      "start": "0x80032C08",
+      "end_exclusive": "0x80032DA0",
+      "sha256": "f49dfbf1e1c38fd80bc4e9bab8286461e71bcc157c8d3dee2570ac8c5d4bc326"
+    },
+    "request_pump": {
+      "start": "0x80032DA0",
+      "end_exclusive": "0x8003300C",
+      "sha256": "3fad7e8b09d517899a5505f3547e688fb29aea1cab64af12526d22a6ca645165"
+    },
+    "map_loader": {
+      "start": "0x800BE828",
+      "end_exclusive": "0x800BE888",
+      "sha256": "8692e770853de303fcaac674ac0571bdfafb49d13bea03ca794bd8236c995e67"
+    },
+    "decoder": {
+      "start": "0x800DC570",
+      "end_exclusive": "0x800DC874",
+      "sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d"
+    }
+  },
+  "source_facts": {
+    "busy_return": "80032A18 checks active async request [800785EC]. Nonzero branches to80032A74 and returns0 without setup or pump.",
+    "request": "80032A30 creates stack request at SP+18; setup80032C08 is passed file8, destination80190000, offset0,count0 for whole file.",
+    "completion": "80032A48 repeatedly calls80032DA0 until return5. Intermediate iterations call8004BA04 before retry.",
+    "return_value": "80032A68 loads v0 from SP+28 = request+10, the adjusted destination pointer. For MAP offset0 this is80190000. It is NOT the number of bytes read.",
+    "cd_mode": "80032DA0 tests [800FE2D0]&20. Direct CD path calls8004E4F4 for requested sectors, then8004E5FC; result0 advances request state to5 and clears global busy bit200.",
+    "other_mode": "Alternate file-read path accepts nonnegative sector read results and does not require result==2048. Completion5 by itself is not a universal exact-byte-count proof.",
+    "map_path": "CurrentID8010289C==1 skips both read and decoder, but still calls native BSS initializer800322F4. Cross-ID reads file8 into80190000, invokes decoder800DC570, then joins800BE860.",
+    "metadata": "Decoder words80101C84..80101C94 are destination,source,destination-end,consumed-source-end,decoded-length. MAP expected [80116370,80190000,80157440,801ADD17,000410D0].",
+    "map_tail": "800BE860 calls BSS initializer, writes currentID1, returns v0=6001. MAP BSS80157440 length5B30 is initialized even on same-ID.",
+    "file_table": "File8 metadata entry8007816C (24bytes) is allzero in original BOOT and populated at runtime; file ID alone cannot establish media/content identity."
+  },
+  "synthetic_native_tests": {
+    "tool": "../tools/test_native_read_frontier.py",
+    "status": "PASS",
+    "cases": [
+      "busy: no setup/pump and return0",
+      "state5 immediately: return80190000",
+      "two pending pump results then5: two waits and return80190000"
+    ],
+    "limitations": "Executes original wrapper instructions only. Request setup, pump, CD sync are stubbed; not physical read verification. Native s0/SP/RA preserved, no observed model load-delay hazards."
+  },
+  "proposed_single_callsite_hook": {
+    "address": "0x800BE858",
+    "preimage_word": "0C03715C",
+    "meaning": "Replace this MAP-only JAL800DC570 with JAL to named resident helper; leave delay-slot word800BE85C=3C048019 intact.",
+    "entry": "RA800BE860, a0=80190000,a1=80116370; v0 still holds synchronous-read return because800BE850/854 only set a1.",
+    "guards": [
+      "Reviewed MEM8 BOOT and loader-owned initialized expanded RAM",
+      "Exact caller RA, fixed source/destination, currentID!=1, unchanged layout constants",
+      "Return pointer80190000; active800785EC==0; busybit200clear; supported direct-CD mode20",
+      "Validate complete packed input against exact MAP content identity; do not treat pointer or completionstate as bytecount",
+      "Reentrancy/corrupt metadata/layout mismatch -> original native decoder"
+    ],
+    "hit": "Use only immutable pristine decoded MAP captured before overlay execution. Restore correct5 decoder bookkeeping words; return through originalBE860 tail. Native CD read and staging bytes remain untouched.",
+    "miss": "Invalidate pending entry, call original decoder800DC570, require expected output length/end/bookkeeping and valid output content, copy pristine bytes, publish valid last. Abort/mismatch cannot publish.",
+    "same_id": "Does not reach this hook; preserve mutable live overlay and native BSS behavior.",
+    "abi": "Preserve native callee-saved registers, RA/SP, original call delay semantics. Caller-visible return/bookkeeping and native tail must be differentially tested."
+  },
+  "proposed_ownership": {
+    "helper_code": "Existing named core window80200000..80210000; manifest-bounded extension required, not a low-RAM code cave",
+    "metadata": "Proposed disjoint80210200..80210300, outside single-press state80210000..80210100; initializer clears and returns1",
+    "payload": "Current local implementation stores decoded-only MAP at80220000..802610D0; declared reservation80220000..80280000. Earlier packed+decoded proposal is superseded: fixed fresh-input CRC plus fixed pristine-output CRC makes saved packed copy/memcmp redundant. No original heap/stack enlargement.",
+    "lifetime": "Loader init clears valid. Every decode-only call checks freshly native-read logical packed input against the fixed expected CRC; hits also verify the cached pristine output against its fixed expected CRC. No filename-only identity. Sector padding is ignored; no packed staging restore. Runtime reset/concurrency coverage remains unverified.",
+    "not_yet_proven": "Combined small loader/core placement and metadata/data ownership are declared in MAP_DECODE_CACHE_BUNDLE.json; native-model costs and generated segments are recorded in MAP_DECODE_CACHE_NATIVE_CHECKS.json. Actual runtime ownership/reset/concurrency, instruction-cache coherency, audio/CD behavior and wall timing remain unverified."
+  },
+  "why_no_cd_read_elision_yet": [
+    "No proved media-change/reset epoch covering all transitions; same file8 metadata may name different content.",
+    "Skipping original read changes CD position, interrupts, streaming/audio coordination and elapsed frames; source-memory copies do not reproduce these.",
+    "No captured original read count/wait measurements or live MAP-BATTLE-MAP baseline yet."
+  ],
+  "next_acceptance": [
+    "Verify the generated combined loader/core and initialization in actual runtime before treating declared ownership as established. Small artifacts are recorded in MAP_DECODE_CACHE_BUNDLE.json; media_generated=false,delivered=false,gameplay_verified=false.",
+    "Live MAP-BATTLE-MAP and movie transitions, active audio, consecutive single-press skip, cold/warm restart, physical corruption/busy fallbacks and instruction-cache behavior.",
+    "Measure real elapsed time and read counts separately; decode-only design retains native disk reads."
+  ],
+  "limits": "A local decode-only cache generator and native-model tests now exist, with separate evidence in MAP_DECODE_CACHE_NATIVE_CHECKS.json. The combined small loader/core bundle exists in MAP_DECODE_CACHE_BUNDLE.json, but no cache media has been generated or delivered and no cache gameplay is verified. Source facts, implementation/model evidence and pending runtime acceptance remain distinct.",
+  "implemented_locally": {
+    "evidence": "MAP_DECODE_CACHE_NATIVE_CHECKS.json",
+    "generator": "../tools/map_decode_cache.py",
+    "tests": "../tools/test_map_decode_cache.py",
+    "scope": "Native model only, separate from source facts and pending runtime/media integration. Packed cache not implemented or needed.",
+    "bundle": "MAP_DECODE_CACHE_BUNDLE.json"
+  },
+  "model_acceptance_completed": [
+    "Exact native MAP-wrapper cold miss/warm hit/same-ID and BSS/full32GPR/allowed-memory differential checks PASS; unsupported-context and CRC-outcome fault-flow tests PASS. See MAP_DECODE_CACHE_NATIVE_CHECKS.json for exact limits.",
+    "Modeled costs measured: baseline3078407,cold5585175,warm2541703; five warm hits recover first-miss cost. Not wall time or CD wait measurement."
+  ]
+}
