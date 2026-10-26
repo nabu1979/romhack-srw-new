@@ -1,0 +1,44 @@
+{
+  "verification": "Bounded exact-byte and static first-caller control-flow pass; no live UI/button test",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "checks_passed": true,
+  "path": {
+    "known_first_call": "80116F6E shortcall801174AD, return80116F71; jump80116F8D then combat3C80116F96,visual073F80116F97",
+    "poll": "801174D3 0E03 ->800BF23C",
+    "input": "800FE030 remapped edge-or-repeat, OR800FEBEC before test",
+    "mask_20": "tested first; returns5000; table801174D5+000C ->801174E1 then0E04 at801174E4",
+    "mask_40": "returns5002; table801174D7-7 ->801174D0 wait/repoll, not proven whole-attack cancel",
+    "other_099F": "returns5004; table801174D9+2 ->801174DB then repoll",
+    "choice_reader": "0E04 handler800C0084 reads activewindow80116180 -> selectedrow80100D2C[index] -> value800FDE18[row], returns5000+2*value",
+    "choice0": "tableword801174E6+0032 ->80117518",
+    "result1_route": "opcode12 at80117518; result1 table8011751B+0022 ->8011753D; closesmenu and delayedreturn08 at8011754E",
+    "result0_route": "table80117519+4 ->8011751D then delay/conditionalchecks; not fully modeled"
+  },
+  "potential_latch": "After choice0 accepted at specific0E04 operandIP801174E5, with MAP1 and validcallerstack80116F71, capture rawheld800FDE14 into separatelyowned perbattleone-shot context; consume only matching3Fknownfirstcaller. Existing delays mean laterheldsample not equivalent. This is design only, not implemented.",
+  "cancel_invalidation_requirement": "Clear pending latch on menu re-entry, repoll/cancel, unsupported choice, other VM context, initialization and mismatch. Need model/live verification before selecting exact complete lifetime sites.",
+  "limitations": [
+    "UI label for choice0 and physical names for mask20/40/80 not verified",
+    "Some paths bypass thisconfirmation subroutine (alternate scriptroute80116F74); must fall back without avalidlatch",
+    "Result0 delayedconditionalroute not fully analyzed; acceptedchoice event does not aloneprove immediatecombat",
+    "No codehook/reservedRAM/latch implementation or gameplayclaim"
+  ],
+  "evidence_spans": {
+    "0x80116f68": {
+      "bytes": 64,
+      "sha256": "61e0f49e84ed2e4a0437172cde14aa85815e01b6d6340104d86199fc685c29c2"
+    },
+    "0x801174ad": {
+      "bytes": 183,
+      "sha256": "51f78c41e9bfe8d071ec80bf0dee33ea6165527521d8e14d162f858d598f18a2"
+    },
+    "0x800bf278": {
+      "bytes": 112,
+      "sha256": "fc9450a6a676f77f54b8f4e4fc8ba95778b683a71c856b098cc6495467caa010"
+    },
+    "0x800c0084": {
+      "bytes": 68,
+      "sha256": "cbbc91b6e18d7e985f518b0b226753baa14b7e859f6775a91b9ef65b853f0980"
+    }
+  }
+}

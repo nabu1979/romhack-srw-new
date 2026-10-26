@@ -87,3 +87,6 @@ SpecialのBATTLE差分には描画座標折返し相当の修正がある。戦�
 次の選択式実装は、exact BOOT/MAP、MAP overlay ID、valid VM depth、既知caller `80116F99`、明示的なskip入力を全て確認し、他条件では元のopcode93処理へ戻す方針。[実BOOTのpad経路と6モデルケース](CONTROLLER_NATIVE_CHECKS.json)ではheld `800FDE14`とedge/repeat `800FDEE0`を区別する必要がある。後者は設定によりauto-repeatを含み、純粋な押下edgeとは扱わない。物理ボタン名との対応・入力寿命・hook/code領域の安全性は別途確認する。計算済みrecord、commit回数、unit/pilot/資金/event、正常MAP復帰を実ゲームで比較するまで、returnだけで機能正常とはしない。
 
 確認時入力と3F内の入力は同一時点ではない。前処理がframeを進め得るため、「戦闘確定時に押す」仕様にはその時点での明示latchと消費/取消/再実行時の破棄が必要。現時点ではlatch位置を確定していない。
+
+
+[最初のcallerの確認処理](FIRST_CALLER_CONFIRMATION_CHECKS.json)を実byteで追跡し、短call `80116F6E→801174AD`内の選択値reader（opcode`0E04`、operand IP`801174E5`）で値0を受けた時点を入力capture候補とした。その後に待機・条件処理がある。既存result1のclose/return経路は戦闘計算`80116F96`へつながるが、result0の後続全経路は未確定。別経路`80116F74`は確認処理を迂回して同じ戦闘callerへ来るため、caller一致だけでlatchを認定しない。有効captureがない時、取消・再試行・context不一致は元演出へfallbackする設計が必要。ここでのmask40は再pollであり、全攻撃取消と断定しない。まだ安全な完成hook・操作仕様ではない。
