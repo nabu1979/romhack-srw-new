@@ -21,7 +21,7 @@ dotがクラウドのPythonを実行できても、ChatGPTのGitHub/Driveコネ�
 1. リポジトリの最新mainを取得し、READMEと本書と実装を確認する。実行環境はdotのクラウドコンピューター・他のPythonホスト・Colabのいずれでもよい。
 2. Python 3.10以降を準備し、`google-api-python-client`と`google-auth`を導入する。作業領域には両CHD（計約616 MB）のほか、展開・生成・ハッシュ計算の余裕を確保する。展開済みBINはCHDより相当大きくなる可能性がある。
 3. 実行環境に、原本を読む権限と`agent-work`へ新規作成する権限を持つGoogle認証（DriveスコープのADC）を**正規の手段で**確保する。接続済みChatGPTプラグイン認証の流用や、OAuthトークンの推測・転記を前提にしない。秘密鍵・OAuth JSON・アクセストークンをGitHub、会話、ログに載せない。
-4. 最初は書込みを行わず、`inspect`でフォルダと両ディスクへのアクセス、サイズ、共有状態、チェックサム取得を確認する。実行できなければ「dotの認証が未成立」として報告して止め、Python転送に成功したとは扱わない。
+4. 最初は書込みを行わず、`inspect`でフォルダと両ディスクへのアクセス、サイズ、共有状態、チェックサム取得を確認する。ID一致、`shared=false`、`trashed=false`、原本の`canDownload=true`、成果フォルダの`canAddChildren=true`を要求し、値が欠落している場合も停止する。これはメタデータ上の事前確認であり、実際の転送成立を保証しない。実行できなければ「dotの認証が未成立」として報告して止め、Python転送に成功したとは扱わない。
 
 ```bash
 python3 -m pip install google-api-python-client google-auth
@@ -87,3 +87,4 @@ MD5はGoogle側がバイナリに付ける転送整合性のチェックサム�
 ## 既知の確認範囲（2026-10-26）
 
 Drive本編・Special Discの名前・サイズ・親・非公開を確認。ChatGPTのDriveコネクターで本編の直接ダウンロードは256MiB超過のため失敗。Drive内の本編単一CHDサーバー側コピーは成功し、保存先・サイズ・権限を確認した。**外部PythonがDrive APIへ認証できるか、`pull/roundtrip/push`が実ファイルで成功するかは未確認**。dotはこの境界を最初の実行課題として扱う。
+

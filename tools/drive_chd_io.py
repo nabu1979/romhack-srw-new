@@ -50,7 +50,10 @@ def make_service():
         from googleapiclient.discovery import build
     except ImportError as exc:
         raise RuntimeError(
-            "Install: python -m pip install google-api-python-client google-auth"
+            "Missing Python dependencies. Install: python -m pip install "
+            "google-api-python-client google-auth. No Drive request was made; "
+            "installing packages does not authorize this runtime. "
+            "Owner-approved Drive-scoped ADC is still required."
         ) from exc
     try:
         credentials, _ = google.auth.default(scopes=[GOOGLE_DRIVE_SCOPE])
@@ -69,20 +72,22 @@ def meta(service, file_id: str) -> dict[str, Any]:
         .get(
             fileId=file_id,
             fields=(
-                "id,name,size,mimeType,parents,md5Checksum,sha256Checksum,shared,"
-                "capabilities/canDownload,webViewLink"
+                "id,name,size,mimeType,parents,md5Checksum,sha256Checksum,shared,trashed,"
+                "capabilities(canDownload,canAddChildren),webViewLink"
             ),
         )
         .execute(num_retries=5)
     )
 
 
-def assert_private_folder(service, folder_id: str) -> None:
+def assert_private_folder(service, folder_id: str, *, writable: bool = False) -> None:
     item = meta(service, folder_id)
-    if item.get("mimeType") != "application/vnd.google-apps.folder":
+    if item.get("id") != folder_id or item.get("mimeType") != "application/vnd.google-apps.folder":
         raise RuntimeError("Folder ID no longer points to a folder")
-    if item.get("shared") is True:
-        raise RuntimeError("Folder unexpectedly shared; refuse operation")
+    if item.get("shared") is not False or item.get("trashed") is not False:
+        raise RuntimeError("Folder privacy/trash state unverified; refuse operation")
+    if writable and item.get("capabilities", {}).get("canAddChildren") is not True:
+        raise RuntimeError("Cannot confirm permission to create files in agent-work")
 
 
 def validate_remote_checksums(remote: dict[str, Any], local_hashes: dict[str, Any]) -> list[str]:
@@ -105,13 +110,15 @@ def validate_remote_checksums(remote: dict[str, Any], local_hashes: dict[str, An
 def checked_disc_meta(service, key: str) -> dict[str, Any]:
     disc = DISCS[key]
     item = meta(service, disc.file_id)
-    if (item.get("name") != disc.filename or
+    if (item.get("id") != disc.file_id or
+        item.get("name") != disc.filename or
         int(item.get("size", -1)) != disc.size or
         SOURCE_FOLDER not in item.get("parents", []) or
         item.get("mimeType") != "application/octet-stream" or
         not (item.get("md5Checksum") or item.get("sha256Checksum")) or
-        item.get("shared") is True or
-        item.get("capabilities", {}).get("canDownload") is False):
+        item.get("shared") is not False or
+        item.get("trashed") is not False or
+        item.get("capabilities", {}).get("canDownload") is not True):
         raise RuntimeError(f"Source file identity/access changed: {key}: {item}")
     return item
 
@@ -141,8 +148,10 @@ def download(service, file_id: str, local: Path, expected: dict | None = None):
     if local.exists():
         raise FileExistsError(f"Refusing to overwrite local file: {local}")
     local.parent.mkdir(parents=True, exist_ok=True)
+    created_local = False
     try:
         with local.open("xb") as out:
+            created_local = True
             request = service.files().get_media(fileId=file_id)
             downloader = MediaIoBaseDownload(out, request, chunksize=CHUNK)
             done = False
@@ -163,7 +172,7 @@ def download(service, file_id: str, local: Path, expected: dict | None = None):
         return result
     except Exception:
         # Keep partial or invalid file for diagnosis, never re-use silently.
-        if local.exists():
+        if created_local and local.exists():
             damaged = local.with_suffix(local.suffix + ".UNVERIFIED")
             if not damaged.exists():
                 local.rename(damaged)
@@ -175,7 +184,7 @@ def matching_remote_file(service, name: str):
     q = f"'{TARGET_FOLDER}' in parents and name = '{safe_name}' and trashed = false"
     resp = (
         service.files()
-        .list(q=q, fields="nextPageToken,files(id,name,size,mimeType,md5Checksum,sha256Checksum,shared,parents)", pageSize=100)
+        .list(q=q, fields="nextPageToken,files(id,name,size,mimeType,md5Checksum,sha256Checksum,shared,trashed,parents)", pageSize=100)
         .execute(num_retries=5)
     )
     if resp.get("nextPageToken") or len(resp.get("files", [])) > 1:
@@ -200,7 +209,8 @@ def upload(service, path: Path, name: str, known_hash: dict | None = None) -> di
             validate_remote_checksums(existing, h)
         except RuntimeError as exc:
             raise FileExistsError("Different or unverified output exists; no overwrite: " + name) from exc
-        if (existing.get("shared") is True or
+        if (existing.get("shared") is not False or
+            existing.get("trashed") is not False or
             existing.get("mimeType") != "application/octet-stream" or
             TARGET_FOLDER not in existing.get("parents", [])):
             raise RuntimeError("Existing output is not the intended private CHD")
@@ -213,7 +223,7 @@ def upload(service, path: Path, name: str, known_hash: dict | None = None) -> di
     req = service.files().create(
         body={"name": name, "parents": [TARGET_FOLDER]},
         media_body=media,
-        fields="id,name,size,mimeType,md5Checksum,sha256Checksum,shared,parents",
+        fields="id,name,size,mimeType,md5Checksum,sha256Checksum,shared,trashed,parents",
     )
     done = None
     last_bucket = -1
@@ -227,7 +237,9 @@ def upload(service, path: Path, name: str, known_hash: dict | None = None) -> di
     result = meta(service, done["id"])
     if (result.get("name") != name or
         TARGET_FOLDER not in result.get("parents", []) or
-        result.get("shared") is True or
+        result.get("id") != done["id"] or
+        result.get("shared") is not False or
+        result.get("trashed") is not False or
         result.get("mimeType") != "application/octet-stream" or
         int(result.get("size", -1)) != h["bytes"]):
         raise RuntimeError(f"Uploaded output metadata mismatch: {result}")
@@ -260,7 +272,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     service = make_service()
     assert_private_folder(service, SOURCE_FOLDER)
-    assert_private_folder(service, TARGET_FOLDER)
+    assert_private_folder(service, TARGET_FOLDER, writable=True)
     sources = {key: checked_disc_meta(service, key) for key in DISCS}
 
     if args.command == "inspect":
@@ -343,3 +355,4 @@ if __name__ == "__main__":
     except Exception as exc:
         print(f"FAILED: {exc}", file=sys.stderr)
         sys.exit(1)
+
