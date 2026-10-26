@@ -1,0 +1,66 @@
+{
+  "format": "shin-srw-lzb-v1",
+  "verification": "host decoder bytes, consumption, return and bookkeeping match each disc native decoder in bounded MIPS-I model; not gameplay",
+  "files": {
+    "main_BATTLE.LZB": {
+      "input_size": 26880,
+      "input_sha256": "7ba7f28481e8c525397578b9279aa1f78940f1b6e9e8410802b542b278fdbcab",
+      "input_consumed": 26880,
+      "output_size": 50320,
+      "output_sha256": "64c59df2d86dc5ed0061a7db2462a01edaaf09db8db63c8153dd02714fafe7ac",
+      "literals": 11799,
+      "short_references": 2604,
+      "long_references": 3996
+    },
+    "main_MAP.LZB": {
+      "input_size": 122135,
+      "input_sha256": "775c29bd79817f4d45f0c486cf9deef0d85be43463272bfb3fb7467c6f0b3545",
+      "input_consumed": 122135,
+      "output_size": 266448,
+      "output_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+      "literals": 39215,
+      "short_references": 12077,
+      "long_references": 24488
+    },
+    "main_MOVIE.LZB": {
+      "input_size": 13953,
+      "input_sha256": "f8c8ab24b38ebfdc8756c144b08e2eb2457e339ebe855dd42f83dd43f3637ad8",
+      "input_consumed": 13953,
+      "output_size": 21768,
+      "output_sha256": "7196ab9b1c55568c20361adc921d34cc7a7288cbf543e8ffd0369a6c91ef5c3b",
+      "literals": 6583,
+      "short_references": 1815,
+      "long_references": 1627
+    },
+    "special_BATTLE.LZB": {
+      "input_size": 26879,
+      "input_sha256": "4e693d84bf742b1c538137634fbbf8936ff2ec79455aa4fa03ca45966380bf42",
+      "input_consumed": 26879,
+      "output_size": 50344,
+      "output_sha256": "f70b2a0b12c41c7e845f544d55bca86e729ee9a31ee10a7c621a0622c8603071",
+      "literals": 11794,
+      "short_references": 2623,
+      "long_references": 3986
+    },
+    "special_MAP.LZB": {
+      "input_size": 122187,
+      "input_sha256": "90f508129ec019d4b386a431071d6d354295b5227d45308ef45e0f86fe6941a9",
+      "input_consumed": 122187,
+      "output_size": 266768,
+      "output_sha256": "1a066fb36336d6be5bbe84f726f3422d8cdc13b03595587eff29d6205c2498d7",
+      "literals": 39196,
+      "short_references": 12053,
+      "long_references": 24530
+    },
+    "special_MOVIE.LZB": {
+      "input_size": 13951,
+      "input_sha256": "7b330021acbefead38d0b5ae164002573fb86ea35c6c3ad2c54b0644ed1de482",
+      "input_consumed": 13951,
+      "output_size": 21796,
+      "output_sha256": "1f6378f15be1f986a6fe00de12abe1236fb74a1d605f9a377436943b96a2ae90",
+      "literals": 6554,
+      "short_references": 1822,
+      "long_references": 1636
+    }
+  }
+}

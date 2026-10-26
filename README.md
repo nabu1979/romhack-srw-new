@@ -34,8 +34,9 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - 両CHDの内部verifyと全track抽出が成功。本編BOOTは`SLPS_005.50`、Specialは`SLPS_007.87`。両盤の音声Track 2は全byteのhashが一致。
 - 共通名69ファイル中56が一致、12が相違、1がTrack 1外。Specialの追加動画と拡大資源を実データで確認した。これは機能移植の成功ではない。
 - [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)。原本・既存成果は保持。
+- 6種のLZBを展開し、各盤の元decoder命令を使った限定CPUモデルとの全byte一致を確認。[戦闘return・overlay cache候補と検証範囲](docs/NATIVE_PATHS.md)。
 - 戦闘スキップ・8 MiB最適化の実装、実ゲーム検証、改修成果のColab再結合は未実施。
 
 ## 次に実施すること
 
-本編のLZB展開と戦闘の開始・結果確定・復帰経路を調べ、戦闘計算を維持したスキップ方法を特定する。同時に、Specialの差分資源・実行コードと、8 MiBで再利用可能な読み込みの範囲・寿命を確認する。
+通常戦闘scriptの既存returnを使う局所スキップ候補について、報酬・イベントを含む結果反映の維持を検証する。同時に、独立した8 MiB RAMの実runtime確認と、packed＋pristine展開overlay cacheの初回/繰返し・CD/音声・skip併用検証を進める。

@@ -1,0 +1,61 @@
+# 原版コードから確認した経路（2026-10-26）
+
+対象は[識別済みの原版](ORIGINAL_BASELINE.md)。以下のアドレスは、別記しない限り本編 `SLPS_005.50` 専用。**静的解析・限定CPUモデルでの検証であり、改修CHDや実ゲーム検証の成功報告ではない。**
+
+## 1. LZB展開を再現・照合
+
+`tools/lzb.py` は本編の `0x800DC570` を基にした、出力上限・入力切れ・不正参照・終端後データを検出する展開器。元データを含まない。CLIは`private/`配下の新規出力のみを許可し、既存ファイルを上書きしない。
+
+本編・SpecialのMAP/BATTLE/MOVIE全6ファイルについて、最後の終端まで入力を余りなく消費した。各盤自身の元のMIPS命令（本編`0x800DC570`、Special `0x800DDF00`）も限定CPUモデルで実行し、展開全byte、消費長、戻り値、5個のbookkeeping書込みが一致した。各実行で193命令アドレスを通過、load-delay hazardは0。結果は[LZB_RESULTS.json](LZB_RESULTS.json)と[NATIVE_DECODER_RESULTS.json](NATIVE_DECODER_RESULTS.json)。
+
+| 本編overlay | 圧縮byte | sector丸めbyte | 展開byte | 共通展開先からの終端 |
+| --- | ---: | ---: | ---: | --- |
+| MAP | 122,135 | 122,880 | 266,448 | `0x80157440` |
+| BATTLE | 26,880 | 28,672 | 50,320 | `0x80122800` |
+| MOVIE | 13,953 | 14,336 | 21,768 | `0x8011B878` |
+
+本編は全種`0x80116370`へ展開する。Specialの展開先は`0x8011AE80`であり、絶対アドレスと処理差分もあるため、LZBをそのまま移植できるとは扱わない。
+
+再現例（抽出済み入力はGit外）:
+
+```sh
+python3 -m unittest discover -s tools -v
+python3 tools/lzb.py private/BATTLE.LZB private/BATTLE.decoded
+python3 tools/verify_lzb_native.py private/BOOT.bin private/BATTLE.LZB
+```
+
+`verify_lzb_native.py`は既知BOOTのSHA-256とdecoderのSHA-256を照合し、未対応版を拒否する。`native_mips.py`は先行作業のMIT表記付き小型命令モデルを再利用したもの。branch/load delayを扱うが、CPU時間、キャッシュ、例外、並行処理、CD/GPU/SPUは扱わない。実ゲームの代用ではない。
+
+## 2. 戦闘前スキップの候補は既存のscript return
+
+通常MAPの一経路では、`0x80116F96`で戦闘record計算（opcode`3C`）、続いてresident script `3F`（`0x8007402B`）を呼び、戻った後にMAP側の結果反映へ進む。
+
+script `3F`には、BATTLE読込みより前の**既存return `0x80074048`**がある。前処理後のflag 14/1の条件でこのreturnへ進み、通常のVM戻り先stackを使用する。visual側は後にBATTLEを読み、終了時にMAPを再読込みする。
+
+結果反映のopcode`3D00`は`0x80141FB4`へ進み、unitのHP相当field、EN相当byte、武器弾数相当byteへの減算書込みを確認した。これらのfield名は静的解析からの推定で、実ゲームとの対応は未照合。撃墜・mapからの除去に対応すると考えられる後続処理もあるが、経験値・資金・イベント・全攻撃形態を含む同値性は未確認。
+
+**flag 14を立ててスキップしてはいけない。** 同flagは後続の結果反映も抑止する。候補は格納flagを変えず、その呼出し内だけ既存returnへ進めるもの。BATTLE loaderを無条件returnさせると、呼出し側が未読込みoverlayを実行し得る。別script `3D`を通る演出を通常戦闘`3F`と混同しない。
+
+この段階ではパッチbyte・操作button・戦闘途中の中断処理は確定していない。必要な検証は、同一初期状態での通常/スキップ後のrecord、unit、RNG、報酬、event、VM stack比較と、命中/回避/反撃/防御/撃墜/複数攻撃の確認。
+
+## 3. 8 MiB候補はoverlayのpacked＋展開済みcache
+
+本編loaderはMAP `0x800BE828`、BATTLE `0x800BE888`、MOVIE `0x800BE8E8`。current ID `0x8010289C`が異なるとfile 8/9/10を`0x80190000`へ同期読込みし、共通領域へ展開する。同IDでは元から読込み・展開を省くが、**BSS zero-initは毎回実行する**。
+
+3種のsector丸めpacked計165,888 byteと、実行前のpristine展開像計338,536 byteを併せて保存すると**504,424 byte**。512 KiB内にmetadata等の余地がある。両方を保持する理由は、cache hitでも元の圧縮staging内容を再現し、後続利用がないとの未証明な仮定を避けるため。
+
+成立条件:
+
+- 本当に独立した拡張RAMが存在し、予約領域を他用途が使わないこと。元の起動コードはBIOS `A0/9F`へ`a0=2`を渡すため、checkboxだけで8 MiB確立とはしない。
+- 初回の正常な読込み・展開直後、overlay実行前に完全な像を取得してからvalidを公開する。変更されたlive overlayを保存しない。
+- cross-ID hitだけでpacked/展開像を戻し、decoderの5書込み、元のBSS初期化/current ID/戻り値を維持する。同IDでは元のlive状態を維持する。
+- 非同期busy、異なる入力/mode、不正cache、未確立RAMでは元経路へ戻す。汎用CD managerや非同期callbackを成功扱いで迂回しない。
+- CD位置/IRQ/経過frame/音声stream等はコピーでは再現されない。MAP↔BATTLE/MOVIE、音声中、連続skip、cold/warm restartを実runtimeで確認する。
+
+cache実装・割当アドレス・高速化量は未確定。
+
+## 4. Special比較の追加確証
+
+両盤のnative SEQ offset/length表を照合し、47項目がBGM_SEQ全体を連続して覆うことを確認した。**zero-based index 2のみ相違**（35,584→28,577 byte）、残り46項目はbyte同一。曲名は推定しない。BGM_VAB全体7,950,576 byteは同一で、追加6 MiBに全体を常駐させることはできない。
+
+SpecialのBATTLE差分には描画座標折返し相当の修正がある。戦闘skip実装の証拠ではない。A200の追加資源・SRX動画の存在も、フリーバトル移植の成立を意味しない。
