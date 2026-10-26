@@ -36,3 +36,10 @@
 [GPU fence](MAP_GPU_FENCE.md)は元APIと通常frame順序を照合した限定根拠。対応class、実資源競合、画面上のMISS/命中0の表示、全退役/復元、元結果一回の一体化はまだ未完成。これらの部品が揃っただけではCHD試用を依頼しない。
 
 [結果admission部品](SKIP_RESULT_PLAN.md)と[素材preflight](MAP_ASSET_PREFLIGHT.md)は未統合の単体実装。初期subsetとcaller必須契約、scene bypass後の拒否が通常fallbackではない点を明記する。入力・分類・素材の各単体PASSを、表示leaseと元結果適用の全体成功へ読み替えない。
+
+
+[自機/反撃の元帰路監査](POST3F_COMMIT_ROUTE_AUDIT.json)では、自機2caller（分岐5値を含む）と反撃の子無し経路で、元3D00直前までrecord/HP/participantsの不変を限定実命令確認した。反撃の音声resource子には読込み/SPU処理があり、全閉鎖はしていない。これを省略する変更はしない。
+
+[MISS表示の専用copy部品](MAP_MISS_ARTWORK_CHECKS.json)は自作5×7白字/黒縁bitmapを元renderer形式の専用素材コピーへ追加する。元HP/数字のpixels/CLUT/metadataを保ち、元素材bytesはGitへ含めない。元glyphから抽出したMISSではなく今回作った文字である。MIPS addonはpreflight成功後のowned decoded bufferだけに書く。GPU表示/座標/lease統合は未検証。
+
+統合位置は93で全admission→表示lease完了/退役/復元→元08 return、その後に元帰路とcommitを維持する案を検証中。後続音声子へ借用資源を持ち越さないための案で、93の再入・表示中の結果不変・失敗処理が閉じるまでは完成ではない。

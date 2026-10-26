@@ -1,0 +1,724 @@
+{
+  "schema": "srw-new-post3f-original-commit-route-v1",
+  "checked_at": "2026-10-26T12:29:24Z",
+  "status": "Partial source/native-model closure; counter dynamic resource child remains open. No productionhook/CHD.",
+  "sources": {
+    "tools/test_post3f_commit_route.py": "c73b46d2394be41d985376e4ed7cc51ab880dfb201d4735109676b7172a7695d",
+    "tools/test_combat_commit_native.py": "97a254dbb243d06a184fdb17f0abf85b50c9e229735e9582c5c82637ce460071",
+    "original_BOOT_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "decoded_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab"
+  },
+  "tests": "4 tests PASS in1.830s: eight returnroute cases plus one conditional-child BIOS frontier",
+  "route_facts": {
+    "player_165B3": "Stock3F08 returns17340;0F1BFB resolvesD7FC=-1 and does not callresidentchild;11setsresult1;08returns165B3;12result1 selects16E37;05shortcall17794;native3D04 andflag14false lead3D00 operandIP1779D.",
+    "player_171CD": "Same17340 continuationreturns171CD;12result1 selects171D4;50/0D clearsunitmapflag;2A0D01 readsbyte80156D70. Allfivevalues0..4 reach11result3/08 (value1 additionally53/00/03 updatesselection/grid). Return165A2;12result3 selects16E37;thencommon17794/3D00.",
+    "counter_no_child": "Stock3F08 returns16F99;20/06/02 followsnativeflagwritebranch800432CC orE0;0F1BFC canresolveD7FC=-1 under explicitcontextcomparison;05shortcall17794 thennative3D04/flag14false reaches3D00.",
+    "counter_conditional_child": "If0F1BFC doesnotresolve-1,800C1718 pushesreturnIP16F9F,800C171C readsroot+D0(index34);originaltablepoints80074209. Actualnativeingressverified.",
+    "no_child_predicate": "One testedbranch: [8007808C]=1 andhalfword[800814E2+28*1] == (0xFF00|byte[800FED56]) yieldsD7FC=-1. Generalbranch hasotherindex/resourcecases; no blanketno-childclaim.",
+    "unit_storage": "Only foundexplicitSW-to28B4 sites BD0F0/BD1B8 bothinitialize[801028B4]=801E6000. Synthetictests use1A0000 separatefixture; neverconfusewithliveaddress."
+  },
+  "protected_state": {
+    "verified_cases": "Completeplayerbothouterpaths/allfive80156D70values, counternonchild, conditionalchildingress andpartialchilduntilBIOSA0.",
+    "fields": "All160B ordinaryresultrecords800FDD00..DD9F; bothsyntheticunitHPwords; participantbytes80116188/89 unchanged.",
+    "other_effects": "VMIP/depth/resultbyte, selection/mapstatusflags andtask/UIstate legitimatelychange; testsdoNOTclaimwholememoryequal.",
+    "3D04": "Original3D04executesoncompletepaths. Itsmapstatuschangesareallowed andnotresult/HP/participantchanges.",
+    "stubs": "None: actualoriginalBOOT/MAPinstructionsrun. Syntheticunit/grid/audio-state fixtures; no GPU/BIOS execution."
+  },
+  "cases": [
+    {
+      "route": "player_165B3",
+      "decision": 0,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801165b4"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdcac",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 555
+    },
+    {
+      "route": "player_171CD",
+      "decision": 0,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801171ce"
+        ],
+        [
+          "0x50",
+          "0x801171d5"
+        ],
+        [
+          "0x2a",
+          "0x801171d7"
+        ],
+        [
+          "0x11",
+          "0x801171e7"
+        ],
+        [
+          "0x8",
+          "0x801171e9"
+        ],
+        [
+          "0x12",
+          "0x801165a3"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdca8",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 847
+    },
+    {
+      "route": "player_171CD",
+      "decision": 1,
+      "counter_child": false,
+      "frames": 1,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801171ce"
+        ],
+        [
+          "0x50",
+          "0x801171d5"
+        ],
+        [
+          "0x2a",
+          "0x801171d7"
+        ],
+        [
+          "0x53",
+          "0x801171e4"
+        ],
+        [
+          "0x11",
+          "0x801171e7"
+        ],
+        [
+          "0x8",
+          "0x801171e9"
+        ],
+        [
+          "0x12",
+          "0x801165a3"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdca8",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e84",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x80116190",
+        "0x80156d70",
+        "0x801b0041",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 974
+    },
+    {
+      "route": "player_171CD",
+      "decision": 2,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801171ce"
+        ],
+        [
+          "0x50",
+          "0x801171d5"
+        ],
+        [
+          "0x2a",
+          "0x801171d7"
+        ],
+        [
+          "0x11",
+          "0x801171e7"
+        ],
+        [
+          "0x8",
+          "0x801171e9"
+        ],
+        [
+          "0x12",
+          "0x801165a3"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdca8",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 847
+    },
+    {
+      "route": "player_171CD",
+      "decision": 3,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801171ce"
+        ],
+        [
+          "0x50",
+          "0x801171d5"
+        ],
+        [
+          "0x2a",
+          "0x801171d7"
+        ],
+        [
+          "0x11",
+          "0x801171e7"
+        ],
+        [
+          "0x8",
+          "0x801171e9"
+        ],
+        [
+          "0x12",
+          "0x801165a3"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdca8",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 847
+    },
+    {
+      "route": "player_171CD",
+      "decision": 4,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0xf",
+          "0x80117341"
+        ],
+        [
+          "0x11",
+          "0x80117344"
+        ],
+        [
+          "0x8",
+          "0x80117346"
+        ],
+        [
+          "0x12",
+          "0x801171ce"
+        ],
+        [
+          "0x50",
+          "0x801171d5"
+        ],
+        [
+          "0x2a",
+          "0x801171d7"
+        ],
+        [
+          "0x11",
+          "0x801171e7"
+        ],
+        [
+          "0x8",
+          "0x801171e9"
+        ],
+        [
+          "0x12",
+          "0x801165a3"
+        ],
+        [
+          "0x5",
+          "0x80116e38"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdca8",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x800fe028",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 847
+    },
+    {
+      "route": "counter",
+      "decision": 0,
+      "counter_child": false,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0x20",
+          "0x80116f9a"
+        ],
+        [
+          "0xf",
+          "0x80116f9d"
+        ],
+        [
+          "0x5",
+          "0x80116fa0"
+        ],
+        [
+          "0x3d",
+          "0x80117795"
+        ],
+        [
+          "0x8b",
+          "0x80117797"
+        ],
+        [
+          "0x92",
+          "0x8011779a"
+        ],
+        [
+          "0x3d",
+          "0x8011779d"
+        ]
+      ],
+      "write_addresses": [
+        "0x80081420",
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdcac",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x80100e88",
+        "0x80100ee8",
+        "0x8010174c",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 510
+    },
+    {
+      "route": "counter",
+      "decision": 0,
+      "counter_child": true,
+      "frames": 0,
+      "boundaries": [
+        [
+          "0x8",
+          "0x80074049"
+        ],
+        [
+          "0x20",
+          "0x80116f9a"
+        ],
+        [
+          "0xf",
+          "0x80116f9d"
+        ],
+        [
+          "0xf",
+          "0x8007420a"
+        ]
+      ],
+      "write_addresses": [
+        "0x80081420",
+        "0x800fd7fc",
+        "0x800fdc48",
+        "0x800fdc4c",
+        "0x800fdcac",
+        "0x800fdcf4",
+        "0x800fdcfc",
+        "0x801fefc8",
+        "0x801fefe0",
+        "0x801feff8"
+      ],
+      "protected_records_HP_participants_unchanged": true,
+      "instructions": 256
+    }
+  ],
+  "counter_child_frontier": {
+    "stop": "BIOS A0 entry before execution",
+    "frames": 5,
+    "calls": [
+      {
+        "entry": "0x80032b00",
+        "args": [
+          "0xc",
+          "0x80190000",
+          "0x0",
+          "0x52cb"
+        ]
+      },
+      {
+        "entry": "0x80032c08",
+        "args": [
+          "0xc",
+          "0x80190000",
+          "0x0",
+          "0x52cb"
+        ]
+      }
+    ],
+    "boundaries": [
+      [
+        "0xf",
+        "0x8007420a"
+      ],
+      [
+        "0xf",
+        "0x8007420e"
+      ],
+      [
+        "0xf",
+        "0x80074215"
+      ],
+      [
+        "0xf",
+        "0x80074218"
+      ],
+      [
+        "0xa",
+        "0x8007421b"
+      ],
+      [
+        "0xa",
+        "0x8007421b"
+      ],
+      [
+        "0xf",
+        "0x8007421e"
+      ],
+      [
+        "0xa",
+        "0x80074220"
+      ],
+      [
+        "0xf",
+        "0x80074223"
+      ],
+      [
+        "0xa",
+        "0x80074225"
+      ],
+      [
+        "0xa",
+        "0x80074225"
+      ],
+      [
+        "0xf",
+        "0x80074228"
+      ],
+      [
+        "0xf",
+        "0x80074235"
+      ]
+    ],
+    "protected_records_HP_participants_unchanged": true,
+    "limits": "Syntheticemptyvoices; not BIOS/CD/dataread/completion/audiohelper closure."
+  },
+  "counter_child_source": {
+    "partial_body": "Residentindex34 contains0Fsubcommands23,15,1A,11,20,05,08,00,0A,0E,0C,0D,10 andnativewaits; cannottreatitasemptyreturn.",
+    "GP": "BOOT31A98/31A9C setgp80072528;helper35274 accessesgp+5B64=8007808C and28Brecords800814D8/80081C18.",
+    "native_read": "0F0Ahandler800C0AB4..0B48 checksreadstatus32BBC then calls32AF8 usingfile[D7E0],dest[80115EEC],offset[D7E4],size[D7E8]. Fixture reachesfile12,dest80190000,size52CB after5frames; stopsbeforeBIOSA0, no dataread.",
+    "buffer_sources": "0F00/01 atC037C/C0390 set[80115EEC]=80190000. ScriptadapterF6314also80190000;F6328..6334copies[801160F4]. Destinationandlengthownershipmustbecheckedforfullproof.",
+    "remaining_helpers": "Native0F0E calls80034B80 withreadresult/resourceid/length;0F0D calls80034DD8 andwaits;actualCD/SPU/resourcecompletion andalltransitivewritesnotclosed.",
+    "audio_copy_narrowing": "80034B80 appends16Bdescriptor at800823C8+16*[gp+5B60], rounds length andcompares destination-end<=8002FFFF before callingmemcpy80056B54. Thus validboundedlowRAMpool copies are disjointfromresult800FDD00/participants80116188/unitbase801E6000. Descriptorindex, pointervalidity andnooverflow remainrequired; notwholechildclosure.",
+    "audio_wait_narrowing": "80034DD8 calls800440B8 status witha0=0 andreturns signed16 result;0F0D uses thisforwait.",
+    "VAB_header_copy_caution": "0F0C invokes80034C2C, which copiesfirst32B into audio-descriptor+8 beforelater8002FFFF extentcheck, then calls80043780/80043F28. Initialdescriptorpointer/indexownership andVAB/SPUhelperwrites mustthereforebeproven;34B80upperboundaloneisnotwholechildproof."
+  },
+  "admission_implications": [
+    "Do not call a post93 mismatch fallback to originalvisual: once stock08 skipsvisual resources, normalvisualexecutioncannotbeassumedrestorable.",
+    "Admissionat93mustcovereveryacceptedreturnroute or rejectunsupportedcases BEFOREchoosingstockreturn. A3D00snapshotrecheck isstillmandatory butisnotretroactivevisualfallback.",
+    "Completeplayerfixtures justifylimitedprotectedstateclosure; counterchildcompleteclosurestillrequiresresourcebuffer/length, callback/lifecycle andtransitivewriteproof or a provenpre93restriction.",
+    "No new productionadapter integration, writerhook, pause/displayimplementation, resultcommit modification or mediaartifact wasmade."
+  ],
+  "limits": [
+    "Nativefixturesare notliveruntime/fullgameplay;currentcallerlabels are notassignedmoved/unmoved.",
+    "Counterchildresource pathstopsbeforeBIOS; no claimthatitsremainingexecutionpreservesprotectedstate.",
+    "Asynchronousinterrupts, externalcallbackwrites, assetloading, input, displayandfulloutcomesequivalence remainunproven.",
+    "No originalgameassets/ROM/ISO/BIOS/credentials included."
+  ]
+}

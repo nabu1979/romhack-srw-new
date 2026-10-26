@@ -7,8 +7,7 @@ from verify_lzb_native import Trace
 from lzb import decode
 import map_asset_preflight as p
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'private/research/battle'))
-from research import extract
+from private_test_inputs import read_original_asset
 STOP=0x80fffff0
 BOOT_SHA='72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50'
 PREFIX_SHA='ec968ffea11bce5af8309143ce5ef5374fd6a0185a708e55466776b6514f581b'
@@ -25,7 +24,7 @@ class AssetTests(unittest.TestCase):
         boot=path.read_bytes();assert hashlib.sha256(boot).hexdigest()==BOOT_SHA
         off=p.NATIVE-0x80030000+0x800;cls.decoder=boot[off:off+772]
         assert hashlib.sha256(cls.decoder).hexdigest()=='2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d'
-        cls.source=extract('main','MAP/ANIME.DAT')[:p.PREFIX]
+        cls.source=read_original_asset('MAP/ANIME.DAT')[:p.PREFIX]
         assert hashlib.sha256(cls.source).hexdigest()==PREFIX_SHA
     def run_case(self,corrupt=None,available=p.PREFIX,source=p.SOURCE,busy=0,inject_bad_length=False, inject_bad_output=False, inject_bad_global=False):
         blob,a=p.generate();code=words(blob,p.ENTRY);code.update(words(self.decoder,p.NATIVE))

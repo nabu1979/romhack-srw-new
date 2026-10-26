@@ -1,0 +1,161 @@
+{
+  "schema": "srw-new-owned-miss-artwork-v1",
+  "status": "bounded private-input asset copy and native UV fragment tested; not integrated/rendered in game",
+  "checks": {
+    "changed_byte_counts": {
+      "0": 199,
+      "1": 30,
+      "2": 4,
+      "3": 3
+    },
+    "frame": 127,
+    "tile_ids": [
+      210,
+      211
+    ],
+    "native_uv_checks": [
+      {
+        "tile": 210,
+        "uv_corners": [
+          8,
+          232,
+          24,
+          232,
+          24,
+          248,
+          8,
+          248
+        ],
+        "clut": 16399,
+        "instructions": 38
+      },
+      {
+        "tile": 211,
+        "uv_corners": [
+          24,
+          232,
+          40,
+          232,
+          40,
+          248,
+          24,
+          248
+        ],
+        "clut": 16399,
+        "instructions": 38
+      }
+    ],
+    "pixel_rect": [
+      0,
+      224,
+      32,
+      16
+    ],
+    "clut_row": 15,
+    "protected_frames": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      65,
+      66
+    ],
+    "output_sha256": {
+      "0": "d178fffcc2657fd5362f825f641d085fd81cf5c50d407c7d67163eff5da04a83",
+      "1": "2b99075be2ed48153cb87a021b6ce787113af12fd1f5e3023c43672f9ab1408b",
+      "2": "f40bc47f9047b1a6f5ad7e9db7b1198c50c68c9e1ef85e639aac515ff0562cfd",
+      "3": "6f0e01f2444db051487a2ff471d9d20e9b3aa8a7aac938dc5e4623189abbfcf9"
+    }
+  },
+  "source_evidence": {
+    "frame_reader": "8003912C..800391EC",
+    "tile_grid": "8003A998..8003A9F4 (row*128+column*2)",
+    "tile_zero_skip": "8003AA38..8003AA40",
+    "clut_and_uv_fragment": "8003AA70..8003AB9C",
+    "uv_table": "80030674, 225 valid four-byte entries; not an assumed 256-entry table",
+    "local_geometry_fragment": "800391A8..800393F0"
+  },
+  "ownership": {
+    "copy_only": true,
+    "allowed_frames": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      65,
+      66,
+      127
+    ],
+    "forbidden": "Using any other old effect frames with this copy; publishing without the presentation lease",
+    "mutated_copy_ranges": {
+      "image": "16 bytes of each 120-byte row, rows224..239",
+      "palette": "group1 bytes480..511 (row15)",
+      "tile_grid": "group2 bytes8064..8067",
+      "frame_metadata": "group3 bytes1016..1023"
+    }
+  },
+  "artwork": "Self-authored 5x7 MISS, 23x7 ink centered within32x16; white with opaque near-black outline; transparent outside",
+  "limits": [
+    "No production script, globals, VRAM upload, GPU execution, task lifetime or screen-coordinate integration tested.",
+    "Native fragment uses seeded renderer state and CLUT base; proves UV/CLUT formation, not whole packet queue or rendering.",
+    "HP/digit source image bytes and metadata are unchanged; their live palette animation/lease still must be coordinated.",
+    "Do not classify arbitrary special-mode records as misses from bit0800 alone.",
+    "Original common atlas private visual inspection found no MISS label; not a proof of absence across all game assets."
+  ],
+  "self_authored_source_sha256": {
+    "tools/map_miss_asset.py": "81a10fa815e14ed906b03b7db021a69409e51b6a6b2f5ea864896266420ba3bc",
+    "tools/test_map_miss_asset.py": "46dc11f1f218c12847c91cca2dffccc185d00f9b428d05ca020700bae50616bb"
+  },
+  "native_addon": {
+    "code_bytes": 1300,
+    "code_sha256": "447852dccc62a0cc3e24f8f5198183e81bcd026dbd784cbba40769572f27c43b",
+    "instructions": 698,
+    "stores": 75,
+    "host_byte_exact": true,
+    "writes_only_owned_patch_ranges": true,
+    "stack_ra_callee_saved_preserved": true,
+    "synthetic_layout": {
+      "0": "0x80516000",
+      "1": "0x8051d080",
+      "2": "0x8051d880",
+      "3": "0x8051f880"
+    },
+    "contract": "Caller must validate preflight success, original decoded identity, exclusive expanded-RAM ownership and serialization before entry; no runtime CRC or status publication in this addon.",
+    "address_rejection_cases": 7
+  },
+  "tests_pass": 6,
+  "native_frame_geometry": {
+    "local_vertices_fixed8": [
+      [
+        0,
+        0
+      ],
+      [
+        8192,
+        0
+      ],
+      [
+        0,
+        4096
+      ],
+      [
+        8192,
+        4096
+      ]
+    ],
+    "instructions": 136,
+    "grid_row63_does_not_shift_local_screen_geometry": true
+  }
+}
