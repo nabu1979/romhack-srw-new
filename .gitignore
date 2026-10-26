@@ -1,0 +1,33 @@
+# ROM images, extracted game data, saves and executable private builds
+*.chd
+*.bin
+*.cue
+*.iso
+*.img
+*.rom
+*.sav
+*.srm
+*.mcr
+*.state
+*.zip
+*.zip.[0-9][0-9][0-9]
+*.7z
+*.rar
+
+# Private workspace and authentication (never commit)
+private/
+game-images/
+agent-work/
+workdir/
+outputs/
+.env
+.env.*
+*credentials*.json
+*oauth*.json
+*token*.json
+
+# Python cache and local tool outputs
+__pycache__/
+*.py[cod]
+*.UNVERIFIED
+roundtrip_*_proof.json
