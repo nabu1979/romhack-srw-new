@@ -52,7 +52,14 @@ def make_service():
         raise RuntimeError(
             "Install: python -m pip install google-api-python-client google-auth"
         ) from exc
-    credentials, _ = google.auth.default(scopes=[GOOGLE_DRIVE_SCOPE])
+    try:
+        credentials, _ = google.auth.default(scopes=[GOOGLE_DRIVE_SCOPE])
+    except google.auth.exceptions.DefaultCredentialsError as exc:
+        raise RuntimeError(
+            "No Drive-scoped Google ADC credentials in this Python runtime. "
+            "The connected ChatGPT Drive plugin does not supply ADC to this process. "
+            "Authorize the runtime with the owner-approved identity before retrying."
+        ) from exc
     return build("drive", "v3", credentials=credentials, cache_discovery=False)
 
 
@@ -62,7 +69,7 @@ def meta(service, file_id: str) -> dict[str, Any]:
         .get(
             fileId=file_id,
             fields=(
-                "id,name,size,mimeType,parents,md5Checksum,shared,"
+                "id,name,size,mimeType,parents,md5Checksum,sha256Checksum,shared,"
                 "capabilities/canDownload,webViewLink"
             ),
         )
@@ -78,6 +85,23 @@ def assert_private_folder(service, folder_id: str) -> None:
         raise RuntimeError("Folder unexpectedly shared; refuse operation")
 
 
+def validate_remote_checksums(remote: dict[str, Any], local_hashes: dict[str, Any]) -> list[str]:
+    """Compare every available Drive content checksum; never infer success from size alone."""
+    used = []
+    for remote_field, local_field in (
+        ("sha256Checksum", "sha256"),
+        ("md5Checksum", "md5"),
+    ):
+        claimed = remote.get(remote_field)
+        if claimed:
+            used.append(local_field)
+            if claimed.lower() != local_hashes[local_field].lower():
+                raise RuntimeError(f"Google Drive {local_field.upper()} mismatch")
+    if not used:
+        raise RuntimeError("Google Drive returned no content checksum; cannot validate")
+    return used
+
+
 def checked_disc_meta(service, key: str) -> dict[str, Any]:
     disc = DISCS[key]
     item = meta(service, disc.file_id)
@@ -85,6 +109,7 @@ def checked_disc_meta(service, key: str) -> dict[str, Any]:
         int(item.get("size", -1)) != disc.size or
         SOURCE_FOLDER not in item.get("parents", []) or
         item.get("mimeType") != "application/octet-stream" or
+        not (item.get("md5Checksum") or item.get("sha256Checksum")) or
         item.get("shared") is True or
         item.get("capabilities", {}).get("canDownload") is False):
         raise RuntimeError(f"Source file identity/access changed: {key}: {item}")
@@ -133,8 +158,7 @@ def download(service, file_id: str, local: Path, expected: dict | None = None):
         if expected:
             if "size" in expected and int(expected["size"]) != result["bytes"]:
                 raise RuntimeError(f"Size mismatch: {local}")
-            if expected.get("md5Checksum") and expected["md5Checksum"].lower() != result["md5"]:
-                raise RuntimeError(f"Google Drive MD5 mismatch: {local}")
+            validate_remote_checksums(expected, result)
         verify_chd_file(local)
         return result
     except Exception:
@@ -151,7 +175,7 @@ def matching_remote_file(service, name: str):
     q = f"'{TARGET_FOLDER}' in parents and name = '{safe_name}' and trashed = false"
     resp = (
         service.files()
-        .list(q=q, fields="nextPageToken,files(id,name,size,md5Checksum,shared,parents)", pageSize=100)
+        .list(q=q, fields="nextPageToken,files(id,name,size,mimeType,md5Checksum,sha256Checksum,shared,parents)", pageSize=100)
         .execute(num_retries=5)
     )
     if resp.get("nextPageToken") or len(resp.get("files", [])) > 1:
@@ -162,18 +186,24 @@ def matching_remote_file(service, name: str):
 def upload(service, path: Path, name: str, known_hash: dict | None = None) -> dict[str, Any]:
     from googleapiclient.http import MediaFileUpload
 
+    if not name.endswith(".chd") or Path(name).name != name or "\\" in name or not name.strip():
+        raise ValueError("Output must be a plain .chd filename, not a path")
     if not path.is_file():
         raise FileNotFoundError(path)
     verify_chd_file(path)
     h = known_hash or hashes(path)
     existing = matching_remote_file(service, name)
     if existing:
-        if (int(existing.get("size", -1)) != h["bytes"] or
-            not existing.get("md5Checksum") or
-            existing["md5Checksum"].lower() != h["md5"]):
-            raise FileExistsError("Different or unverified output exists; no overwrite: " + name)
-        if existing.get("shared") is True:
-            raise RuntimeError("Existing output is shared")
+        if int(existing.get("size", -1)) != h["bytes"]:
+            raise FileExistsError("Different output exists; no overwrite: " + name)
+        try:
+            validate_remote_checksums(existing, h)
+        except RuntimeError as exc:
+            raise FileExistsError("Different or unverified output exists; no overwrite: " + name) from exc
+        if (existing.get("shared") is True or
+            existing.get("mimeType") != "application/octet-stream" or
+            TARGET_FOLDER not in existing.get("parents", [])):
+            raise RuntimeError("Existing output is not the intended private CHD")
         print("Reusing identical Drive output:", existing["id"])
         return existing
 
@@ -183,7 +213,7 @@ def upload(service, path: Path, name: str, known_hash: dict | None = None) -> di
     req = service.files().create(
         body={"name": name, "parents": [TARGET_FOLDER]},
         media_body=media,
-        fields="id,name,size,mimeType,md5Checksum,shared,parents",
+        fields="id,name,size,mimeType,md5Checksum,sha256Checksum,shared,parents",
     )
     done = None
     last_bucket = -1
@@ -198,9 +228,10 @@ def upload(service, path: Path, name: str, known_hash: dict | None = None) -> di
     if (result.get("name") != name or
         TARGET_FOLDER not in result.get("parents", []) or
         result.get("shared") is True or
-        int(result.get("size", -1)) != h["bytes"] or
-        result.get("md5Checksum", "").lower() != h["md5"]):
-        raise RuntimeError(f"Uploaded output metadata/hash mismatch: {result}")
+        result.get("mimeType") != "application/octet-stream" or
+        int(result.get("size", -1)) != h["bytes"]):
+        raise RuntimeError(f"Uploaded output metadata mismatch: {result}")
+    validate_remote_checksums(result, h)
     return result
 
 
@@ -217,7 +248,7 @@ def main(argv=None):
     pull.add_argument("--disc", choices=(*DISCS, "both"), required=True)
     pull.add_argument("--workdir", type=Path, required=True)
 
-    test = sub.add_parser("roundtrip", help="Download and upload single CHD; verify server-side MD5 and size without re-downloading")
+    test = sub.add_parser("roundtrip", help="Download and upload single CHD; verify Drive checksums and size without re-downloading")
     test.add_argument("--disc", choices=tuple(DISCS), required=True)
     test.add_argument("--workdir", type=Path, required=True)
     test.add_argument("--output-name", help="Unique output filename in agent-work")
@@ -234,7 +265,8 @@ def main(argv=None):
 
     if args.command == "inspect":
         print_json({key: {"id": v["id"], "name": v["name"], "bytes": int(v["size"]),
-                         "md5": v.get("md5Checksum"), "shared": v.get("shared")}
+                         "md5": v.get("md5Checksum"), "sha256": v.get("sha256Checksum"),
+                         "shared": v.get("shared")}
                     for key, v in sources.items()})
         return 0
 
@@ -243,9 +275,11 @@ def main(argv=None):
             raise ValueError("Output filename must end in .chd")
         h = hashes(args.input)
         remote = upload(service, args.input, args.output_name, h)
-        print_json({"status": "uploaded_and_md5_verified", "remote_id": remote["id"],
+        print_json({"status": "uploaded_and_server_checksum_verified", "remote_id": remote["id"],
                     "filename": args.output_name, "sha256_local": h["sha256"],
-                    "md5_remote": remote.get("md5Checksum"), "bytes": h["bytes"]})
+                    "sha256_drive": remote.get("sha256Checksum"),
+                    "md5_drive": remote.get("md5Checksum"), "bytes": h["bytes"],
+                    "no_full_redownload": True})
         return 0
 
     workdir = args.workdir.expanduser().resolve()
@@ -270,6 +304,7 @@ def main(argv=None):
                 sources[key].get("md5Checksum") and sources[key]["md5Checksum"].lower() != known["md5"]
             ):
                 raise RuntimeError("Existing local original does not match Drive metadata")
+            validate_remote_checksums(sources[key], known)
         else:
             known = download(service, disc.file_id, local, sources[key])
         result[key] = {"file": str(local), **known}
@@ -283,16 +318,16 @@ def main(argv=None):
     if not name.lower().endswith(".chd"):
         raise ValueError("Output filename must end in .chd")
     remote = upload(service, workdir / f"original_{key}.chd", name, result[key])
-    # The upload() function re-fetches Drive metadata and requires Google's
-    # server-computed MD5 and reported byte length to equal the local values.
-    # No whole-file download of the uploaded object is needed on a PASS.
+    # Upload re-reads metadata (not contents) to compare size and every available
+    # Google-generated checksum to local hashes; no output CHD re-download needed.
     proof = {"status": "PASS_single_CHD_upload_verified_by_drive_checksum", "disc": key,
              "source_id": DISCS[key].file_id, "output_id": remote["id"],
              "output_name": name, "bytes": result[key]["bytes"],
              "sha256_local": result[key]["sha256"], "md5_local": result[key]["md5"],
-             "md5_drive": remote["md5Checksum"],
-             "checks": ["source MD5 and length", "CHD signature",
-                        "upload API success", "Drive-reported destination bytes and MD5",
+             "md5_drive": remote.get("md5Checksum"),
+             "sha256_drive": remote.get("sha256Checksum"),
+             "checks": ["source metadata checksum(s) and length", "CHD signature",
+                        "upload API success", "Drive destination size and checksum(s)",
                         "private destination", "no whole-file redownload"],
              "scope": "transport integrity only; no CHD internal verify or gameplay test"}
     (workdir / f"roundtrip_{key}_proof.json").write_text(
