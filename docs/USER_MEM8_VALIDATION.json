@@ -1,0 +1,20 @@
+{
+  "confirmed_at": "2026-10-26",
+  "source_type": "user-reported runtime result, not assistant-observed recording",
+  "slack_message": "slack:D0CB4KXATJS:1792986354.615719:1793004846.266839",
+  "user_statement": "動作確認したよ1話へ進めた。1話の冒頭はしばらく自動操縦のデモ画面が続くよ",
+  "artifact": "SRW_NEW_MEM8_DIAGNOSTIC_v001.chd",
+  "artifact_sha256": "8e0daa57e55f81cac09edbbb75d0d4f29cbd0f716a6f3d3f52e6ee7e0d5cba9c",
+  "confirmed": [
+    "user proceeded to episode1 using supplied MEM8 diagnostic",
+    "episode1 begins with extended automatic demo sequence; do not classify that alone as a hang"
+  ],
+  "not_confirmed": [
+    "specific emulator/version/settings individually reported",
+    "all audio/control/gameplay cases",
+    "battle skip",
+    "overlaycache or read speedup",
+    "assistant-side DuckStation original baseline"
+  ],
+  "next": "Use this MEM8 diagnostic as user-tested base for separately labelled single-press skip candidate; retain exact rollback original."
+}

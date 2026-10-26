@@ -1,0 +1,245 @@
+{
+  "schema": "srw-new-single-press-trial-v1",
+  "mode": "single_press",
+  "input_original_boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "input_map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "6547ccbbfd29e10e93ec8b11c5b706c8a32ef17a41e0435ca85f1d503e374745"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 65536,
+      "sha256": "6709285dfc94f29c13170ced7051929698c5316c4f97c2929f8e98e330cb7f28"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "raw_core_bytes": 3100,
+  "core_labels": {
+    "branch": 2149580800,
+    "branch_fallback": 2149581292,
+    "raw": 2149581432,
+    "raw_done": 2149581596,
+    "poll": 2149581736,
+    "poll_done": 2149582140,
+    "root": 2149582280,
+    "restore": 2149582528,
+    "dispatch": 2149582776,
+    "dispatch_stage2": 2149583024,
+    "dispatch_stage1": 2149583100,
+    "dispatch_range_next0": 2149583156,
+    "dispatch_range_next1": 2149583196,
+    "dispatch_range_next2": 2149583236,
+    "dispatch_calculate": 2149583244,
+    "dispatch_clear": 2149583288,
+    "dispatch_done": 2149583296,
+    "init": 2149583436
+  },
+  "loader_contract": {
+    "chunks": [
+      {
+        "offset": 0,
+        "size": 32768,
+        "crc": 1229169207
+      },
+      {
+        "offset": 32768,
+        "size": 32768,
+        "crc": 18873510
+      }
+    ],
+    "entry": 2147686936,
+    "gp": 0,
+    "load": 2147680256,
+    "size": 944128,
+    "header_crc": 897170186,
+    "body_crc": 2333438054,
+    "aux_crc": 2327983644,
+    "target_sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476",
+    "aux_sha256": "6709285dfc94f29c13170ced7051929698c5316c4f97c2929f8e98e330cb7f28",
+    "aux_size": 65536,
+    "aux_base": 2149580800,
+    "reserved_end": 2149646336,
+    "header_fields": [
+      2147686936,
+      0,
+      2147680256,
+      944128,
+      0,
+      0,
+      0,
+      0,
+      2149580784,
+      0
+    ],
+    "patches": [
+      [
+        2148310992,
+        1006796816,
+        134742016
+      ],
+      [
+        2148310996,
+        2353141580,
+        0
+      ],
+      [
+        2148388092,
+        2361524224,
+        134742174
+      ],
+      [
+        2148388096,
+        2359492608,
+        0
+      ],
+      [
+        2148266664,
+        811728928,
+        134742250
+      ],
+      [
+        2148266668,
+        1006731280,
+        0
+      ],
+      [
+        2148232080,
+        1006796807,
+        134742386
+      ],
+      [
+        2148232084,
+        2353145148,
+        0
+      ],
+      [
+        2148232508,
+        666763248,
+        134742448
+      ],
+      [
+        2148232512,
+        8437793,
+        0
+      ],
+      [
+        2148232856,
+        1006796816,
+        134742510
+      ],
+      [
+        2148232860,
+        2353192012,
+        0
+      ]
+    ],
+    "init_entry": 2149583436,
+    "metadata_ranges": [
+      [
+        2149646336,
+        2149646592
+      ]
+    ],
+    "ownership": {
+      "staging": [
+        2149449728,
+        2149482496
+      ],
+      "wrapper": [
+        2149482496,
+        2149486592
+      ],
+      "core": [
+        2149580800,
+        2149646336
+      ],
+      "core_window": [
+        2149580800,
+        2149646336
+      ],
+      "metadata_window": [
+        2149646336,
+        2149711872
+      ],
+      "metadata": [
+        [
+          2149646336,
+          2149646592
+        ]
+      ],
+      "target": [
+        2147680256,
+        2148624384
+      ]
+    }
+  },
+  "wrapper_code_data_bytes": 2000,
+  "metadata_range": [
+    2149646336,
+    2149646592
+  ],
+  "hooks": {
+    "branch": [
+      2148310992,
+      [
+        1006796816,
+        2353141580
+      ]
+    ],
+    "raw": [
+      2148388092,
+      [
+        2361524224,
+        2359492608
+      ]
+    ],
+    "poll": [
+      2148266664,
+      [
+        811728928,
+        1006731280
+      ]
+    ],
+    "root": [
+      2148232080,
+      [
+        1006796807,
+        2353145148
+      ]
+    ],
+    "restore": [
+      2148232508,
+      [
+        666763248,
+        8437793
+      ]
+    ],
+    "dispatch": [
+      2148232856,
+      [
+        1006796816,
+        2353192012
+      ]
+    ]
+  },
+  "user_tested_base": "MEM8 diagnostic reached episode1; user report 1793004846.266839",
+  "runtime_verified": false,
+  "scope": "One known player attack confirmation path; unsupported paths retain native behavior.",
+  "operation": "Press Square once at the known final attack confirmation; release before animation is allowed.",
+  "limits": [
+    "Integrated wrapper and skip not gameplay-verified.",
+    "No actor/target or full game outcome-equivalence claim.",
+    "No read/decode cache implemented in this trial.",
+    "Cold boot with expanded RAM; do not reuse old savestates.",
+    "New boot filename may change emulator game identity; preserve existing memory cards."
+  ],
+  "offline_tests": {
+    "count": 89,
+    "result": "PASS",
+    "scope": "native instruction models plus source/media/loader checks; not live gameplay"
+  }
+}

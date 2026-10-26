@@ -36,7 +36,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - [入力・検証一覧](docs/INPUTS.json)／[原版識別・Special比較](docs/ORIGINAL_BASELINE.md)。原本・既存成果は保持。
 - 6種のLZBを展開し、各盤の元decoder命令を使った限定CPUモデルとの全byte一致を確認。[戦闘return・overlay cache候補と検証範囲](docs/NATIVE_PATHS.md)。
 - [8 MiB診断候補v001](docs/DIAGNOSTIC_V001.md)を実装。1 byteの引数変更による原版alias／候補独立の差を、同条件のエミュレーターのゲストCPUで確認した。媒体verify・全Track round-trip・34 unit tests・独立レビューPASS。
-- 診断CHDの4分割Drive保存→全part再取得・hash/CRC確認→Colab再結合まで成功。**診断版であり戦闘skip/cache完成版ではない。**
+- 診断CHDの4分割Drive保存→全part再取得・hash/CRC確認→Colab再結合まで成功。**診断版であり戦闘skip/cache完成版ではない。本人からこの診断CHDで第1話へ進めたとの報告あり（[確認範囲](docs/USER_MEM8_VALIDATION.json)）。**
 - [原版runtimeの未解決事項](docs/RUNTIME_CHECKPOINT.md#spu完了通知の欠落)は、先行DMA error状態の後にSPU DMA完了通知が届かず待機すること。戦闘skip・cache・プレイ可能性は未検証。cache契約の合成モデルを追加し、契約モデル11 tests PASS（実runtime hookではない）。さらに[1 byte強制return診断](docs/NATIVE_PATHS.md#5-局所returnの1-byte診断候補実ゲーム未検証)のprivate BOOT候補を生成し全53 tests PASS。選択式skip・CHD完成版ではない。
 
 ## 次に実施すること
