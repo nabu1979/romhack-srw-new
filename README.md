@@ -1,3 +1,5 @@
+> **現状訂正（2026-10-27 09:40）**：本人 `1793094026.479499`「9にはそれらは入ってなかったよ」により、v009の戦闘skip・デモ短縮を含む全機能統合完了という扱いを撤回した。先の音楽試用への好評は保持するが、全機能受入へ拡張しない。確認済みv007を基礎に統合の起動契約を修正・再検証中。改名だけで納品しない。 以下のv009基準化記載は直前の判断経過であり、現在の全機能合格を意味しない。
+
 # 新スーパーロボット大戦（PS1）改修
 
 PS1版『新スーパーロボット大戦』の戦闘・育成・シナリオを維持し、**戦闘スキップ**と**8 MiB拡張RAMを利用する再読込み・再展開の削減**を検討・実装する。先行する[第3次](https://github.com/nabu1979/romhack-srw3-rebuild)・[EX](https://github.com/nabu1979/romhack-srwex-rebuild)・[第2次](https://github.com/nabu1979/romhack-srw2-rebuild)のCHD単体改修を設計・検証手順の参照元とするが、アドレス・VM命令・画像形式の一致を仮定しない。
@@ -97,8 +99,8 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ### 現在の拡張RAM作業順序
 
-[SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**音楽raw cacheのNEW適応をv009へ統合済み**。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、旧受入媒体v007は保全。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。
+[SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**音楽raw cacheのNEW適応を修正統合中**。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、旧受入媒体v007は保全。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。
 
-## 現在の統合基準：v009
+## v009音楽試用と全機能統合の訂正
 
 SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人 `1793093605.606239`「確認した。とても良い。では統合して」により、今回の本人確認範囲でv009を現在の統合基準として受け入れた。[原文・対象・限定](docs/V009_USER_VALIDATION_20261027.json)。 [現在の成果物・再現profile](docs/CURRENT_INTEGRATED_BUILD.json)を正本とする。配布済みv009のbyteとTEST名は同一性保持のため変更しない。戦闘skip／HP素材cache／Voltescutを含む既存統合構成へ音楽cacheと2曲を追加済みで、再buildや再配布は不要。BOM単独v008は保留。全campaignや実速度・cache hit率の実測合格には広げない。

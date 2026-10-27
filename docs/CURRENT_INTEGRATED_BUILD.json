@@ -1,7 +1,7 @@
 {
   "schema": "srw-new-current-integrated-build-v1",
-  "status": "USER_ACCEPTED_CURRENT_BASELINE",
-  "version": "v009",
+  "status": "INTEGRATION_REJECTED_BY_USER_REPAIR_IN_PROGRESS",
+  "version": "v007-functional-baseline; v009-integration-failed",
   "source_commit": "c863587d0987794173ba98ecac3f3bd67f1c5a76",
   "delivery_record": "MUSIC_CACHE_V009_DELIVERY.json",
   "user_validation": "V009_USER_VALIDATION_20261027.json",
@@ -42,13 +42,6 @@
       "sha256": "858e12c1f5ea4ba4ccb536d5f6286545d47304e79370429ccf6c30d6e0219905"
     }
   },
-  "included": [
-    "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
-    "v007 HP material decode reuse",
-    "v007 identified Voltes scene2 cut with one white transition",
-    "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
-    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49"
-  ],
   "excluded": [
     "Paused BOM raw cache v008",
     "Unselected frame replacement",
@@ -71,12 +64,26 @@
     "resident_loader.generate(contract)",
     "new_bgm_media.prepare with original tracks and exact candidate artifacts"
   ],
-  "promotion": "Metadata only. Runtime has no trial-only feature switch. Preserve original v009 TEST names and bytes; no regeneration required.",
+  "promotion": "Withdrawn after user reported battle skip/demo cut absent; v009 bytes are retained as failure evidence, not current all-feature release.",
   "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
-  "validation": "Independent read-only audit verified saved artifacts, source hashes and first 65536 core bytes equal v007. No new binary generation.",
+  "validation": "Byte inclusion was confirmed, but startup integration failed under BIOS-aligned read contract. See V009_INTEGRATION_FAILURE.md.",
   "limits": [
     "User overall confirmation in reported trial only",
     "No measured hardware speedup/hit-rate claim",
     "Not exhaustive campaign/IRQ/SPU/audio timing certification"
+  ],
+  "later_user_report": {
+    "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793094026.479499",
+    "quote": "9にはそれらは入ってなかったよ",
+    "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
+  },
+  "current_functional_baseline": "v007 retained; music changes separately verified by user; combined startup under repair",
+  "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
+  "attempted_v009_features": [
+    "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
+    "v007 HP material decode reuse",
+    "v007 identified Voltes scene2 cut with one white transition",
+    "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
+    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49"
   ]
 }

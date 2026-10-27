@@ -18,6 +18,9 @@ class ExtensionTests(unittest.TestCase):
  def test_exact_old_core_hooks_and_new_geometry(self):
   self.assertEqual(l.sha(self.image[:65536]),e.scatter.LEGACY_SHA)
   self.assertEqual(self.m['extension_used_bytes'],8880)
+  self.assertEqual(self.m['extension_stored_bytes'],10240)
+  self.assertEqual(self.image[65536+8880:],bytes(10240-8880))
+  self.assertTrue(all(x['size']%2048==0 for x in self.c['chunks']))
   self.assertEqual(len(self.c['patches']),15)
   self.assertEqual(e.validate_loader(self.c),self.c['scatter_manifest']['code_extents'])
   g=l.generate(self.c);self.assertTrue(g['exe'].startswith(b'PS-X EXE'))

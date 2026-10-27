@@ -27,7 +27,7 @@ def require(ok,msg):
  if not ok:raise ValueError(msg)
 def checksum(b):return dict(sha256=hashlib.sha256(b).hexdigest(),crc32=zlib.crc32(b))
 def _geometry(extension_bytes,metadata_bytes):
- require(type(extension_bytes)is int and 0<extension_bytes<=EXT_MAX and extension_bytes%4==0,'bounded aligned extension')
+ require(type(extension_bytes)is int and 0<extension_bytes<=EXT_MAX and extension_bytes%2048==0,'BIOS CD sector-aligned extension')
  require(type(metadata_bytes)is int and 0<metadata_bytes<=METADATA_MAX and metadata_bytes%4==0,'exact required metadata bound')
  spans=[(BASE,BASE+CORE_SIZE),OLD_ZERO,(EXT_BASE,EXT_BASE+extension_bytes),(METADATA_BASE,METADATA_BASE+metadata_bytes),PAYLOAD]
  require(all(BASE<=a<b<=RAM_END and a%4==b%4==0 for a,b in spans),'8MiB owned ranges')

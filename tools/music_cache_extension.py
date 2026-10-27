@@ -46,14 +46,17 @@ def generate(catalog,dirs,revision):
  b,a=idle.generate(cursor);add('idle',b,a.labels)
  b,a=reader.generate(cursor,BUSY,PLAN,parts['request']['labels']['entry'],p['entries'],parts['idle']['labels']['entry']);add('reader',b,a.labels)
  b,a=cold_init(cursor,old['init_entry'],p['entries']['init']);add('init',b,a.labels)
- # Required bytes only; final padding is explicit and covered by image CRC.
- ext=bytes(ext[:cursor-BASE]);image=core+ext;sm=scatter.build(core,ext,metadata_bytes=END-META)
+ # BIOS CD file reads require 2048-byte units, including the final extent.
+ # Preserve instructions; explicit zero tail is owned, copied and CRC checked.
+ used=cursor-BASE;stored=(used+2047)&~2047
+ need(stored<=CAPACITY,"sector padded music code capacity")
+ ext=bytes(ext[:stored]);image=core+ext;sm=scatter.build(core,ext,metadata_bytes=END-META)
  spans=list(old['spans'])+[dict(name='music:'+n,start=x['base'],end=x['base']+x['bytes'])for n,x in parts.items()]
  spans +=[dict(name='music_metadata',start=META,end=END),dict(name='music_payload',start=scatter.PAYLOAD[0],end=scatter.PAYLOAD[1])]
  spans.sort(key=lambda x:x['start'])
  need(all(layout.CODE<=x['start']<x['end']<=0x80800000 and x['start']%4==0 for x in spans),'owned aligned spans')
  need(all(a['end']<=b['start']for a,b in zip(spans,spans[1:])),'all legacy/new spans disjoint')
- return image,dict(status='UNVERIFIED_MUSIC_RAW_CANDIDATE',legacy_core_sha256=sha(core),legacy_layout=old,extension_components=parts,scatter_manifest=sm,init_entry=parts['init']['labels']['init'],reader_entry=parts['reader']['labels']['entry'],extension_used_bytes=len(ext),image_sha256=sha(image),spans=spans,catalog=[list(x)for x in catalog],directory_words={str(k):list(v)for k,v in dirs.items()},revision=revision)
+ return image,dict(status='UNVERIFIED_MUSIC_RAW_CANDIDATE',legacy_core_sha256=sha(core),legacy_layout=old,extension_components=parts,scatter_manifest=sm,init_entry=parts['init']['labels']['init'],reader_entry=parts['reader']['labels']['entry'],extension_used_bytes=used,extension_stored_bytes=len(ext),extension_padding_bytes=len(ext)-used,image_sha256=sha(image),spans=spans,catalog=[list(x)for x in catalog],directory_words={str(k):list(v)for k,v in dirs.items()},revision=revision)
 
 def contract(original,target,map_bytes,catalog,dirs,revision,target_profile=None):
  baseline=bytearray(original);baseline[0x22f0]=8

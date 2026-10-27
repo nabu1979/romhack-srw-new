@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Focused synthetic loader control-flow checks; not BIOS/runtime execution.
 
-Uses local native_mips.py delay model; BIOS and CRC are explicitly stubbed.
+Uses local native_mips.py delay model; BIOS services are explicit stubs.
+CD reads reject nonsector size/offset with -1, matching documented CD contract.
 CRC function is stubbed with stdlib zlib here; its unchanged source is inherited
 from the previously tested wrapper, not newly claimed hardware evidence.
 """
@@ -14,11 +15,19 @@ import sys
 import zlib
 import resident_loader as l
 
-def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
-    root=Path(__file__).resolve().parents[1]/'private/candidates/music-integration-20261027'
+def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1, candidate_dir=None, historical_layout=None, native_crc=False):
+    root=Path(candidate_dir) if candidate_dir is not None else Path(__file__).resolve().parents[1]/'private/candidates/integrated-v010-20261027'
     target=(root/'SLPS_005.50').read_bytes();aux=(root/'NEWCORE.BIN').read_bytes()
-    c=json.loads((root/'contract.json').read_text());aux_length=len(aux)
-    g=l.generate(c);rows=g['rows'];results=[]
+    c=json.loads((root/'contract.json').read_text()) if (root/'contract.json').exists() else json.loads((root/'BUILD.json').read_text())['loader_contract'];aux_length=len(aux)
+    saved=(root/'NEWBOOT.EXE').read_bytes()
+    if historical_layout is None:
+        g=l.generate(c);assert g['exe']==saved
+    else:
+        import hashlib
+        g=json.loads(Path(historical_layout).read_text());assert hashlib.sha256(saved).hexdigest()==g['wrapper_sha256'];g['exe']=saved
+        for row in g['rows']:assert struct.unpack_from('<I',saved,2048+row['pc']-l.word(saved,0x18))[0]==row['word']
+    rows=g['rows'];results=[]
+    sector_aligned=all(x['size']%2048==x['offset']%2048==0 for x in c['chunks'])
     for fault in (('none',) if only_success else ('none','missing_aux','short_aux','corrupt_aux','short_body','bad_header','last_preimage','two_mib','copy_corruption','second_corrupt','first_short','init_failure','corrupt_body','third_corrupt','extension_copy_corruption')):
         class ProbeMachine(model.Machine):
             def canonical(self,address):
@@ -28,9 +37,12 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
             def put(self,address,value,size=4):return super().put(self.canonical(address),value,size)
             def get(self,address,size=4):return super().get(self.canonical(address),size)
         code={r['pc']:r['word'] for r in rows}
-        for ex in c['scatter_manifest']['code_extents']:
+        for ex in c.get('scatter_manifest',{}).get('code_extents',[dict(file_offset=0,size=len(aux),destination=c['aux_base'])]):
             code.update(model.words(aux[ex['file_offset']:ex['file_offset']+ex['size']],ex['destination']))
         m=ProbeMachine(code,l.BASE)
+        from verify_lzb_native import Trace
+        m.executed=Trace()
+        read_requests=[]
         opened=[]
         m.r[29]=0x801fff00;m.r[31]=0x80002000
         initial=list(m.r)
@@ -51,7 +63,7 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
         if fault=='third_corrupt':files['cdrom:\\NEWCORE.BIN;1']=aux[:65536]+b'X'+aux[65537:]
         fd={};nfd=3;irq=initial_irq;flush=0;setmem=0;init_calls=0;mutated=False;steps=0
         while m.pc not in (c['entry'],g['labels']['diagnostic_stop']):
-            steps+=1;assert steps<2000000
+            steps+=1;assert steps<(30000000 if native_crc else 2000000)
             if fault=='copy_corruption' and m.pc==g['labels']['copied_crc_begin'] and not mutated:
                 m.put(c['aux_base'],0xbad);mutated=True
             if fault=='extension_copy_corruption' and m.pc==g['labels']['copied_extent1_crc_begin'] and not mutated:
@@ -68,7 +80,7 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
                 if fault=='init_failure':
                     ra=m.r[31];m.r[2]=0;m.pc=ra;m.next_pc=ra+4
                 else:m.step()
-            elif m.pc in (0xa0,0xb0,g['labels']['crc32']):
+            elif m.pc in (0xa0,0xb0) or (not native_crc and m.pc==g['labels']['crc32']):
                 assert m.pending_load is None
                 ra=m.r[31];args=m.r[4:7];result=0
                 if m.pc==g['labels']['crc32']:
@@ -90,9 +102,11 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
                         assert args[1]+args[2]<=0x80200000, 'BIOS read must stay in low RAM'
                         name,pos=fd[args[0]]
                         if 'NEWCORE' in name:assert args[1]==l.STAGING and args[2]<=32768
-                        chunk=files[name][pos:pos+args[2]]
+                        rejected=bool((args[2]&2047) or (pos&2047) or pos>=len(files[name]))
+                        chunk=b'' if rejected else files[name][pos:pos+args[2]]
                         for i,b in enumerate(chunk):m.put(args[1]+i,b,1)
-                        fd[args[0]][1]+=len(chunk);result=len(chunk)
+                        fd[args[0]][1]+=len(chunk);result=-1 if rejected else len(chunk)
+                        read_requests.append(dict(file=name.split('\\')[-1],offset=pos,requested=args[2],returned=result,rejected_unaligned=bool((args[2]&2047)or(pos&2047))))
                     elif n==0x36:del fd[args[0]]
                     else:raise AssertionError('BIOS selector')
                 for r in [1,*range(2,16),24,25]:m.r[r]=0xcafe0000+r
@@ -108,7 +122,7 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
                 m.step()
         assert not any(0x80300000<=p<0x80800000 for p,n,v in m.writes if p not in {x&0x9fffffff for x in probes}), 'No payload initialization/copy before publication'
         stores=[x for x in m.writes if x[0] in {p[0] for p in c['patches']}]
-        success=fault=='none'
+        success=fault=='none' and sector_aligned
         assert len(stores)==(len(c['patches']) if success else 0)
         assert not m.load_hazards and not fd
         assert all(m.get(x['pc'])==x['word'] for x in rows if x['pc']!=g['labels']['probe_word']), 'Header/staging cannot overwrite code/data'
@@ -119,14 +133,24 @@ def run_cases(aux_length=65536+4096, only_success=False, initial_irq=1):
         if entered:
             assert irq==initial_irq
             assert all(m.r[l.R[r]]==initial[l.R[r]] for r in l.PRESERVE+['sp'])
-        assert init_calls==(1 if success or fault=='init_failure' else 0)
+        assert init_calls==(1 if success or (fault=='init_failure' and sector_aligned) else 0)
         if entered:assert setmem==1
         if success:assert flush==2 and all(m.get(p[0])==p[2] for p in c['patches'])
-        results.append(dict(fault=fault,target_entered=entered,patch_stores=len(stores),flushes=flush,probe_words_restored=True,aux_opened=any('NEWCORE' in n for n in opened)))
-    return dict(aux_length=aux_length,schema='music-loader-actual-cold-init-v1',status='PASS',cases=results,runtime_validated=False,crc_stubbed=True,bios_high_ram_reads=0)
+        results.append(dict(fault=fault,target_entered=entered,patch_stores=len(stores),flushes=flush,probe_words_restored=True,aux_opened=any('NEWCORE' in n for n in opened),read_requests=read_requests,init_calls=init_calls,all_hooks_published=success))
+    return dict(aux_length=aux_length,schema='music-loader-sector-reject-actual-init-v2',status='PASS',cases=results,runtime_validated=False,crc_stubbed=not native_crc,bios_high_ram_reads=0,sector_aligned=sector_aligned)
 
 class MusicLoaderTests(unittest.TestCase):
  def test_actual_candidate_loader_faults_and_cold_init(self):
-  if not (Path(__file__).resolve().parents[1]/'private/candidates/music-integration-20261027/contract.json').exists():self.skipTest('private candidate absent')
-  r=run_cases();self.assertEqual(len(r['cases']),15)
+  root=Path(__file__).resolve().parents[1]/'private/candidates/integrated-v010-20261027'
+  if not (root/'contract.json').exists():self.skipTest('sector-fixed candidate absent')
+  r=run_cases(candidate_dir=root);self.assertEqual(len(r['cases']),15);self.assertTrue(r['sector_aligned']);self.assertTrue(r['cases'][0]['all_hooks_published'])
+ def test_saved_v009_rejected_vs_v007_published(self):
+  root=Path(__file__).resolve().parents[1]
+  for version,directory,count in [('V007','map-skip-v007',13),('V009','music-integration-20261027',0)]:
+   folder=root/'private/candidates'/directory;layout=root/f'private/research/battle/{version}_SAVED_WRAPPER_LAYOUT.json'
+   if not layout.exists()or not folder.exists():self.skipTest('historical exact wrapper metadata absent')
+   r=run_cases(candidate_dir=folder,historical_layout=layout,only_success=True);case=r['cases'][0]
+   self.assertEqual(case['patch_stores'],count);self.assertTrue(case['target_entered'])
+   if version=='V009':
+    self.assertEqual(case['init_calls'],0);self.assertEqual(case['read_requests'][-1]['requested'],8864);self.assertEqual(case['read_requests'][-1]['returned'],-1)
 if __name__=='__main__':unittest.main()

@@ -32,7 +32,7 @@ class MusicScatterTests(unittest.TestCase):
   for image in (self.image[:-4],self.image+b'1234',b'X'+self.image[1:]):
    with self.assertRaises(ValueError):s.validate(self.m,image)
  def test_constructor_bounds_and_exact_legacy(self):
-  for core,ext,md in [(bytes(65536),self.ext,4),(self.core,b'',4),(self.core,b'123',4),(self.core,bytes(0x4004),4),(self.core,self.ext,0),(self.core,self.ext,3),(self.core,self.ext,s.METADATA_MAX+4)]:
+  for core,ext,md in [(bytes(65536),self.ext,4),(self.core,b'',4),(self.core,b'123',4),(self.core,bytes(8864),4),(self.core,bytes(0x4004),4),(self.core,self.ext,0),(self.core,self.ext,3),(self.core,self.ext,s.METADATA_MAX+4)]:
    with self.assertRaises(ValueError):s.build(core,ext,metadata_bytes=md)
   m=s.build(self.core,bytes(0x4000),metadata_bytes=s.METADATA_MAX);self.assertTrue(s.validate(m,self.core+bytes(0x4000)))
  def fixture_contract(self):

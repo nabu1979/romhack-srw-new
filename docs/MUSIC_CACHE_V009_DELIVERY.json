@@ -1,6 +1,6 @@
 {
   "schema": "srw-new-music-cache-v009-delivery-v1",
-  "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
+  "status": "INTEGRATION_REJECTED_BY_USER_REPAIR_IN_PROGRESS",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MUSIC_CACHE_v009_TEST_20261027T0908",
   "files": [
     {
@@ -82,5 +82,12 @@
     "Original accepted v007 retained.",
     "No Colab join; delivered four ZIP parts."
   ],
-  "user_validation": "V009_USER_VALIDATION_20261027.json"
+  "user_validation": "V009_USER_VALIDATION_20261027.json",
+  "later_user_report": {
+    "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793094026.479499",
+    "quote": "9にはそれらは入ってなかったよ",
+    "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
+  },
+  "current_functional_baseline": "v007 retained; music changes separately verified by user; combined startup under repair",
+  "integration_failure_record": "V009_INTEGRATION_FAILURE.md"
 }
