@@ -18,7 +18,7 @@
 
 **4partとmanifestのDrive保存・全内容再取得・ZIP CRC/CHD hash一致を確認済み。** [配布記録](MAP_SKIP_V005_DELIVERY.json)。 Colab結合成功や単一CHDのDrive保存を主張しない。
 
-保存先：[SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244](https://drive.google.com/drive/folders/1DTaHLtpBjlNM3RqANp40NhFNfodE4adp)
+保存先：`My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244`
 
 結合方法：
 

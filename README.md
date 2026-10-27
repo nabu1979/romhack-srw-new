@@ -32,7 +32,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 最新の試用候補（2026-10-27）
 
-[v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)を[private Drive分割フォルダ](https://drive.google.com/drive/folders/1DTaHLtpBjlNM3RqANp40NhFNfodE4adp)へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**実GPU・本人試用は未受入、完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。
+[v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)をprivate Driveの `My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244`へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**実GPU・本人試用は未受入、完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。
 
 ## 現在の要件と位置づけ
 

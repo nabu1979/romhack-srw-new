@@ -4,47 +4,32 @@
   "evidence_commit": "ded47d8887fd03de2bb34b408da179c0a229dc23",
   "core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
   "parts_folder": {
-    "id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp",
     "name": "SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244",
-    "parent_id": "16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB",
-    "url": "https://drive.google.com/drive/folders/1DTaHLtpBjlNM3RqANp40NhFNfodE4adp",
-    "shared": false
+    "shared": false,
+    "path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244"
   },
   "uploads": [
     {
       "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.001",
       "bytes": 74445361,
-      "sha256": "741fe3d2a8550175e8e734f5bcee9a2b0a86f4da33df6cdf8c6c945d90191e45",
-      "id": "1mSwrXzLrsvEI9paORCjF0fUpo-wUHuf8",
-      "url": "https://drive.google.com/file/d/1mSwrXzLrsvEI9paORCjF0fUpo-wUHuf8/view?usp=drivesdk",
-      "parent_id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp"
+      "sha256": "741fe3d2a8550175e8e734f5bcee9a2b0a86f4da33df6cdf8c6c945d90191e45"
     },
     {
       "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.002",
       "bytes": 74445361,
-      "sha256": "9f389c26763fdb8e4b13b7dfc0540f5506f3a7cb0d58851c95b9e2db239d86c7",
-      "id": "1V9bpC6l46WnrztFw99OA7bPa6z1g_0Qm",
-      "url": "https://drive.google.com/file/d/1V9bpC6l46WnrztFw99OA7bPa6z1g_0Qm/view?usp=drivesdk",
-      "parent_id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp"
+      "sha256": "9f389c26763fdb8e4b13b7dfc0540f5506f3a7cb0d58851c95b9e2db239d86c7"
     },
     {
       "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.003",
       "bytes": 74445361,
-      "sha256": "829f1466c42724314d2a8d95e93aa8ebc91e78d271faf75cdcd4a83fd0a53360",
-      "id": "1f2TwvPfGoSM4V3-Bi-7Ui31Ou1sPaKbu",
-      "url": "https://drive.google.com/file/d/1f2TwvPfGoSM4V3-Bi-7Ui31Ou1sPaKbu/view?usp=drivesdk",
-      "parent_id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp"
+      "sha256": "829f1466c42724314d2a8d95e93aa8ebc91e78d271faf75cdcd4a83fd0a53360"
     },
     {
       "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.004",
       "bytes": 74445358,
-      "sha256": "c007aa50ef648f8c3ea3ec48822e5dc6a65b3b599ab2a7db4d24547f3238f2be",
-      "id": "16yO3WmBJNSGFQ7yizuZWHg11xs8Eu2cb",
-      "url": "https://drive.google.com/file/d/16yO3WmBJNSGFQ7yizuZWHg11xs8Eu2cb/view?usp=drivesdk",
-      "parent_id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp"
+      "sha256": "c007aa50ef648f8c3ea3ec48822e5dc6a65b3b599ab2a7db4d24547f3238f2be"
     }
   ],
-  "manifest_id": "1nbUQBb9AAhL_gNvm83G-IZ3-0Xmw10IS",
   "manifest_sha256": "7742bc287c6b234bfe8d6b65c22b8fa923cb28b4233acd2e3ed0d29907b675a9",
   "drive_full_part_readback": true,
   "manifest_full_readback": true,
@@ -67,5 +52,6 @@
     "note": "Prior blocked Colab operation remains stopped. User-approved split delivery only; no singleCHD Drive claim."
   },
   "gameplay_verified": false,
-  "readback_note": "Part1 first HTTP transfer ended at32MiB; HEAD advertised full74445361B, existing prefix matched; exact Content-Range checked for bounded resume; finalfullSHA matched. No alternate source substituted."
+  "readback_note": "Part1 first HTTP transfer ended at32MiB; HEAD advertised full74445361B, existing prefix matched; exact Content-Range checked for bounded resume; finalfullSHA matched. No alternate source substituted.",
+  "manifest_name": "manifest.json"
 }

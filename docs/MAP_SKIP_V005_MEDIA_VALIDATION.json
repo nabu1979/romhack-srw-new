@@ -64,9 +64,9 @@
   "runtime_verified": false,
   "delivery_verified": true,
   "drive_folder": {
-    "id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp",
     "name": "SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244",
-    "status": "5 files uploaded; all remote part bytes, manifest and virtual ZIP/member readback verified"
+    "status": "5 files uploaded; all remote part bytes, manifest and virtual ZIP/member readback verified",
+    "path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244"
   },
   "split_archive": {
     "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip",
