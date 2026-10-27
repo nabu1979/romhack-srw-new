@@ -30,7 +30,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 転送・再結合の整合性、`chdman verify`等の媒体検証、エミュレーターでの実ゲーム確認は別々に記録する。媒体検証だけで戦闘・画面・音声・イベントの正常動作を保証しない。
 
-## 最新の試用候補（2026-10-27）
+## 保管済み過去候補：v005（2026-10-27）
 
 [v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)をprivate Driveの `My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244`へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**本人の今回試験では演出省略・HP/敵味方ダメージ表示・戦闘終了を確認したが、確認画面が残る不具合があり完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。[本人報告と未確認範囲](docs/V005_USER_VALIDATION_20261027.json)。追加説明では移動後攻撃のHP表示中だけ確認画面が残り、戦闘終了後は消える。反撃では残らない。全3経路やMISS等の合格へ拡張せず、自機表示前の元UI閉鎖順序を最小修正中。
 
@@ -47,7 +47,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 現在の基準：v006（本人確認済みの範囲）
 
-本人が「確認した。戦闘スキップが想定通り動いた」と確認した。[原文・対象媒体・未確認範囲](docs/V006_USER_VALIDATION_20261027.json)。今回の本人確認範囲で想定通り動作したv006を現在の基準として保持する。全campaign・全経路・全特殊効果の試験完了とは広げず、追加実装・媒体更新は停止する。
+本人が「確認した。戦闘スキップが想定通り動いた」と確認した。[原文・対象媒体・未確認範囲](docs/V006_USER_VALIDATION_20261027.json)。今回の本人確認範囲で想定通り動作したv006を現在の基準として保持する。全campaign・全経路・全特殊効果の試験完了とは広げない。v006媒体は上書きせず保全し、本人の続行指示による追加変更は下記の別source候補として扱う。
 
 ### v005で見つかった表示問題とv006の修正
 
@@ -59,16 +59,25 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 [本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。
 
+## 現在進行中：高速化＋合体中間場面カット（source候補・未配布）
+
+本人 `1793078800.710699` の続行指示と追加演出指定に基づく、独立した2変更。
+
+- **表示素材の展開再利用**：[高速化第1段](docs/CACHE_STAGE1_PLAN.md)。成功skip毎に必要な5groupのpristineを8MiB内で保持し、元入力/出力CRCとroot/世代/MAPepochを照合。cold5decode→warm0、元命令モデル全体のwarm37.4%減。**CD読込みや実待ち時間の短縮を測定した値ではない。** cache単独の統合回帰は完了、v006媒体は不変。
+- **ボルテスV合体の②だけをカット**：[要件・原資源・検証](docs/VOLTES_EPISODE1_SCENE2_CUT.md)。①集合/ボルトイン音声→白転1回→③合体後表示/元MAP帰路を保持。本人 `1793081756.994129` に従い、話数/scenario/callerではなく当該演出そのものを識別する。異なる演出や対象外siteは原処理。
+
+[現在sourceの固定hashと制限](docs/VOLTES_SCOPED_CUT_CHECKPOINT.json)。合体用graphics20表1語を追加した統合coreで、battle/cacheの全回帰を実行中。実画面/GPU/SPU/白転時間・実速度は未確認、新媒体はまだ生成していない。モデル試験を本人受入へ置き換えない。Colab停止は維持し、次の納品も許可済み4分割ZIPを使う。
+
 ## 残作業と後回しの項目
 
 戦闘スキップは今回の本人確認範囲で想定通り動作したv006を基準に保全する。未申告の全経路・全分類まで試験済みにはしないが、未確認項目をすべて新たな必須改修へ膨らませない。
 
-1. **主な未完：8 MiBを使う再読込み・再展開削減。** MAP展開cacheには[未配布のnativeモデル試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)があるが、元CD読込みは維持しv006へ未搭載。読込み削減・安全な寿命管理・skipとの併用・実時間効果はこれから。
+1. **主作業：8 MiBを使う再読込み・再展開削減。** 現在は上記表示素材cacheをsource統合。旧MAP展開cacheは別の未配布試作で、成功skipが省くMAP再構成より残る表示素材を優先した。実時間/次MAP・中断復帰の確認、CD読込み削減は今後の範囲。
 2. **明示後回し：フレーム/BGM差し替え。** 素材選定後に扱う。
 3. **検証拡大・限定対応。** [現在の受入表](docs/POSTCOMMIT_ACCEPTANCE.md)の特殊分類/未知音声child、全経路・連続利用・報酬/イベント/保存等は未確認範囲を保持する。未対応時の安全な元経路維持を、成功済みskipの失敗とは混同しない。
 4. **別盤研究：Special Disc。** [両盤識別/比較](docs/ORIGINAL_BASELINE.md)から、フリーバトル等の素材・コードの転用可能性を調べる作業が残る。移植成功とは未確定。
 
-古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v006と[現行要件](requirements/CURRENT_SCOPE.md)。次の作業着手は本人の指示に従い、ここで追加実装は行わない。
+古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v006と[現行要件](requirements/CURRENT_SCOPE.md)。現在は本人の続行指示により上記の追加sourceを実装検証中で、v006の本人成功を新候補の成功とは扱わない。
 
 ## 保存済みの調査・確認範囲
 
@@ -76,7 +85,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - [元decoderと戦闘経路](docs/NATIVE_PATHS.md)：LZB展開照合、局所return/結果反映候補。MAP表示部品の完成解析ではない。
 - [MEM8診断](docs/DIAGNOSTIC_V001.md)／[本人の第1話到達](docs/USER_MEM8_VALIDATION.json)：この診断版の限定確認。skip表示完成を意味しない。
 - [runtime制約](docs/RUNTIME_CHECKPOINT.md)：承認済みエミュレーターの表示環境制約を記録。今回この環境調査を再開しない。
-- [未配布MAP展開cache試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)：通常CD読込みを維持したnativeモデル。暖機後命令数約17.4%減、初回負担回収は再利用5回。実時間やCD読込み削減の実証ではなく、配布CHDへ未反映。今回の要件見直しへcache実装を混ぜない。
+- [未配布MAP展開cache試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)：通常CD読込みを維持したnativeモデル。暖機後命令数約17.4%減、初回負担回収は再利用5回。実時間やCD読込み削減の実証ではなく、配布CHDへ未反映。これは現行の表示素材cacheとは別方式であり、その数値を新候補の効果に流用しない。
 
 ## v004追加診断state（2026-10-27）
 
