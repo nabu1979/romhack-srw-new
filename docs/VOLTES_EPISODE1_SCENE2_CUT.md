@@ -40,4 +40,4 @@
 
 16局所/loaderテストを確認。元dispatch→helper→③の元resource handler入口、各guard拒否、全register/HI-LO/stack、cold init/13word全preimage後の公開を検証した。完全なopening再生ではなく、本人RAMの明示されたopcode境界からの原命令モデルである。[battle/cacheの限定回帰](CACHE_VOLTES_CANDIDATE_ACCEPTANCE.md)は、環境切断前の完了証拠と同sourceの残り再実行に分けて完了。実opening再生の受入ではない。
 
-**未配布・実画面未確認。** ①集合/声→白転1回→③本体/元MAP会話の見た目、GPU/SPU同時進行・task退役は本人試用で別に確認する。cacheの成功をこの演出の成功に流用しない。ゲーム素材・state本体はrepoへ保存しない。
+**[v007 TEST](MAP_SKIP_V007_TRIAL.md)を分割納品済み、実画面は未確認。** ①集合/声→白転1回→③本体/元MAP会話の見た目、GPU/SPU同時進行・task退役は本人試用で別に確認する。cacheの成功をこの演出の成功に流用しない。ゲーム素材・state本体はrepoへ保存しない。

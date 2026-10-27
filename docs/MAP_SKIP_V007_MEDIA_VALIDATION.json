@@ -1,0 +1,61 @@
+{
+  "status": "LOCAL TEST CANDIDATE; gameplay/GPU unverified",
+  "chd": {
+    "name": "SRW_NEW_MAP_SKIP_v007_TEST.chd",
+    "bytes": 297783637,
+    "sha256": "1af529fff5f9e0c714f0a43034c4a2ce03808249bcdce612d03ce0a38a437d5d"
+  },
+  "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+  "reviewed_plan_sha256": "e981ae5a94b8a7709a059d29227a68a69e6ae644a223b9618585a17054ebebfb",
+  "changed_sectors": 54,
+  "root_bytes_used": 1300,
+  "whole_raw_output_reread": true,
+  "inverse_original_sha256_verified": true,
+  "all_original_inventory_rows_unchanged": true,
+  "inventory_entries": 77,
+  "named_files_reread": {
+    "NEWBOOT.EXE": {
+      "lba": 276270,
+      "bytes": 38912,
+      "sha256": "9422df7544fb06f16868bc6b3aa2c00efefa7eb60bd4c4013b3905b541e55970"
+    },
+    "NEWCORE.BIN": {
+      "lba": 276289,
+      "bytes": 65536,
+      "sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5"
+    },
+    "SLPS_005.50": {
+      "lba": 24,
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "system_cnf_exact_change": true,
+  "changed_edc_ecc_validated": true,
+  "last_original_sector_preserved": true,
+  "roundtrip": [
+    {
+      "track": 1,
+      "bytes": 650139840,
+      "sha256": "8b6d13c17781c6149152bf8ebec811c23442558675291df8d31d19590795a6be",
+      "full_byte_compare": true
+    },
+    {
+      "track": 2,
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "full_byte_compare": true
+    }
+  ],
+  "standalone_parent_sha1_zero": true,
+  "chd_raw_sha1": "19b4d7da70542e4221939cd6f05b0c5396fb8165",
+  "chd_overall_sha1": "090bdf2df29c024300bb5a37ece98cba191b3d56",
+  "raw_and_overall_chd_verify": true,
+  "verification_script_sha256": "0e045a00f5704e0c9d326368c2e92550e05d58e994cfc0517a19d438db41b4bc",
+  "limits": [
+    "No real boot/gameplay/GPU test",
+    "Drive full readback verified separately in MAP_SKIP_V007_DELIVERY.json",
+    "Existing original parity exception preserved, not repaired"
+  ],
+  "local_evidence_sha256": "ac1fc8707a468479073d1ce67691dca8498d410ad54d9e47e5ec2f8cb1435b6f"
+}

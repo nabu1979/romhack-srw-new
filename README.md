@@ -59,14 +59,14 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 [本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。
 
-## 現在進行中：高速化＋合体中間場面カット（source候補・未配布）
+## 現在の試用候補：v007 TEST（高速化＋合体中間場面カット）
 
 本人 `1793078800.710699` の続行指示と追加演出指定に基づく、独立した2変更。
 
 - **表示素材の展開再利用**：[高速化第1段](docs/CACHE_STAGE1_PLAN.md)。成功skip毎に必要な5groupのpristineを8MiB内で保持し、元入力/出力CRCとroot/世代/MAPepochを照合。cold5decode→warm0、元命令モデル全体のwarm37.4%減。**CD読込みや実待ち時間の短縮を測定した値ではない。** cache単独の統合回帰は完了、v006媒体は不変。
 - **ボルテスV合体の②だけをカット**：[要件・原資源・検証](docs/VOLTES_EPISODE1_SCENE2_CUT.md)。①集合/ボルトイン音声→白転1回→③合体後表示/元MAP帰路を保持。本人 `1793081756.994129` に従い、話数/scenario/callerではなく当該演出そのものを識別する。異なる演出や対象外siteは原処理。
 
-[現在sourceの固定hashと制限](docs/VOLTES_SCOPED_CUT_CHECKPOINT.json)。合体用graphics20表1語を追加した統合coreの限定回帰は完了。[統合候補の判断表](docs/CACHE_VOLTES_CANDIDATE_ACCEPTANCE.md)に、環境切断前の完了ケースと同sourceでの残り再実行を分離して記録した。実画面/GPU/SPU/白転時間・実速度は未確認、新媒体はまだ生成していない。モデル試験を本人受入へ置き換えない。Colab停止は維持し、次の納品も許可済み4分割ZIPを使う。
+[現在sourceの固定hashと制限](docs/VOLTES_SCOPED_CUT_CHECKPOINT.json)。合体用graphics20表1語を追加した統合coreの限定回帰は完了。[統合候補の判断表](docs/CACHE_VOLTES_CANDIDATE_ACCEPTANCE.md)に、環境切断前の完了ケースと同sourceでの残り再実行を分離して記録した。[v007 TEST](docs/MAP_SKIP_V007_TRIAL.md)を生成し、4分割ZIP＋manifestのDrive保存・全内容読戻し・実CHD再構築hash照合を確認した。実画面/GPU/SPU/白転時間・実速度は未確認。モデル試験を本人受入へ置き換えない。Colab停止は維持し、次の納品も許可済み4分割ZIPを使う。
 
 ## 残作業と後回しの項目
 

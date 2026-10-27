@@ -1,0 +1,68 @@
+{
+  "status": "SPLIT_DELIVERED_TEST_CANDIDATE_RUNTIME_UNVERIFIED",
+  "source_code_commit": "56273d64992dfaea5766b0bdee1310f915a338e9",
+  "source_evidence_commit": "dc922fd9547be7659a30e9c25c4abd47657dcd07",
+  "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+  "parts_folder": {
+    "name": "SRW_NEW_MAP_SKIP_v007_TEST_20261027T0640",
+    "path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v007_TEST_20261027T0640"
+  },
+  "uploads": [
+    {
+      "name": "SRW_NEW_MAP_SKIP_v007_TEST.zip.001",
+      "bytes": 74445953,
+      "sha256": "a39c9153e8189b937312124cf1b5f1c4288c25949e1970d83f6daf48d3bd8688"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v007_TEST.zip.002",
+      "bytes": 74445953,
+      "sha256": "09b0877563c03a86f75411bcaf727ce854f9c82692e478697b8ab719ff4b6380"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v007_TEST.zip.003",
+      "bytes": 74445953,
+      "sha256": "0693e86bcb49dd5828fdf5dc22c662336f046cf11452a4181f861853e47d3bd8"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v007_TEST.zip.004",
+      "bytes": 74445952,
+      "sha256": "30377b158f70813526e400bca9219a623100060000cc9abbaac4804478642e48"
+    }
+  ],
+  "manifest_name": "manifest.json",
+  "manifest_sha256": "b07b48db9c6284c42398fac8274e2903704582a69c0753a972c8385b8653561f",
+  "drive_full_part_readback": true,
+  "manifest_full_readback": true,
+  "archive": {
+    "name": "SRW_NEW_MAP_SKIP_v007_TEST.zip",
+    "bytes": 297783811,
+    "sha256": "6ab75d2f956a4988561585638361d9bf76b7c2a73600fc1ff9a84c909a1c991b",
+    "md5": "5943c7546a036314caa3e3b191d9d8db"
+  },
+  "source": {
+    "name": "SRW_NEW_MAP_SKIP_v007_TEST.chd",
+    "bytes": 297783637,
+    "sha256": "1af529fff5f9e0c714f0a43034c4a2ce03808249bcdce612d03ce0a38a437d5d",
+    "md5": "24cb7d7e0dff7104e11c7e8286e64016"
+  },
+  "actual_reconstructed_chd_hash_verified": true,
+  "zip_crc_and_member_hash_verified": true,
+  "source_files_unchanged": true,
+  "colab": {
+    "resumed": false,
+    "joined_chd_on_drive": false,
+    "note": "Split delivery only; existing blocked Colab operation not resumed."
+  },
+  "runtime_verified": false,
+  "changes": [
+    "Pristine display-asset decode cache; original CD requests unchanged",
+    "Voltes animation scene2 omitted by exact animation/task boundary; voice/firstwhite/scene3/native return retained; no episode/caller restriction"
+  ],
+  "limits": [
+    "No actual opening/GPU/SPU/new gameplay verification",
+    "Warm37.4% refers only to measured native-instruction preflight model; not real game speed",
+    "Unknown identity/safety conditions use original animation; unsupported battle classes retain original fallback",
+    "Existing active FAULT can hold resources and wait; recovery not proved"
+  ],
+  "accepted_baseline_preserved": "v006"
+}

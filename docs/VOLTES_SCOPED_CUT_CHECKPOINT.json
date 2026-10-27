@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_CANDIDATE_BOUNDED_MODELS_COMPLETE; actual opening/GPU/SPU/runtime unverified; no media",
+  "status": "V007_TEST_SPLIT_DELIVERED; bounded models and media/readback verified; actual opening/GPU/SPU/runtime unverified",
   "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
   "component": {
     "base": 2149644624,
@@ -45,5 +45,7 @@
       "VOLTES_COMPONENT_IDENTITY.json",
       "VOLTES_REMAINING_FINAL.json"
     ]
-  }
+  },
+  "delivery": "MAP_SKIP_V007_DELIVERY.json",
+  "media": "MAP_SKIP_V007_MEDIA_VALIDATION.json"
 }

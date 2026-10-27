@@ -1,6 +1,6 @@
 # 高速化＋合体中間場面カット：統合候補の判断表
 
-本人確認済み媒体v006は不変で保管する。新候補coreは `b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5`。変更は以下の2点だけで、現時点は新媒体未生成。
+本人確認済み媒体v006は不変で保管する。新候補coreは `b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5`。変更は以下の2点だけで、[v007 TEST](MAP_SKIP_V007_TRIAL.md)の媒体/分割転送検証は完了し、本人試用待ち。
 
 1. 成功skipで使う表示素材のpristine再利用。元CD readは変更しない。
 2. ボルテスV合体の②だけを省き、①集合/声→白転1回→③完成形/元帰路を保持。同じ演出を識別し、話数やscenario/callerで制限しない。
@@ -29,4 +29,4 @@
 
 8MiB有効でcold boot、旧版stateを読み込まず、元memory-card saveを保全する。第1話冒頭で「5機集合・ボルトイン声・白転1回・完成形・MAP/会話」を確認。次に同じMAPで複数回のskipを試し、HP/数字/命中結果と戦闘終了・次操作を確認する。停止/描画崩れ時は中止して状態を保存する。
 
-媒体hash・EDC/ECC・CHD roundtrip・分割全byte読戻しは生成時に別記し、ゲーム受入と混同しない。Colab停止を維持し、納品は4分割ZIP。repoの新配布記録にDrive URL/IDは含めない。
+[媒体hash・EDC/ECC・両track roundtrip](MAP_SKIP_V007_MEDIA_VALIDATION.json)と[分割全byte読戻し](MAP_SKIP_V007_DELIVERY.json)を別記し、ゲーム受入と混同しない。Colab停止を維持し、納品は4分割ZIP。repoの新配布記録にDrive URL/IDは含めない。
