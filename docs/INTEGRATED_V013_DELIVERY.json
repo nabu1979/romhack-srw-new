@@ -1,0 +1,97 @@
+{
+  "schema": "srw-new-integrated-v013-delivery-v1",
+  "status": "DISTRIBUTED_AWAITING_USER_TRIAL",
+  "accepted_baseline": "v011 integrated; v012 changed frames accepted, separate BATTLE panel omission reported",
+  "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v013_TEST_20261027T2300",
+  "files": [
+    {
+      "name": "SRW_NEW_INTEGRATED_v013_TEST.zip.001",
+      "bytes": 74453553,
+      "sha256": "a7ce4a66c607b45f6e77535c87e7ab5de921e957ea10c0548e402e506f92a7dd"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v013_TEST.zip.002",
+      "bytes": 74453553,
+      "sha256": "4134dd66ba88a2f31893f3f7e2db249a31ee86a88758d153710d41489cfde443"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v013_TEST.zip.003",
+      "bytes": 74453553,
+      "sha256": "ac7615a61412bfa43e68c245b7053ed3c78222b9ee46c5157c673477b077d72f"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v013_TEST.zip.004",
+      "bytes": 74453550,
+      "sha256": "efc93466f1393129eadefd5e64dd875b8a216a75d2c8e33b96c2b72a680a2634"
+    }
+  ],
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 2351,
+    "sha256": "3a712b1cd045ceb932fc3dcbd715e2e8e37c46eb9806b85bc33b31952c7a2d61"
+  },
+  "archive": {
+    "name": "SRW_NEW_INTEGRATED_v013_TEST.zip",
+    "bytes": 297814209,
+    "sha256": "e5c5fb054549a02ccbd13bcdf84b663a1dea5046038551fd85e2329aaed46c32",
+    "md5": "84beb2c422cca1b098463effec977807"
+  },
+  "CHD": {
+    "name": "SRW_NEW_INTEGRATED_v013_TEST.chd",
+    "bytes": 297814031,
+    "sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
+    "md5": "c32905358a4cea3d6c0295ebbe192d47"
+  },
+  "source_commit": "931d4239d2b1e16a70a445d522097fb852cdea26",
+  "media_validation": {
+    "status": "PASS",
+    "source_commit": "931d4239d2b1e16a70a445d522097fb852cdea26",
+    "source_tree": "6e0b9c0eddce0eed72825b6c2715a50d08e8a035",
+    "chd": {
+      "bytes": 297814031,
+      "sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
+      "md5": "c32905358a4cea3d6c0295ebbe192d47"
+    },
+    "tracks": [
+      "912e434bbef90191ec5e7a8e49bf28cc9b93ad6bb35c7c3378691e1bc1db8825",
+      "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    ],
+    "changed_vs_v012": [
+      22,
+      23,
+      24083,
+      24517,
+      24632
+    ],
+    "patch_count": 4113,
+    "preimages_inverse_full_reread": true,
+    "changed_sector_edc_ecc": true,
+    "native_chd_verify": true,
+    "both_tracks_full_byte_roundtrip": true,
+    "actual_identity": {
+      "filename": "SRWNEW.EXE",
+      "serial": "SRWNEWEXE",
+      "old_NEWBOOT_owner_absent": true,
+      "SYSTEM_CNF": "BOOT=cdrom:\\SRWNEW.EXE;1\r\nTCB=4\r\nEVENT=10\r\nSTACK=801fff00\r\n\u001a"
+    },
+    "actual_runtime_files_and_music_exact_v012": true,
+    "actual_panel_sha256": "6e161202c683fde83158b251aff3c67348ae2a63ced0dc6c5dcbd25dd7e0597a",
+    "strict_19_hooks_and_14_fault_zero": true,
+    "all_native_crc_19_hooks": true,
+    "source_freeze_unchanged": true,
+    "limits": "Source/asset/native-instruction models verified; v013 live runtime, UI rendering, save behavior and audio playback not yet tested."
+  },
+  "drive_full_readback": {
+    "all_four_part_bytes_and_manifest_readback": true,
+    "joined_zip_crc_and_hash": true,
+    "chd_member_size_hash": true,
+    "source": {
+      "name": "SRW_NEW_INTEGRATED_v013_TEST.chd",
+      "bytes": 297814031,
+      "sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
+      "md5": "c32905358a4cea3d6c0295ebbe192d47"
+    }
+  },
+  "runtime_acceptance": "NOT_RUN",
+  "save_identity": "SRWNEWEXE; per-game settings/card/state identification can differ. Existing user saves and old media are not renamed or deleted."
+}
