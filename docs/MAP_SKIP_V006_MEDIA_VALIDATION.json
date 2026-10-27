@@ -1,0 +1,64 @@
+{
+  "status": "LOCAL TEST CANDIDATE; gameplay/GPU unverified",
+  "chd": {
+    "name": "SRW_NEW_MAP_SKIP_v006_TEST.chd",
+    "bytes": 297782926,
+    "sha256": "c8612b8e24dd2ad142ea4b83b87b4c496da50f89f9e19c0680416b0e9a066bd8"
+  },
+  "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+  "reviewed_plan_sha256": "0c7bc18d0254f6a47919a7e0af2ab2d0574729adf7af6c3fffd6757d974122e8",
+  "changed_sectors": 54,
+  "root_bytes_used": 1300,
+  "whole_raw_output_reread": true,
+  "inverse_original_sha256_verified": true,
+  "all_original_inventory_rows_unchanged": true,
+  "inventory_entries": 77,
+  "named_files_reread": {
+    "NEWBOOT.EXE": {
+      "lba": 276270,
+      "bytes": 38912,
+      "sha256": "89d9b13e20bbeceb364d49133390dddedc351abc16db1c6e025666316808795b"
+    },
+    "NEWCORE.BIN": {
+      "lba": 276289,
+      "bytes": 65536,
+      "sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f"
+    },
+    "SLPS_005.50": {
+      "lba": 24,
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "system_cnf_exact_change": true,
+  "changed_edc_ecc_validated": true,
+  "last_original_sector_preserved": true,
+  "roundtrip": [
+    {
+      "track": 1,
+      "bytes": 650139840,
+      "sha256": "5d6d5c27fd78b761ca828eaa4aa302191dccfaeec18ee82e543363703cc02d83",
+      "full_byte_compare": true
+    },
+    {
+      "track": 2,
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "full_byte_compare": true
+    }
+  ],
+  "standalone_parent_sha1_zero": true,
+  "chd_raw_sha1": "a97404402184acf91e48b30d90f9b122b10508e3",
+  "chd_overall_sha1": "733036d81fd8a5cfd4fc4dd1977a2beeb5e8bbeb",
+  "raw_and_overall_chd_verify": true,
+  "verification_script_sha256": "783501bb3579e335aa90f5ffcfa7437603b4440be73860922b17c700ff36fb2f",
+  "limits": [
+    "No real boot/gameplay/GPU test",
+    "Existing original parity exception preserved, not repaired",
+    "Drive transfer verified separately in MAP_SKIP_V006_DELIVERY.json"
+  ],
+  "private_paths": {
+    "build": "private/builds/map-skip-v006-20261027",
+    "bundle": "private/candidates/map-skip-v006"
+  }
+}

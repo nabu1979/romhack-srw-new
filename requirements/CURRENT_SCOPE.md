@@ -80,3 +80,5 @@ v003は□タイミングの改善報告がある一方、移動後攻撃・反�
 [所有付きpostcommit join統合状況](../docs/POSTCOMMIT_JOIN_PROGRESS.md)：source接続と4経路の連続モデルは完了。元撃破tailはqueue/type33入口まで確認し、素材読込み以降の3D01は未閉鎖。配布v005は不変、新媒体は全体回帰・後段制限のレビュー前には作成しない。
 
 [今回のUI閉鎖・元撃破tail接続候補の受入表](../docs/POSTCOMMIT_ACCEPTANCE.md)に、4経路モデル成功と実GPU/3D01未確認を区別して記録する。元結果と死亡処理は各一回の要件を維持する。
+
+[v006 TEST](../docs/MAP_SKIP_V006_TRIAL.md)は今回source/evidence固定後、媒体/分割全byte再取得検証を終えて納品。確認UI閉鎖＋成功ownerの元再構成省略のみで、hold短縮/独自爆発前倒しではない。実GPU・連続感・3D01以降は未確認、完成版扱いせず本人試用待ちで追加変更を止める。

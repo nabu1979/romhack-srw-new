@@ -1,0 +1,69 @@
+{
+  "status": "SPLIT_DELIVERED_UNVERIFIED_GAMEPLAY_TEST",
+  "source_commit": "f76d1b2b67ea5a58292c4c4d48a0a521f51e4ca2",
+  "evidence_commit": "de542966d3226eee6d3f70eace2d0d653df81c80",
+  "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+  "parts_folder": {
+    "name": "SRW_NEW_MAP_SKIP_v006_TEST_20261027T0434",
+    "path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v006_TEST_20261027T0434"
+  },
+  "uploads": [
+    {
+      "name": "SRW_NEW_MAP_SKIP_v006_TEST.zip.001",
+      "bytes": 74445775,
+      "sha256": "8a243af15373ac03f17a401378b3e2dc83d57594fdcdc0c471bc7032aa1e08f8"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v006_TEST.zip.002",
+      "bytes": 74445775,
+      "sha256": "6367eadd8b08436fb375ec0da3bb925b4035d9aa06f5c8ced22a5d84a758953e"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v006_TEST.zip.003",
+      "bytes": 74445775,
+      "sha256": "065f1076cde3419478f538d480ac9c7be107c8c02cf5b25d03fc6bff05fc4fec"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v006_TEST.zip.004",
+      "bytes": 74445775,
+      "sha256": "aeee774a86aed34a8f04bad974096ebcc13e88aea3ec014765311b94b86a1968"
+    }
+  ],
+  "manifest_name": "manifest.json",
+  "manifest_sha256": "c0639d5b3d3f27a20791aa9f08a34069cae76735a3a33f626b724ee657d38441",
+  "drive_full_part_readback": true,
+  "manifest_full_readback": true,
+  "archive": {
+    "name": "SRW_NEW_MAP_SKIP_v006_TEST.zip",
+    "bytes": 297783100,
+    "sha256": "9beb2962b7b50010cd02f3bd0d5c6a863d8bfade8c28f7601a2414cfe7ca8610",
+    "md5": "2d14db915f6e4d1b7b6d0374e85ca007"
+  },
+  "source": {
+    "name": "SRW_NEW_MAP_SKIP_v006_TEST.chd",
+    "bytes": 297782926,
+    "sha256": "c8612b8e24dd2ad142ea4b83b87b4c496da50f89f9e19c0680416b0e9a066bd8",
+    "md5": "703db026c439e0b5fbf5423557738eab"
+  },
+  "zip_crc_and_member_hash_verified": true,
+  "colab": {
+    "resumed": false,
+    "joined_chd_verified": false,
+    "note": "Existing blocked operation remains stopped; split delivery only."
+  },
+  "gameplay_verified": false,
+  "changes": [
+    "Player confirmation closes before HP via original record0 hide semantics and retirement frame barrier",
+    "Successful owner only follows original postcommit no-reconstruction join"
+  ],
+  "not_changed": [
+    "Display hold not shortened",
+    "No custom explosion or duplicated death/commit"
+  ],
+  "limits": [
+    "Actual GPU and HP0-to-explosion continuity not verified",
+    "Separate mixed-state lethal-tail probe stopped before3D01 at unfinished reader; completion/rewards not proved",
+    "Unknown owner/resource changes retain original MAP reconstruction",
+    "Active FAULT can retain resources and wait indefinitely"
+  ]
+}
