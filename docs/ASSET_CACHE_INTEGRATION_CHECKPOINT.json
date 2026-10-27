@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_NOT_MEDIA; same-generation two-battle lifecycle and original joins pass; broad regression running",
+  "status": "SOURCE_CANDIDATE_MODELS_PASS_NOT_MEDIA",
   "core_sha256": "7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f",
   "components": 24,
   "code_free_tail": 1120,
@@ -50,6 +50,12 @@
     "No CD read changes",
     "No walltime/GPU improvement claim",
     "No new media",
-    "Same-generation cold-hit/warm-MISS native3D00 and original177A7 joins pass; full8scenario/fourroute/aggregate regressions running"
+    "8 lifecycle scenarios,4 native postcommit joins, same-generation cold/warm2battle and aggregate406 tests pass; runtime/real time unmeasured"
+  ],
+  "evidence": [
+    "ASSET_CACHE_LIFECYCLE_CHECKS.json",
+    "ASSET_CACHE_FULL_REGRESSION.json",
+    "ASSET_CACHE_AGGREGATE_CHECKS.json",
+    "ASSET_CACHE_RESET_WIRING_AUDIT.json"
   ]
 }

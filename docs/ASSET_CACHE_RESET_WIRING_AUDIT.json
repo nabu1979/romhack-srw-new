@@ -1,0 +1,164 @@
+{
+  "status": "PASS bounded source/native-instruction model",
+  "core_sha256": "7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f",
+  "source_sha256": {
+    "private/research/battle/audit_asset_cache_reset_wiring.py": "6f636bd02fb205f87730ed9a6e22f4fd61b8dee5dcb063ebc78d4aa1bb546803",
+    "tools/lzb.py": "70f980fafb664563a3263b56c087c5bcdb142e0709a507a1f06ae3aa3f90edbc",
+    "tools/map_asset_decode_cache.py": "601caddeff6ba1f00c72d56ac7ecbbbae0bb3efde96b846435bc317c8d3f5d66",
+    "tools/map_asset_preflight.py": "b5fde5c8e80d2925a7ecb8f77944d8d1d0481f8f2bd53c744df35dfaf27f5b3c",
+    "tools/map_decode_cache.py": "7f9993ca9a4e1f16779a8fb731ece5a9875433431b7a9c55a50c9c72ae01a369",
+    "tools/map_display_lease.py": "43616199febbbee77df4ea13d81fa13bd1ef31a725383a7c949c355b7f869235",
+    "tools/map_display_scripts.py": "759173d4427cf85d4587eb573cd65cd1cabb79275bb1cfcf3a15171174026ec7",
+    "tools/map_event_sequencer.py": "632f538f02362a775c55835939ac3d2c980c8e029038210b279dc6182a9ee6ed",
+    "tools/map_miss_asset.py": "81a10fa815e14ed906b03b7db021a69409e51b6a6b2f5ea864896266420ba3bc",
+    "tools/map_normal_presentation_guard.py": "c30eab61bafc6076fa2e4348d762712810b2fb9698b7e8a0f09fa2843f6474f7",
+    "tools/map_postdecode_hook.py": "6ab1866bd42a049989f35d4c86188ad1fa4350b77dd96e3a01d673d440930de8",
+    "tools/map_presentation_resource_guard.py": "5844375e8dd82852e55d46ce1f6cee4894aabb49fbcd185de612653f6774eaff",
+    "tools/map_presentation_transaction.py": "8532145dfab9bd68a0df611e5f1e4c0cdd6ae552855b3c462f6e2eb0cf9f5ba6",
+    "tools/map_task_driver.py": "0f753dac29cb36ced0ee1314c019877638e307ce9a486ff14e6d6405865ede2f",
+    "tools/map_vram_transaction.py": "e4daae409cfbaf0d544e46153964b94b83eb8a4e29e525085e19af71fd1ea4ce",
+    "tools/mapped_final_prompt_adapter.py": "15eaa0038fe04bd2e0fd2382f2d0d9585548a05a12ea60fed54f8de2218c78c8",
+    "tools/mapped_prompt_receipt_bridge.py": "7811660cf63ddc2e9fa5c470c57a079dad7ece47829c8296c576e2085836b143",
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "tools/postcommit_dispatch_wrapper.py": "2809a68224dfaeae0766362334e7cf971a3c7e7aca73880d6caa36f188c60ad2",
+    "tools/postcommit_join_model.py": "e0e69952cab340385a23b7142c26b4f3d320a482a6af660684dab49487f30043",
+    "tools/postcommit_join_native.py": "9df58f958c12b8aac0328b0c6f8595ff4bebfc1e67a90f944357b53d7eeb7cc8",
+    "tools/postcommit_resource_guard.py": "ee1f553ebea1d97f7f4426b6ab6b200fbd58d6d5387e0582d0410b2a04818881",
+    "tools/postcommit_runtime_contract.py": "bc92655329a39ef3beaecfebeddd20073cc5d5d4b4598a442ca2dc04cce123b3",
+    "tools/private_test_inputs.py": "cf611ad3ad1a53107cfd8b54f192657668a0e83cd248d3a3fad7da6ba5dfca9b",
+    "tools/resident_loader.py": "ab6ec42f1fab31681ed481111373174be427690bf6a82fdd53f94a458959324b",
+    "tools/skip_component_layout.py": "5c5b0b751240e5a61a08dad3953764667e21de108129cce61d0bdc6f78e3c7e5",
+    "tools/skip_core.py": "d9c413549987508a38af49dc91ec65f29bbf4317d77047352b9eda66f255c767",
+    "tools/skip_display_gate.py": "6be09455a13904db3da42aa4c3dd05005585e3c92087afa51436d1095bb05f7c",
+    "tools/skip_frame_service.py": "109311d5a73a56f0d2dced17ec1a3f4f4f181c9861966f161476fe051beb1cc5",
+    "tools/skip_full_resident.py": "48ce7d0024e7b7ac7632cc01c5f614492f74a189f8a26551b597d978042afb07",
+    "tools/skip_live_snapshot.py": "0f54a456b2b05401ad5f5d1f13075b40cf0236f9b75424e11e6dcb7e8d730f32",
+    "tools/skip_presentation_controller.py": "8d079fcb6c15c1c5e9000c82160e87de3285c456174a8ddc68e848d563513d17",
+    "tools/skip_presentation_master.py": "c98f9a95b4e371c1f81b4997ff69d63aa695452071fbfd586bc86750af879aae",
+    "tools/skip_result_plan.py": "538fea16c2d51694dafebbee03998e3147e29d98ccbad1b036dab7e70d6d8e0f",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/test_map_asset_decode_cache.py": "ab99ff8325957cc756e313815027fcd7f6f92483d949a7fc1a187fa53eb4eb3a",
+    "tools/test_map_asset_preflight.py": "cd076de24eade809ca40ee5b50554a77eec7ee0457af54509eebba45988d08a6",
+    "tools/verify_lzb_native.py": "080040c8557a4341ccf3f72f412372d23b39ad8f700758600930c22ad832a02d"
+  },
+  "source_stable_during_audit": true,
+  "fixture": "Synthetic zero metadata, benign unknown VM opcode, token inactive, cache VALID1/BUSY0or1; actual generated helpers and existing bridge/native preimages; stop at native hook+8.",
+  "cases": [
+    {
+      "hook": "dispatch",
+      "cache_busy": 0,
+      "cache_valid_after": 1,
+      "original_GEN_after": 7,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 0,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        228,
+        358
+      ]
+    },
+    {
+      "hook": "dispatch",
+      "cache_busy": 1,
+      "cache_valid_after": 1,
+      "original_GEN_after": 7,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 0,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        228,
+        358
+      ]
+    },
+    {
+      "hook": "root",
+      "cache_busy": 0,
+      "cache_valid_after": 0,
+      "original_GEN_after": 8,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 1,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        179,
+        326
+      ]
+    },
+    {
+      "hook": "root",
+      "cache_busy": 1,
+      "cache_valid_after": 0,
+      "original_GEN_after": 8,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 1,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        179,
+        326
+      ]
+    },
+    {
+      "hook": "restore",
+      "cache_busy": 0,
+      "cache_valid_after": 0,
+      "original_GEN_after": 8,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 1,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        179,
+        326
+      ]
+    },
+    {
+      "hook": "restore",
+      "cache_busy": 1,
+      "cache_valid_after": 0,
+      "original_GEN_after": 8,
+      "MAP_epoch_after": 11,
+      "real_cache_reset_calls": 1,
+      "all_GPR_HI_LO_pending_load_equal": true,
+      "nonowned_memory_equal": true,
+      "pristine_writes": 0,
+      "load_hazards": 0,
+      "instruction_counts": [
+        179,
+        326
+      ]
+    }
+  ],
+  "native_tests": {
+    "names": [
+      "test_cold_warm_and_miss_addon",
+      "test_busy_and_arguments",
+      "test_explicit_reset_retains_busy_and_nested_context_change"
+    ],
+    "methods": 3,
+    "skipped": 0,
+    "success": true,
+    "log": "asset-cache cost baseline/cold/warm 1448107 (5, 1476622) (0, 906477)\n...\n----------------------------------------------------------------------\nRan 3 tests in 11.621s\n\nOK\n",
+    "original_BOOT_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+    "original_asset_prefix_sha256": "ec968ffea11bce5af8309143ce5ef5374fd6a0185a708e55466776b6514f581b"
+  },
+  "limits": [
+    "No real input, complete MAP loader, hardware GPU/CD/IRQ, save/load or walltime acceptance.",
+    "ABI cases model declared memory and ordinary stack; no concurrent decoder execution.",
+    "Three reused tests execute exact original decoder and generated CRC/MISS code with private verified inputs; no assets or raw RAM emitted.",
+    "Instruction savings are model counts, not walltime or cache hit-rate measurements.",
+    "No production or media modifications; only this self-authored audit and metadata JSON are written."
+  ]
+}
