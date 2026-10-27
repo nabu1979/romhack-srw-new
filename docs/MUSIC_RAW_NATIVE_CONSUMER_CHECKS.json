@@ -1,0 +1,300 @@
+{
+  "status": "PASS_REPLACEMENT_PROFILE_BOUNDED_NATIVE_CONSUMERS",
+  "target_sha256": "71c9794bb0c45c643e4ac12b70352a50da4a7b3965f0b478598043f5f31be0e0",
+  "image_sha256": "df70c88f0dda16c01e2e7271e7fc93b504e3bca8c60d54de67c3fd0e97d0011e",
+  "script_sha256": "3e393760f2622354b2a5a91ef15d4da3049fbf7522995de4fe5815c8990ad4c2",
+  "unique_catalog_tuples": 93,
+  "target_changed_bytes": 116,
+  "target_changes_only_MEM8_and_two_47row_tables": true,
+  "nonreplacement_FF14_SEQ_FF20_VAB_full_logical_bytes_unchanged": true,
+  "limits": [
+    "Original uncached means original read/consumer instructions on the same replacement profile, not original music files.",
+    "Identical CD SDK, BIOS memcpy A0/2A and SPU43780/43F28 stubs as original-profile test; no extra stub.",
+    "Native partialreader BCD LBA must match replacement file LBA plus sector offset.",
+    "No physical CD/SPU/audio/loop/timing success demonstrated."
+  ],
+  "source_evidence_sha256": "cc029bbdf7425cd7ab5c3fd12bfce44b13d4c0a3574d07fb61c0922a22b46f5c",
+  "cases": [
+    {
+      "baseline_uncached": {
+        "file": 12,
+        "index": 24,
+        "offset": 482451,
+        "length": 6756,
+        "raw_span": 8192,
+        "return_pointer": "0x801b0493",
+        "consumer_bytes": 6756,
+        "consumer_sha256": "7ad7f3b110153f32964650f42921f91ca26a964e5d7214d4e8a3805f1c9bed71",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 336,
+        "consumer_v0": 1
+      },
+      "cold": {
+        "file": 12,
+        "index": 24,
+        "offset": 482451,
+        "length": 6756,
+        "raw_span": 8192,
+        "return_pointer": "0x801b0493",
+        "consumer_bytes": 6756,
+        "consumer_sha256": "7ad7f3b110153f32964650f42921f91ca26a964e5d7214d4e8a3805f1c9bed71",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 11488,
+        "consumer_v0": 1
+      },
+      "warm": {
+        "file": 12,
+        "index": 24,
+        "offset": 482451,
+        "length": 6756,
+        "raw_span": 8192,
+        "return_pointer": "0x801b0493",
+        "consumer_bytes": 6756,
+        "consumer_sha256": "7ad7f3b110153f32964650f42921f91ca26a964e5d7214d4e8a3805f1c9bed71",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 8356,
+        "consumer_v0": 1
+      }
+    },
+    {
+      "baseline_uncached": {
+        "file": 13,
+        "index": 24,
+        "offset": 4233408,
+        "length": 184432,
+        "raw_span": 186368,
+        "return_pointer": "0x801b00c0",
+        "consumer_bytes": 7712,
+        "consumer_sha256": "8d372eae231849b8d76aa961ffdc361064b86ed51f31e88a5433f987694031ec",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 395,
+        "consumer_v0": 3
+      },
+      "cold": {
+        "file": 13,
+        "index": 24,
+        "offset": 4233408,
+        "length": 184432,
+        "raw_span": 186368,
+        "return_pointer": "0x801b00c0",
+        "consumer_bytes": 7712,
+        "consumer_sha256": "8d372eae231849b8d76aa961ffdc361064b86ed51f31e88a5433f987694031ec",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 129967,
+        "consumer_v0": 3
+      },
+      "warm": {
+        "file": 13,
+        "index": 24,
+        "offset": 4233408,
+        "length": 184432,
+        "raw_span": 186368,
+        "return_pointer": "0x801b00c0",
+        "consumer_bytes": 7712,
+        "consumer_sha256": "8d372eae231849b8d76aa961ffdc361064b86ed51f31e88a5433f987694031ec",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 126462,
+        "consumer_v0": 3
+      }
+    },
+    {
+      "baseline_uncached": {
+        "file": 12,
+        "index": 34,
+        "offset": 641441,
+        "length": 5388,
+        "raw_span": 6144,
+        "return_pointer": "0x801b01a1",
+        "consumer_bytes": 5388,
+        "consumer_sha256": "c6cae76cd46073a2e8506529dba812117250de3eaf5bf315319cca145a84bd91",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 336,
+        "consumer_v0": 1
+      },
+      "cold": {
+        "file": 12,
+        "index": 34,
+        "offset": 641441,
+        "length": 5388,
+        "raw_span": 6144,
+        "return_pointer": "0x801b01a1",
+        "consumer_bytes": 5388,
+        "consumer_sha256": "c6cae76cd46073a2e8506529dba812117250de3eaf5bf315319cca145a84bd91",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 10624,
+        "consumer_v0": 1
+      },
+      "warm": {
+        "file": 12,
+        "index": 34,
+        "offset": 641441,
+        "length": 5388,
+        "raw_span": 6144,
+        "return_pointer": "0x801b01a1",
+        "consumer_bytes": 5388,
+        "consumer_sha256": "c6cae76cd46073a2e8506529dba812117250de3eaf5bf315319cca145a84bd91",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 7372,
+        "consumer_v0": 1
+      }
+    },
+    {
+      "baseline_uncached": {
+        "file": 13,
+        "index": 34,
+        "offset": 6026336,
+        "length": 160480,
+        "raw_span": 161792,
+        "return_pointer": "0x801b0460",
+        "consumer_bytes": 5664,
+        "consumer_sha256": "7e8d50f819fc35e0dc856e7ced34d084bc51ba2474367a70b7704b1023cc6c8d",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 395,
+        "consumer_v0": 3
+      },
+      "cold": {
+        "file": 13,
+        "index": 34,
+        "offset": 6026336,
+        "length": 160480,
+        "raw_span": 161792,
+        "return_pointer": "0x801b0460",
+        "consumer_bytes": 5664,
+        "consumer_sha256": "7e8d50f819fc35e0dc856e7ced34d084bc51ba2474367a70b7704b1023cc6c8d",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 114319,
+        "consumer_v0": 3
+      },
+      "warm": {
+        "file": 13,
+        "index": 34,
+        "offset": 6026336,
+        "length": 160480,
+        "raw_span": 161792,
+        "return_pointer": "0x801b0460",
+        "consumer_bytes": 5664,
+        "consumer_sha256": "7e8d50f819fc35e0dc856e7ced34d084bc51ba2474367a70b7704b1023cc6c8d",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 110694,
+        "consumer_v0": 3
+      }
+    },
+    {
+      "baseline_uncached": {
+        "file": 12,
+        "index": 20,
+        "offset": 384258,
+        "length": 48249,
+        "raw_span": 51200,
+        "return_pointer": "0x801b0502",
+        "consumer_bytes": 48249,
+        "consumer_sha256": "af9b93937f6f7d779ec2603b2280254a632fd31179e8938e7c0a3de9040c0c03",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 336,
+        "consumer_v0": 1
+      },
+      "cold": {
+        "file": 12,
+        "index": 20,
+        "offset": 384258,
+        "length": 48249,
+        "raw_span": 51200,
+        "return_pointer": "0x801b0502",
+        "consumer_bytes": 48249,
+        "consumer_sha256": "af9b93937f6f7d779ec2603b2280254a632fd31179e8938e7c0a3de9040c0c03",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 39520,
+        "consumer_v0": 1
+      },
+      "warm": {
+        "file": 12,
+        "index": 20,
+        "offset": 384258,
+        "length": 48249,
+        "raw_span": 51200,
+        "return_pointer": "0x801b0502",
+        "consumer_bytes": 48249,
+        "consumer_sha256": "af9b93937f6f7d779ec2603b2280254a632fd31179e8938e7c0a3de9040c0c03",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 36436,
+        "consumer_v0": 1
+      }
+    },
+    {
+      "baseline_uncached": {
+        "file": 13,
+        "index": 32,
+        "offset": 5628688,
+        "length": 262576,
+        "raw_span": 264192,
+        "return_pointer": "0x801b0310",
+        "consumer_bytes": 10272,
+        "consumer_sha256": "46b036f2b6478a761310c437eafa1420e5648dce0b92437f42367047830ff615",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 395,
+        "consumer_v0": 3
+      },
+      "cold": {
+        "file": 13,
+        "index": 32,
+        "offset": 5628688,
+        "length": 262576,
+        "raw_span": 264192,
+        "return_pointer": "0x801b0310",
+        "consumer_bytes": 10272,
+        "consumer_sha256": "46b036f2b6478a761310c437eafa1420e5648dce0b92437f42367047830ff615",
+        "count": 1,
+        "native_CD_reads": 1,
+        "instructions": 181423,
+        "consumer_v0": 3
+      },
+      "warm": {
+        "file": 13,
+        "index": 32,
+        "offset": 5628688,
+        "length": 262576,
+        "raw_span": 264192,
+        "return_pointer": "0x801b0310",
+        "consumer_bytes": 10272,
+        "consumer_sha256": "46b036f2b6478a761310c437eafa1420e5648dce0b92437f42367047830ff615",
+        "count": 1,
+        "native_CD_reads": 0,
+        "instructions": 177822,
+        "consumer_v0": 3
+      }
+    }
+  ],
+  "source_hashes": {
+    "tools/music_raw_pool.py": "aa6791381c4e11a553a2ce648b1e566c645c5bc493064bced0738327f95a783d",
+    "tools/music_raw_request_native.py": "dd55a105b25b900254a509a6339c9266dfed024bf3a8f76bc72686504df08125",
+    "tools/music_raw_reader.py": "e6bf00aca5df9f025d70fbf6dbb63d86752d4997a5a3e8b8ec9afc3e56d1a360",
+    "tools/music_cd_spu_idle.py": "36df15681d4e7c37ba591c67952e69cd50a5761f91346a49a4212cc8f657c8b9",
+    "tools/music_cache_extension.py": "7875da6955e24f89997fb76f514d2c77baf6571324aac2bf316d3a59b90f6441",
+    "tools/music_media_profile.py": "2eeda5f4958e93e80e972d0015dff1a85d8b8f975a4399ae18cb9d6bab1237eb",
+    "tools/bgm_target_contract.py": "7d3ac8923f499fa19f2edccc3c09e273d87d1af293a7427b5be4fc30efed94d1",
+    "tools/resident_loader.py": "541fdb56dc06a0eda99e8bb37bcd2f5ea57a6994c68e6044c0041b545600cf30"
+  },
+  "selected_regression": {
+    "methods": 68,
+    "seconds": 135.236,
+    "success": true,
+    "log_sha256": "747e04e5b5d294215a502a4fd0e49fa936c6a0f531e5586e41ed55a1b9672cbc",
+    "limits": "selected suite, inherited guard methods counted again; not whole repo or actual device. Native consumer cases separately recorded."
+  }
+}

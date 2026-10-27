@@ -42,3 +42,7 @@
 追加領域は `music_scatter_contract.py` の別schema。旧v00764KiB完全一致、追加code最大16KiB、metadata必要量だけzero、80300000..80800000の5MiB payloadは初期zeroせず全pool entry未公開から始める。旧13hooksを維持してBOOT34204/34240のみ追加する契約を6 testsで確認。既存BOM v1契約は緩和していない。
 
 **このcheckpointは未linked部品。loader・cold init・実元consumer・全体回帰・媒体は未完成。** 2曲差替後は新94tuple／directory／revisionで生成し直す。BOM候補配布は引き続き保留。
+
+## 最終profile接続
+
+上の「未linked部品」checkpointから、`music_cache_extension.py` で旧v007 coreを不変のまま結合した。`resident_loader.py` は旧BOM schemaを変えずmusic schemaを明示分岐、追加2hookと旧13hookをsource再生成で照合する。2曲差替版のtargetは `bgm_target_contract.py` の限定2表契約、raw keyは `music_media_profile.py` の新ファイルhash/全tuple/新directoryに由来するrevisionへ更新。[現受入表](MUSIC_RAW_CACHE_ACCEPTANCE.md)を現在地とする。

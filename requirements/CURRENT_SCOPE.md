@@ -106,3 +106,9 @@ v003は□タイミングの改善報告がある一方、移動後攻撃・反�
 NEWの元音楽residentはpop/close後に再読する経路がある。既存residentがあるだけでrawcache不要/後順位とは扱わない。NEW同期partialreadのsector padding・adjusted return pointer・成功境界を原sourceで適応し、元SEQ/VAB/SPUconsumerを保つ。曲差替の音楽同定とは別作業・別commit。
 
 BOM raw候補はsource/試験/既生成rawを保全するが、v008のCHD/ZIP生成と配布は保留。現行受入媒体はv007。音楽比較を経ずBOMを用途拡大の唯一解/次配布として確定しない。
+
+## 現在の実装対象（2026-10-27、v007受入後）
+
+本人1793084565/1793087862の指示により、SRW3完成済み音楽raw cacheをNEWへ適応する。MAP開始索引は元RAM directoryとの役割重複を避け、BOM単独候補は保留。本人1793088328が2つのPS1試聴を確認したため、NEW25→SRW3 record60、NEW35→record49のnative曲置換も別変更として統合検証する。フレーム素材は未決、Special Discは今回着手しない。
+
+現候補・成功証拠・stub・未確認は[音楽cache受入表](../docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)。本人受入基準はv007を保持し、モデルのread削減や音声同定を実機性能・ゲーム内再生成功と置き換えない。

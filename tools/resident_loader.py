@@ -82,8 +82,13 @@ def exe(body,base,entry,stack=0x801fff00):
     struct.pack_into('<IIII',h,0x10,entry,0,base,len(body));struct.pack_into('<I',h,0x30,stack)
     return bytes(h)+body
 
-def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=(), data_ranges=(), scatter_manifest=None):
-    need(expected_sha == MEM8_SHA and sha(target)==expected_sha,'Reviewed SetMem8 NEW BOOT required for resident publication')
+def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=(), data_ranges=(), scatter_manifest=None, target_profile=None):
+    if target_profile is None:
+        need(expected_sha == MEM8_SHA and sha(target)==expected_sha,'Reviewed SetMem8 NEW BOOT required for resident publication')
+    else:
+        from bgm_target_contract import validate as validate_target
+        validate_target(target,target_profile)
+        need(expected_sha==sha(target),'Exact authenticated BGM target SHA')
     need(target[:8]==b'PS-X EXE','PS-X EXE header')
     entry,gp,load,size=struct.unpack_from('<IIII',target,0x10)
     need((entry,load,size)==(0x80031a18,0x80030000,0xe6800),'Exact original load geometry')
@@ -95,7 +100,10 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
         need(aux_base==0x80200000 and 0<len(aux)<=0x10000 and len(aux)%4==0 and aux_base+len(aux)==reserved_end,'DuckStation expanded-RAM core range only')
         code_ranges=[(aux_base,aux_base+len(aux))]
     else:
-        from resident_scatter_contract import validate
+        if scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
+            from music_scatter_contract import validate
+        else:
+            from resident_scatter_contract import validate
         validate(scatter_manifest,aux)
         need(aux_base==0x80200000 and reserved_end==0x80210000,'Scatter preserves old core window')
         code_ranges=[(e['destination'],e['destination']+e['size']) for e in scatter_manifest['code_extents']]
@@ -142,9 +150,15 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
         import copy
         contract['scatter_manifest']=copy.deepcopy(scatter_manifest)
         contract['ownership']['code_extents']=code_ranges
+    if target_profile is not None:
+        import copy
+        contract['target_profile']=copy.deepcopy(target_profile)
     return contract
 
 def _scatter_check(c):
+    if c['scatter_manifest'].get('schema')=='new-music-scatter-proposal-v1':
+        from music_cache_extension import validate_loader
+        return validate_loader(c)
     # Runtime generator has hashes, not file bytes. Recheck geometry and all
     # duplicated CRC/size/offset fields; make_contract validated actual bytes.
     from resident_scatter_contract import BASE,CORE_SIZE,EXT_BASE,EXT_MAX,OLD_ZERO,NEW_DATA_MAX
@@ -184,6 +198,9 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     need(guard_mode == 'full', 'Full original-body CRC required')
     need(isinstance(target_name,str) and re.fullmatch(r'[A-Z0-9_]{1,8}\.[A-Z0-9_]{1,3};1',target_name) is not None, 'Target name must be uppercase ASCII root ISO8.3 with version ;1, without a path')
     need(target_name == TARGET_NAME, 'Exact independently identified NEW target name')
+    if 'target_profile' in c:
+        from bgm_target_contract import SCHEMA
+        need(c['target_profile'].get('schema')==SCHEMA and c['target_profile'].get('target_sha256')==c['target_sha256'],'Target profile identity binding')
     extents=_scatter_check(c) if 'scatter_manifest' in c else None
     chunks=c['chunks']
     need(1<=len(chunks)<=(3 if extents else 2) and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')

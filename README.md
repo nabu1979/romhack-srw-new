@@ -2,7 +2,7 @@
 
 PS1版『新スーパーロボット大戦』の戦闘・育成・シナリオを維持し、**戦闘スキップ**と**8 MiB拡張RAMを利用する再読込み・再展開の削減**を検討・実装する。先行する[第3次](https://github.com/nabu1979/romhack-srw3-rebuild)・[EX](https://github.com/nabu1979/romhack-srwex-rebuild)・[第2次](https://github.com/nabu1979/romhack-srw2-rebuild)のCHD単体改修を設計・検証手順の参照元とするが、アドレス・VM命令・画像形式の一致を仮定しない。
 
-- フレームとBGMの差し替えは素材を別途選定した後に扱う。現時点の作業をその選定で止めない。
+- フレーム素材は未選定。BGM2曲はPS1第3次の本人試聴で確定し、nativeデータ差替を実装・検証中（[対応と配置](docs/BGM_REPLACEMENT_PLAN.md)）。
 - Special Disc（ファンディスク）も解析対象。フリーバトル等を含む収録データと本編を比較し、素材・コードの移植可能性を**実データで検証する**。流用できると確定したわけではない。
 - 第3次の正規化画像常駐は実装・試作まで進んだが、実ゲームで不具合があり完成版では不採用。『新』で自動的に成功するとみなさない。初回読込み、繰返し利用、実画面、VRAM/GPU/非同期寿命、戦闘skipとの併用を区別する。
 
@@ -98,3 +98,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 ### 現在の拡張RAM作業順序
 
 [SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**次は音楽raw cacheのNEW適応**へ進む。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、受入媒体v007は不変。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。
+
+## 音楽raw cache＋確定2曲の統合候補
+
+SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人受入基準は引き続きv007で、これは未配布・実音声未確認の候補。BOM単独v008は保留。
