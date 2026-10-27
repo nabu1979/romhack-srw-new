@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_NOT_MEDIA; full lifecycle comparison running",
+  "status": "SOURCE_INTEGRATED_NOT_MEDIA; same-generation two-battle lifecycle and original joins pass; broad regression running",
   "core_sha256": "7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f",
   "components": 24,
   "code_free_tail": 1120,
@@ -43,12 +43,13 @@
     "tools/postcommit_dispatch_wrapper.py": "2809a68224dfaeae0766362334e7cf971a3c7e7aca73880d6caa36f188c60ad2",
     "tools/skip_component_layout.py": "5c5b0b751240e5a61a08dad3953764667e21de108129cce61d0bdc6f78e3c7e5",
     "tools/test_skip_component_layout.py": "ef24c35e125579181886d4c97f4beb3fc11151ebe88527d168ddec300e72b8f1",
-    "tools/test_asset_cache_lifecycle.py": "df4a0c69cf885d5305a475c4d7f8b145226a80db951bc62862637ebaee3b9f40"
+    "tools/test_asset_cache_lifecycle.py": "9464ccf4f333cfe81fee0e7be5bb67209078b7f37a82df865e5f1208f0190bac",
+    "tools/test_full_skip_lifecycle.py": "4496331b80989e763dfd17feb56879adc8f4c3dc06e24f198707050d66638b02"
   },
   "limits": [
     "No CD read changes",
     "No walltime/GPU improvement claim",
     "No new media",
-    "Lifecycle cache warm comparison running; full regressions not yet rerun"
+    "Same-generation cold-hit/warm-MISS native3D00 and original177A7 joins pass; full8scenario/fourroute/aggregate regressions running"
   ]
 }

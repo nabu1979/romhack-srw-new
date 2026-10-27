@@ -102,6 +102,9 @@ class Lifecycle:
             m.put(receipt.STATE+off,v)
         for i in range(2 if counter else 3):m.put(receipt.STATE+receipt.PREFIX+4*i,m.get(STACK+4*i))
         m.put(self.manifest['ready_address'],1)
+        # Declared completed MAP postdecode boundary, alongside READY. Native
+        # epoch production/ABI is verified separately, not fabricated here as I/O.
+        m.put(self.manifest['map_epoch_address'],1)
         gate=self.components['display_gate']['base'];m.code[0x800C9FD0]=(2<<26)|((gate>>2)&0x3ffffff);m.code[0x800C9FD4]=0
         # Actual newly linked dispatch/root/restore wrappers; no direct token mint.
         for name in ('dispatch','root','restore'):

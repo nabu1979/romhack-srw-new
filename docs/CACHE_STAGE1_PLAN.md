@@ -36,4 +36,4 @@ root/restoreでは既存VM世代、MAP再展開では専用epochを更新し、o
 - 第1段のCD要求回数は不変が設計要件。命令数減少を実待ち短縮と呼ばない。
 - 統合後はv006の入力/HP/結果/通常○・取消・反撃・連続skip・返却・元commit回帰を維持。cold/warm/次MAP/中断復帰を分け、実時間は別試験。
 - warmでdecoder5回を省けても、コピー/検証費用で総命令数が悪化するなら採用しない。安全性を落として数字を合わせない。
-- [単体原命令比較](MAP_ASSET_DECODE_CACHE_CHECKS.json)ではbaseline1,448,107/cold1,476,622/warm906,477（warm37.4%減、warm1回でcold増分回収）。fresh入力copy/CRC＋5group出力CRC込みで、word-unroll copy改善も含む。元decoder globals/ABI/範囲・破損fallback・途中resetを確認。source配線後の連続戦闘比較は進行中で、新媒体はまだ生成しない。
+- [単体原命令比較](MAP_ASSET_DECODE_CACHE_CHECKS.json)ではbaseline1,448,107/cold1,476,622/warm906,477（warm37.4%減、warm1回でcold増分回収）。fresh入力copy/CRC＋5group出力CRC込みで、word-unroll copy改善も含む。元decoder globals/ABI/範囲・破損fallback・途中resetを確認。[同MAP/同GENの連続戦闘比較](ASSET_CACHE_LIFECYCLE_CHECKS.json)はcold命中→warm MISSでdecoder5→0、両戦の元3D00各一回・元177A7joinを確認。pristine不変と表示資源返却も確認した。入力/元MAPloaderは明示境界、DMA/CLUTはモデルであり実画面ではない。広域回帰は進行中、新媒体はまだ生成しない。
