@@ -1,0 +1,706 @@
+{
+  "core_bytes": 81920,
+  "core_sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491",
+  "wrapper_sha256": "013996aa3d87cd2a76494a8ab3cc18985bbe004690571f8af58382dc37f34382",
+  "hooks": 19,
+  "extension_used_bytes": 16080,
+  "extension_stored_bytes": 16384,
+  "old_executable_bytes_preserved": 74400,
+  "source_hashes": {
+    "tools/resident_loader.py": "e5e19937907959b9e10bdd46b4b841ce46fe0a976810a73f2bb0046f19acd79b",
+    "tools/skip_core.py": "d9c413549987508a38af49dc91ec65f29bbf4317d77047352b9eda66f255c767",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/mapped_final_prompt_adapter.py": "15eaa0038fe04bd2e0fd2382f2d0d9585548a05a12ea60fed54f8de2218c78c8",
+    "tools/mapped_prompt_receipt_bridge.py": "7811660cf63ddc2e9fa5c470c57a079dad7ece47829c8296c576e2085836b143",
+    "tools/map_decode_cache.py": "7f9993ca9a4e1f16779a8fb731ece5a9875433431b7a9c55a50c9c72ae01a369",
+    "tools/map_postdecode_hook.py": "6ab1866bd42a049989f35d4c86188ad1fa4350b77dd96e3a01d673d440930de8",
+    "tools/map_asset_preflight.py": "b5fde5c8e80d2925a7ecb8f77944d8d1d0481f8f2bd53c744df35dfaf27f5b3c",
+    "tools/map_asset_decode_cache.py": "601caddeff6ba1f00c72d56ac7ecbbbae0bb3efde96b846435bc317c8d3f5d66",
+    "tools/voltes_scene2_cut.py": "32030d008f93608be74eda6979c17e94d75e3dc2a888db850142922b9f09fa44",
+    "tools/map_miss_asset.py": "81a10fa815e14ed906b03b7db021a69409e51b6a6b2f5ea864896266420ba3bc",
+    "tools/skip_result_plan.py": "538fea16c2d51694dafebbee03998e3147e29d98ccbad1b036dab7e70d6d8e0f",
+    "tools/skip_live_snapshot.py": "0f54a456b2b05401ad5f5d1f13075b40cf0236f9b75424e11e6dcb7e8d730f32",
+    "tools/map_display_lease.py": "43616199febbbee77df4ea13d81fa13bd1ef31a725383a7c949c355b7f869235",
+    "tools/map_vram_transaction.py": "e4daae409cfbaf0d544e46153964b94b83eb8a4e29e525085e19af71fd1ea4ce",
+    "tools/map_display_scripts.py": "759173d4427cf85d4587eb573cd65cd1cabb79275bb1cfcf3a15171174026ec7",
+    "tools/map_task_driver.py": "0f753dac29cb36ced0ee1314c019877638e307ce9a486ff14e6d6405865ede2f",
+    "tools/map_presentation_resource_guard.py": "5844375e8dd82852e55d46ce1f6cee4894aabb49fbcd185de612653f6774eaff",
+    "tools/map_normal_presentation_guard.py": "c30eab61bafc6076fa2e4348d762712810b2fb9698b7e8a0f09fa2843f6474f7",
+    "tools/map_presentation_transaction.py": "8532145dfab9bd68a0df611e5f1e4c0cdd6ae552855b3c462f6e2eb0cf9f5ba6",
+    "tools/map_event_sequencer.py": "632f538f02362a775c55835939ac3d2c980c8e029038210b279dc6182a9ee6ed",
+    "tools/skip_presentation_master.py": "c98f9a95b4e371c1f81b4997ff69d63aa695452071fbfd586bc86750af879aae",
+    "tools/skip_presentation_controller.py": "8d079fcb6c15c1c5e9000c82160e87de3285c456174a8ddc68e848d563513d17",
+    "tools/skip_display_gate.py": "6be09455a13904db3da42aa4c3dd05005585e3c92087afa51436d1095bb05f7c",
+    "tools/skip_frame_service.py": "109311d5a73a56f0d2dced17ec1a3f4f4f181c9861966f161476fe051beb1cc5",
+    "tools/postcommit_resource_guard.py": "ee1f553ebea1d97f7f4426b6ab6b200fbd58d6d5387e0582d0410b2a04818881",
+    "tools/postcommit_runtime_contract.py": "bc92655329a39ef3beaecfebeddd20073cc5d5d4b4598a442ca2dc04cce123b3",
+    "tools/postcommit_join_model.py": "e0e69952cab340385a23b7142c26b4f3d320a482a6af660684dab49487f30043",
+    "tools/postcommit_join_native.py": "9df58f958c12b8aac0328b0c6f8595ff4bebfc1e67a90f944357b53d7eeb7cc8",
+    "tools/postcommit_dispatch_wrapper.py": "2809a68224dfaeae0766362334e7cf971a3c7e7aca73880d6caa36f188c60ad2",
+    "tools/skip_component_layout.py": "593b9415f57ee0f4432282e032c18599c557a8b4b5f649c0aae62e343479d322",
+    "tools/skip_full_resident.py": "16274dab6b8ff132996ae679db5a4d7d4476dc4f5c3a95d97f84c50d4c7ed147",
+    "tools/music_scatter_contract.py": "c25d0c4b430fdcb9904736cf8ab677fb4de336e6fef72fabc135d81c60bcf000",
+    "tools/music_raw_pool.py": "aa6791381c4e11a553a2ce648b1e566c645c5bc493064bced0738327f95a783d",
+    "tools/music_raw_request.py": "af9ea5c03a4538fcc5ef3b05a1506c12fc0235facc8628d6024c69c29d90b82f",
+    "tools/music_raw_request_native.py": "dd55a105b25b900254a509a6339c9266dfed024bf3a8f76bc72686504df08125",
+    "tools/music_raw_reader.py": "e6bf00aca5df9f025d70fbf6dbb63d86752d4997a5a3e8b8ec9afc3e56d1a360",
+    "tools/bom_cd_idle_guard.py": "84f77e59eeddcfde76d86170a7007e7e37c1683577da713521d4236c1817fc69",
+    "tools/music_cd_spu_idle.py": "36df15681d4e7c37ba591c67952e69cd50a5761f91346a49a4212cc8f657c8b9",
+    "tools/music_cache_extension.py": "2a8927e140fc8b57a937678d6f2206359b69b880aad2019457bd8742910ea0df",
+    "tools/early_confirmation_buffer.py": "88f1fcc435118f77ab09b40a1cd8faaf1e90b9a5068b76b3b198d1d8d1718b5c",
+    "tools/early_confirmation_owner.py": "0c3cf232e1dc31f324c4d5a754cd09c4f4c050222fcaf09aa7c767a8dee99003",
+    "tools/early_confirmation_hooks.py": "c945d49fb54ac244d77b8cbbe092930a2301e8d29bdb6ae7ef4e746711b3147e",
+    "tools/early_input_extension.py": "a3dc6370387d8e3d66b311f09ce67fc8b5787378e4eb8bd6a9edf20008e39b9b",
+    "tools/bgm_target_contract.py": "7d3ac8923f499fa19f2edccc3c09e273d87d1af293a7427b5be4fc30efed94d1"
+  },
+  "no_media_generated": true,
+  "runtime_validated": false,
+  "schema": "new-early-confirmation-candidate-checks-v1",
+  "baseline": "v010 user-accepted",
+  "regression": {
+    "methods": 37,
+    "seconds": 29.252,
+    "result": "PASS",
+    "note": "includes finite components and some overlapping boundaries; not37gameplaycases"
+  },
+  "test_hashes": {
+    "tools/test_early_confirmation_buffer.py": "4706eac76a27e91094fa7f96075d133ee9f593b03bf3de095a5d8189eb6dcef4",
+    "tools/test_early_confirmation_owner.py": "4eae096c8e8290a833df8015ffbcd646cc9d884db90febfe910d2f74647ba0fb",
+    "tools/test_early_confirmation_hooks.py": "40587644dfcaa21f4b2d4b57f8e70a2c3851923c2a0239c5a6fef8f3f81b92b2",
+    "tools/test_early_input_integration.py": "2252f501e154462bf67959bf7c233f382947e93c9f2ceb5ce13380d9b9b41284"
+  },
+  "strict_startup": {
+    "aux_length": 81920,
+    "schema": "music-loader-sector-reject-actual-init-v2",
+    "status": "PASS",
+    "cases": [
+      {
+        "fault": "none",
+        "target_entered": true,
+        "patch_stores": 19,
+        "flushes": 2,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 1,
+        "all_hooks_published": true
+      },
+      {
+        "fault": "missing_aux",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "short_aux",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16383,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "corrupt_aux",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "short_body",
+        "target_entered": false,
+        "patch_stores": 0,
+        "flushes": 0,
+        "probe_words_restored": true,
+        "aux_opened": false,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944127,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "bad_header",
+        "target_entered": false,
+        "patch_stores": 0,
+        "flushes": 0,
+        "probe_words_restored": true,
+        "aux_opened": false,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "last_preimage",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "two_mib",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": false,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "copy_corruption",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "second_corrupt",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "first_short",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32767,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "init_failure",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 2,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 1,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "corrupt_body",
+        "target_entered": false,
+        "patch_stores": 0,
+        "flushes": 0,
+        "probe_words_restored": true,
+        "aux_opened": false,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "third_corrupt",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      },
+      {
+        "fault": "extension_copy_corruption",
+        "target_entered": true,
+        "patch_stores": 0,
+        "flushes": 1,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 0,
+        "all_hooks_published": false
+      }
+    ],
+    "runtime_validated": false,
+    "crc_stubbed": true,
+    "bios_high_ram_reads": 0,
+    "sector_aligned": true
+  },
+  "native_crc_startup": {
+    "aux_length": 81920,
+    "schema": "music-loader-sector-reject-actual-init-v2",
+    "status": "PASS",
+    "cases": [
+      {
+        "fault": "none",
+        "target_entered": true,
+        "patch_stores": 19,
+        "flushes": 2,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 16384,
+            "returned": 16384,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 1,
+        "all_hooks_published": true
+      }
+    ],
+    "runtime_validated": false,
+    "crc_stubbed": false,
+    "bios_high_ram_reads": 0,
+    "sector_aligned": true
+  },
+  "limits": [
+    "BIOSpad current values and VSync/TestEvent completion are explicit model boundaries. No actual controller IRQ cadence proof.",
+    "Original CD wait branches and main input/remapper/child SPU poll were executed in bounded tests; full audiovisual gameplay was not.",
+    "No speed/frame/zero-loss guarantee; packed PAD API does not distinguish disconnected from all-released.",
+    "No new CHD or Drive artifact; v010 remains the user-accepted baseline.",
+    "No BGM order change, no SE addition, no battle-result change."
+  ]
+}

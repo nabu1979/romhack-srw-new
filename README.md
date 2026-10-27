@@ -110,3 +110,6 @@ v009は末尾8,864BのBIOS readがCDの2,048B単位に合わず、仕様準拠�
 現在の修正候補は **v010：戦闘skip／マップ上HP・命中表示／確認UIと元撃破tailへの接続／HP素材cache／ボルテスV合体②cut／音楽raw cache／確定2曲** の一体構成。BOM単独v008は含めない。v007とv009は保全、v010は今回の本人確認範囲で統合を確認済み。現在artifactは[固定表](docs/CURRENT_INTEGRATED_BUILD.json)で区別する。
 
 [v010修正統合版](docs/INTEGRATED_V010_TRIAL.md)を上記の一体構成で分割保存・全内容読戻し済み。保存folderは `SRW_NEW_INTEGRATED_v010_TEST_20261027T0950`。実媒体から抽出した起動処理で15hook公開を再検証した。本人 `1793095588.266409`「よし。全部入ってる」と確認したため、v010を現在の統合基準に採用する。[原文と範囲](docs/V010_USER_VALIDATION_20261027.json)。攻撃側□の受付開始と○との差は[現行入力契約](docs/PLAYER_SQUARE_ACCEPTANCE_TIMING.md)で説明し、変更はしていない。
+
+### 次の操作性改善（本人了承、未配布）
+戦闘曲の準備中に攻撃側○/□を記憶し、元の最終確認で一度消費する[入力buffer候補](docs/EARLY_CONFIRMATION_BUFFER_PLAN.md)を検証中。音楽順序とSEは変更しない。現在の本人確認済み統合基準は引き続きv010。

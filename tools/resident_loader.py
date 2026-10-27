@@ -157,6 +157,9 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
 
 def _scatter_check(c):
     if c['scatter_manifest'].get('schema')=='new-music-scatter-proposal-v1':
+        if 'early_confirmation_profile' in c:
+            from early_input_extension import validate_loader
+            return validate_loader(c)
         from music_cache_extension import validate_loader
         return validate_loader(c)
     # Runtime generator has hashes, not file bytes. Recheck geometry and all

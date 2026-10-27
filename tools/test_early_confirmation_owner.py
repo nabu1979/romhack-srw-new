@@ -21,11 +21,11 @@ class OwnerTests(unittest.TestCase):
   m.memory.update({0x80030000+i:v for i,v in enumerate(self.boot[2048:])});m.memory.update({0x80116370+i:v for i,v in enumerate(self.mp)})
   for p,n in [(STATE,c.SIZE),(ES,e.STATE_SIZE)]:
    for k in range(n):m.memory[p+k]=0
-  for p,v in [(READY,1),(EPOCH,4),(AG,7),(c.OLD+c.OLD_GEN,7),(c.ROOT_FIELD,0x80074039),(OVERLAY,1),(DEPTH,2),(STACK,0x80116000),(STACK+4,top),(IP,0x80117317),(OPCODE,0x0F),(c.PAD,0xFFFFFFFF)]:m.put(p,v)
+  for p,v in [(READY,1),(EPOCH,4),(AG,7),(c.OLD+c.OLD_GEN,7),(c.ROOT_FIELD,0x80072540),(OVERLAY,1),(DEPTH,2),(STACK,0x80116000),(STACK+4,top),(IP,0x80117317),(OPCODE,0x0F),(c.PAD,0xFFFFFFFF)]:m.put(p,v)
   # Native configurable mapping: use exact original pure remapper with a
   # known table; these are not invented game IRQ samples.
-  for i,v in enumerate([0x10,0x40,0x80,0x20,8,4,2,1,0]):m.put(c.REMAP+i*4,v)
-  for i,v in enumerate([0x10,0x20,0x40,0x80,8,4,2,1]):m.put(0x801033F8+i*4,v)
+  for i,v in enumerate([0x10,0x40,0x80,0x20,8,4,2,1,0x800,0x100,0x100000,0x400000,0x800000,0x200000,0x80000,0x40000,0x20000,0x10000,0x8000000,0x1000000,0]):m.put(c.REMAP+i*4,v)
+  for i,v in enumerate([0x10,0x40,0x80,0x20,8,4,2,1,0x800,0x100,0x100000,0x400000,0x800000,0x200000,0x80000,0x40000,0x20000,0x10000,0x8000000,0x1000000]):m.put(0x801033F8+i*4,v)
   return m
  def call(self,m,name):
   m.r=[0x12345000+i for i in range(32)];m.r[0]=0;m.r[29]=0x801FF000;m.r[31]=RETURN
@@ -45,26 +45,27 @@ class OwnerTests(unittest.TestCase):
   for top in (0x801165B3,0x801171CD):
    m=self.machine(top);self.assertEqual(self.call(m,'observe'),1);self.child(m)
    self.assertEqual(self.call(m,'observe'),1)
-   m.put(c.PAD,~0x20&0xFFFFFFFF) # native remapper Square80
+   m.put(c.PAD,~0x80&0xFFFFFFFF) # native remapper Square80
    self.assertEqual(self.call(m,'sample'),0x80)
    m.put(c.PAD,0xFFFFFFFF);self.assertEqual(self.call(m,'sample'),0x80)
    self.final(m);self.assertEqual(self.call(m,'consume'),0x80);self.assertEqual(self.call(m,'consume'),0)
  def test_owner_changes_drop_pending_without_native_global_writes(self):
-  for p,v in [(c.ROOT_FIELD,9),(EPOCH,5),(AG,8),(c.OLD+c.OLD_GEN,8),(STACK,99),(STACK+8,99),(READY,0),(OVERLAY,2),(c.REMAP,99)]:
-   m=self.machine();self.call(m,'observe');self.child(m);m.put(c.PAD,~0x20&0xFFFFFFFF);self.call(m,'sample');m.put(p,v)
+  for p,v in [(c.REMAP+40,99),(c.OUTPUT_TABLE+60,99),(c.ROOT_FIELD,9),(EPOCH,5),(AG,8),(c.OLD+c.OLD_GEN,8),(STACK,99),(STACK+8,99),(READY,0),(OVERLAY,2),(c.REMAP,99)]:
+   m=self.machine();self.call(m,'observe');self.child(m);m.put(c.PAD,~0x80&0xFFFFFFFF);self.call(m,'sample');m.put(p,v)
    before={x:m.get(x)for x in (0x800FE030,0x800FDE7C,0x800FE050,0x800FE054,0x800FE058)}
    self.assertEqual(self.call(m,'sample'),0);self.assertEqual(m.get(STATE+c.ACTIVE),0);self.assertEqual(m.get(ES+e.PENDING),0)
    self.assertEqual(before,{x:m.get(x)for x in before})
  def test_unknown_dispatch_reset_and_cancel(self):
-  m=self.machine();self.call(m,'observe');self.child(m);m.put(IP,0x80074210);self.assertEqual(self.call(m,'observe'),0)
-  m=self.machine();self.call(m,'observe');self.child(m);m.put(c.PAD,~0x40&0xFFFFFFFF);self.assertEqual(self.call(m,'sample'),0x20)
-  m.put(c.PAD,~0x80&0xFFFFFFFF);self.assertEqual(self.call(m,'sample'),0x40)
+  for invalid_ip in (0x80074210,0x8007422B,0x8007422E,0x80074231):
+   m=self.machine();self.call(m,'observe');self.child(m);m.put(IP,invalid_ip);self.assertEqual(self.call(m,'observe'),0)
+  m=self.machine();self.call(m,'observe');self.child(m);m.put(c.PAD,~0x20&0xFFFFFFFF);self.assertEqual(self.call(m,'sample'),0x20)
+  m.put(c.PAD,~0x40&0xFFFFFFFF);self.assertEqual(self.call(m,'sample'),0x40)
   self.final(m);self.assertEqual(self.call(m,'consume'),0x40)
   m=self.machine();self.call(m,'observe');self.call(m,'reset');self.assertEqual(m.get(STATE+c.ACTIVE),0)
  def test_bgm_unchanged_parent_wait_and_initial_held(self):
-  m=self.machine();m.put(c.PAD,~0x20&0xFFFFFFFF);self.call(m,'observe')
+  m=self.machine();m.put(c.PAD,~0x80&0xFFFFFFFF);self.call(m,'observe')
   m.put(IP,0x8011731A);m.put(OPCODE,0x0A);self.assertEqual(self.call(m,'observe'),1)
-  self.assertEqual(self.call(m,'sample'),0);m.put(c.PAD,0xFFFFFFFF);self.call(m,'sample');m.put(c.PAD,~0x20&0xFFFFFFFF);self.call(m,'sample')
+  self.assertEqual(self.call(m,'sample'),0);m.put(c.PAD,0xFFFFFFFF);self.call(m,'sample');m.put(c.PAD,~0x80&0xFFFFFFFF);self.call(m,'sample')
   self.final(m);self.assertEqual(self.call(m,'consume'),0x80)
 
 if __name__=='__main__':unittest.main()
