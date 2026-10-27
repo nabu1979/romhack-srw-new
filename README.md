@@ -66,7 +66,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - **表示素材の展開再利用**：[高速化第1段](docs/CACHE_STAGE1_PLAN.md)。成功skip毎に必要な5groupのpristineを8MiB内で保持し、元入力/出力CRCとroot/世代/MAPepochを照合。cold5decode→warm0、元命令モデル全体のwarm37.4%減。**CD読込みや実待ち時間の短縮を測定した値ではない。** cache単独の統合回帰は完了、v006媒体は不変。
 - **ボルテスV合体の②だけをカット**：[要件・原資源・検証](docs/VOLTES_EPISODE1_SCENE2_CUT.md)。①集合/ボルトイン音声→白転1回→③合体後表示/元MAP帰路を保持。本人 `1793081756.994129` に従い、話数/scenario/callerではなく当該演出そのものを識別する。異なる演出や対象外siteは原処理。
 
-[現在sourceの固定hashと制限](docs/VOLTES_SCOPED_CUT_CHECKPOINT.json)。合体用graphics20表1語を追加した統合coreで、battle/cacheの全回帰を実行中。実画面/GPU/SPU/白転時間・実速度は未確認、新媒体はまだ生成していない。モデル試験を本人受入へ置き換えない。Colab停止は維持し、次の納品も許可済み4分割ZIPを使う。
+[現在sourceの固定hashと制限](docs/VOLTES_SCOPED_CUT_CHECKPOINT.json)。合体用graphics20表1語を追加した統合coreの限定回帰は完了。[統合候補の判断表](docs/CACHE_VOLTES_CANDIDATE_ACCEPTANCE.md)に、環境切断前の完了ケースと同sourceでの残り再実行を分離して記録した。実画面/GPU/SPU/白転時間・実速度は未確認、新媒体はまだ生成していない。モデル試験を本人受入へ置き換えない。Colab停止は維持し、次の納品も許可済み4分割ZIPを使う。
 
 ## 残作業と後回しの項目
 

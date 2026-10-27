@@ -38,6 +38,6 @@
 
 一致時は次pointerを③準備へ返すだけ。不一致は全入力registerを戻して原handlerへ。script/archive、taskIP保存欄、音声flagを変更しない。話数、scenario本文CRC、VMroot/VMprefix、呼出し元parameterの照合は現行仕様から除去した。別scenario/VMcallerでも同演出を受理するテストを追加した。
 
-16局所/loaderテストを確認。元dispatch→helper→③の元resource handler入口、各guard拒否、全register/HI-LO/stack、cold init/13word全preimage後の公開を検証した。完全なopening再生ではなく、本人RAMの明示されたopcode境界からの原命令モデルである。battle/cache全回帰は実行中。
+16局所/loaderテストを確認。元dispatch→helper→③の元resource handler入口、各guard拒否、全register/HI-LO/stack、cold init/13word全preimage後の公開を検証した。完全なopening再生ではなく、本人RAMの明示されたopcode境界からの原命令モデルである。[battle/cacheの限定回帰](CACHE_VOLTES_CANDIDATE_ACCEPTANCE.md)は、環境切断前の完了証拠と同sourceの残り再実行に分けて完了。実opening再生の受入ではない。
 
 **未配布・実画面未確認。** ①集合/声→白転1回→③本体/元MAP会話の見た目、GPU/SPU同時進行・task退役は本人試用で別に確認する。cacheの成功をこの演出の成功に流用しない。ゲーム素材・state本体はrepoへ保存しない。

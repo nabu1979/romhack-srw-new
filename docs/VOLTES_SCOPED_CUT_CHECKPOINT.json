@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_NATIVE_BOUNDARY_PASS;413aggregate and8lifecycle scenarios confirmed; remaining4joins+sameGENpair rerunning after transport interruption; no media",
+  "status": "SOURCE_CANDIDATE_BOUNDED_MODELS_COMPLETE; actual opening/GPU/SPU/runtime unverified; no media",
   "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
   "component": {
     "base": 2149644624,
@@ -20,7 +20,7 @@
     "White/GPU/SPU/frame scheduling not executed",
     "Native dispatch begins at explicit opcode boundary using captured RAM, not full opening replay",
     "Background scroll phase remains continuous from scene1; removed scene2 time not recreated",
-    "Full battle/cache regressions running on this exact core"
+    "Combined bounded regressions complete in documented segments; actual opening/GPU/gameplay still unverified"
   ],
   "source_sha256": {
     "tools/voltes_scene2_cut.py": "32030d008f93608be74eda6979c17e94d75e3dc2a888db850142922b9f09fa44",
@@ -38,11 +38,12 @@
     "source_retained": true,
     "aggregate": "413 tests PASS,1privateColabhelper skip; final JSON source before/after exact",
     "lifecycle": "2 completed unittest methods/8scenarios recovered from stdout before incomplete join method; not a whole interrupted-run PASS",
-    "remaining": "4nativejoins plus sameGEN cold/warm2battle rerun on same frozen core; final pending",
+    "remaining": "4nativejoins plus sameGEN cold/warm2battle PASS337.158s; source before/after/current exact, finalJSON verified",
     "evidence": [
       "VOLTES_ANIMATION_AGGREGATE.json",
       "VOLTES_LIFECYCLE_RECOVERED.json",
-      "VOLTES_COMPONENT_IDENTITY.json"
+      "VOLTES_COMPONENT_IDENTITY.json",
+      "VOLTES_REMAINING_FINAL.json"
     ]
   }
 }
