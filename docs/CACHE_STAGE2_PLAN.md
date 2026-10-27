@@ -44,7 +44,7 @@ SDK idle guardは既知の完了status/callback/modeとpending IRQ/DMAを確認�
 ### 現在の証拠と未完
 
 - `test_skip_cache_extension` 2 tests：元MAP loader/decoder/BSSを実行し、cold/reload各1read/1decode/1BSS、same-IDは0read/0decode/1BSS。旧ABIと全GPR/HI/LO一致、load hazardなし。CD/BIOS境界はmodel。追加flushは初回patch時のみ。
-- loader/scatter/media geometry・raw helper/idle guardには個別テストあり。実生成extensionとraw readerの再接続、root/restoreの全bridge比較、最終既存回帰は進行中。このcheckpointを全体PASS/試用可能と扱わない。
+- loader/scatter/media geometry・raw helper/idle guardには個別テストあり。実生成extensionとraw reader、root/restore全bridge、選択した既存回帰34 testsは完了。全repo test suiteや実gameplayの全面PASSではない。詳細は[BOM_EXTENSION_INTEGRATION_CHECKS](BOM_EXTENSION_INTEGRATION_CHECKS.json)。
 - 冷状態ではCRCとcopyのCPU費用が増える。warmは原read/readsyncを省ける設計だが、命令数と実CD待ち時間の損益は別。実効果・頻度・速度は本人試験前で未測定。
 - cache1・skip・Voltescutの旧codeは不変。ただし新loader/初期化/overlay接続を含む統合検証の代用にはしない。
 

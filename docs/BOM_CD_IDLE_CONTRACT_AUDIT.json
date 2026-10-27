@@ -1,0 +1,182 @@
+{
+  "status": "BOUNDED_SOURCE_AND_CAPTURED_PREFIX_AUDIT; NOT_RUNTIME_CACHE_TEST",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "map_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "source_spans": [
+    {
+      "start": "0x8004b840",
+      "end": "0x8004e6c8",
+      "sha256": "bb727d00ca1995a852c01d93341c082e4ccad4b355ec9e2b5c3eb6f07652b3fc",
+      "captured_ram_equal": true
+    },
+    {
+      "start": "0x80035b24",
+      "end": "0x80036490",
+      "sha256": "e4e0726c6bacb640c1afadd4d66cd71c436e277fc506014bc506ed9c758af29d",
+      "captured_ram_equal": true
+    },
+    {
+      "start": "0x80041320",
+      "end": "0x80041380",
+      "sha256": "daa96a23a4f666e54eedc4c0bf53bafe5f84afd14592463296c41a6d7141f3c7",
+      "captured_ram_equal": true
+    },
+    {
+      "start": "0x80044100",
+      "end": "0x80044160",
+      "sha256": "651525955aeafe4c541cd01c6102d2017a2dfb0b2bce4adcb518bb48837a27f5",
+      "captured_ram_equal": true
+    },
+    {
+      "start": "0x80045300",
+      "end": "0x80045360",
+      "sha256": "1cf788132d067051b67fe491154ffdd55b43a851f9a710540248016ef4bdb374",
+      "captured_ram_equal": true
+    }
+  ],
+  "media_counter": {
+    "address": "8005B938",
+    "explicit_store_scan": [
+      "8004C1C0"
+    ],
+    "producer": "8004C180..1C0: previous status bit4 clear/new response bit4 set increments; C1D8 stores new status8005B930",
+    "consumers": "8004D72C..D784 compares counter with8005BC30; refreshes directory/TOC on mismatch",
+    "reset_review": "8004D194/8004D1E4/8004CFC0 do not clear counter; cold image initializes0",
+    "limit": "No proof against arbitrary pointer-alias writes or all other overlays; unsigned rollover not modified."
+  },
+  "event_api_calls": {
+    "0x800574dc": {
+      "BOOT": [
+        "80035B64",
+        "80035B80",
+        "80035B9C",
+        "80035BB8",
+        "80035BD4",
+        "80035BF0",
+        "80035C0C",
+        "80035C28",
+        "8004135C"
+      ],
+      "MAP": []
+    },
+    "0x800574fc": {
+      "BOOT": [
+        "80045338"
+      ],
+      "MAP": []
+    },
+    "0x8005750c": {
+      "BOOT": [
+        "800360E8",
+        "800360FC",
+        "80036110",
+        "80036124",
+        "800361D4",
+        "800361E0",
+        "800361EC",
+        "800361F8",
+        "8003620C",
+        "80036220",
+        "80036234",
+        "80036248",
+        "80036280",
+        "8003628C",
+        "80036298",
+        "800362A4",
+        "800362CC",
+        "800362E0",
+        "800362F4",
+        "80036308",
+        "80036400",
+        "8003640C",
+        "80036418",
+        "80036424",
+        "80036438",
+        "8003644C",
+        "80036460",
+        "80036474",
+        "8004412C",
+        "8004414C"
+      ],
+      "MAP": []
+    }
+  },
+  "event_consumer_review": {
+    "open_events": "35B64..35C28: F4000001/F0000011 with specs4,8000,100,2000;4135C:F0000009/spec20",
+    "test_wait_handles": "gp+5AF8..5B14 or80059ED8; WaitEvent45338 uses59ED8",
+    "no_found_consumer": "F0000003/spec20 or40 not opened/waited by reviewed BOOT/MAP direct API callers. No invented completion events recommended. Indirect or BIOS internal consumers not exhaustively excluded."
+  },
+  "state_prefixes": [
+    {
+      "private_input": "private/user_states/NEWBOOTEXE_1.decoded",
+      "sha256": "f30666df6465adc65b09c78a2c14df2ccc7a17a61245907167239ec6f293695b",
+      "marker_offset": "0x901df7",
+      "prefix_fields": {
+        "command": 65535,
+        "second_command": 65535,
+        "drive": 0,
+        "status": "0x58",
+        "secondary_status": "0x2",
+        "mode": "0xa0",
+        "request": "0x80"
+      },
+      "interpretation": "Idle normal native state retains DRQ/BFRD; bit40 rejection would reject both actual snapshots. Prefix only; not full hardware deserialization."
+    },
+    {
+      "private_input": "private/user_states/v005-lethal-20261027T0332/state2.decoded",
+      "sha256": "e5d653fad73e2a91f8140737af211b0a97a9bf8e2c3824ddcbd333443cdc1e8c",
+      "marker_offset": "0x901df7",
+      "prefix_fields": {
+        "command": 65535,
+        "second_command": 65535,
+        "drive": 0,
+        "status": "0x58",
+        "secondary_status": "0x2",
+        "mode": "0xa0",
+        "request": "0x80"
+      },
+      "interpretation": "Idle normal native state retains DRQ/BFRD; bit40 rejection would reject both actual snapshots. Prefix only; not full hardware deserialization."
+    }
+  ],
+  "hardware_contract": {
+    "status_read": "1F801800 read-only; no FIFO pop/index change",
+    "normal_param_bits": "status&18h==18h observed and matches empty/notfull parameterFIFO",
+    "reject": "status& A0h !=0 (commandbusy or responseFIFO), pending CDIRQ, DMA3active/pending flag; exact SDK idle/epoch/owner together",
+    "retain": "DRQ40/BFRD may retain unread raw-sector tail; never drain/clear it for cache admission",
+    "next_read": "Original32DFC always Setloc; DuckStation BeginReading pendingSetloc -> BeginSeeking -> ClearSectorBuffers. Original next read performs cleanup, not cache hit.",
+    "critical": "CRC outside; IRQ state preserved; double guard around bounded18sector copy; no poll/wait inside. Future hardware event can occur; not full hardware/timing equivalence proof."
+  },
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/stenzek/duckstation/master/src/core/cdrom.cpp",
+      "sections": [
+        "StatusRegister153..163",
+        "DoState668..676",
+        "ReadRegister1053..1059",
+        "UpdateStatusRegister1421..1430",
+        "BeginReading2634..2639",
+        "BeginSeeking2756..2759",
+        "CheckForSectorBufferReadComplete3705..3710"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/stenzek/duckstation/master/src/core/dma.cpp",
+      "sections": [
+        "ChannelControl72..82",
+        "ReadRegister292..331"
+      ]
+    },
+    {
+      "url": "https://github.com/psx-spx/psx-spx.github.io/blob/master/docs/cdromdrive.md",
+      "sections": [
+        "Status code",
+        "Setloc Read Pause"
+      ]
+    }
+  ],
+  "limits": [
+    "Primary upstream current source may differ from user emulator version; stable serialized prefix corroborated by native SDK RAM profile.",
+    "Only metadata saved; no game assets, raw instructions, state bytes, ROM or media generated.",
+    "Read-only source audit does not certify actual cache hit or time reduction."
+  ]
+}

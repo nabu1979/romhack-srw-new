@@ -7,9 +7,13 @@ import skip_cache_extension as ext
 import test_bom_native_cache_boundary as boundary
 from native_mips import words
 import bom_raw_cache as cache
-boundary.GS=ext.GUARD;boundary.CS=ext.CACHE
 
 class ExtensionBoundaryTests(boundary.NativeBoundaryTests):
+ def setUp(self):
+  self.old_globals=(boundary.GS,boundary.CS)
+  boundary.GS=ext.GUARD;boundary.CS=ext.CACHE
+ def tearDown(self):
+  boundary.GS,boundary.CS=self.old_globals
  def machine(self,cached):
   boundary.GS=0x80420000;boundary.CS=0x80420100
   try:m,_,_=super().machine(False)
@@ -24,6 +28,4 @@ class ExtensionBoundaryTests(boundary.NativeBoundaryTests):
   return m,None,None
 
 if __name__=='__main__':
- # Reuse the original comparison's assertions at actual declared metadata addresses.
- boundary.GS=ext.GUARD;boundary.CS=ext.CACHE
  unittest.main()
