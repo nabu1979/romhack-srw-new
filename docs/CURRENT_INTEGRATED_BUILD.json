@@ -1,10 +1,10 @@
 {
   "schema": "srw-new-current-integrated-build-v1",
-  "status": "REPAIRED_ALL_FEATURE_CANDIDATE_NOT_YET_USER_VALIDATED",
+  "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
   "version": "v010",
   "source_commit": "d6d31dd7755a95134fdd5b1e968db7eb431ff847",
   "delivery_record": "INTEGRATED_V010_DELIVERY.json",
-  "user_validation": "Pending v010; prior v009 music feedback does not certify integration",
+  "user_validation": "V010_USER_VALIDATION_20261027.json",
   "artifact_name": "SRW_NEW_INTEGRATED_v010_TEST.chd",
   "artifact_sha256": "89e37827bede1b338f4496212099e1de61fdb9198b8acf3fcab8883997b05021",
   "artifact_bytes": 297812635,
@@ -64,7 +64,7 @@
     "resident_loader.generate(contract)",
     "new_bgm_media.prepare with original tracks and exact candidate artifacts"
   ],
-  "promotion": "v009 promotion withdrawn; v010 repairs resident startup, not merely names. User acceptance pending.",
+  "promotion": "User confirmed integrated features in v010; exact existing artifact retained with no rebuild or rename.",
   "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
   "validation": "Strict sector-based BIOS read boundary and native CRC/init publication plus actual media extraction; hardware still pending.",
   "limits": [
@@ -77,7 +77,7 @@
     "quote": "9にはそれらは入ってなかったよ",
     "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
   },
-  "current_functional_baseline": "v007 retained; v010 combined repaired artifact awaiting user trial",
+  "current_functional_baseline": "v010; older v007/v009 retained",
   "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
   "candidate_features": [
     "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
@@ -85,5 +85,6 @@
     "v007 identified Voltes scene2 cut with one white transition",
     "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
     "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49"
-  ]
+  ],
+  "input_timing": "Player Square release-arm timing question under read-only inspection; no input behavior change."
 }

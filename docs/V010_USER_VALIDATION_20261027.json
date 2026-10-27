@@ -1,0 +1,21 @@
+{
+  "status": "USER_CONFIRMED_INTEGRATED_FEATURES_WITH_INPUT_TIMING_QUESTION",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793095588.266409",
+  "message_time_utc": "2026-10-27T10:06:28.266409+00:00",
+  "quote": "よし。全部入ってる。攻撃側の場合に□ボタンはいつから受け付けられるのだろうか。丸ボタンと受け付け開始が異なるように感じる",
+  "artifact": "SRW_NEW_INTEGRATED_v010_TEST.chd",
+  "chd_sha256": "89e37827bede1b338f4496212099e1de61fdb9198b8acf3fcab8883997b05021",
+  "delivery_commit": "a75d54cec200f9d7713fc4cb0f24c746cf6acf9b",
+  "reported_scope": "User confirmed all requested integrated features are included in v010; preceding requested checks were battle skip/HP, Voltes cut, and two replacement tracks. Not an exhaustive per-route/campaign test.",
+  "timing_observation": "Player Square acceptance appears to start differently from Circle; user asks when. Static read-only investigation, no behavioral change authorized.",
+  "current_baseline": "v010, exact existing bytes; v007/v009 retained",
+  "not_established": [
+    "Measured CD/cache-hit/runtime speed improvements",
+    "All campaign/special classes/emulators/long-term stability",
+    "Frame-exact visible screen-to-input latency"
+  ],
+  "next_action": "Document confirmation and explain current input contract only; no code/media change.",
+  "input_investigation": "PLAYER_SQUARE_ACCEPTANCE_TIMING.md",
+  "sound_observation_message": "1793095714.590119",
+  "original_circle_sound_question": "1793095767.734009"
+}

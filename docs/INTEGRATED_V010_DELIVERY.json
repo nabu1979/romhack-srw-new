@@ -1,6 +1,6 @@
 {
   "schema": "srw-new-integrated-v010-delivery-v1",
-  "status": "DELIVERED_REPAIRED_ALL_FEATURE_TEST_PENDING_USER",
+  "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v010_TEST_20261027T0950",
   "files": [
     {
@@ -61,11 +61,12 @@
     "virtual_ZIP_CRC_member_hash": true,
     "actual_CHD_reconstructed_and_hashed": true
   },
-  "runtime_verified": false,
+  "runtime_verified": "USER_CONFIRMED_WITHIN_REPORTED_INTEGRATED_TRIAL",
   "limits": [
     "BIOS services are modeled even in native CRC/init test.",
-    "Actual combined battle skip/demo cut/music playback awaits user trial.",
+    "User confirmed combined features; exhaustive cases and frame-exact input latency are not established.",
     "Original v007/v009 and original media preserved."
   ],
-  "independent_review": "Astra bounded source review found no clear blocker; padding/ranges/CRC/root logical length and strict startup checked, not actual hardware approval."
+  "independent_review": "Astra bounded source review found no clear blocker; padding/ranges/CRC/root logical length and strict startup checked, not actual hardware approval.",
+  "user_validation": "V010_USER_VALIDATION_20261027.json"
 }
