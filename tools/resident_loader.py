@@ -82,7 +82,7 @@ def exe(body,base,entry,stack=0x801fff00):
     struct.pack_into('<IIII',h,0x10,entry,0,base,len(body));struct.pack_into('<I',h,0x30,stack)
     return bytes(h)+body
 
-def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=(), data_ranges=()):
+def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None, metadata_ranges=(), data_ranges=(), scatter_manifest=None):
     need(expected_sha == MEM8_SHA and sha(target)==expected_sha,'Reviewed SetMem8 NEW BOOT required for resident publication')
     need(target[:8]==b'PS-X EXE','PS-X EXE header')
     entry,gp,load,size=struct.unpack_from('<IIII',target,0x10)
@@ -91,8 +91,15 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
     need(load+size<=STAGING, 'Target excludes bootstrap staging/code')
     need(len(target)==2048+size,'Exact target file length')
     need(word(target,0x28)==word(target,0x2c)==word(target,0x34)==0,'No loader BSS/stack-size side effects')
-    need(aux_base==0x80200000 and 0<len(aux)<=0x10000 and len(aux)%4==0 and aux_base+len(aux)==reserved_end,'DuckStation expanded-RAM core range only')
-    need(init_entry is None or aux_base<=init_entry<aux_base+len(aux) and init_entry%4==0,'Resident init entry')
+    if scatter_manifest is None:
+        need(aux_base==0x80200000 and 0<len(aux)<=0x10000 and len(aux)%4==0 and aux_base+len(aux)==reserved_end,'DuckStation expanded-RAM core range only')
+        code_ranges=[(aux_base,aux_base+len(aux))]
+    else:
+        from resident_scatter_contract import validate
+        validate(scatter_manifest,aux)
+        need(aux_base==0x80200000 and reserved_end==0x80210000,'Scatter preserves old core window')
+        code_ranges=[(e['destination'],e['destination']+e['size']) for e in scatter_manifest['code_extents']]
+    need(init_entry is None or init_entry%4==0 and any(lo<=init_entry<hi for lo,hi in code_ranges),'Resident init entry')
     need(init_entry is not None or not metadata_ranges, 'Stateful metadata requires explicit initialization')
     out=[]
     for address,before,new in patches:
@@ -110,6 +117,14 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
         need(i==0 or data[i-1][1]<=start, 'Non-overlapping data ranges')
     need(1<=len(out)<=40 and len(set(p[0]for p in out))==len(out),'Bounded unique patch set')
     chunks=[dict(offset=i,size=len(aux[i:i+0x8000]),crc=zlib.crc32(aux[i:i+0x8000])) for i in range(0,len(aux),0x8000)]
+    if scatter_manifest is not None:
+        need(init_entry is not None,'Scatter requires explicit initializer')
+        for lo,hi in ranges+data:
+            need(all(hi<=clo or chi<=lo for clo,chi in code_ranges),'Scatter code cannot alias metadata/data')
+        need(all(any(lo<=a and b<=hi for lo,hi in data) for a,b in
+                 [scatter_manifest['metadata'],scatter_manifest['payload']]),'New scatter data explicitly owned')
+        chunks=[dict(offset=x['file_offset'],destination=x['destination'],size=x['size'],crc=x['crc32'])
+                for x in scatter_manifest['chunks']]
     contract = dict(chunks=chunks,entry=entry,gp=gp,load=load,size=size,header_crc=zlib.crc32(target[:2048]),
         body_crc=zlib.crc32(target[2048:]),aux_crc=zlib.crc32(aux),target_sha256=sha(target),aux_sha256=sha(aux),aux_size=len(aux),aux_base=aux_base,reserved_end=reserved_end,
         header_fields=[word(target,o)for o in range(0x10,0x38,4)],patches=out,init_entry=init_entry,metadata_ranges=ranges,
@@ -123,19 +138,60 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
         contract['data_ranges']=data
         contract['ownership']['data']=data
         contract['ownership']['data_window']=[0x80220000,0x80800000]
+    if scatter_manifest is not None:
+        import copy
+        contract['scatter_manifest']=copy.deepcopy(scatter_manifest)
+        contract['ownership']['code_extents']=code_ranges
     return contract
+
+def _scatter_check(c):
+    # Runtime generator has hashes, not file bytes. Recheck geometry and all
+    # duplicated CRC/size/offset fields; make_contract validated actual bytes.
+    from resident_scatter_contract import BASE,CORE_SIZE,EXT_BASE,EXT_MAX,OLD_ZERO,NEW_DATA_MAX
+    m=c['scatter_manifest'];e=m['code_extents']
+    need(m.get('schema')=='new-resident-scatter-proposal-v1' and m.get('production_supported') is False and
+         m.get('executable_loader') is False,'Exact bounded scatter manifest schema')
+    need(len(e)==2 and (e[0]['file_offset'],e[0]['destination'],e[0]['size'])==(0,BASE,CORE_SIZE),'Legacy scatter extent')
+    need((e[1]['file_offset'],e[1]['destination'])==(CORE_SIZE,EXT_BASE) and
+         0<e[1]['size']<=EXT_MAX and e[1]['size']%4==0,'Extension scatter extent')
+    need(c['aux_base']==BASE and c['reserved_end']==BASE+CORE_SIZE and
+         c['aux_size']==m['file_size']==CORE_SIZE+e[1]['size'] and
+         c['aux_sha256']==m['file_sha256'],'Scatter file identity/size')
+    need(m['old_zero']==list(OLD_ZERO),'Old zero range preserved')
+    md,pd=m['metadata'],m['payload']
+    need(len(md)==len(pd)==2 and all(isinstance(x,int) and x%4==0 for x in md+pd) and
+         md[0]==EXT_BASE+e[1]['size'] and md[0]<md[1]==pd[0]<pd[1] and
+         pd[1]-md[0]<=NEW_DATA_MAX,'New data geometry')
+    need(m['zero_ranges']==[list(OLD_ZERO),md,pd],'Explicit zero excludes code')
+    need(c['init_entry'] is not None and c['init_entry']%4==0 and
+         any(x['destination']<=c['init_entry']<x['destination']+x['size'] for x in e),'Scatter initializer')
+    expected=[];n=0
+    for extent in e:
+        need(0<=extent['crc32']<=0xffffffff,'Extent CRC')
+        for local in range(0,extent['size'],0x8000):
+            x=m['chunks'][n];size=min(0x8000,extent['size']-local)
+            need((x['file_offset'],x['destination'],x['size'])==
+                 (extent['file_offset']+local,extent['destination']+local,size),'Exact chunk geometry')
+            expected.append(dict(offset=x['file_offset'],destination=x['destination'],size=size,crc=x['crc32']));n+=1
+    need(n==len(m['chunks'])==3 and c['chunks']==expected,'Exactly three scatter chunks')
+    need(e[1]['crc32']==expected[2]['crc'],'Extension whole/chunk CRC identity')
+    for lo,hi in c.get('metadata_ranges',[])+c.get('data_ranges',[]):
+        need(all(hi<=x['destination'] or x['destination']+x['size']<=lo for x in e),'Data/code aliases')
+    need(all(any(lo<=a and b<=hi for lo,hi in c.get('data_ranges',[])) for a,b in (md,pd)),'New data ownership')
+    return e
 
 def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     need(guard_mode == 'full', 'Full original-body CRC required')
     need(isinstance(target_name,str) and re.fullmatch(r'[A-Z0-9_]{1,8}\.[A-Z0-9_]{1,3};1',target_name) is not None, 'Target name must be uppercase ASCII root ISO8.3 with version ;1, without a path')
     need(target_name == TARGET_NAME, 'Exact independently identified NEW target name')
+    extents=_scatter_check(c) if 'scatter_manifest' in c else None
     chunks=c['chunks']
-    need(1<=len(chunks)<=2 and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')
+    need(1<=len(chunks)<=(3 if extents else 2) and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')
     offset=0
     for x in chunks:
         need(x['offset']==offset and 0<x['size']<=0x8000 and x['size']%4==0 and 0<=x['crc']<=0xffffffff,'Contiguous aligned chunk')
         offset+=x['size']
-    need(c['aux_base']==0x80200000 and offset<=0x10000,'Core range excludes metadata at 80210000')
+    need(c['aux_base']==0x80200000 and offset<=(0x14000 if extents else 0x10000),'Core file bound')
     a=Asm(BASE);a.label('entry');a.add('sp','sp',-FRAME)
     for i,r in enumerate(PRESERVE):a.sw(r,16+4*i,'sp')
     # Existing BIOS syscall API. Remember canonical entry critical-state.
@@ -185,12 +241,19 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
         a.ck('v0',x['size'],'aux_close_fallback')
         a.label(f'chunk{index}_crc_begin');a.li('a0',STAGING);a.li('a1',x['size']);a.call('crc32')
         a.label(f'chunk{index}_crc_end');a.ck('v0',x['crc'],'aux_close_fallback')
-        a.sys(1);a.li('s1',STAGING);a.li('s2',c['aux_base']+x['offset']);a.li('s3',x['size']//4)
+        a.sys(1);a.li('s1',STAGING);a.li('s2',x['destination'] if extents else c['aux_base']+x['offset']);a.li('s3',x['size']//4)
         a.label(f'copy_loop{index}');a.load('t0',0,'s1');a.sw('t0',0,'s2')
         a.add('s1','s1',4);a.add('s2','s2',4);a.add('s3','s3',-1);a.b(5,'s3','zero',f'copy_loop{index}')
         a.sys(2)
     a.mov('a0','s0');a.call('close');a.negative('v0','fallback');a.sys(1)
-    a.label('copied_crc_begin');a.li('a0',c['aux_base']);a.li('a1',c['aux_size']);a.call('crc32');a.label('copied_crc_end');a.ck('v0',c['aux_crc'],'fallback')
+    if extents:
+        a.label('copied_crc_begin')
+        for index,extent in enumerate(extents):
+            a.label(f'copied_extent{index}_crc_begin');a.li('a0',extent['destination']);a.li('a1',extent['size']);a.call('crc32')
+            a.label(f'copied_extent{index}_crc_end');a.ck('v0',extent['crc32'],'fallback')
+        a.label('copied_crc_end')
+    else:
+        a.label('copied_crc_begin');a.li('a0',c['aux_base']);a.li('a1',c['aux_size']);a.call('crc32');a.label('copied_crc_end');a.ck('v0',c['aux_crc'],'fallback')
     # No consumer may run until every preimage passed and state is initialized.
     a.sys(1);a.addr('s1','patches');a.li('s2',len(c['patches']))
     a.label('preimage_loop');a.load('t0',0,'s1');a.load('t1',4,'s1');a.load('t2',0,'t0');a.b(5,'t1','t2','target_stop' if guard_mode=='reduced' else 'handoff')
@@ -236,6 +299,6 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     a.data('header_fields',struct.pack('<10I',*c['header_fields']));a.data('patches',b''.join(struct.pack('<III',*p)for p in c['patches']));a.data('probe_word',bytes(4))
     body=a.finish();need(len(body)<=4096,f'Wrapper code/data exceeds owned 4096B: {len(body)}')
     if guard_mode=='reduced':a.labels['publication_store']=a.labels['publish']+16
-    stages={name:dict(begin=a.labels[name+'_crc_begin'],end=a.labels[name+'_crc_end'],bytes=size,crc_function_instructions=21*size+9)for name,size in [('header',2048),('body',c['size']),*[(f'chunk{i}',x['size']) for i,x in enumerate(chunks)],('copied',c['aux_size'])] if name!='body' or guard_mode=='full'}
+    stages={name:dict(begin=a.labels[name+'_crc_begin'],end=a.labels[name+'_crc_end'],bytes=size,crc_function_instructions=21*size+9)for name,size in [('header',2048),('body',c['size']),*[(f'chunk{i}',x['size']) for i,x in enumerate(chunks)],*([(f'copied_extent{i}',x['size']) for i,x in enumerate(extents)] if extents else [('copied',c['aux_size'])])] if name!='body' or guard_mode=='full'}
     return dict(exe=exe(bytes(BASE-STAGING)+body.ljust(4096,b'\0'),STAGING,BASE,stack=c['header_fields'][8]),rows=a.rows,labels=a.labels,contract=c,code_data_bytes=len(body),frame=FRAME,stages=stages,target_name=target_name,guard_mode=guard_mode,runtime_body_crc=guard_mode=='full',wrapper_name=WRAPPER_NAME,helper_name=HELPER_NAME)
 

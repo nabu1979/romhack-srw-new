@@ -30,3 +30,22 @@ v007は64KiB code枠`80200000..80210000`に432Bしか残らず、直後は既存
 対象cacheの効果/安全条件が成立する前に汎用poolや大量code移動へ広げない。現段階では実装成功/納品/実速度改善の主張なし。
 
 [追加spanの独立契約](../tools/resident_scatter_contract.py)と[4つの限定テスト](../tools/test_resident_scatter_contract.py)を追加した。旧64KiB＋追加code最大16KiBのfile連結/別RAM配置、32KiB以下のchunk、code非zero・metadata/payload非重複・file/extent/chunk/copy後CRCを検査する純manifest/copyモデル。production loader対応・CD read cache実装ではない。16KiBは検証上限で、実予約は必要量のみ。
+
+## 限定実装 checkpoint（2026-10-27、媒体未生成）
+
+上の純manifest段階から、`skip_cache_extension.py`で固定BOM raw cacheを接続した。v007の64KiBは全byte同一のまま、追加code `8023D000..8023F000`（使用6096B）、metadata `8023F000..8023F100`、payload `8023F100..80248100`へ分離。連結fileは73728B。loaderはscatter manifest指定時のみ3chunk・各extent CRCに対応し、未指定なら旧出力を保持する。cold initは旧初期化後に新metadata/payloadだけをzeroする。媒体builderは実file長でsector数を算出するが、今回媒体はまだ作成していない。
+
+元MAP decoderの戻りアドレス認証を壊さないため、そのhookは変更しない。追加BOOT hookはBSS call `800BE860`（原JAL800322F4）で、元BSS実行後、既存READYと原MAP命令/delayの一致を確認してF090の限定readを置換する。原BSS return・全register/HI/LO保持、必要時のみFlushCache。root/restoreはraw VALIDを落として既存bridgeへ戻す。
+
+raw helperは発行元RA8014F098・親8014D794・file25h・dst801B0000・directory6語・固定raw CRC32・VMroot/GEN/MAPepoch・SDK mediaepochを照合。fill中非公開、元成功後のみVALIDを公開。hitも18sectorだけcopyし、後続の元64KiBcopyと範囲外stagingを変えない。未知要求は元read。
+
+SDK idle guardは既知の完了status/callback/modeとpending IRQ/DMAを確認し、CRCを割込禁止区間の外で行う。割込禁止区間は再確認＋36KiBcopyのみで、元read/poll/waitを入れない。CD status58hのDRQ残りは元仕様なので拒否/消費せず保持する。mediaepochは原shell-open IRQ producerに従って照合。原イベント発行は偽造しない。元CDイベントの間接consumerまでの全称証明や実hardware待ち時間は未確認。
+
+### 現在の証拠と未完
+
+- `test_skip_cache_extension` 2 tests：元MAP loader/decoder/BSSを実行し、cold/reload各1read/1decode/1BSS、same-IDは0read/0decode/1BSS。旧ABIと全GPR/HI/LO一致、load hazardなし。CD/BIOS境界はmodel。追加flushは初回patch時のみ。
+- loader/scatter/media geometry・raw helper/idle guardには個別テストあり。実生成extensionとraw readerの再接続、root/restoreの全bridge比較、最終既存回帰は進行中。このcheckpointを全体PASS/試用可能と扱わない。
+- 冷状態ではCRCとcopyのCPU費用が増える。warmは原read/readsyncを省ける設計だが、命令数と実CD待ち時間の損益は別。実効果・頻度・速度は本人試験前で未測定。
+- cache1・skip・Voltescutの旧codeは不変。ただし新loader/初期化/overlay接続を含む統合検証の代用にはしない。
+
+[元read境界](BOM_NATIVE_READ_BOUNDARY_CHECKS.json)、[元命令identity](BOM_RAW_CACHE_SOURCE_IDENTITY.json)は限定実行と原本照合の証拠。原本データ自体は非公開作業領域のみ。

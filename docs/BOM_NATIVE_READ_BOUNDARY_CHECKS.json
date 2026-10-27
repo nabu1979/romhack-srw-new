@@ -1,0 +1,140 @@
+{
+  "status": "PASS_EXPLICIT_CD_BOUNDARY_MODEL",
+  "cases": [
+    {
+      "pending_readsync_polls": 0,
+      "native_instruction_count": 45365,
+      "calls": [
+        {
+          "entry": "0x8004ba74",
+          "args": [
+            "0x2",
+            "0x801fdfb8",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x0",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004e4f4",
+          "args": [
+            "0x12",
+            "0x801b0000",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004e5fc",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x80"
+          ]
+        }
+      ],
+      "copy64KiB_equal_read18sectors_plus_preserved_tail": true,
+      "load_hazards": 0,
+      "native_sdk_position_converters_executed": true
+    },
+    {
+      "pending_readsync_polls": 2,
+      "native_instruction_count": 45463,
+      "calls": [
+        {
+          "entry": "0x8004ba74",
+          "args": [
+            "0x2",
+            "0x801fdfb8",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x0",
+            "0x0",
+            "0x0"
+          ]
+        },
+        {
+          "entry": "0x8004e4f4",
+          "args": [
+            "0x12",
+            "0x801b0000",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004e5fc",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x0",
+            "0x0",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004e5fc",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004ba04",
+          "args": [
+            "0x0",
+            "0x0",
+            "0x80"
+          ]
+        },
+        {
+          "entry": "0x8004e5fc",
+          "args": [
+            "0x1",
+            "0x0",
+            "0x80"
+          ]
+        }
+      ],
+      "copy64KiB_equal_read18sectors_plus_preserved_tail": true,
+      "load_hazards": 0,
+      "native_sdk_position_converters_executed": true
+    }
+  ],
+  "limits": [
+    "Actual command/read/readsync are modeled; no physical CD or IRQ timing",
+    "Native original F084, syncwrapper, requestsetup/pump and SDK LBA converters executed",
+    "Original64KiBcopy verified including 28KiB preexisting staging tail; no cache implementation yet"
+  ]
+}

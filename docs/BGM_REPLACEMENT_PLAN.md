@@ -11,14 +11,20 @@
 
 初期調査ではNEWはBGM_SEQ.BINとBGM_VAB.BINに分かれる。SRW3は原曲recordのSEQ・bank header・sample bodyの組を使う資料がある。従って曲名表だけの書換えではなく、表示番号→内部ID、SEQと使用音色/sampleの対応、loop/volume/元呼出先、各形式の互換性を原コード/素材で確認する。古いSRW3音楽resident試作の形式資料を、完成版がそのresident方式を採用した証拠へ転用しない。
 
-現時点は調査中。内部ID・曲素材・互換性・置換実装は未確定。素材の選定待ちはこの2曲について解消、フレーム素材は未決のまま。
+現時点は調査中。NEW内部IDは下記で確認済み、置換元曲素材・互換性・置換実装は未確定。素材の選定待ちはこの2曲について解消、フレーム素材は未決のまま。
 
 ## NEWの表示番号・元形式を確認
 
 原soundtest描画 `800D30DC..D30E8` はselection`800FD888`+1を表示。`800D3844..D385C` はtable`800F818C[selection]`、D3884/88でFF00をORし`80034170`へ渡す。今回の2項目はtable恒等で、表示25→selection24→**FF18**、35→34→**FF22**。table全体は恒等ではない。
 
-元音楽pair表`800862C8`は47組(seqindex,bankindex)、今回の2組は同番号。SEQ表`800863EC`、VAB表`80086568`。ID24はSEQ offset482451/length24110、bank offset4233408/length176640。ID34はSEQ offset658795/length8459、bank offset6018544/length110080。元volume/pan表`80086388`の両値は72/127。
+元音楽pair表`800862C8`は47組(seqindex,bankindex)、今回の2組は同番号。SEQ表`800863EC`、VAB表`80086568`。ID24はSEQ offset482451/length24110、bank offset4233408/length176640。ID34はSEQ offset658795/length8459、bank offset6018544/length110080。元volume/priority表`80086388`の両値は72/127。
 
 両対象はSEQ `pQES` version1、VAB `pBAV` version7。bank24はheader7712＋sample168928（10program/21tone/11sample）、bank34は5664＋104416（6/11/8）。sample-size表合計とbody長が一致。SRW3も同系の容器だが、loop/SDK/programmap/SPU容量まで互換確定ではない。
 
 元内部ID/play/stop/呼出先を維持して該当SEQ＋bank pairだけを差し替え、offset/length表とISO領域を再構築する案。SRW3 record先頭の容器用8BはNEW SEQへ混入させない。SRW3原byte/曲名indexの同定は既存private保管媒体の復旧後に行う。これらは調査値であり置換媒体未生成。
+
+## 曲名同定の訂正（2026-10-27）
+
+本人 `1793086468.962469` はPS1 record13/05の試聴に「全然違うので私が持っている曲順が違うようだ。ネットで調べられるはず」と回答。両候補を対象から除外し、14/6をPS1内部順へ結び付ける推測を停止した。
+
+[公開SFC版の曲順](https://downloads.khinsider.com/game-soundtracks/album/super-robot-wars-taisen-3-1993-snes)には14 Evil Machine／6 Intermissionが一致する。希望がSFC音源かは本人確認待ちであり、PS1同名・別名曲へ代用しない。SFC音源なら上記PS1 SEQ/VAB直接置換案のままでは成立せず、SPC/BRRからNEW形式への別の変換設計・音色・loop・容量検証が必要。現在のPS1形式調査は参考として保持し、対象曲同定の証拠とはしない。音声・素材取得や新たな置換実装はこの確認待ちとは独立に開始しない。

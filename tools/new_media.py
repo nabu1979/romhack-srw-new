@@ -122,7 +122,27 @@ def free_sector(b,lba):
     need(b[:12]==xa.SYNC and b[12:15]==xa.address(lba) and b[15]==2,'free sector address')
     need(not any(b[16:2072]) and xa.regenerated(b)==b,'free zero/parity preimage')
 
-def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes):
+def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None):
+    """Pure named-artifact geometry; no disc I/O or write authorization."""
+    need(wrapper_size==38912,'wrapper bounded geometry')
+    if scatter_manifest is None:
+        need(len(core)==65536,'legacy core size')
+    else:
+        from resident_scatter_contract import validate
+        validate(scatter_manifest,core)
+        need(65536<len(core)<=81920,'bounded scatter core size')
+    extents={'NEWBOOT.EXE':(FREE_BEGIN,wrapper_size),'NEWCORE.BIN':(FREE_BEGIN+19,len(core))}
+    end=FREE_BEGIN+19+(len(core)+DATA-1)//DATA
+    need(end<=FREE_END,'new extents fit reviewed free region')
+    return extents,end
+
+
+def new_extent_submode(lba,end):
+    need(FREE_BEGIN<=lba<end<=FREE_END,'new sector geometry')
+    return 0x89 if lba in (FREE_BEGIN+18,end-1) else 8
+
+
+def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, scatter_manifest=None):
     blobs={}
     for name,path in zip(NAMES,(wrapper,core,target)):
         with regular(path) as f:
@@ -132,8 +152,8 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes):
     need(len(w)==38912 and w[:8]==b'PS-X EXE' and struct.unpack_from('<IIII',w,0x10)==(0x801e8000,0,0x801e0000,36864),'wrapper bounded geometry')
     need(struct.unpack_from('<I',w,0x30)[0]==0x801ffff0,'original stack geometry')
     need(b'cdrom:\\SLPS_005.50;1\0' in w and b'cdrom:\\NEWCORE.BIN;1\0' in w,'new wrapper names')
-    need(len(c)==65536 and sha(t)==TARGET_SHA,'bounded core and reviewed MEM8 target only')
-    extents={'NEWBOOT.EXE':(FREE_BEGIN,len(w)),'NEWCORE.BIN':(FREE_BEGIN+19,len(c))}; end=FREE_BEGIN+51
+    need(sha(t)==TARGET_SHA,'reviewed MEM8 target only')
+    extents,end=new_extent_layout(c,len(w),scatter_manifest)
     with regular(track1) as f,regular(track2) as audio:
         fps=[fingerprint(x) for x in (f,audio)]
         need(fps[0][2]==SECTORS*RAW and hashfile(f)==TRACK1_SHA,'original Track1 SHA/size')
@@ -160,7 +180,7 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes):
         for l,payload in sorted(payloads.items()):
             old=sector(f,l);new=bytearray(old)
             if FREE_BEGIN<=l<end:
-                free_sector(old,l);mode=0x89 if l in (FREE_BEGIN+18,end-1) else 8
+                free_sector(old,l);mode=new_extent_submode(l,end)
                 new[16:24]=bytes((0,0,mode,0))*2
             else:xa.validate_sector(old,l)
             new[24:2072]=payload;new=xa.regenerated(new)
@@ -195,8 +215,11 @@ def write_track(source,dest,pairs,sectors,expected_sha):
     need(initial==fingerprint(source),'source changed during write/readback')
     return after.hexdigest()
 
-def write(track1,track2,wrapper,core,target,expected_artifact_hashes,expected_plan_hash,private_output):
-    report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes)
+def write(track1,track2,wrapper,core,target,expected_artifact_hashes,expected_plan_hash,private_output,scatter_manifest=None):
+    if scatter_manifest is None:
+        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes)
+    else:
+        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes,scatter_manifest=scatter_manifest)
     need(plan_hash(report)==expected_plan_hash,'reviewed complete plan SHA')
     out=Path(private_output).absolute()
     need(out.resolve()==out and 'private' in out.parts and not os.path.lexists(out),'fresh private output')

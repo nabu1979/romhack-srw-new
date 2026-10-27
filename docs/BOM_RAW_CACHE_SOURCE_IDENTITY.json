@@ -1,0 +1,43 @@
+{
+  "status": "SOURCE_AND_ORIGINAL_ASSET_IDENTITY_ONLY_NO_CACHE_OR_CD_TRIAL",
+  "file_id_hex": "0x25",
+  "file_id_decimal": 37,
+  "name": "MAP/BOM0_0.DAT",
+  "iso_lba": 30717,
+  "logical_bytes": 35761,
+  "sector_count": 18,
+  "transfer_bytes": 36864,
+  "logical_sha256": "f2d4842d24d262a2862a23b344549bc4fb89b7c9b0dde0ba4d1c6b49e56f525a",
+  "transfer_sha256": "eb1a67ee2a0359c5c886965e621cb4a9a5ed8479f6526a3ac2a27eb4c7e3f125",
+  "transfer_crc32": "8a5be313",
+  "native_copy_bytes": 65536,
+  "staging_tail_not_written_by_read": 28672,
+  "directory_24b_sha256": "ada20cdc25a9a722dedfb6b170a07546b51f65696e1dab88fad1f610f8b8a072",
+  "native_spans": [
+    {
+      "start": "0x80032a18",
+      "end": "0x80032c08",
+      "sha256": "24bce4e1cb59e54f3a86a79434809e1202b3f2b69f2bd6123fe30c493a681275"
+    },
+    {
+      "start": "0x80032c08",
+      "end": "0x8003300c",
+      "sha256": "a7a4b5b5bd273460c0a530bb8f5da983a243e3eaffd06c86cec5779a7a2aba68"
+    },
+    {
+      "start": "0x8014d770",
+      "end": "0x8014d7a4",
+      "sha256": "f936e29808f260f89c300d96910930d70033fa15052602f490dd5c6c5200409d"
+    },
+    {
+      "start": "0x8014f084",
+      "end": "0x8014f14c",
+      "sha256": "d0d205026d7706b3b3d3228e0dcd4d8d400558c363664a230cd2c11e55e1588c"
+    }
+  ],
+  "limits": [
+    "No physical transfer trace; sector count derived from original setup code/ISO size",
+    "Native reader return is destination not byte count",
+    "No all-kill frequency or latency claim; no production hook changes"
+  ]
+}
