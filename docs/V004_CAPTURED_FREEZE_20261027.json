@@ -1,0 +1,296 @@
+{
+  "status": "READ_ONLY_CAPTURED_V004_FREEZE; root cause not yet established",
+  "user_reference": "slack:D0CB4KXATJS:1792986354.615719:1793065719.039429",
+  "user_report": "state1 before Square; state2 after Square, neither battle scene nor cancel possible; progression stopped",
+  "observations_must_remain_separate": [
+    "Earlier user1793065509.159129 reported all three routes entering normal battle.",
+    "This new state2 shows admitted request waiting at acquire, not a clean native-battle fallback or recorded FAULT."
+  ],
+  "states": [
+    {
+      "state_sha256": "a126b6914354f5383c5b5e34796b09f8d0040993157f158974c5bface046e771",
+      "state_bytes": 1166454,
+      "format_version": 82,
+      "decoded_bytes": 10110573,
+      "ram_offset": 6754,
+      "ram_bytes": 8388608,
+      "ram_sha256": "2c1f69c76301307f72eab3622c841bb277e90b7bc87d2e8fde7c3a1741dfa0d9",
+      "resident_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+      "core_identity": "SHA256 over all 65536 resident bytes matches immutable expected core",
+      "sources": [
+        "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+        "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+      ],
+      "limitations": [
+        "Does not resume emulator or establish state timing at opcode93.",
+        "No VRAM/GPU, physical I/O or game acceptance is inferred."
+      ],
+      "boot_hook_words_all_match": true,
+      "map_player_hook_matches": true,
+      "vm": {
+        "IP": "0x8011731d",
+        "OPCODE": "0x2a",
+        "DEPTH": "0x2",
+        "OVERLAY": "0x1",
+        "CONDITION": "0xd040111"
+      },
+      "receipt": {
+        "VALID": 0,
+        "STAGE": 0,
+        "KIND": 2,
+        "CAP_DEPTH": 1,
+        "ANCHOR_DEPTH": 2,
+        "GEN": 1,
+        "REQUEST_GEN": 1
+      },
+      "state_words": {
+        "controller": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gpu": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lease": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asset": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "postdecode": [
+          1297106993,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "master": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sequence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "transaction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frame": 15519,
+      "native_queue_indices": [
+        28,
+        28
+      ],
+      "owned_pool_nonzero_bytes": 0
+    },
+    {
+      "state_sha256": "f319627f61e9b24c08e50fa0b43956e045a81bf5948842198c22a8c7e8f3d5e8",
+      "state_bytes": 1184087,
+      "format_version": 82,
+      "decoded_bytes": 10110573,
+      "ram_offset": 6754,
+      "ram_bytes": 8388608,
+      "ram_sha256": "d1ee8a20febc7d4ad5d1f238cb8b15900ec88c1944f2e25a271f6a74401b926d",
+      "resident_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+      "core_identity": "SHA256 over all 65536 resident bytes matches immutable expected core",
+      "sources": [
+        "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+        "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+      ],
+      "limitations": [
+        "Does not resume emulator or establish state timing at opcode93.",
+        "No VRAM/GPU, physical I/O or game acceptance is inferred."
+      ],
+      "boot_hook_words_all_match": true,
+      "map_player_hook_matches": true,
+      "vm": {
+        "IP": "0x80074046",
+        "OPCODE": "0x93",
+        "DEPTH": "0x3",
+        "OVERLAY": "0x1",
+        "CONDITION": "0xd040111"
+      },
+      "receipt": {
+        "VALID": 1,
+        "STAGE": 3,
+        "KIND": 2,
+        "CAP_DEPTH": 2,
+        "ANCHOR_DEPTH": 3,
+        "GEN": 1,
+        "REQUEST_GEN": 1
+      },
+      "state_words": {
+        "controller": [
+          1,
+          1,
+          4,
+          17762,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gpu": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lease": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asset": [
+          1,
+          0,
+          2149626128,
+          2149265408,
+          2149023748,
+          2149294208,
+          2149039182,
+          28800
+        ],
+        "task": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "postdecode": [
+          1297106993,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "master": [
+          1,
+          4,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sequence": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "transaction": [
+          1,
+          4,
+          2,
+          17762,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "frame": 17763,
+      "native_queue_indices": [
+        62,
+        62
+      ],
+      "owned_pool_nonzero_bytes": 0
+    }
+  ],
+  "source_interpretation": {
+    "controller_phase1": "ACQUIRE",
+    "transaction_phase1": "BACKUP",
+    "gpu_phase0": "No resident backup transfer recorded as issued",
+    "state2_master_valid": true,
+    "state2_no_lease_or_display_task_started": true
+  },
+  "hypotheses_not_facts": [
+    "Normal mainloop submits CLUT/OT GPU work before VM; idle-before-backup at that point may repeatedly yield. Actual time sequence unmeasured."
+  ],
+  "prior_model_gap": "Candidate replay stops after master.admit and excludes native outer scheduler, per-frame GPU enqueue, IRQ/DMA/GPU. Lifecycle fixtures explicitly complete DMA and use synthetic CLUT copies.",
+  "restrictions": [
+    "No fault clear, forced commit, queue clear, original state modification, production patch or new media.",
+    "New state pair identifies a freeze path; does not retroactively explain all earlier native-battle fallbacks."
+  ]
+}

@@ -69,3 +69,7 @@ cat SRW_NEW_MAP_SKIP_v004_TEST.zip.001 SRW_NEW_MAP_SKIP_v004_TEST.zip.002 SRW_NE
 前回再生は旧v003のRAMへ候補coreと11 BOOThook語を入れ、元入力からmaster.admitの戻りまで実行した。外側scheduler、per-frame callback、IRQ/DMA/GPUは実行せず、実BOOT cold initや新MAPロードを通した試験でもない。3seedは乱数差だけで、frame進行差を試していない。入場後のacquireも対象外。これらを実経路との差として監査する。
 
 新stateでは配布core/BOOTpatch/MAP再ロードの同一性を先に検査し、receipt生成→世代/文脈→93→normal guard/snapshot/plan/assets→clean acquire拒否の順で最初の拒否を探す。通常戦闘へ戻るclean fallbackと、active faultの待機を区別する。根拠のないguard緩和や推測修正版の再配布はしない。
+
+### 別観測：□後に進行不能
+
+本人 `1793065719.039429` の追加stateは別フォルダで保持。両stateの配布v004 core/11 BOOThook/MAP player hook一致を確認した。state2は93・有効receiptと表示計画を保持し、controller ACQUIRE / transaction BACKUP / GPU未発行 / lease未取得。入場拒否ではなく取得開始前のpending状態で、保存時点のFAULTではない。保存CPUは元VSync待ち内であり、1枚のsnapshotから永久停止や毎frame starvationを確定しない。先の通常戦闘遷移3経路との原因共通性も未証明。[比較証拠](V004_CAPTURED_FREEZE_20261027.json)。

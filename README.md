@@ -60,3 +60,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 - [MEM8診断](docs/DIAGNOSTIC_V001.md)／[本人の第1話到達](docs/USER_MEM8_VALIDATION.json)：この診断版の限定確認。skip表示完成を意味しない。
 - [runtime制約](docs/RUNTIME_CHECKPOINT.md)：承認済みエミュレーターの表示環境制約を記録。今回この環境調査を再開しない。
 - [未配布MAP展開cache試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)：通常CD読込みを維持したnativeモデル。暖機後命令数約17.4%減、初回負担回収は再利用5回。実時間やCD読込み削減の実証ではなく、配布CHDへ未反映。今回の要件見直しへcache実装を混ぜない。
+
+## v004追加診断state（2026-10-27）
+
+本人から追加されたstateでは、□後に通常戦闘へ入らず進行不能との別症状が報告された。[読取り専用の状態比較](docs/V004_CAPTURED_FREEZE_20261027.json)で配布coreとBOOT/MAP hook一致、表示admission通過、取得前BACKUP待機を確認。保存瞬間はFAULTではなく、永久停止箇所の確定でもない。先の全3経路通常戦闘報告とは分けて調査し、新媒体は配布しない。
