@@ -2,6 +2,10 @@
 
 本人 `1793015300.055669` により実装再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。v002はHP/結果表示のない制御試作であり完成版ではない。現在は新しいsource-only候補を結合・検証中。**v003 TEST CHDとprivate Drive再結合は検証済み、実ゲーム確認は未実施**。[試用範囲](MAP_SKIP_V003_TRIAL.md)と[配布記録](MAP_SKIP_V003_DELIVERY.json)を参照。
 
+## 本人試用で判明した未成立（2026-10-27）
+
+[本人報告](V003_USER_FAILURE_20261027.json)では、タイミング改善のみ確認、移動後攻撃と反撃で通常戦闘へ進みskip未成立。以下のsource/model証拠は実ゲームの受入合格ではなかった。最新調査はreceipt維持→93→normal-map/snapshot/plan/assetsの最初の拒否点に絞り、元初期化/前処理由来の実値とfixtureの盲点を照合する。格子表示など正常featureでもrejectする条件はあるが、本人実値が未取得なので根本原因と決めつけない。
+
 ## 入力と元帰路
 
 - [後段決定待ち](PLAYER_LATER_DECISION_AUDIT.json)：旧opcode21より後の2A0C01が自機の決定待ち。自機2callerと反撃0E03の別経路を[adapter](MAPPED_FINAL_PROMPT_ADAPTER_AUDIT.json)で認証し、同promptでrelease→mapped□単独の場合だけ元決定へ局所○bitを加える。raw入力全般の置換はしない。

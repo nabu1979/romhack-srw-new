@@ -1,0 +1,37 @@
+{
+  "status": "USER_REPORTED_SKIP_NOT_ENTERED_CAUSE_UNDETERMINED",
+  "date": "2026-10-27",
+  "tested_candidate": "SRW_NEW_MAP_SKIP_v003_TEST.chd",
+  "recorded_chd_sha256": "6d99f78846f5e301123d3323c649eb29d5579d089e54f478dabca9ac38628bfe",
+  "reconstructed_source_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "reports": [
+    {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793059704.909039",
+      "text": "□を押せるタイミングは正しくなったが、戦闘が始まったよ"
+    },
+    {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793059822.281419",
+      "text": "移動後攻撃だよ"
+    },
+    {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793059892.302519",
+      "text": "反撃も同じだね"
+    }
+  ],
+  "confirmed_by_user": [
+    "□受付のタイミングは改善したとの報告",
+    "移動後攻撃と反撃の両方で通常戦闘へ進み、期待したskipは成立しなかった"
+  ],
+  "not_confirmed": [
+    "当該実行のreceipt生成/維持、93到達、最初のadmission拒否位置",
+    "normal-map実RAM値、HP/MISS表示、結果同値性、実GPU/実I/O",
+    "再生成coreと配布記録hashは一致したが、今回本人が実際に読込んだCHDの再hashは未取得"
+  ],
+  "source_findings": [
+    "normal_admitはsnapshot/plan/assetsより先に走る。normal-map fixtureは原BOOT/MAP RAMへ人工的な受理値を上書きするので、実ゲームの入場可能性の証明ではなかった。",
+    "普通MAPの格子表示FECA0 mask8でもguardが拒否する。本人の当該bitは未観測であり、原因と断定しない。",
+    "元入力hook/receipt/gateとadmission各拒否を区別し、正常init/prelude由来値とfirst-rejectを優先する。",
+    "active GPU/owner faultの待機停止と、事前拒否で元演出へ戻る現象を混同しない。"
+  ],
+  "next": "元MAP正常初期化/共通prelude、受付receipt寿命、normal-map/snapshot/plan/assetsの最初の拒否点を追う。根拠なしのguard緩和やinput-only再配布をしない。"
+}
