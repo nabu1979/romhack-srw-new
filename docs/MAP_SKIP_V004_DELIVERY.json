@@ -1,0 +1,62 @@
+{
+  "status": "PARTS_VERIFIED_SINGLE_CHD_JOIN_UNCONFIRMED_AWAITING_CONTINUATION",
+  "parts_folder": {
+    "id": "1UtCtwKjrqD0KO9tlBqexZoGB4UHyyhnP",
+    "name": "SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055",
+    "parent_id": "16Yvum-_8-d_QGkbUGwy_GjLzXqJDLNQB",
+    "url": "https://drive.google.com/drive/folders/1UtCtwKjrqD0KO9tlBqexZoGB4UHyyhnP",
+    "shared": false
+  },
+  "uploads": [
+    {
+      "id": "1pctPGAWK5i-8thW9oAn0qV6UdhDqtsA9",
+      "name": "SRW_NEW_MAP_SKIP_v004_TEST.zip.001",
+      "bytes": 74445267,
+      "sha256": "249e1d27c10f3afbae0394431e8a3fba166038475877536621baf54a23171e72"
+    },
+    {
+      "id": "1cRzsf8i_1ipIXzJUAl1Cx1CRaMvURGN3",
+      "name": "SRW_NEW_MAP_SKIP_v004_TEST.zip.002",
+      "bytes": 74445267,
+      "sha256": "6609b0e7814b4b4d916fb38c52e3c8b17f21d6ae24f698caabc58d15479af51e"
+    },
+    {
+      "id": "1eRihN0kbBwYBWH3pvRiUBU-spAILIw6p",
+      "name": "SRW_NEW_MAP_SKIP_v004_TEST.zip.003",
+      "bytes": 74445267,
+      "sha256": "a2eac0fadbf37a77cebdb08e5c7b5c0323689b0469e76de4998204103e61d3d7"
+    },
+    {
+      "id": "1qgoggdFs7BbfRfSbgKBjmCquF3N5eQaI",
+      "name": "SRW_NEW_MAP_SKIP_v004_TEST.zip.004",
+      "bytes": 74445264,
+      "sha256": "2bbecece391a2e83e380f7ffe46b7b3749446ba10bad7875897e2cbfbd0eec07"
+    }
+  ],
+  "manifest_id": "1YIwoP6SirDs3qYaCdrz-nmhXSm4ISDo5",
+  "drive_full_part_readback": true,
+  "manifest_full_readback": true,
+  "archive": {
+    "name": "SRW_NEW_MAP_SKIP_v004_TEST.zip",
+    "bytes": 297781065,
+    "sha256": "275125246d44538abd31152c8a7dfd20743d8effeb28ee591f3db31c35bdafb2",
+    "md5": "6bc7161ec5218800f327522f1ec4af29"
+  },
+  "source": {
+    "name": "SRW_NEW_MAP_SKIP_v004_TEST.chd",
+    "bytes": 297780891,
+    "sha256": "e5fa7534ddc246481a698f452e7c041cefcb98cc36b5ab57052846dcb4b6b990",
+    "md5": "b8f46497dea77ba53228e8e21939671b"
+  },
+  "zip_crc_and_member_hash_verified": true,
+  "colab": {
+    "verified": false,
+    "notebook_id": "1UwbwhAmL-KsBVamnivEf14CSEjr26fQs",
+    "blocker": "Google login verified and current Drive-connect action approved by user1793063087.600829; automated approval review subsequently stopped the agent. Final connection state and single-CHD join are unconfirmed. Await explicit user continuation before inspecting/retrying the blocked action.",
+    "joined_chd_created": null,
+    "joined_chd_verified": false
+  },
+  "gameplay_verified": false,
+  "human_parts_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055/",
+  "user_continuation_requested": "slack:D0CB4KXATJS:1792986354.615719:1793063178.954779"
+}
