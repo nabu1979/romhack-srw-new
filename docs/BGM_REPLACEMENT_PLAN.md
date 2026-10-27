@@ -11,7 +11,7 @@
 
 初期調査ではNEWはBGM_SEQ.BINとBGM_VAB.BINに分かれる。SRW3は原曲recordのSEQ・bank header・sample bodyの組を使う資料がある。従って曲名表だけの書換えではなく、表示番号→内部ID、SEQと使用音色/sampleの対応、loop/volume/元呼出先、各形式の互換性を原コード/素材で確認する。古いSRW3音楽resident試作の形式資料を、完成版がそのresident方式を採用した証拠へ転用しない。
 
-現時点は調査中。NEW内部IDは下記で確認済み、置換元曲素材・互換性・置換実装は未確定。素材の選定待ちはこの2曲について解消、フレーム素材は未決のまま。
+本人試聴でPS1原曲2つが確定し、native pair置換builderと限定容量検証を実装済み。ISO再配置・実SPU再生は未完。素材の選定待ちはこの2曲について解消、フレーム素材は未決のまま。
 
 ## NEWの表示番号・元形式を確認
 
@@ -21,14 +21,27 @@
 
 両対象はSEQ `pQES` version1、VAB `pBAV` version7。bank24はheader7712＋sample168928（10program/21tone/11sample）、bank34は5664＋104416（6/11/8）。sample-size表合計とbody長が一致。SRW3も同系の容器だが、loop/SDK/programmap/SPU容量まで互換確定ではない。
 
-元内部ID/play/stop/呼出先を維持して該当SEQ＋bank pairだけを差し替え、offset/length表とISO領域を再構築する案。SRW3 record先頭の容器用8BはNEW SEQへ混入させない。SRW3原byte/曲名indexの同定は既存private保管媒体の復旧後に行う。これらは調査値であり置換媒体未生成。
+元内部ID/play/stop/呼出先を維持して該当SEQ＋bank pairだけを差し替え、offset/length表とISO領域を再構築する案。SRW3 record先頭の容器用8BはNEW SEQへ混入させない。SRW3原byte/曲名indexは復旧済み原媒体と本人試聴を照合済み。これらは調査値であり置換媒体未生成。
 
 ## 曲名同定の訂正（2026-10-27）
 
 本人 `1793086468.962469` はPS1 record13/05の試聴に「全然違うので私が持っている曲順が違うようだ。ネットで調べられるはず」と回答。両候補を対象から除外し、14/6をPS1内部順へ結び付ける推測を停止した。
 
-[公開SFC版の曲順](https://downloads.khinsider.com/game-soundtracks/album/super-robot-wars-taisen-3-1993-snes)には14 Evil Machine／6 Intermissionが一致する。希望がSFC音源かは本人確認待ちであり、PS1同名・別名曲へ代用しない。SFC音源なら上記PS1 SEQ/VAB直接置換案のままでは成立せず、SPC/BRRからNEW形式への別の変換設計・音色・loop・容量検証が必要。現在のPS1形式調査は参考として保持し、対象曲同定の証拠とはしない。音声・素材取得や新たな置換実装はこの確認待ちとは独立に開始しない。
+公開SFC版曲順の14/6一致は希望版の証拠ではなかった。SFC変換案は不採用。
 
 ### 本人による版の確定
 
 本人 `1793087040.927159`「PS1版の該当の曲だよ。SFC版じゃない」。対象はPS1版で確定した。SFC公開曲順14/6との一致を希望版の根拠にはできず、SFC変換案は停止する。PS1曲の別名・実場面のBGM発行・原SEQ recordを照合し直す。曲名表に同名がないことを曲の不存在と扱わない。否定済みrecord05/13の再送や根拠の薄い候補の連続試聴は行わない。
+
+## 確定したnative置換（2026-10-27）
+
+本人 `1793088328.515719`「どちらもこれであっている。進めてね」。直前の試聴はPS1 SRW3 record60（Evil Machine、投稿1793088261.124119）とrecord49（作戦立てる？／Intermission、1793088266.560969）。従って **NEW FF18/record24←SRW3 record60、NEW FF22/record34←SRW3 record49** を確定とする。
+
+`tools/bgm_replacement.py` は原SEQ/VABそのものを使い、試聴用MP3は使用しない。原tempo/PPQN/events、NEW play/stop/loop呼出、音量/優先度を保持。他45曲の内容は不変。6 tests PASS（うち2はprivate原archiveを使う統合検査）。音声binaryは保存しない。
+
+- 新SEQ archive747,082B（−20,425B）、VAB8,008,768B（＋58,192B）。BOOT変更はSEQ/VAB offset/length表のみ。
+- 2曲のVAB header RAMサイズは元対象と同じ7,712B／5,664B。sample bodyは176,720B／154,816B。
+- 全47曲の最大sector転送spanはSEQ51,200B／VAB264,192Bで元最大を超えない。
+- 本人RAMコピー上の元SPU allocatorは両新sample bodyを確保成功（各677命令、強制解放なし、load hazard0）。全場面のfragmentation・実転送・再生・loop・音量は未検証。
+
+VAB増量のため元extentへの上書きではなくISO再配置が必要。最終音楽cacheのcatalog、directory identity、revisionを再構築後の実ファイルへ合わせる。現時点で媒体差替・配布はしていない。試聴同定成功とゲーム内置換成功を区別する。
