@@ -1,0 +1,82 @@
+{
+  "schema": "srw-new-current-integrated-build-v1",
+  "status": "USER_ACCEPTED_CURRENT_BASELINE",
+  "version": "v009",
+  "source_commit": "c863587d0987794173ba98ecac3f3bd67f1c5a76",
+  "delivery_record": "MUSIC_CACHE_V009_DELIVERY.json",
+  "user_validation": "V009_USER_VALIDATION_20261027.json",
+  "artifact_name": "SRW_NEW_MUSIC_CACHE_v009_TEST.chd",
+  "artifact_sha256": "8163596057a014b682a2fb8a3ae9dc6344e48bb5bee7fd6dcdd51d1315b780d7",
+  "artifact_bytes": 297812640,
+  "assets": {
+    "NEWCORE.BIN": {
+      "bytes": 74400,
+      "sha256": "df70c88f0dda16c01e2e7271e7fc93b504e3bca8c60d54de67c3fd0e97d0011e"
+    },
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "c1dc1d9b224ab6fee48b5c994d36877dc2f1f3ad1cd09de1a1af039a558b894f"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "71c9794bb0c45c643e4ac12b70352a50da4a7b3965f0b478598043f5f31be0e0"
+    },
+    "BGM_SEQ.BIN": {
+      "bytes": 731523,
+      "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+    },
+    "BGM_VAB.BIN": {
+      "bytes": 8008768,
+      "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+    },
+    "contract.json": {
+      "bytes": 8399,
+      "sha256": "f38a1311dd228ec29ad6ab55020bcbb11279aa6f469f91789316a2c9453c974d"
+    },
+    "music_profile.json": {
+      "bytes": 5421,
+      "sha256": "6f0150166e81fe47699789669a3775672692302e8212c07966bafa72dd83936e"
+    },
+    "target_profile.json": {
+      "bytes": 3425,
+      "sha256": "858e12c1f5ea4ba4ccb536d5f6286545d47304e79370429ccf6c30d6e0219905"
+    }
+  },
+  "included": [
+    "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
+    "v007 HP material decode reuse",
+    "v007 identified Voltes scene2 cut with one white transition",
+    "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
+    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49"
+  ],
+  "excluded": [
+    "Paused BOM raw cache v008",
+    "Unselected frame replacement",
+    "Special Disc transplantation"
+  ],
+  "build_profile": {
+    "compact_equal_seq": true,
+    "table_rows": 94,
+    "unique_tuples": 93,
+    "revision": 1639163913,
+    "seq_lba": 1046,
+    "vab_lba": 1404,
+    "se_seq_lba": 276407
+  },
+  "reproduction_order": [
+    "bgm_replacement.build(..., compact_equal_seq=True)",
+    "bgm_target_contract.build / validate",
+    "music_media_profile.build with replacement tables and final extents",
+    "music_cache_extension.contract with target_profile",
+    "resident_loader.generate(contract)",
+    "new_bgm_media.prepare with original tracks and exact candidate artifacts"
+  ],
+  "promotion": "Metadata only. Runtime has no trial-only feature switch. Preserve original v009 TEST names and bytes; no regeneration required.",
+  "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
+  "validation": "Independent read-only audit verified saved artifacts, source hashes and first 65536 core bytes equal v007. No new binary generation.",
+  "limits": [
+    "User overall confirmation in reported trial only",
+    "No measured hardware speedup/hit-rate claim",
+    "Not exhaustive campaign/IRQ/SPU/audio timing certification"
+  ]
+}

@@ -2,7 +2,7 @@
 
 PS1版『新スーパーロボット大戦』の戦闘・育成・シナリオを維持し、**戦闘スキップ**と**8 MiB拡張RAMを利用する再読込み・再展開の削減**を検討・実装する。先行する[第3次](https://github.com/nabu1979/romhack-srw3-rebuild)・[EX](https://github.com/nabu1979/romhack-srwex-rebuild)・[第2次](https://github.com/nabu1979/romhack-srw2-rebuild)のCHD単体改修を設計・検証手順の参照元とするが、アドレス・VM命令・画像形式の一致を仮定しない。
 
-- フレーム素材は未選定。BGM2曲はPS1第3次の本人試聴で確定し、nativeデータ差替を実装・検証中（[対応と配置](docs/BGM_REPLACEMENT_PLAN.md)）。
+- フレーム素材は未選定。BGM2曲はPS1第3次の本人試聴で確定し、nativeデータ差替をv009へ統合し本人確認済み（[対応と配置](docs/BGM_REPLACEMENT_PLAN.md)）。
 - Special Disc（ファンディスク）も解析対象。フリーバトル等を含む収録データと本編を比較し、素材・コードの移植可能性を**実データで検証する**。流用できると確定したわけではない。
 - 第3次の正規化画像常駐は実装・試作まで進んだが、実ゲームで不具合があり完成版では不採用。『新』で自動的に成功するとみなさない。初回読込み、繰返し利用、実画面、VRAM/GPU/非同期寿命、戦闘skipとの併用を区別する。
 
@@ -47,7 +47,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 前基準：v006（本人確認済み・保全）
 
-本人が「確認した。戦闘スキップが想定通り動いた」と確認した。[原文・対象媒体・未確認範囲](docs/V006_USER_VALIDATION_20261027.json)。今回の本人確認範囲で想定通り動作したv006を前基準として保持する。現在基準は下記v007。全campaign・全経路・全特殊効果の試験完了とは広げない。v006媒体は上書きせず保全し、本人の続行指示による追加変更は下記の別source候補として扱う。
+本人が「確認した。戦闘スキップが想定通り動いた」と確認した。[原文・対象媒体・未確認範囲](docs/V006_USER_VALIDATION_20261027.json)。今回の本人確認範囲で想定通り動作したv006を前基準として保持する。現在基準は下記v009。全campaign・全経路・全特殊効果の試験完了とは広げない。v006媒体は上書きせず保全し、本人の続行指示による追加変更は下記の別source候補として扱う。
 
 ### v005で見つかった表示問題とv006の修正
 
@@ -59,7 +59,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 [本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。
 
-## 現在の基準：v007（今回の本人試用で確認済み）
+## 前基準：v007（今回の本人試用で確認済み）
 
 本人 `1793084321.248759`「試した。全て想定通り動作している」。合体短縮・白転1回と同MAP複数skipを対象とした今回の試用範囲で受入済み。[原文・媒体・範囲](docs/V007_USER_VALIDATION_20261027.json)。cache第1段はこの範囲で完了し、読込み高速化全体の完了や実速度の計測済みを意味しない。code・媒体は変更しない。
 
@@ -72,14 +72,14 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 残作業と後回しの項目
 
-戦闘スキップと追加2変更は今回の本人確認範囲で想定通り動作したv007を基準に保全する。未申告の全経路・全分類まで試験済みにはしないが、未確認項目をすべて新たな必須改修へ膨らませない。
+戦闘スキップと追加2変更は今回の本人確認範囲で想定通り動作したv007を保全し、現在はv009を統合基準とする。未申告の全経路・全分類まで試験済みにはしないが、未確認項目をすべて新たな必須改修へ膨らませない。
 
 1. **主作業：8 MiBを使う再読込み・再展開削減。** 表示素材cache第1段はv007の本人試用範囲で完了。旧MAP展開cacheは別の未配布試作で、成功skipが省くMAP再構成より残る表示素材を優先した。実時間/次MAP・中断復帰の確認、CD読込み削減は今後の範囲。
-2. **BGM 2曲の置換調査。** 本人選定により[25 Get The Funk Out→SRW3 Evil Machine、35 In Chains→SRW3 Intermission](docs/BGM_REPLACEMENT_PLAN.md)へ別変更として着手。フレーム素材は未決で後回し。
+2. **BGM 2曲の置換はv009へ統合済み。** 本人選定により[25 Get The Funk Out→SRW3 Evil Machine、35 In Chains→SRW3 Intermission](docs/BGM_REPLACEMENT_PLAN.md)へ差替済み。フレーム素材は未決で後回し。
 3. **検証拡大・限定対応。** [現在の受入表](docs/POSTCOMMIT_ACCEPTANCE.md)の特殊分類/未知音声child、全経路・連続利用・報酬/イベント/保存等は未確認範囲を保持する。未対応時の安全な元経路維持を、成功済みskipの失敗とは混同しない。
 4. **別盤研究：Special Disc。** [両盤識別/比較](docs/ORIGINAL_BASELINE.md)から、フリーバトル等の素材・コードの転用可能性を調べる作業が残る。移植成功とは未確定。
 
-古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v007と[現行要件](requirements/CURRENT_SCOPE.md)。本人の追加指示で[拡張RAM第2段](docs/CACHE_STAGE2_PLAN.md)と上記BGM置換の調査へ着手。v007媒体は不変。
+古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本はv009と[現行要件](requirements/CURRENT_SCOPE.md)。本人の追加指示で[拡張RAM第2段](docs/CACHE_STAGE2_PLAN.md)と上記BGM置換の調査へ着手。v007媒体は不変。
 
 ## 保存済みの調査・確認範囲
 
@@ -97,8 +97,8 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ### 現在の拡張RAM作業順序
 
-[SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**次は音楽raw cacheのNEW適応**へ進む。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、受入媒体v007は不変。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。
+[SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**音楽raw cacheのNEW適応をv009へ統合済み**。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、旧受入媒体v007は保全。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。
 
-## 音楽raw cache＋確定2曲の統合候補
+## 現在の統合基準：v009
 
-SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人受入基準は引き続きv007で、[v009 TEST](docs/MUSIC_CACHE_V009_TRIAL.md)として分割納品・全読戻し済み、実音声は本人試用待ち。BOM単独v008は保留。
+SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人 `1793093605.606239`「確認した。とても良い。では統合して」により、今回の本人確認範囲でv009を現在の統合基準として受け入れた。[原文・対象・限定](docs/V009_USER_VALIDATION_20261027.json)。 [現在の成果物・再現profile](docs/CURRENT_INTEGRATED_BUILD.json)を正本とする。配布済みv009のbyteとTEST名は同一性保持のため変更しない。戦闘skip／HP素材cache／Voltescutを含む既存統合構成へ音楽cacheと2曲を追加済みで、再buildや再配布は不要。BOM単独v008は保留。全campaignや実速度・cache hit率の実測合格には広げない。

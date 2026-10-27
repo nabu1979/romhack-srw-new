@@ -1,0 +1,20 @@
+{
+  "status": "USER_ACCEPTED_AND_INTEGRATION_REQUESTED",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793093605.606239",
+  "message_time_utc": "2026-10-27T09:33:25.606239+00:00",
+  "quote": "確認した。とても良い。では統合して",
+  "artifact": "SRW_NEW_MUSIC_CACHE_v009_TEST.chd",
+  "chd_sha256": "8163596057a014b682a2fb8a3ae9dc6344e48bb5bee7fd6dcdd51d1315b780d7",
+  "delivery_commit": "4fa9bc303e789bb6808eb103d990ad817e369949",
+  "trial_context": [
+    "Confirmed two PS1 SRW3 replacement tracks",
+    "Music changes and return to prior track, playback and sound effects"
+  ],
+  "scope": "Overall user success in requested v009 trial context; not an itemized measurement or all-campaign certification.",
+  "integration": "Adopt exact already integrated v009 bytes; no new build, rename or redistribution.",
+  "not_established": [
+    "Measured real-time speedup or cache hit rate",
+    "All campaigns/maps/special effects/emulators",
+    "Exhaustive IRQ/SPU fragmentation and frame-exact loop/volume/timing measurements"
+  ]
+}

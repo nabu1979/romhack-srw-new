@@ -1,6 +1,6 @@
 {
   "schema": "srw-new-music-cache-v009-delivery-v1",
-  "status": "DELIVERED_TEST_WAITING_USER_RUNTIME",
+  "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MUSIC_CACHE_v009_TEST_20261027T0908",
   "files": [
     {
@@ -76,10 +76,11 @@
     "actual_CHD_reconstructed_and_hashed": true,
     "source_files_unchanged": true
   },
-  "runtime_verified": false,
+  "runtime_verified": "USER_CONFIRMED_WITHIN_REPORTED_TRIAL",
   "limits": [
-    "Actual CD/SPU playback, looping, volume, timing and cache-hit rate not verified.",
+    "User accepted this v009 trial; exhaustive CD/SPU/IRQ/loop/volume/timing and measured cache-hit rate are not established.",
     "Original accepted v007 retained.",
     "No Colab join; delivered four ZIP parts."
-  ]
+  ],
+  "user_validation": "V009_USER_VALIDATION_20261027.json"
 }
