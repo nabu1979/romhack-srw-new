@@ -1,0 +1,25 @@
+{
+  "status": "USER_CONFIRMED_EXPECTED_BEHAVIOR_WITHIN_REPORTED_TRIAL",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793084321.248759",
+  "message_timestamp": "1793084321.248759",
+  "message_time_utc": "2026-10-27T06:58:41.248759+00:00",
+  "quote": "試した。全て想定通り動作している",
+  "candidate": "SRW_NEW_MAP_SKIP_v007_TEST.chd",
+  "chd_sha256": "1af529fff5f9e0c714f0a43034c4a2ce03808249bcdce612d03ce0a38a437d5d",
+  "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+  "delivery_commit": "a5084b8cca822bc22a565d21a410b7ae263e0893",
+  "reported_trial_context": [
+    "Voltes scene2 cut: scene1/voice, one white transition, scene3 and native MAP/conversation return",
+    "Repeated battle skips on the same MAP with display-asset decode cache"
+  ],
+  "scope_note": "Overall user success in the immediately requested v007 trial context, not a per-route/per-outcome checklist or instrumented cache-hit/timing measurement.",
+  "current_baseline": "v007; v006 preserved; code and media unchanged after confirmation",
+  "first_cache_step": "Completed within reported trial; overall read/decode speedup work is not complete; CD reads unchanged.",
+  "not_established": [
+    "All campaign/maps, all input routes and special outcome classes",
+    "Measured real speed improvement, CD I/O reduction, or measured cache hit count",
+    "Next MAP/Continue, long-duration use, all emulator configurations",
+    "Frame-exact GPU/SPU timings and exhaustive reward/event/death-path instrumentation"
+  ],
+  "next_action": "Documentation only; no additional implementation or media in this checkpoint."
+}

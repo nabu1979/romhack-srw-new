@@ -1,5 +1,5 @@
 {
-  "status": "V007_TEST_SPLIT_DELIVERED; bounded models and media/readback verified; actual opening/GPU/SPU/runtime unverified",
+  "status": "V007_USER_CONFIRMED_WITHIN_REPORTED_TRIAL; code/media unchanged",
   "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
   "component": {
     "base": 2149644624,
@@ -15,12 +15,12 @@
   "hooks": 13,
   "new_hook": "800FCFAC graphics20 table word -> bounded helper; original800EDB60 unchanged",
   "runtime_patch": "No archive/script/task/global mutation; exact animation identity + scene2 task boundary only. No episode/scenario/caller restriction per user1793081756.994129.",
-  "tested": "16 tests PASS:12scalar identity/safety guards,tick1..19/fullscriptCRC,independent episode/scenario/VMcaller/parameter changes still admitted,native dispatcher\u2192scene3 resource,ABI/linker/coldinit/13word publication",
+  "tested": "16 tests PASS:12scalar identity/safety guards,tick1..19/fullscriptCRC,independent episode/scenario/VMcaller/parameter changes still admitted,native dispatcher→scene3 resource,ABI/linker/coldinit/13word publication",
   "limits": [
-    "White/GPU/SPU/frame scheduling not executed",
+    "Agent model did not execute GPU/SPU/frame scheduling; user reported expected trial behavior separately",
     "Native dispatch begins at explicit opcode boundary using captured RAM, not full opening replay",
     "Background scroll phase remains continuous from scene1; removed scene2 time not recreated",
-    "Combined bounded regressions complete in documented segments; actual opening/GPU/gameplay still unverified"
+    "Combined bounded regressions complete in documented segments; user trial accepted separately; exhaustive GPU/gameplay coverage unverified"
   ],
   "source_sha256": {
     "tools/voltes_scene2_cut.py": "32030d008f93608be74eda6979c17e94d75e3dc2a888db850142922b9f09fa44",
@@ -47,5 +47,6 @@
     ]
   },
   "delivery": "MAP_SKIP_V007_DELIVERY.json",
-  "media": "MAP_SKIP_V007_MEDIA_VALIDATION.json"
+  "media": "MAP_SKIP_V007_MEDIA_VALIDATION.json",
+  "user_validation": "V007_USER_VALIDATION_20261027.json"
 }

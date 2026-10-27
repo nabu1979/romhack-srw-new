@@ -1,5 +1,7 @@
 # 高速化第1段：候補判断表
 
+現在：cacheを含むv007は[今回の本人試用で想定通り](V007_USER_VALIDATION_20261027.json)。第1段はその範囲で完了。以下はcache単独source時点の検証記録で、実待ち時間/CD削減の実証ではない。
+
 不変の本人確認基準はv006（core `22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f`）。新cache source候補はcore `7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f`。合体scene2短縮は別作業で、この候補には含まれない。
 
 | 条件 | 現在の証拠 | 限界 |
