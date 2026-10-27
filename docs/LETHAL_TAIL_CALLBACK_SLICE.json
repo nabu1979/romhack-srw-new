@@ -1,0 +1,231 @@
+{
+  "status": "Bounded original tail with real selected-unit callback slice afterVMreturn",
+  "stop": "KeyError:'0x0'",
+  "pc": "0x8014f110",
+  "instructions": 3496,
+  "dispatch": [
+    [
+      "0xe",
+      "0x801177a8",
+      7
+    ],
+    [
+      "0x70",
+      "0x801177ac",
+      7
+    ],
+    [
+      "0x70",
+      "0x801177af",
+      7
+    ],
+    [
+      "0x75",
+      "0x801e1c59",
+      7
+    ],
+    [
+      "0x70",
+      "0x801177b2",
+      7
+    ],
+    [
+      "0x72",
+      "0x801177b5",
+      7
+    ],
+    [
+      "0x72",
+      "0x801177b7",
+      7
+    ],
+    [
+      "0x22",
+      "0x801177b9",
+      7
+    ],
+    [
+      "0x50",
+      "0x801177bb",
+      7
+    ],
+    [
+      "0x8b",
+      "0x801177be",
+      7
+    ],
+    [
+      "0x92",
+      "0x801177c1",
+      7
+    ],
+    [
+      "0x3a",
+      "0x801177c4",
+      7
+    ],
+    [
+      "0x2a",
+      "0x801177c7",
+      1
+    ],
+    [
+      "0x2a",
+      "0x801177cd",
+      1
+    ],
+    [
+      "0x2b",
+      "0x801177d7",
+      1
+    ],
+    [
+      "0x3",
+      "0x801177da",
+      1
+    ],
+    [
+      "0x6",
+      "0x801177ec",
+      1
+    ],
+    [
+      "0x2a",
+      "0x8011a7f2",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011a7fa",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011a7fc",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011a800",
+      1
+    ],
+    [
+      "0x5",
+      "0x8011a802",
+      1
+    ],
+    [
+      "0x22",
+      "0x8011aa33",
+      1
+    ],
+    [
+      "0x36",
+      "0x8011aa35",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011aa3a",
+      1
+    ],
+    [
+      "0xa",
+      "0x8011aa3e",
+      1
+    ],
+    [
+      "0x37",
+      "0x8011aa41",
+      1
+    ],
+    [
+      "0x38",
+      "0x8011aa42",
+      1
+    ],
+    [
+      "0x8",
+      "0x8011aa43",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011a805",
+      1
+    ],
+    [
+      "0x2b",
+      "0x8011ac79",
+      1
+    ]
+  ],
+  "frame_callback_slices": [
+    {
+      "instructions": 216,
+      "recipient_before": 7,
+      "recipient_after": 1,
+      "pending_opcode": "0x2a",
+      "pending_ip": "0x801177c7"
+    },
+    {
+      "instructions": 216,
+      "recipient_before": 1,
+      "recipient_after": 1,
+      "pending_opcode": "0xa",
+      "pending_ip": "0x8011aa3e"
+    },
+    {
+      "instructions": 216,
+      "recipient_before": 1,
+      "recipient_after": 1,
+      "pending_opcode": "0x37",
+      "pending_ip": "0x8011aa41"
+    }
+  ],
+  "calls": [
+    {
+      "entry": "0x8014f030",
+      "args": [
+        "0x1",
+        "0x33",
+        "0x0",
+        "0x1"
+      ]
+    },
+    {
+      "entry": "0x80032a18",
+      "args": [
+        "0x25",
+        "0x801b0000",
+        "0x8",
+        "0x8015baac"
+      ]
+    }
+  ],
+  "original3D01_entries": 0,
+  "original3D01_returns": 0,
+  "original3D00_reentries_after_fixture": 0,
+  "reader_busy_gate_800785EC": "0x4",
+  "copy_source_a2": "0x0",
+  "queue_count": 0,
+  "queue_first_type": 51,
+  "load_hazards": [],
+  "source_sha256": "c44b4651f9360197f40fa78c609292fbb0046142e4bde53a653a0d9699c94b4b",
+  "archived_fixture_sha256": "b8a9a5ab63799b28823451c90ac6215828710bf52f4a1089d8a47d00539e4955",
+  "limits": [
+    "Mixedstate resolvedlethal fixture already documented; fixture flag1set testsnative no-rebuild route, not production globalflagchange.",
+    "Normalframe modeledonlyby native12638C selectedunit callback. No fullcallback0/render/task/GPU/IRQ/audio/BIOS execution.",
+    "VMglobals/recipient/queue/effectready never assigned duringtail; helperreturn CPUcontext restored as explicit standalone callback boundary.",
+    "No gamefunction stubs or forcedresource completion; stopat firstunsupportedboundary."
+  ],
+  "resource_frontier": {
+    "site": "8011AC78 2B0703 ->8014D770 ->8014F084 ->80032A18(file25,dest801B0000).",
+    "native_gate": "80032A18 readsword800785EC; nonzero branches32A74 returning0 without32C08 readsetup. 14F09C adoptsv0as64KiBcopysource; modelstops14F110 reading0.",
+    "captured_gates": {
+      "1": "0x4",
+      "2": "0x0"
+    },
+    "limit": "No emulated reader completion orclearing busybit. Address0 isunmappedinstrictmodel; notassertedhardwareexception. Sourcepreflight notfaked."
+  }
+}

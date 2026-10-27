@@ -13,10 +13,16 @@
 
 ## 現在の証跡
 
-[部品/linker 37 methods](POSTCOMMIT_JOIN_COMPONENT_CHECKS.json) PASS。tokenの資源callback mock、資源helperの合成positiveと実preprompt negative、native primitive＋明示DMAモデルのGPU返却契約は分けている。最初の連続HP→返却→元3D00→正規177A7 joinモデルはPASS。3経路と致死を含む拡張統合・全体回帰は進行中。
+[部品/linker 37 methods](POSTCOMMIT_JOIN_COMPONENT_CHECKS.json) PASS。tokenの資源callback mock、資源helperの合成positiveと実preprompt negative、native primitive＋明示DMAモデルのGPU返却契約は分けている。[4経路の連続統合](POSTCOMMIT_FOUR_SCENARIOS.json)はPASS（自機非移動・移動後・反撃・自機致死）。各ケースでHP→全返却→実資源guard→元3D00一回→正規177A7まで通過し、元flag1を変更せず17C66へ入らない。初期状態とDMA/CLUTは明示モデルで、実入力・GPU・177A7以降のtailは別範囲。既存8scenarioを含む全体回帰は進行中。
 
 最初の統合では追加ownership adapterがRESTORED後もbackup-valid=1を期待してmintを拒否した。元GPU transactionは復元完了時にbackup-validを0へ消費するため、その実装に合わせて0へ訂正し、実生成transaction/原native primitiveを経由する回帰を追加した。合成fixtureの自己一致だけを正常状態の証拠にしていない。
 
 [致死recordの元3D00対照](LETHAL_COMMIT_FIXTURE.json)では同じbefore actor/recordの両元分岐で結果・kill-helper書込みが一致した。これは明示mixedstate fixtureであり、全実入力/全後段scenario/3D01・報酬queueの受入とは別。後段には通常frame callbackによるrecipient更新があり、VMだけ進めた結果をそのまま撃破tail成功/失敗とは扱わない。
 
 表示holdの短縮、爆発追加、元死亡処理の再実行はしていない。本人へ次版試用を依頼する前に、統合結果と未確認範囲を更新する。
+
+## 元撃破tailの有限確認
+
+[通常frameのrecipient callbackを加えた継続](LETHAL_TAIL_CALLBACK_SLICE.json)は、元queue33を一回積み、A7F1→type33 rootまで到達した。元3D00再実行は0回。VMだけを進めた以前のrecipient固定は、原12638C callbackを実行して解消した。
+
+3D01前の2B07/03素材readerで停止：明示mixedstateの元state1ではreader gateが4、実暗転state2では0。未完readerを0へ書き換えたり読込み完了を偽装していないため、3D01・撃破effect終了・報酬一回性は未閉鎖。strictモデルのsource0読取り停止を実機例外や新しいgame bugと同一視しない。これは元no-scene分岐の有限調査であり、生成tokenを含む4経路統合と同一のfixtureではない。

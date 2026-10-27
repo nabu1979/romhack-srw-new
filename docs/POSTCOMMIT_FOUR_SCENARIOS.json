@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "method_count": 1,
+  "scenarios": [
+    {
+      "case": "player_hit",
+      "frames": 73,
+      "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+      "original_commit_entries": 1,
+      "postcommit_join": "801177A7 original close",
+      "global_flag1_unchanged": true,
+      "reconstruction_child_entered": false,
+      "real_resource_guard": true,
+      "terminal_to_join_instructions": 286089,
+      "limits": "Synthetic initial normalMAP/record/UI state and explicit DMA/CLUT model. Full adapter input and actual GPU not executed; stop before close/scenario/defeat tail."
+    },
+    {
+      "case": "moved_hit",
+      "frames": 73,
+      "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+      "original_commit_entries": 1,
+      "postcommit_join": "801177A7 original close",
+      "global_flag1_unchanged": true,
+      "reconstruction_child_entered": false,
+      "real_resource_guard": true,
+      "terminal_to_join_instructions": 286215,
+      "limits": "Synthetic initial normalMAP/record/UI state and explicit DMA/CLUT model. Full adapter input and actual GPU not executed; stop before close/scenario/defeat tail."
+    },
+    {
+      "case": "counter_hit",
+      "frames": 72,
+      "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+      "original_commit_entries": 1,
+      "postcommit_join": "801177A7 original close",
+      "global_flag1_unchanged": true,
+      "reconstruction_child_entered": false,
+      "real_resource_guard": true,
+      "terminal_to_join_instructions": 286015,
+      "limits": "Synthetic initial normalMAP/record/UI state and explicit DMA/CLUT model. Full adapter input and actual GPU not executed; stop before close/scenario/defeat tail."
+    },
+    {
+      "case": "player_lethal",
+      "frames": 98,
+      "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+      "original_commit_entries": 1,
+      "postcommit_join": "801177A7 original close",
+      "global_flag1_unchanged": true,
+      "reconstruction_child_entered": false,
+      "real_resource_guard": true,
+      "terminal_to_join_instructions": 286089,
+      "limits": "Synthetic initial normalMAP/record/UI state and explicit DMA/CLUT model. Full adapter input and actual GPU not executed; stop before close/scenario/defeat tail."
+    }
+  ],
+  "elapsed": 235.9734616279602,
+  "test_sha256": "9c97a9182469a72a5ab9535fbf87b7c7f21f321dd81ed036dc91e0d3a3457e8c",
+  "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f"
+}
