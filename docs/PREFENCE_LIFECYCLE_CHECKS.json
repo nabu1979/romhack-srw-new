@@ -1,0 +1,636 @@
+{
+  "success": true,
+  "unittest_methods": 2,
+  "source_sha256": "bef1b6752a15f91d3a0bddc4a1010c1a1e14826b0b64e6bef4f4fd4e308648a1",
+  "cases": [
+    {
+      "case": "counter_no_audio_child",
+      "frames": 72,
+      "task_kinds": [
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0x20",
+            "0x80116f9a"
+          ],
+          [
+            "0xf",
+            "0x80116f9d"
+          ],
+          [
+            "0x5",
+            "0x80116fa0"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 817,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 72,
+        "0x800eab14": 72,
+        "0x80124f64": 72,
+        "0x80127644": 72,
+        "0x801277c0": 5184,
+        "0x80127b70": 72,
+        "0x80127ce0": 5184,
+        "0x80127904": 144,
+        "0x80127ac4": 144,
+        "0x80127e50": 144,
+        "0x80127f18": 144,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "caller_to_commit_VM_path_executed": true,
+      "receipt": "counter KIND,depth2/CAP1/anchor16F99; sealed fixture, not input adapter",
+      "audio": "native0F no-child branch under explicit audited synthetic context; no I/O completion injection"
+    },
+    {
+      "case": "hit",
+      "frames": 72,
+      "task_kinds": [
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "original_3D00": {
+        "hp": [
+          1000,
+          950
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 862,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 72,
+        "0x800eab14": 72,
+        "0x80124f64": 72,
+        "0x80127644": 72,
+        "0x801277c0": 5184,
+        "0x80127b70": 72,
+        "0x80127ce0": 5184,
+        "0x80127904": 144,
+        "0x80127ac4": 144,
+        "0x80127e50": 144,
+        "0x80127f18": 144,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "same_machine_hit_then_miss",
+      "frames": 58,
+      "initial_runtime_phases": [
+        6,
+        10,
+        4,
+        0,
+        0,
+        2
+      ],
+      "no_runtime_reset": true,
+      "GEN": 8,
+      "SEQ": 2,
+      "first_next_epoch": 72,
+      "second_next_epoch": 130,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 690,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 57,
+        "0x800eab14": 57,
+        "0x80124f64": 57,
+        "0x80127644": 57,
+        "0x801277c0": 4104,
+        "0x80127b70": 57,
+        "0x80127ce0": 4104,
+        "0x80127904": 114,
+        "0x80127ac4": 114,
+        "0x80127e50": 114,
+        "0x80127f18": 114,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0
+    },
+    {
+      "case": "miss",
+      "frames": 58,
+      "task_kinds": [
+        3,
+        2
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "original_3D00": {
+        "hp": [
+          1000,
+          1200
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 690,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 58,
+        "0x800eab14": 58,
+        "0x80124f64": 58,
+        "0x80127644": 58,
+        "0x801277c0": 4176,
+        "0x80127b70": 58,
+        "0x80127ce0": 4176,
+        "0x80127904": 116,
+        "0x80127ac4": 116,
+        "0x80127e50": 116,
+        "0x80127f18": 116,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "zero",
+      "frames": 61,
+      "task_kinds": [
+        0,
+        2
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "original_3D00": {
+        "hp": [
+          1000,
+          1200
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 862,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 61,
+        "0x800eab14": 61,
+        "0x80124f64": 61,
+        "0x80127644": 61,
+        "0x801277c0": 4392,
+        "0x80127b70": 61,
+        "0x80127ce0": 4392,
+        "0x80127904": 122,
+        "0x80127ac4": 122,
+        "0x80127e50": 122,
+        "0x80127f18": 122,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "two",
+      "frames": 121,
+      "task_kinds": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "original_3D00": {
+        "hp": [
+          930,
+          1100
+        ],
+        "en": [
+          73,
+          73
+        ],
+        "ammo": [
+          11,
+          11
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 1013,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 121,
+        "0x800eab14": 121,
+        "0x80124f64": 121,
+        "0x80127644": 121,
+        "0x801277c0": 8712,
+        "0x80127b70": 121,
+        "0x80127ce0": 8712,
+        "0x80127904": 242,
+        "0x80127ac4": 242,
+        "0x80127e50": 242,
+        "0x80127f18": 242,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    },
+    {
+      "case": "weapon_selector1",
+      "frames": 72,
+      "task_kinds": [
+        0,
+        1
+      ],
+      "transfers": [
+        "backup",
+        "upload",
+        "restore"
+      ],
+      "lifecycle_stop": "original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path",
+      "cold_init_instructions": 137594,
+      "resident_code_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "original_3D00": {
+        "hp": [
+          1000,
+          950
+        ],
+        "en": [
+          73,
+          80
+        ],
+        "ammo": [
+          11,
+          12
+        ]
+      },
+      "original_3D00_calls": 1,
+      "calculation_calls": 0,
+      "native_caller_route": {
+        "boundaries": [
+          [
+            "0xf",
+            "0x80117341"
+          ],
+          [
+            "0x11",
+            "0x80117344"
+          ],
+          [
+            "0x8",
+            "0x80117346"
+          ],
+          [
+            "0x12",
+            "0x801165b4"
+          ],
+          [
+            "0x5",
+            "0x80116e38"
+          ],
+          [
+            "0x3d",
+            "0x80117795"
+          ],
+          [
+            "0x8b",
+            "0x80117797"
+          ],
+          [
+            "0x92",
+            "0x8011779a"
+          ],
+          [
+            "0x3d",
+            "0x8011779d"
+          ]
+        ],
+        "instructions": 862,
+        "return_pc": "0x80141fa4"
+      },
+      "native_callback_counts": {
+        "0x80124a84": 72,
+        "0x800eab14": 72,
+        "0x80124f64": 72,
+        "0x80127644": 72,
+        "0x801277c0": 5184,
+        "0x80127b70": 72,
+        "0x80127ce0": 5184,
+        "0x80127904": 144,
+        "0x80127ac4": 144,
+        "0x80127e50": 144,
+        "0x80127f18": 144,
+        "0x801259a4": 0,
+        "0x80125cd4": 0,
+        "0x80050e00": 0,
+        "0x80037f84": 0,
+        "executed_COP2_instructions": 0
+      },
+      "caller_to_commit_VM_path_executed": true,
+      "GPU": "explicit DMA/CLUT model, no hardware"
+    }
+  ],
+  "limits": [
+    "Resolved record and normal-map values are explicit fixtures; this is not end-to-end physical input or native I/O.",
+    "Original native task/callback/VM/commit bodies execute; DMA completion and CLUT copy are explicit hardware models.",
+    "Prefence service executes, while original DrawSync/enqueue scheduling and wrapper ABI are checked separately.",
+    "Counter audio-child branch, lethal rewards/event continuations and actual GPU/visible outcome remain unverified."
+  ]
+}

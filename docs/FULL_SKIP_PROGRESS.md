@@ -2,6 +2,10 @@
 
 本人 `1793015300.055669` により実装再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。v002はHP/結果表示のない制御試作であり完成版ではない。現在は新しいsource-only候補を結合・検証中。**v003 TEST CHDとprivate Drive再結合は検証済みだが、本人試用でskip不成立**。[試用範囲](MAP_SKIP_V003_TRIAL.md)と[配布記録](MAP_SKIP_V003_DELIVERY.json)を参照。
 
+## 最新source checkpoint（2026-10-27）
+
+v004も全3経路の通常戦闘遷移と別stateの取得待機を本人が報告し、全体受入は未達。[原因調査とsource修正](V004_RUNTIME_INVESTIGATION.md)ではweapon field0/1の限定受理、元main DrawSync(0)直後の所有付きservice、VM terminal一回受渡し、task退役のframe barrierを統合検証中。現在のBOOT契約は従来11語に31B84の1語を加えた12語であり、下の保存済みJSON/6 sites・11 wordsの記載はv004以前の証拠。新媒体未生成、実GPU/画面成功は未確認。
+
 ## 本人試用で判明した未成立（2026-10-27）
 
 [本人報告](V003_USER_FAILURE_20261027.json)では、タイミング改善のみ確認、移動後攻撃と反撃で通常戦闘へ進みskip未成立。以下のsource/model証拠は実ゲームの受入合格ではなかった。最新調査はreceipt維持→93→normal-map/snapshot/plan/assetsの最初の拒否点に絞り、元初期化/前処理由来の実値とfixtureの盲点を照合する。本人のstateを取得し、[同RAMの限定CPU再生](V003_CAPTURED_RAM_ADMISSION.json)でreceipt有効のままcallback5登録を理由に最初の拒否へ到達した。続いて通常の効果なしfield70をsnapshotが拒否する点も確認。[修正根拠](V003_ADMISSION_REPAIR_EVIDENCE.json)に基づき、元描画を維持する条件付きadmissionとsigned scroll、selector7の認証を修正中。実GPU・全経路受入は別であり未完了。
@@ -41,3 +45,8 @@
 input-only媒体を再配布せず、未達項目をテスト数・媒体hash・転送成功で完成扱いにしない。
 
 現修正候補の受入表は [v004試用範囲](MAP_SKIP_V004_TRIAL.md) を参照。元入場の本人RAM再生と表示lifecycleは別fixtureであり、実ゲーム全体成功として合算しない。
+
+
+## Prefence修正の統合回帰（未配布）
+
+[検証一覧](PREFENCE_INTEGRATION_CHECKS.json)：新core `74c41aee…` で全体351 method（import重複あり、Colab既存helper不在1件skip）と別lifecycle 7scenarioがPASS。後者は反撃音声子無し、命中、同machine次戦MISS、MISS、命中0、2record、新weapon field1を、元task→退役barrier→復元→元caller/commit一回まで実行。GPU/DMA/CLUTは明示modelであり、実画面・実時間・全音声/撃墜報酬/eventは未確認。[元enqueueの独立検証](PREFENCE_NATIVE_SCHEDULING_AUDIT.json)は実原queue/IRQ bodyを含むがStoreImage入口で止まる。この2種類の証拠を合算して実機成功とは扱わない。

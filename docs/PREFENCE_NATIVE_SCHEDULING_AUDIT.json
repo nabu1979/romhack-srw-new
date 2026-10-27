@@ -1,0 +1,762 @@
+{
+  "status": "BOUNDED_FRESH_CANDIDATE_NATIVE_SCHEDULING_REGRESSION_NOT_RUNTIME",
+  "candidate_core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+  "captured_RAM_sha256": "d1ee8a20febc7d4ad5d1f238cb8b15900ec88c1944f2e25a271f6a74401b926d",
+  "captured_v004_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+  "original_BOOT_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "original_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "candidate_source_sha256": {
+    "tools/native_mips.py": "4ba7030db7e9d917b7014a0a7ab69706411656853194596aff62addb84e8ebb5",
+    "tools/resident_loader.py": "ab6ec42f1fab31681ed481111373174be427690bf6a82fdd53f94a458959324b",
+    "tools/skip_core.py": "d9c413549987508a38af49dc91ec65f29bbf4317d77047352b9eda66f255c767",
+    "tools/skip_single_press_v2.py": "3c68fbdade41bea25494cdde6e4bed87dd791bc0b99fb193463f59622e14c82a",
+    "tools/mapped_final_prompt_adapter.py": "15eaa0038fe04bd2e0fd2382f2d0d9585548a05a12ea60fed54f8de2218c78c8",
+    "tools/mapped_prompt_receipt_bridge.py": "7811660cf63ddc2e9fa5c470c57a079dad7ece47829c8296c576e2085836b143",
+    "tools/map_decode_cache.py": "7f9993ca9a4e1f16779a8fb731ece5a9875433431b7a9c55a50c9c72ae01a369",
+    "tools/map_postdecode_hook.py": "00d6d82605527a02a854d5154799f9fa0ad508328adf52d18604c73378cfb97f",
+    "tools/map_asset_preflight.py": "b5fde5c8e80d2925a7ecb8f77944d8d1d0481f8f2bd53c744df35dfaf27f5b3c",
+    "tools/map_miss_asset.py": "81a10fa815e14ed906b03b7db021a69409e51b6a6b2f5ea864896266420ba3bc",
+    "tools/skip_result_plan.py": "538fea16c2d51694dafebbee03998e3147e29d98ccbad1b036dab7e70d6d8e0f",
+    "tools/skip_live_snapshot.py": "0f54a456b2b05401ad5f5d1f13075b40cf0236f9b75424e11e6dcb7e8d730f32",
+    "tools/map_display_lease.py": "43616199febbbee77df4ea13d81fa13bd1ef31a725383a7c949c355b7f869235",
+    "tools/map_vram_transaction.py": "e4daae409cfbaf0d544e46153964b94b83eb8a4e29e525085e19af71fd1ea4ce",
+    "tools/map_display_scripts.py": "759173d4427cf85d4587eb573cd65cd1cabb79275bb1cfcf3a15171174026ec7",
+    "tools/map_task_driver.py": "0f753dac29cb36ced0ee1314c019877638e307ce9a486ff14e6d6405865ede2f",
+    "tools/map_presentation_resource_guard.py": "5844375e8dd82852e55d46ce1f6cee4894aabb49fbcd185de612653f6774eaff",
+    "tools/map_normal_presentation_guard.py": "c30eab61bafc6076fa2e4348d762712810b2fb9698b7e8a0f09fa2843f6474f7",
+    "tools/map_presentation_transaction.py": "8532145dfab9bd68a0df611e5f1e4c0cdd6ae552855b3c462f6e2eb0cf9f5ba6",
+    "tools/map_event_sequencer.py": "632f538f02362a775c55835939ac3d2c980c8e029038210b279dc6182a9ee6ed",
+    "tools/skip_presentation_master.py": "e83037d63d08b778d6eaf45f77a3252c73bc6b8165409466b2ccc53799741ae9",
+    "tools/skip_presentation_controller.py": "8d079fcb6c15c1c5e9000c82160e87de3285c456174a8ddc68e848d563513d17",
+    "tools/skip_display_gate.py": "5e3d159f6a5823c191b351055e0c3deec09bb0ba8bfb1f026333231df08baec9",
+    "tools/skip_frame_service.py": "109311d5a73a56f0d2dced17ec1a3f4f4f181c9861966f161476fe051beb1cc5",
+    "tools/skip_component_layout.py": "40aaff7e7a0bf4db9805d5e7c720953b1351c70278eb4954bbfdf4c1a43f2202",
+    "tools/skip_full_resident.py": "ea19f2af55c420dd1ab4769dbb56265d60e3c2dfd2caa7e0435e0f86e97b124e"
+  },
+  "source_unchanged_during_run": true,
+  "candidate_frame_service": {
+    "base": 2149631120,
+    "bytes": 792,
+    "sha256": "822706a3c61e6d2c3d2b7b8e9c65d736738555f32aef071c971b996e5ddb5b6e",
+    "crc32": "adc7324b",
+    "labels": {
+      "entry": 2149631120,
+      "restore": 2149631328,
+      "service": 2149631604,
+      "fault": 2149631876,
+      "done": 2149631892
+    }
+  },
+  "candidate_controller": {
+    "base": 2149628400,
+    "bytes": 732,
+    "sha256": "dcb3490c33b2515b83e474825adc87df08f28c348a139528cbb1d1979b554ee1",
+    "crc32": "d57dbe2e",
+    "labels": {
+      "consumed": 2149628616,
+      "admit": 2149628672,
+      "acquire": 2149628740,
+      "start": 2149628812,
+      "step": 2149628872,
+      "restore": 2149628932,
+      "complete": 2149628992,
+      "clean_reject": 2149629020,
+      "reject": 2149629036,
+      "wrong_owner": 2149629048,
+      "fault": 2149629060,
+      "wait": 2149629068,
+      "return": 2149629072
+    }
+  },
+  "candidate_hook_patches": [
+    [
+      2148310992,
+      1006796816,
+      134754100
+    ],
+    [
+      2148310996,
+      2353141580,
+      0
+    ],
+    [
+      2148232856,
+      1006796816,
+      134744492
+    ],
+    [
+      2148232860,
+      2353192012,
+      0
+    ],
+    [
+      2148232080,
+      1006796807,
+      134744918
+    ],
+    [
+      2148232084,
+      2353145148,
+      0
+    ],
+    [
+      2148232508,
+      666763248,
+      134744976
+    ],
+    [
+      2148232512,
+      8437793,
+      0
+    ],
+    [
+      2148266664,
+      811728928,
+      134743882
+    ],
+    [
+      2148266668,
+      1006731280,
+      0
+    ],
+    [
+      2148264024,
+      201552220,
+      201853900
+    ],
+    [
+      2147687300,
+      201410506,
+      201863460
+    ]
+  ],
+  "cases": [
+    {
+      "service_ticks_per_DMA_word": 1,
+      "outcome": "actual candidate native wrapper reached original StoreImage entry before the next native CLUT/OT enqueue; stopped before backup primitive",
+      "rows": [
+        {
+          "fresh_fixture": {
+            "tick": 137594,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0,
+            "all_candidate_lifecycle_metadata_zero_before_receipt_import": true,
+            "cold_initializer_instructions": 137594,
+            "receipt_import_sha256": "2b4efd1ed9504f18b23fcb42c49084290bba114894eb0df9fe95199a7b6b7969",
+            "cold_initialized_ownership_range": [
+              "0x80210000",
+              "0x80231000"
+            ]
+          }
+        },
+        {
+          "after_native_prefence_wrapper": {
+            "tick": 137804,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 141172,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_VM": {
+            "tick": 1668481,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "after_native_frame_suffix": {
+            "tick": 1668491,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "original_StoreImage_entry_before_primitive": {
+            "tick": 1745068,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 1,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x0",
+            "irq_callbacks": 2
+          }
+        }
+      ],
+      "DMA_events": [
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 138264,
+            "service_ticks": 4096,
+            "stage": "frame 0: original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 138264,
+            "service_ticks": 4096,
+            "stage": "frame 0: original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 142360
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 142463,
+            "service_ticks": 2271,
+            "stage": "frame 0: actual nativeVM93/newgate admission or wait"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 142463,
+            "service_ticks": 2271,
+            "stage": "frame 0: actual nativeVM93/newgate admission or wait"
+          },
+          "completed_tick": 144734
+        }
+      ],
+      "native_DMA_irq_calls": 2,
+      "wrapper_entries": 2,
+      "native_DrawSync_entries": 3,
+      "master_acquire_entries": 1,
+      "gpu_queue_waits": [],
+      "load_hazards": [],
+      "original_result160_and_all_unit_records_unchanged": true
+    },
+    {
+      "service_ticks_per_DMA_word": 400,
+      "outcome": "actual candidate native wrapper reached original StoreImage entry before the next native CLUT/OT enqueue; stopped before backup primitive",
+      "rows": [
+        {
+          "fresh_fixture": {
+            "tick": 137594,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0,
+            "all_candidate_lifecycle_metadata_zero_before_receipt_import": true,
+            "cold_initializer_instructions": 137594,
+            "receipt_import_sha256": "2b4efd1ed9504f18b23fcb42c49084290bba114894eb0df9fe95199a7b6b7969",
+            "cold_initialized_ownership_range": [
+              "0x80210000",
+              "0x80231000"
+            ]
+          }
+        },
+        {
+          "after_native_prefence_wrapper": {
+            "tick": 137804,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 141172,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_VM": {
+            "tick": 1668182,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_frame_suffix": {
+            "tick": 1668192,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "original_StoreImage_entry_before_primitive": {
+            "tick": 2761816,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 1,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x0",
+            "irq_callbacks": 2
+          }
+        }
+      ],
+      "DMA_events": [
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 138264,
+            "service_ticks": 1638400,
+            "stage": "frame 0: original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 138264,
+            "service_ticks": 1638400,
+            "stage": "frame 0: original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1776664
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 1776767,
+            "service_ticks": 908400,
+            "stage": "frame 1: actual patched31B84 wrapper/nativeDrawSync(0)/active service"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 1776767,
+            "service_ticks": 908400,
+            "stage": "frame 1: actual patched31B84 wrapper/nativeDrawSync(0)/active service"
+          },
+          "completed_tick": 2685167
+        }
+      ],
+      "native_DMA_irq_calls": 2,
+      "wrapper_entries": 2,
+      "native_DrawSync_entries": 3,
+      "master_acquire_entries": 1,
+      "gpu_queue_waits": [],
+      "load_hazards": [],
+      "original_result160_and_all_unit_records_unchanged": true
+    }
+  ],
+  "noowner_native_transparency": [
+    {
+      "service_ticks_per_DMA_word": 1,
+      "cases": {
+        "original": {
+          "registers": [
+            0,
+            2147876864,
+            0,
+            67108864,
+            4294967295,
+            305463381,
+            305528934,
+            305594487,
+            305660040,
+            305725593,
+            305791146,
+            305856699,
+            305922252,
+            305987805,
+            306053358,
+            306118911,
+            306184464,
+            306250017,
+            306315570,
+            306381123,
+            306446676,
+            306512229,
+            306577782,
+            306643335,
+            306708888,
+            306774441,
+            306839994,
+            306905547,
+            2147951912,
+            2149576704,
+            307102206,
+            2147687308
+          ],
+          "HI": 324508639,
+          "LO": 610839776,
+          "before": {
+            "tick": 140962,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          },
+          "after": {
+            "tick": 144677,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          },
+          "owned_state_data_unchanged": true,
+          "native_DrawSync_calls": 1,
+          "exact_post_native_registers_HILO_restored": null
+        },
+        "wrapper": {
+          "registers": [
+            0,
+            2147876864,
+            0,
+            67108864,
+            4294967295,
+            305463381,
+            305528934,
+            305594487,
+            305660040,
+            305725593,
+            305791146,
+            305856699,
+            305922252,
+            305987805,
+            306053358,
+            306118911,
+            306184464,
+            306250017,
+            306315570,
+            306381123,
+            306446676,
+            306512229,
+            306577782,
+            306643335,
+            306708888,
+            306774441,
+            306839994,
+            306905547,
+            2147951912,
+            2149576704,
+            307102206,
+            2147687308
+          ],
+          "HI": 324508639,
+          "LO": 610839776,
+          "before": {
+            "tick": 140962,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          },
+          "after": {
+            "tick": 144813,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          },
+          "owned_state_data_unchanged": true,
+          "native_DrawSync_calls": 1,
+          "exact_post_native_registers_HILO_restored": true
+        }
+      },
+      "all_registers_equal": true,
+      "register_differences": [],
+      "native_ABI_result_saved_registers_HILO_SP_RA_equal": true,
+      "no_candidate_owned_state_or_data_mutation": true
+    },
+    {
+      "service_ticks_per_DMA_word": 400,
+      "cases": {
+        "original": {
+          "registers": [
+            0,
+            2147876864,
+            0,
+            67108864,
+            4294967295,
+            305463381,
+            305528934,
+            305594487,
+            305660040,
+            305725593,
+            305791146,
+            305856699,
+            305922252,
+            305987805,
+            306053358,
+            306118911,
+            306184464,
+            306250017,
+            306315570,
+            306381123,
+            306446676,
+            306512229,
+            306577782,
+            306643335,
+            306708888,
+            306774441,
+            306839994,
+            306905547,
+            2147951912,
+            2149576704,
+            307102206,
+            2147687308
+          ],
+          "HI": 324508639,
+          "LO": 610839776,
+          "before": {
+            "tick": 140962,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          },
+          "after": {
+            "tick": 2685091,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          },
+          "owned_state_data_unchanged": true,
+          "native_DrawSync_calls": 1,
+          "exact_post_native_registers_HILO_restored": null
+        },
+        "wrapper": {
+          "registers": [
+            0,
+            2147876864,
+            0,
+            67108864,
+            4294967295,
+            305463381,
+            305528934,
+            305594487,
+            305660040,
+            305725593,
+            305791146,
+            305856699,
+            305922252,
+            305987805,
+            306053358,
+            306118911,
+            306184464,
+            306250017,
+            306315570,
+            306381123,
+            306446676,
+            306512229,
+            306577782,
+            306643335,
+            306708888,
+            306774441,
+            306839994,
+            306905547,
+            2147951912,
+            2149576704,
+            307102206,
+            2147687308
+          ],
+          "HI": 324508639,
+          "LO": 610839776,
+          "before": {
+            "tick": 140962,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          },
+          "after": {
+            "tick": 2685227,
+            "frame": 17763,
+            "controller": 0,
+            "transaction": 0,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          },
+          "owned_state_data_unchanged": true,
+          "native_DrawSync_calls": 1,
+          "exact_post_native_registers_HILO_restored": true
+        }
+      },
+      "all_registers_equal": true,
+      "register_differences": [],
+      "native_ABI_result_saved_registers_HILO_SP_RA_equal": true,
+      "no_candidate_owned_state_or_data_mutation": true
+    }
+  ],
+  "fixture_provenance": [
+    "Captured state2 native game RAM/code and resolved result are retained, except exact independently verified BOOT/MAP hook replacements and candidate code owner.",
+    "Candidate resident cold initializer executes and clears every owned byte80210000..80230FFF before any admission. No old controller/master/transaction/lease/asset metadata survives.",
+    "The only imported owned data is exact captured256B sealed receipt and ready=1 installation boundary; newly linked VM gate recreates master/seal/plan/assets/controller state via actual admission.",
+    "MAP decode/cache and actual input/setup/prelude are outside this scheduling regression; their receipt/ready boundary is explicit, not silently claimed native execution."
+  ],
+  "model_assumptions": [
+    "One tick per executed instruction, not physical PS1 cycles.",
+    "DMA duration is native BCR or actual capturedOT linked-word count times scenario cost1 or400; completion only when finite service budget elapses.",
+    "Native registeredDMA2 callback80053FB0 executes at explicit host IRQ-context boundary honoringI_MASK/DICR, not BIOS/CP0 timing.",
+    "GPU command/read-ready bits fixed; no independent raster/FIFO/VRAM-data model. No forced frame completion, queue edits, guard bypass or result changes.",
+    "VSync timeout/callback queries use ticks-derived values. Native VBlank pacing, render callbacks/GTE and fresh packet generation omitted; original main counter/parity suffix executes.",
+    "MTHI/MTLO use standardMIPS-I semantics in local model for the new transparent wrapper."
+  ],
+  "restore_contract_scope": [
+    "This regression stops before firstStoreImage and does not prove completed acquisition, retirement/restore progress or whole-game success.",
+    "Source design routesRUN/fence/RESTORE through the same pre-enqueue successfulDrawSync window, but those phases require separate transaction/lifecycle coverage.",
+    "RetirementF->F+1 submit/drain barrier and palette restore/upload/drain multi-frame chain remain mandatory; an idle issued queue alone cannot establish unsentOT safety."
+  ]
+}

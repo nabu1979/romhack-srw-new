@@ -36,3 +36,14 @@ CHD SHA-256 `e5fa7534ddc246481a698f452e7c041cefcb98cc36b5ab57052846dcb4b6b990` �
 4. task退役を見たframeでは次taskへ進まない。次frameの元DrawSyncを跨いだfence後に進め、まだ送信されていないOT bankと資源再利用の競合を避ける。同frameはpending、未来epochはFAULT。palette返却→元合成→次CLUT送信→drain→texture返却の既存分離frameを短縮しない。
 
 原main enqueue込みの進行性と、表示→退役→復元→元commitの統合回帰を分けて検証する。元GPU/raster、実操作、全結果/音声/イベントは引き続き未確認であり、source修正だけで新媒体の成功を宣言しない。最新成果物は失敗報告のあるv004のまま、新候補の配布は統合検証・全受入レビュー後に判断する。
+
+
+## 新しい位置の限定native検証
+
+[元位置の反例](V004_NATIVE_ENQUEUE_SCHEDULING_AUDIT.json)と[新位置の回帰](PREFENCE_NATIVE_SCHEDULING_AUDIT.json)、[診断source archive](../analysis/research/battle/README.md)を保存した。候補core SHA-256 `74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92`。
+
+新候補のowned RAMを元cold initializerで初期化し、本人state由来のsealed receipt/READYだけを明示境界として与え、元VM93からmaster/admissionを再生成した。旧controller/master/leaseをコピーしていない。速い/遅い有限DMA serviceとも、入場frameのVMからacquireを呼ばず、次frameの元DrawSyncで前のnative queueを自然にdrainしてから元StoreImage入口へ到達。原result160Bと全unit recordは不変、load hazardなし。元IRQ callbackはモデルの許可時に実命令で実行し、queue編集やframe末の強制完了は行わない。
+
+所有なしの同queue条件でも元31B84呼出と新wrapperを比較し、元DrawSync各一回、全32register/HI/LO/SP/RA一致、候補owned state/data全不変を速い/遅いservice両方で確認。wrapper分の136抽象命令tick差はあり、実時間性能値ではない。
+
+この診断は最初のStoreImage入口で止まり、backup画素・転送完了・退役/復元・実GPUを証明しない。後半は別の元task/VM/commitと明示DMA/CLUTモデルによるlifecycle試験で照合し、実画面の受入とは分離する。

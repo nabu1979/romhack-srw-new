@@ -1,0 +1,41 @@
+{
+  "status": "SOURCE_CANDIDATE_MODEL_PASS_NOT_GAMEPLAY_ACCEPTED",
+  "core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+  "code_free_tail": 13824,
+  "source_checkpoint": "723e8a80517bce75445b1a61c3be879e09b025e1",
+  "regression": {
+    "command": "PYTHONPATH=tools unittest module suite over tools/test_*.py excluding test_full_skip_lifecycle",
+    "methods": 351,
+    "skipped": 1,
+    "skip_reason": "private existing Colab helper unavailable; blocked Colab not resumed",
+    "seconds": 226.116,
+    "success": true,
+    "count_note": "Imported TestCase classes cause duplicate collection; not 351 independent gameplay cases"
+  },
+  "lifecycle": {
+    "file": "PREFENCE_LIFECYCLE_CHECKS.json",
+    "methods": 2,
+    "scenarios": 7,
+    "seconds": 397.342,
+    "success": true
+  },
+  "scheduler": {
+    "file": "PREFENCE_NATIVE_SCHEDULING_AUDIT.json",
+    "scope": "fast/slow native enqueue and pre-fence acquire entry, plus no-owner native register/owned-memory comparison; not actual GPU"
+  },
+  "targeted": {
+    "frame_wrapper": 6,
+    "retirement_barrier": 4,
+    "scope": "generated MIPS and explicit callbacks; included in aggregate, do not sum as independent evidence"
+  },
+  "artifact_status": "No new CHD or Drive output; distributed v004 unchanged and unsuccessful",
+  "source_hashes": {
+    "tools/skip_frame_service.py": "109311d5a73a56f0d2dced17ec1a3f4f4f181c9861966f161476fe051beb1cc5",
+    "tools/skip_display_gate.py": "5e3d159f6a5823c191b351055e0c3deec09bb0ba8bfb1f026333231df08baec9",
+    "tools/map_event_sequencer.py": "632f538f02362a775c55835939ac3d2c980c8e029038210b279dc6182a9ee6ed",
+    "tools/skip_full_resident.py": "ea19f2af55c420dd1ab4769dbb56265d60e3c2dfd2caa7e0435e0f86e97b124e",
+    "tools/test_full_skip_lifecycle.py": "bef1b6752a15f91d3a0bddc4a1010c1a1e14826b0b64e6bef4f4fd4e308648a1",
+    "tools/test_scheduled_gate_handoff.py": "b3c7f52b881b692df7ad9cd50390d17c1aa530131ed227a97e752d5ae697c25f",
+    "tools/test_map_event_submission_barrier.py": "c632619700d4527e6d8f6a010faee32fccb2601d9d65155ecac16cd4acfde39d"
+  }
+}

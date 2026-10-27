@@ -35,3 +35,8 @@ aligned owned input112B（magic/count、両者HP/maxHP/ID、40B原record×2）�
 ## 2026-10-27 実計算recordによる訂正
 
 本人stateからの原3Cは`40C70`を生成した。`flags[6:4]`は効果選択fieldで、原helperの戻り0（選択効果なし）が7へ符号化される。以前の0-filled fixtureのfield0は種別1を意味し得るため通常の根拠にならなかった。現候補は**field7を厳密要求**し、0..6を未対応fallbackとする。maskへ70を足すだけの全種別許可にはしない。原record40Bを全て保存し、表示用snapshotからも70を削除しない。元scenario/visual consumerがこのfieldを使うためである。詳しくは[V003_ADMISSION_REPAIR_EVIDENCE](V003_ADMISSION_REPAIR_EVIDENCE.json)。実画面の成功を意味しない。
+
+
+## 2026-10-27 weapon-slot分類の限定修正
+
+field12..13は元weapon-slot属性+26hの下位2bitに由来し、効果field6..4とは別である。本人stateに残るfield1の結果を旧maskが拒否したため、原consumerの0/1同枝と局所native commit比較に基づき、未配布sourceでは0/1だけ受理する。2/3は拒否を維持し、recordを変更せず表示planを作る。高位の武器種類名を推測しない。[元producer/consumerと試用限界](V004_RUNTIME_INVESTIGATION.md)。

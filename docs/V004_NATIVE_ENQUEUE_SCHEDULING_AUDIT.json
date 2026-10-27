@@ -1,0 +1,963 @@
+{
+  "status": "BOUNDED_NATIVE_ENQUEUE_SCHEDULING_MODEL_NOT_RUNTIME",
+  "state_RAM_SHA256": "d1ee8a20febc7d4ad5d1f238cb8b15900ec88c1944f2e25a271f6a74401b926d",
+  "resident_core_SHA256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+  "assumptions": [
+    "One abstract tick per modeled CPU instruction, not PS1 cycles.",
+    "DMA service duration is actual native BCR word count or captured OT linked-list word count multiplied by explicit scenario cost.",
+    "DMA finishes only after that service budget elapses; no forced frame-boundary completion, queue head/tail edits, guard bypass or result edits.",
+    "DMA2 IRQ entry/context is a host ABI boundary honoring I_MASK/DICR; registered native80053FB0 callback body executes.",
+    "GPU command/read-ready bits remain set; no independent raster/FIFO/render-time model. DMA busy supplies contention.",
+    "Native VSync clock query is ticks-derived; no VBlank wait/BIOS/CP0 equivalence.",
+    "Uses state2 current active receipt/records. Original render callbacks and fresh packet generation are excluded; original native counter/parity suffix executes.",
+    "Pre-enqueue probe calls original integrity/acquire in a hypothetical earlier scheduling window, not an implemented hook."
+  ],
+  "cases": [
+    {
+      "service_ticks_per_DMA_word": 1,
+      "pre_enqueue_fence_probe": false,
+      "probe_after_pending_history": false,
+      "outcome": "reached original StoreImage entry; stopped before backup primitive/owned VRAM transfer",
+      "rows": [
+        {
+          "native_fence": {
+            "tick": 72,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 3440,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "backup_entry": {
+            "tick": 80585,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 1,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x0",
+            "irq_callbacks": 2
+          }
+        }
+      ],
+      "DMA_events": [
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 4096,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 4096,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 4628
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 4731,
+            "service_ticks": 2271,
+            "stage": "actual VM93 gate/integrity/acquire"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 4731,
+            "service_ticks": 2271,
+            "stage": "actual VM93 gate/integrity/acquire"
+          },
+          "completed_tick": 7002
+        }
+      ],
+      "waits": [],
+      "load_hazards": [],
+      "native_queue_irq_calls": 2,
+      "original_result160_and_all_unit_records_unchanged": true
+    },
+    {
+      "service_ticks_per_DMA_word": 100,
+      "pre_enqueue_fence_probe": false,
+      "probe_after_pending_history": false,
+      "outcome": "pending repeated across bounded frames; all issued native DMA jobs eventually drained",
+      "rows": [
+        {
+          "native_fence": {
+            "tick": 72,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 3440,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 80338,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 637477,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 640845,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              1
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 717743,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              1
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 1073898,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              2
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 1077266,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              3
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 1154164,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              3
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 1510319,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              4
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 1513687,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              5
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 1590585,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              5
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "final_native_drain": {
+            "tick": 1946740,
+            "frame": 17767,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              6
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 8
+          }
+        }
+      ],
+      "DMA_events": [
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 410132
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 410235,
+            "service_ticks": 227100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 410235,
+            "service_ticks": 227100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 637335
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 637937,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 637937,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1047537
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1047640,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1047640,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 1073740
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1074358,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1074358,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1483958
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1484061,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1484061,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 1510161
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1510779,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1510779,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1920379
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1920482,
+            "service_ticks": 26100,
+            "stage": "final native DrawSync(0), all submitted work serviced"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1920482,
+            "service_ticks": 26100,
+            "stage": "final native DrawSync(0), all submitted work serviced"
+          },
+          "completed_tick": 1946582
+        }
+      ],
+      "waits": [
+        {
+          "tick": 80195,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 0,
+          "tail": 63,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 717600,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 2,
+          "tail": 1,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 1154021,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 4,
+          "tail": 3,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 1590442,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 6,
+          "tail": 5,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        }
+      ],
+      "load_hazards": [],
+      "native_queue_irq_calls": 8,
+      "original_result160_and_all_unit_records_unchanged": true
+    },
+    {
+      "service_ticks_per_DMA_word": 100,
+      "pre_enqueue_fence_probe": false,
+      "probe_after_pending_history": true,
+      "outcome": "reached original StoreImage entry; stopped before backup primitive/owned VRAM transfer",
+      "rows": [
+        {
+          "native_fence": {
+            "tick": 72,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              62,
+              62
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 3440,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 80338,
+            "frame": 17763,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              63
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 0
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 637477,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              0,
+              0
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 640845,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              1
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 717743,
+            "frame": 17764,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              1
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 2
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 1073898,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              2,
+              2
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 1077266,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              3
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 1154164,
+            "frame": 17765,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              3
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 4
+          }
+        },
+        {
+          "native_fence": {
+            "tick": 1510319,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              4,
+              4
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "after_native_enqueues": {
+            "tick": 1513687,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              5
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "after_VM": {
+            "tick": 1590585,
+            "frame": 17766,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              5
+            ],
+            "CHCR": "0x1000201",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 6
+          }
+        },
+        {
+          "final_native_drain": {
+            "tick": 1946740,
+            "frame": 17767,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 0,
+            "queue": [
+              6,
+              6
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x1d",
+            "irq_callbacks": 8
+          }
+        },
+        {
+          "backup_entry": {
+            "tick": 2022958,
+            "frame": 17767,
+            "controller": 1,
+            "transaction": 1,
+            "gpu": 1,
+            "queue": [
+              6,
+              6
+            ],
+            "CHCR": "0x401",
+            "I_MASK": "0x0",
+            "irq_callbacks": 8
+          }
+        }
+      ],
+      "DMA_events": [
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 532,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 410132
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 410235,
+            "service_ticks": 227100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 2271,
+            "issued_tick": 410235,
+            "service_ticks": 227100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 637335
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 637937,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 637937,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1047537
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1047640,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1047640,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 1073740
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1074358,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1074358,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1483958
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1484061,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1484061,
+            "service_ticks": 26100,
+            "stage": "native prior-frame DrawSync(0)"
+          },
+          "completed_tick": 1510161
+        },
+        {
+          "issue": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1510779,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          }
+        },
+        {
+          "complete": {
+            "kind": "CLUT/block",
+            "words": 4096,
+            "issued_tick": 1510779,
+            "service_ticks": 409600,
+            "stage": "original31EFC..31F64 CLUT/ClearOTag/DrawOTag"
+          },
+          "completed_tick": 1920379
+        },
+        {
+          "issue": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1920482,
+            "service_ticks": 26100,
+            "stage": "final native DrawSync(0), all submitted work serviced"
+          }
+        },
+        {
+          "complete": {
+            "kind": "OT/linked",
+            "words": 261,
+            "issued_tick": 1920482,
+            "service_ticks": 26100,
+            "stage": "final native DrawSync(0), all submitted work serviced"
+          },
+          "completed_tick": 1946582
+        }
+      ],
+      "waits": [
+        {
+          "tick": 80195,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 0,
+          "tail": 63,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 717600,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 2,
+          "tail": 1,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 1154021,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 4,
+          "tail": 3,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        },
+        {
+          "tick": 1590442,
+          "stage": "actual VM93 gate/integrity/acquire",
+          "from_pc": "0x80207860",
+          "head": 6,
+          "tail": 5,
+          "CHCR": "0x1000201",
+          "GPUSTAT": "0xc000000"
+        }
+      ],
+      "load_hazards": [],
+      "native_queue_irq_calls": 8,
+      "original_result160_and_all_unit_records_unchanged": true
+    }
+  ],
+  "native_fence_candidates": [
+    "80031B8C: immediately after nativeDrawSync(0) at31B84 returns, beforeVSync.",
+    "80031BDC: afternativeVSync pacing and before31E40 drawenv/CLUT/OT producer work; must retain verified VM/receipt/integrity ownership and fail-closed transfer contract."
+  ],
+  "limits": [
+    "Finite counterexample to unconditional progress, not proof of actual hardware starvation or whole-game success.",
+    "No source/guard/media changes. Output contains hashes/counts/addresses only, no game bytes."
+  ]
+}
