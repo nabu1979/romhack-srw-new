@@ -30,7 +30,11 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 転送・再結合の整合性、`chdman verify`等の媒体検証、エミュレーターでの実ゲーム確認は別々に記録する。媒体検証だけで戦闘・画面・音声・イベントの正常動作を保証しない。
 
-## 現在の要件と位置づけ（2026-10-26）
+## 最新の試用候補（2026-10-27）
+
+[v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)を[private Drive分割フォルダ](https://drive.google.com/drive/folders/1DTaHLtpBjlNM3RqANp40NhFNfodE4adp)へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**実GPU・本人試用は未受入、完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。
+
+## 現在の要件と位置づけ
 
 正本は[現行要件](requirements/CURRENT_SCOPE.md)。本人の指摘を受け、[SRW3前例とv002の不足](docs/SKIP_REQUIREMENTS_REVIEW.md)を再点検した。要求する戦闘skipは、**戦闘直前の決定画面で□単押し（自機攻撃・反撃は別経路）→演出省略→元マップ兵器部品を利用したマップ上HPバー・命中結果表示→元結果確定・MAP復帰**まで。局所returnによるアニメーション省略だけでは完成ではない。演出専用の戦闘scene/asset読込み・展開・待機も省き、計算/シナリオ/結果表示に必要なloadと区別する。
 
@@ -43,7 +47,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## v003本人試用結果（2026-10-27）
 
-[本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。新媒体配布を止め、実際の最初の拒否点の特定を優先する。
+[本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。
 
 ## 今回の作業境界と次段階
 
@@ -63,6 +67,6 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## v004追加診断state（2026-10-27）
 
-本人から追加されたstateでは、□後に通常戦闘へ入らず進行不能との別症状が報告された。[読取り専用の状態比較](docs/V004_CAPTURED_FREEZE_20261027.json)で配布coreとBOOT/MAP hook一致、表示admission通過、取得前BACKUP待機を確認。保存瞬間はFAULTではなく、永久停止箇所の確定でもない。先の全3経路通常戦闘報告とは分けて調査し、新媒体は配布しない。
+本人から追加されたstateでは、□後に通常戦闘へ入らず進行不能との別症状が報告された。[読取り専用の状態比較](docs/V004_CAPTURED_FREEZE_20261027.json)で配布coreとBOOT/MAP hook一致、表示admission通過、取得前BACKUP待機を確認。保存瞬間はFAULTではなく、永久停止箇所の確定でもない。先の全3経路通常戦闘報告とは分けて調査した。続くv005の根拠・未確認範囲は上記リンク参照。
 
-原因調査と未配布source修正は[現在の調査記録](docs/V004_RUNTIME_INVESTIGATION.md)を参照。元GPU投入後にidleを待つ設計の進行性反例と、weapon-slot field1の拒否を確認し、元fence直後の所有付きserviceと限定分類修正を統合検証中。本人の全3失敗・追加停止の完全な再現や実GPU成功は未証明。
+原因調査とsource修正は[現在の調査記録](docs/V004_RUNTIME_INVESTIGATION.md)を参照。元GPU投入後にidleを待つ設計の進行性反例と、weapon-slot field1の拒否を確認し、元fence直後の所有付きserviceと限定分類修正を限定モデルで統合検証した。本人の全3失敗・追加停止の完全な再現や実GPU成功は未証明。

@@ -1,0 +1,109 @@
+{
+  "status": "LOCAL MEDIA VERIFIED; Drive split readback verified separately; gameplay/GPU unverified",
+  "chd": {
+    "name": "SRW_NEW_MAP_SKIP_v005_TEST.chd",
+    "bytes": 297781267,
+    "sha256": "5b223111dc359c35491fa142f9021830f05e1092b8d05a4c85ad13d5ea0a90b5"
+  },
+  "core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+  "reviewed_plan_sha256": "aea31352ecb4628ddb880961da98d04c8699a9c788f8fe7b5351050eca3d694f",
+  "changed_sectors": 54,
+  "root_bytes_used": 1300,
+  "whole_raw_output_reread": true,
+  "inverse_original_sha256_verified": true,
+  "all_original_inventory_rows_unchanged": true,
+  "inventory_entries": 77,
+  "named_files_reread": {
+    "NEWBOOT.EXE": {
+      "lba": 276270,
+      "bytes": 38912,
+      "sha256": "de01229eb1cb2c0bd0451801a1809bb26658b12e1c7739ca91979562c8fa025e"
+    },
+    "NEWCORE.BIN": {
+      "lba": 276289,
+      "bytes": 65536,
+      "sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92"
+    },
+    "SLPS_005.50": {
+      "lba": 24,
+      "bytes": 946176,
+      "sha256": "8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476"
+    }
+  },
+  "system_cnf_exact_change": true,
+  "changed_edc_ecc_validated": true,
+  "last_original_sector_preserved": true,
+  "roundtrip": [
+    {
+      "track": 1,
+      "bytes": 650139840,
+      "sha256": "f9d3622ff67e465c272ec1f5b9e275dca09ced7d5a8f3578a841e51d1866da62",
+      "full_byte_compare": true
+    },
+    {
+      "track": 2,
+      "bytes": 32104800,
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "full_byte_compare": true
+    }
+  ],
+  "standalone_parent_sha1_zero": true,
+  "chd_raw_sha1": "b0202652cac565f3c76a85016fa41ad0661dfa62",
+  "chd_overall_sha1": "18fbed26f75167f5dedf60bd21716e40b1867ff6",
+  "raw_and_overall_chd_verify": true,
+  "verification_script_sha256": "0fad837a13c0721bc74290d7c689318e85e5e434d4dfd2c9c2d5a09896e5a0aa",
+  "limits": [
+    "No real boot/gameplay/GPU acceptance",
+    "Existing original parity exception preserved, not repaired",
+    "Prior v004 user failures remain evidence; passing local tests does not guarantee v005 works",
+    "See MAP_SKIP_V005_DELIVERY.json for independent full Drive part readback; Colab not resumed."
+  ],
+  "schema": "srw-new-v005-local-media-validation-v1",
+  "source_commit": "723e8a80517bce75445b1a61c3be879e09b025e1",
+  "evidence_commit": "ded47d8887fd03de2bb34b408da179c0a229dc23",
+  "runtime_verified": false,
+  "delivery_verified": true,
+  "drive_folder": {
+    "id": "1DTaHLtpBjlNM3RqANp40NhFNfodE4adp",
+    "name": "SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244",
+    "status": "5 files uploaded; all remote part bytes, manifest and virtual ZIP/member readback verified"
+  },
+  "split_archive": {
+    "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip",
+    "bytes": 297781441,
+    "sha256": "a6882707fae2843decd145b8184664453e4e4e68446960fc6e762a62321c6c61",
+    "md5": "3cf84c1d27f6cbef82c7fb8fe8e1efe1"
+  },
+  "split_parts": [
+    {
+      "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.001",
+      "bytes": 74445361,
+      "sha256": "741fe3d2a8550175e8e734f5bcee9a2b0a86f4da33df6cdf8c6c945d90191e45"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.002",
+      "bytes": 74445361,
+      "sha256": "9f389c26763fdb8e4b13b7dfc0540f5506f3a7cb0d58851c95b9e2db239d86c7"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.003",
+      "bytes": 74445361,
+      "sha256": "829f1466c42724314d2a8d95e93aa8ebc91e78d271faf75cdcd4a83fd0a53360"
+    },
+    {
+      "name": "SRW_NEW_MAP_SKIP_v005_TEST.zip.004",
+      "bytes": 74445358,
+      "sha256": "c007aa50ef648f8c3ea3ec48822e5dc6a65b3b599ab2a7db4d24547f3238f2be"
+    }
+  ],
+  "manifest_format": "srw-zip-parts-v1",
+  "manifest_sha256": "7742bc287c6b234bfe8d6b65c22b8fa923cb28b4233acd2e3ed0d29907b675a9",
+  "split_verification": "All local part bytes re-read; concatenated virtual ZIP CRC and extracted source SHA verified; no combined ZIP file required",
+  "preservation": "Original media and all prior candidates preserved; no source game asset changed",
+  "evidence_links": [
+    "PREFENCE_ACCEPTANCE.md",
+    "PREFENCE_NATIVE_SCHEDULING_AUDIT.json",
+    "PREFENCE_LIFECYCLE_CHECKS.json"
+  ],
+  "delivery_evidence": "MAP_SKIP_V005_DELIVERY.json"
+}
