@@ -53,6 +53,33 @@ def split_contiguous(data, rows):
     return result
 
 
+def extract_bounded(data, rows):
+    """Extract explicit table entries, permitting exact immutable range aliases."""
+    result = []
+    for offset, length in rows:
+        need(type(offset) is int and type(length) is int and
+             0 <= offset <= len(data) and 0 < length <= len(data) - offset,
+             'bounded nonempty archive entry')
+        result.append(data[offset:offset + length])
+    return result
+
+
+def compact_selected_equal_seq(parts):
+    """Only the source-verified 10/45 duplicate; not generic deduplication."""
+    need(len(parts) == COUNT and parts[10] == parts[45] and
+         len(parts[10]) == 15559, 'exact SEQ10/45 alias precondition')
+    payload, rows = bytearray(), []
+    for index, part in enumerate(parts):
+        need(isinstance(part, bytes) and part, 'nonempty immutable part')
+        if index == 45:
+            rows.append(rows[10])
+        else:
+            rows.append((len(payload), len(part)))
+            payload.extend(part)
+    need(extract_bounded(payload, rows) == parts, 'alias content preservation')
+    return bytes(payload), rows
+
+
 def repack(parts):
     rows, cursor = [], 0
     for part in parts:
@@ -197,7 +224,8 @@ def apply_table_patches(candidate_boot, patches):
     return bytes(out)
 
 
-def build(boot, seq_archive, bank_archive, source_archive):
+def build(boot, seq_archive, bank_archive, source_archive, *, compact_equal_seq=False):
+    need(type(compact_equal_seq) is bool, 'explicit boolean compact option')
     for key, data in [('boot', boot), ('seq', seq_archive), ('bank', bank_archive), ('source', source_archive)]:
         need(sha(data) == EXPECTED[key], 'exact input identity: ' + key)
     for ptr, target in [(0x8008629C, PAIR), (0x800862A0, CONTROL),
@@ -218,7 +246,10 @@ def build(boot, seq_archive, bank_archive, source_archive):
                            'source_bank_sha256': sha(bank), 'format': metadata}
     outputs, patches, tuples = {}, [], []
     for key in ('seq', 'bank'):
-        data, rows = repack(new[key]); outputs[key] = data
+        data, rows = (compact_selected_equal_seq(new[key]) if key == 'seq' and compact_equal_seq
+                      else repack(new[key]))
+        need(extract_bounded(data, rows) == new[key], 'all table contents preserved')
+        outputs[key] = data
         address = TABLES[key]; offset = boot_offset(address)
         patches.append({'address': address, 'old_hex': boot[offset:offset + COUNT * 8].hex(),
                         'new_hex': b''.join(struct.pack('<II', *row) for row in rows).hex()})
@@ -231,6 +262,10 @@ def build(boot, seq_archive, bank_archive, source_archive):
     report = {'schema': 'srw-new-two-native-bgm-replacements-v1', 'input_sha256': dict(EXPECTED),
               'outputs': {key: {'bytes': len(data), 'sha256': sha(data)} for key, data in outputs.items()},
               'selected': selected, 'table_patches': patches, 'all_47_request_tuples_per_archive': tuples,
+              'equal_seq_alias': ({'retained_index': 10, 'alias_index': 45, 'bytes_saved': 15559,
+                                   'content_sha256': sha(new['seq'][10]),
+                                   'content_preserved': True, 'scope': 'exact source-verified pair only'}
+                                  if compact_equal_seq else None),
               'other_music_preserved': 45, 'pair_and_volume_priority_controls_preserved': True,
               'cache_contract': 'New immutable archive hashes and ALL 47 tuples must replace the old media profile; reset on cold boot/media identity change; never reuse old-version cached sectors by file ID alone.',
               'media_contract': 'Not an ISO edit. Caller must revalidate old owners/extents, directory sizes, sector-rounded allocation, audio track, EDC/ECC and readback before publishing. Do not truncate grown bank archive.',

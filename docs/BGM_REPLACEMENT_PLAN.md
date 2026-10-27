@@ -45,3 +45,11 @@
 - 本人RAMコピー上の元SPU allocatorは両新sample bodyを確保成功（各677命令、強制解放なし、load hazard0）。全場面のfragmentation・実転送・再生・loop・音量は未検証。
 
 VAB増量のため元extentへの上書きではなくISO再配置が必要。最終音楽cacheのcatalog、directory identity、revisionを再構築後の実ファイルへ合わせる。現時点で媒体差替・配布はしていない。試聴同定成功とゲーム内置換成功を区別する。
+
+## ISO配置の最小契約
+
+末尾空きは149sectorのみで、8MBの新VAB全体は置けない。`compact_equal_seq=True` の時だけ、元から完全同一だったSEQ index10/45（15,559B）を同じoffsetへ参照させる。曲内容は変えず、他の重複は統合しない。compact出力731,523B／358sector。元native getter94件で非単調offsetでも各要求の正しいtupleを取得することを確認した。
+
+配置はSEQ LBA1046、VAB LBA1404（終端5315）、元内容不変のSE_SEQ22,639BだけLBA276407..276419へ。SE_VAB以降・track長・音声track2・PVD/path tableは維持。元初期化は55filenameをCdSearchFileで検索し24B CdlFILEをRAM directoryへ置くため、SE_SEQの確認済み読込みはISO記録から新位置を得る。全overlayの隠れ固定LBA参照を網羅した証明ではない。
+
+`bgm_target_contract.py` はBOOTの2×47行offset/length表だけを許可し、逆patchでexact MEM8 hashに戻ることを要求する。任意BOOT変更を許すものではない。ISO書込みと実SE/BGM再生は別の検証ゲート。
