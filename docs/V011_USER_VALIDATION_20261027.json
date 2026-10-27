@@ -1,0 +1,16 @@
+{
+  "status": "USER_CONFIRMED_V011_OPERATION",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793125030.278639",
+  "message_time_utc": "2026-10-27T18:17:10.278639+00:00",
+  "quote": "正しく動作した。次はウィンドウの枠の変更。",
+  "artifact": {
+    "name": "SRW_NEW_INTEGRATED_v011_TEST.chd",
+    "bytes": 297814030,
+    "sha256": "c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834",
+    "md5": "3e7b640904bee50664084f42eda9b3f3"
+  },
+  "delivery_commit": "79a0a678c15ed1b475c4058e0bfa7081d4912967",
+  "reported_scope": "v011 trial after early-confirmation buffering addition; overall correct operation reported. No exhaustive per-input/campaign/timing claim.",
+  "current_baseline": "v011 exact delivered bytes, no rebuild for acceptance",
+  "next_authorized_change": "Outer gold/yellow shared-design frame to subdued dark gray; preserve inner silver line, shape, thickness, relief, navy interior, text, faces and background."
+}

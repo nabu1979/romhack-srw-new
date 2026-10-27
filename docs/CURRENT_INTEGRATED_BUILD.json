@@ -1,21 +1,20 @@
 {
   "schema": "srw-new-current-integrated-build-v1",
   "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
-  "version": "v010",
-  "source_commit": "d6d31dd7755a95134fdd5b1e968db7eb431ff847",
-  "delivery_record": "INTEGRATED_V010_DELIVERY.json",
-  "user_validation": "V010_USER_VALIDATION_20261027.json",
-  "artifact_name": "SRW_NEW_INTEGRATED_v010_TEST.chd",
-  "artifact_sha256": "89e37827bede1b338f4496212099e1de61fdb9198b8acf3fcab8883997b05021",
-  "artifact_bytes": 297812635,
+  "version": "v011",
+  "source_commit": "12124faf155ad192e0e4216994dc2193dd98f919",
+  "delivery_record": "INTEGRATED_V011_DELIVERY.json",
+  "user_validation": "V011_USER_VALIDATION_20261027.json",
+  "artifact_name": "SRW_NEW_INTEGRATED_v011_TEST.chd",
+  "artifact_sha256": "c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834",
+  "artifact_bytes": 297814030,
   "assets": {
     "NEWCORE.BIN": {
-      "bytes": 75776,
-      "sha256": "9df39dcfd5a3924c6ddac6de1169e5a2bc3988688505c45e806846144ed24b19"
+      "bytes": 81920,
+      "sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491"
     },
     "NEWBOOT.EXE": {
-      "bytes": 38912,
-      "sha256": "7f5fbf7ef36127642495352df532909e8b3f9036422436acb411ff6dfac5f65f"
+      "sha256": "013996aa3d87cd2a76494a8ab3cc18985bbe004690571f8af58382dc37f34382"
     },
     "SLPS_005.50": {
       "bytes": 946176,
@@ -29,22 +28,14 @@
       "bytes": 8008768,
       "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
     },
-    "contract.json": {
-      "bytes": 8402,
-      "sha256": "ad70864d7252bda434fa02463d25e63906cb6d94c018b5e23a18ad72a0051341"
-    },
     "music_profile.json": {
       "bytes": 5421,
       "sha256": "6f0150166e81fe47699789669a3775672692302e8212c07966bafa72dd83936e"
-    },
-    "target_profile.json": {
-      "bytes": 3425,
-      "sha256": "858e12c1f5ea4ba4ccb536d5f6286545d47304e79370429ccf6c30d6e0219905"
     }
   },
   "excluded": [
     "Paused BOM raw cache v008",
-    "Unselected frame replacement",
+    "New outer-frame recolor pending implementation",
     "Special Disc transplantation"
   ],
   "build_profile": {
@@ -62,9 +53,11 @@
     "music_media_profile.build with replacement tables and final extents",
     "music_cache_extension.contract with target_profile",
     "resident_loader.generate(contract)",
-    "new_bgm_media.prepare with original tracks and exact candidate artifacts"
+    "new_bgm_media.prepare with original tracks and exact candidate artifacts",
+    "early_input_extension.contract with unchanged accepted music profile",
+    "resident_loader.generate with typed early confirmation profile; validate 19 hooks"
   ],
-  "promotion": "User confirmed integrated features in v010; exact existing artifact retained with no rebuild or rename.",
+  "promotion": "User confirmed correct operation of v011; artifact bytes unchanged.",
   "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
   "validation": "Strict sector-based BIOS read boundary and native CRC/init publication plus actual media extraction; hardware still pending.",
   "limits": [
@@ -77,14 +70,15 @@
     "quote": "9にはそれらは入ってなかったよ",
     "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
   },
-  "current_functional_baseline": "v010; older v007/v009 retained",
+  "current_functional_baseline": "v011; prior accepted media retained",
   "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
   "candidate_features": [
     "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
     "v007 HP material decode reuse",
     "v007 identified Voltes scene2 cut with one white transition",
     "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
-    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49"
+    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49",
+    "Player Circle/Square buffered in owned battle-music preparation window and consumed once"
   ],
-  "input_timing": "Player Square release-arm timing question under read-only inspection; no input behavior change."
+  "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee."
 }

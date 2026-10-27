@@ -1,7 +1,7 @@
 {
   "schema": "srw-new-integrated-v011-delivery-v1",
-  "status": "DELIVERED_AWAITING_USER_TRIAL",
-  "accepted_baseline": "v010",
+  "status": "USER_ACCEPTED_CURRENT_INTEGRATED_BASELINE",
+  "accepted_baseline": "v011",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v011_TEST_20261027T1058",
   "files": [
     {
@@ -71,10 +71,11 @@
   },
   "change": "Player Circle/Square input buffered during original battle music preparation; consumed once at original final confirmation. Cancel/context changes invalidate. No BGM reorder or added SE.",
   "limits": [
-    "v011 early input actual gameplay not yet tested; v010 remains accepted baseline.",
+    "User reported correct operation; not exhaustive campaign, every short-pulse interval or measured IRQ timing acceptance.",
     "BIOS pad IRQ update and samples between passive polling points remain unmeasured; no zero-loss guarantee.",
     "BIOS I/O, timing and GPU/SPU model boundaries are not real-device acceptance."
   ],
   "Colab_resumed": false,
-  "runtime_verified": false
+  "runtime_verified": "user reported correct operation in supplied trial scope",
+  "user_validation": "V011_USER_VALIDATION_20261027.json"
 }
