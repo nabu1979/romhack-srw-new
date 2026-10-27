@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL_USER_SUCCESS_WITH_CONFIRMATION_UI_RESIDUE",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793070379.115889",
+  "quote": "試した。戦闘シーンに移動せず、hpバーがでで敵味方どちらもダメージ数が分かり、戦闘終了できた。ただし、□を押すときの確認画面が表示されたままだった。",
+  "candidate": "SRW_NEW_MAP_SKIP_v005_TEST.chd",
+  "chd_sha256": "5b223111dc359c35491fa142f9021830f05e1092b8d05a4c85ad13d5ea0a90b5",
+  "core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+  "observed_by_user": [
+    "Did not enter animated battle scene",
+    "HP bar displayed",
+    "Damage numbers for both enemy and ally were understandable",
+    "Battle completed"
+  ],
+  "reported_defect": "Final confirmation screen remained visible",
+  "not_established": [
+    "Which attack/counter route was tested",
+    "All three routes",
+    "MISS/hit-zero/lethal outcomes",
+    "Normal Circle/cancel/repeat behavior",
+    "All rewards/events/audio/save/CD counts",
+    "Exact UI owner and close point; duration after battle completion"
+  ],
+  "next_scope": "Trace native final-confirm UI close/retirement ownership and its ordering before MAP result presentation; preserve successful prefence/calculation/commit; no arbitrary framebuffer clear or unknown task removal."
+}

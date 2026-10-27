@@ -1,5 +1,5 @@
 {
-  "status": "SPLIT_DELIVERED_UNVERIFIED_GAMEPLAY_TEST_CANDIDATE",
+  "status": "SPLIT_DELIVERED_PARTIAL_USER_SUCCESS_WITH_CONFIRMATION_UI_RESIDUE",
   "source_commit": "723e8a80517bce75445b1a61c3be879e09b025e1",
   "evidence_commit": "ded47d8887fd03de2bb34b408da179c0a229dc23",
   "core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
@@ -53,5 +53,7 @@
   },
   "gameplay_verified": false,
   "readback_note": "Part1 first HTTP transfer ended at32MiB; HEAD advertised full74445361B, existing prefix matched; exact Content-Range checked for bounded resume; finalfullSHA matched. No alternate source substituted.",
-  "manifest_name": "manifest.json"
+  "manifest_name": "manifest.json",
+  "partial_user_validation": "V005_USER_VALIDATION_20261027.json",
+  "gameplay_verified_note": "Overall acceptance remains false; reported scene skip, HP/both-side damage and battle completion are partial user evidence, with confirmation UI residue."
 }
