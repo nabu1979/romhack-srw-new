@@ -947,8 +947,37 @@
   ],
   "model_extension": "Private in-memory native_mips model adds architectural SRAV only; no original instruction patched.",
   "files": {
-    "native_preview.py": "8d57562babd7dd4e6d836e3d795205ff01a3ff828cd9929b69964811b0b9924d",
+    "native_preview.py": "bbd779b70b26e4cba4a756d819d99e2e7b0fe2dbe4046f03c1e6b1a6446d54b7",
     "native_original.png": "c8f9e17ad1ef992837946753a7635a7f056f67ba01e673b986851f380ee22faa",
     "native_gray.png": "fe493b566674354ba03901f3fb4e94eac193a7788b2f42a5079ec8f7b5610647"
+  },
+  "native_model_calls": 244,
+  "mode_equivalence": "For each122glyph, original auto-bank mode4100 and explicit tilewordbank<<10 mode100 produce identical8x8indices; hazards0.",
+  "representative_menu": {
+    "source": "MAP80117312 0E02 action3/menu0C; DFDF4/DFEEC -> DA9A8(selector0C03)",
+    "script": "800B3180",
+    "initializer_selector0C00": "800B304C AUTO8090",
+    "final_selector0C03": "F7 arg8010 clearsAUTO; explicit tilebank applies",
+    "final_prompt_text": "800B31B7..31BF F1 base0 then F4 foreground1/background0 then F7 textmode4000;31C0+ text glyphcodes use dynamicfont renderer not palette-setting bytes",
+    "dynamic_font": "D99E4 writes color1/0 to E2B0/B8 etc; D7974 type2 renderer reads these; unchanged palette entries0/1",
+    "not_proven": "Actual dynamicqueue variable/numeric values and finaltilemap; no livefinalpromptstate available. Synthetic emptyqueue native run used only to confirm F4 entry, not screenproof."
+  },
+  "gold_text_scan": {
+    "range": "800B1FFC..800B6AFF",
+    "F4_06_07_08_09_occurrences": 0,
+    "false_positive_character_codes": [
+      "800B2ECA F447",
+      "800B3330 F447",
+      "800B37B0 F447",
+      "800B3DB6 F490"
+    ],
+    "reason": "preceded textmodeF74000; DAA28..5C treats F0..F5 +nextbyte as glyphcode, not F4colorhandler",
+    "limitations": "Other stringtable F480/F46A patterns require actual callertextmode. This is not complete bytecode reachability or absence proof."
+  },
+  "screen_coverage": {
+    "MAP_finalattack_menu": "specific shared script/palette lineage proved; final actual variabletilemap not replayed",
+    "common_window4records": "same0E00 source palette andslot0font initialization proved",
+    "dialogue": "common box glyphs visually match userreference; actual entire dialogue screenshot pixelpipeline not replayed",
+    "intermission_mainmenus": "No exact screenlabel-to-selector proof yet; BOOTtextscript shared resources exist but not promoted to allscreencoverage."
   }
 }

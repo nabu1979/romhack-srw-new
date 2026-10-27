@@ -31,6 +31,7 @@ for tile in range(122):
  out,n,h=raster(tile);bank=(mem[resource+20+tile//2]>>(4*(tile&1)))&15
  expected=bytes(((mem[resource+82+tile*32+i//2]>>(4*(i&1)))&15)|(bank<<4) for i in range(64))
  assert out==expected,(tile,out,expected)
+ explicit,_,eh=raster(tile|(bank<<10),False); assert explicit==out,(tile,'explicit bank mismatch'); assert not eh
  records.append({'tile':tile,'bank':bank,'changed_pixels':sum(v in range(6,10) for v in out),'instructions':n,'load_hazards':len(h)})
  for im,p in zip(ims,[words,new]):
   t=Image.new('RGB',(8,8));t.putdata([rgb(p[v]) for v in out]);im.paste(t.resize((32,32),Image.Resampling.NEAREST),((tile%16)*32,(tile//16)*32))

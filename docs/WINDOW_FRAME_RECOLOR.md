@@ -27,3 +27,6 @@ v011配布SHA `c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834`
 新typed target profileは4語だけを戻すとaccepted v011 BOOTへ完全一致し、その後旧BGM2table契約で元MEM8へ戻ることを検証。新BOOT full-body CRCに合わせwrapperの期待値2即値だけが変わり、全core81,920B・19hook・全曲dataは不変。現generatorで旧v010/v011 wrapperも完全再生成一致。未知schema/追加byte改変は拒否。媒体計画をv011全trackと比較し、BOOT palette sector284とwrapper CRC sector276287の2sector以外は全byte同一、音声track不変。まだCHD作成・配布はしていない。
 
 [候補検査](WINDOW_FRAME_CANDIDATE_CHECKS.json)／[native palette-glyph監査](WINDOW_FRAME_PALETTE_NATIVE_AUDIT.json)／[全CRC原命令起動モデル](WINDOW_FRAME_STRICT_NATIVE_STARTUP.json)。正常19hooks、14故障条件0hooks。これらは実画面の完了条件を代替しない。
+
+### 攻撃側決定本文の追加限定根拠
+MAP80117312→menu0C/action3→DFEEC→DA9A8(0C03)→script800B3180。AUTO解除後も、31B7..31BFはF1 base0→F4 foreground1/background0→F7 textmodeを指定し、本文は動的font rendererの色1/0を使う。この本文の色は変更4indicesではない。全122glyphについてAUTOと明示同bankの244 native callsが一致した。一方、実動的queueの変数/数値と他画面のoverrideを未取得stateで仮定しない。表示中state待ちとし、この資料だけで全画面適合や新媒体完成を宣言しない。

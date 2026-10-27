@@ -4,7 +4,7 @@
   "source_hashes": {
     "tools/window_frame_target.py": "87eb2fe5a0a29b3c025cb0740cc11530185117f6250ce222ece49dcb3ad9e765",
     "tools/test_window_frame_target.py": "0cbb8b73c3af79f5d51e833905a2f566f4957668f034732475df79f788b67254",
-    "tools/audit_window_frame_palette.py": "d5e82b111907264bdb52a450fb7778a38c1315a0a4a93853cb4a2b0da6da493a",
+    "tools/audit_window_frame_palette.py": "d2ee6c16cce3d00250752201ca2ace73d587d7232742c5a6767489c8233c5d18",
     "tools/resident_loader.py": "5b9f9c224203aac19a3bfe0e2aa7f93f1dd461df1984eb86172b4e00e255860a",
     "tools/new_media.py": "76b27223f3d3c6a2054ec38f2aa2de8dcd4ee9cf80261dab4cc3c214fd20b74b"
   },
@@ -77,9 +77,10 @@
       114
     ],
     "load_hazards": 0,
-    "mode": "original source-derived native glyph bank; synthetic descriptor/record fixture",
+    "mode": "Auto bank and explicit equivalent bank each122glyph; actual dynamic queue/selected banks not assumed",
     "palette_words_unchanged": 252,
-    "geometry_glyph_bytes_unchanged": true
+    "geometry_glyph_bytes_unchanged": true,
+    "native_calls": 244
   },
   "strict_startup": {
     "conditions": 15,
