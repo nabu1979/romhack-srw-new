@@ -1,0 +1,54 @@
+{
+  "status": "SOURCE_INTEGRATED_NOT_MEDIA; full lifecycle comparison running",
+  "core_sha256": "7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f",
+  "components": 24,
+  "code_free_tail": 1120,
+  "owned_cache": {
+    "state_start": "80231000",
+    "state_bytes": 32,
+    "pristine_start": "80232000",
+    "pristine_bytes": 43136,
+    "pristine_end": "8023C880",
+    "reservation_end": "8023D000",
+    "previous_v006_end": "80231000"
+  },
+  "MAP_epoch": {
+    "field": "80211A0C",
+    "initial": 0,
+    "update": "Each original MAP decoder entry before native call; saturating FFFFFFFF",
+    "cache_disabled_values": [
+      "00000000",
+      "FFFFFFFF"
+    ],
+    "default_generator_unchanged": true,
+    "tests": "15 native tests plus explicit failure/default and recursive-boundary tests passed; injected malformed-return boundary, not malformed stream recovery"
+  },
+  "root_lifetime": {
+    "original_root": "800B6B90",
+    "direct_calls": [
+      "80031B4C initialization a0=0",
+      "80031FF0 conditional [800FE2D0]&4 and held&090F==090F a0=1"
+    ],
+    "ordinary_frame": "80032078 ->800B6E90, not root reset",
+    "captured_pairs": "v004 and v005 lethal state1/state2 GEN remains1 while request sequence advances",
+    "limit": "Indirect calls/nextMAP/load-state timing not exhaustively measured; keep root/restore invalidate"
+  },
+  "cache_identity": "Same root/GEN/MAPepoch + fresh packed prefixCRC + all copied decoded groupCRC; separate pristine copy; valid-last",
+  "fallback": "Invalid/corrupt cache or changed context executes original preflight5decode; busy retains originalreject0; source mismatch keeps originaladmissionrejection",
+  "source_sha256": {
+    "tools/map_asset_decode_cache.py": "601caddeff6ba1f00c72d56ac7ecbbbae0bb3efde96b846435bc317c8d3f5d66",
+    "tools/test_map_asset_decode_cache.py": "ab99ff8325957cc756e313815027fcd7f6f92483d949a7fc1a187fa53eb4eb3a",
+    "tools/map_postdecode_hook.py": "6ab1866bd42a049989f35d4c86188ad1fa4350b77dd96e3a01d673d440930de8",
+    "tools/test_map_postdecode_epoch.py": "79db954f4225db6c7f2725dfacbb11a478e196528aea2b1462ee9f693e0496d3",
+    "tools/postcommit_dispatch_wrapper.py": "2809a68224dfaeae0766362334e7cf971a3c7e7aca73880d6caa36f188c60ad2",
+    "tools/skip_component_layout.py": "5c5b0b751240e5a61a08dad3953764667e21de108129cce61d0bdc6f78e3c7e5",
+    "tools/test_skip_component_layout.py": "ef24c35e125579181886d4c97f4beb3fc11151ebe88527d168ddec300e72b8f1",
+    "tools/test_asset_cache_lifecycle.py": "df4a0c69cf885d5305a475c4d7f8b145226a80db951bc62862637ebaee3b9f40"
+  },
+  "limits": [
+    "No CD read changes",
+    "No walltime/GPU improvement claim",
+    "No new media",
+    "Lifecycle cache warm comparison running; full regressions not yet rerun"
+  ]
+}

@@ -10,12 +10,12 @@ import struct
 from resident_loader import Asm
 from map_decode_cache import SOURCE,DESTINATION,PACKED_LENGTH,DECODED_LENGTH,PACKED_CRC,DECODED_CRC,CALLSITE,PREIMAGE,DELAY,NATIVE,RETURN
 BASE=0x80207000;STATE=0x8021D000;STATE_BYTES=32
-MAGIC=0x4D504831;KEY=0;READY=4;BUSY=8
+MAGIC=0x4D504831;KEY=0;READY=4;BUSY=8;EPOCH=12
 PATCH=0x801381CC;PAIR=(0x10400008,0x30820020);FLUSH=0x8005748C
 REGS=['at','v0','v1','a0','a1','a2','a3']+[f't{i}'for i in range(8)]+[f's{i}'for i in range(8)]+['t8','t9','k0','k1','gp','fp','ra']
 FRAME=144;HI=120;LO=124;ELIGIBLE=128;CLAIMED=132
 
-def generate(base=BASE,state=STATE,player_target=0x80204000):
+def generate(base=BASE,state=STATE,player_target=0x80204000,enable_epoch=False):
     if any(v&3 for v in (base,state,player_target)):raise ValueError('aligned component')
     if not 0x80200000<=base<0x80210000 or not 0x80210000<=state<=0x80800000-STATE_BYTES or not 0x80200000<=player_target<0x80210000:raise ValueError('explicit resident ownership')
     a=Asm(base)
@@ -34,6 +34,13 @@ def generate(base=BASE,state=STATE,player_target=0x80204000):
         a.li('t6',addr);a.sw(r,0,'t6')
     def check(addr,value,fail):read(addr);a.ck('t0',value,fail)
     a.label('entry');a.add('sp','sp',-FRAME);save()
+    if enable_epoch:
+        # Every decoder entry invalidates previous generations, even an
+        # ineligible/busy entry or a decoder which never returns. Saturation
+        # is deliberately unusable by cache consumers; never wrap to an old key.
+        read(state+EPOCH);a.li('t1',0xFFFFFFFF)
+        a.b(4,'t0','t1','epoch_done');a.add('t0','t0',1)
+        write(state+EPOCH,'t0');a.label('epoch_done')
     a.sw('zero',ELIGIBLE,'sp');a.sw('zero',CLAIMED,'sp');write(state+READY,'zero')
     check(state+KEY,MAGIC,'call_native');check(state+BUSY,0,'call_native')
     for reg,value in (('ra',RETURN),('a0',SOURCE),('a1',DESTINATION),('v0',SOURCE),('s0',1)):a.ck(reg,value,'call_native')

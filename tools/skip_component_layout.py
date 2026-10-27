@@ -11,6 +11,7 @@ import mapped_final_prompt_adapter as adapter
 import mapped_prompt_receipt_bridge as bridge
 import map_postdecode_hook as post
 import map_asset_preflight as asset
+import map_asset_decode_cache as asset_cache
 import map_miss_asset as miss
 import skip_result_plan as plan
 import skip_live_snapshot as snapshot
@@ -28,13 +29,14 @@ import postcommit_resource_guard as join_resources
 import postcommit_runtime_contract as join_ownership
 import postcommit_join_native as join_token
 import postcommit_dispatch_wrapper as join_dispatch
-CODE=0x80200000;CODE_END=0x80210000;END=0x80231000
+CODE=0x80200000;CODE_END=0x80210000;END=0x8023D000
 ADDR={'old':0x80210000,'adapter':0x80211000,'controller':0x80211100,
  'gpu':0x80211200,'lease':0x80211400,'asset':0x80211800,'task':0x80211900,
  'postdecode':0x80211a00,'master':0x80211b00,'seal':0x80211c00,
  'sequence':0x80211d00,'transaction':0x80211e00,'actors':0x80212400,'snapshot':0x80212000,
  'refresh':0x80212080,'plan':0x80212100,'scripts':0x80212200,
  'join_token':0x80212700,'join_resources':0x80212800,
+ 'asset_cache':0x80231000,'pristine':0x80232000,
  'packed':0x80213000,'decoded':0x80218000,'pool':0x80223000,'backup':0x80229000}
 
 def validate_spans(spans):
@@ -62,12 +64,16 @@ def generate():
     oa=add('old_anchored_core',old.generate())
     aa=add('mapped_adapter',adapter.generate(cursor,ADDR['adapter'],ready_address=ADDR['postdecode']+post.READY))
     add('receipt_bridge',bridge.generate(cursor,ADDR['adapter'],ADDR['old'],aa.labels,oa.labels,ready_address=ADDR['postdecode']+post.READY))
-    add('postdecode',post.generate(cursor,ADDR['postdecode'],aa.labels['player']))
+    add('postdecode',post.generate(cursor,ADDR['postdecode'],aa.labels['player'],enable_epoch=True))
     groups={};p=ADDR['decoded']
     for idx,off,n,size,crc in asset.GROUPS:groups[idx]=p;p+=size
     assert p-ADDR['decoded']==43136
     add('asset_preflight',asset.generate(decoded_capacity=43136,base=cursor,state=ADDR['asset'],
           packed=ADDR['packed'],decoded=ADDR['decoded'],end=ADDR['pool']))
+    ac=add('asset_decode_cache',asset_cache.generate(cursor,components['asset_preflight']['base'],
+        components['asset_preflight']['labels']['crc'],state=ADDR['asset'],packed=ADDR['packed'],decoded=ADDR['decoded'],
+        cache_state=ADDR['asset_cache'],cache_data=ADDR['pristine'],root_field=0x8007253C,
+        gen_field=old.STATE+old.GEN,map_epoch_field=ADDR['postdecode']+post.EPOCH))
     add('miss_addon',miss.generate(cursor,{i:groups[i]for i in (0,1,2,3)}))
     add('result_plan',plan.generate(base=cursor))
     add('live_snapshot',snapshot.generate(cursor,ADDR['snapshot']))
@@ -92,7 +98,7 @@ def generate():
     se=sizing[1].labels
     callbacks={'normal_admit':na.labels['admit'],'normal_live':na.labels['shared_live'],
       'snapshot':components['live_snapshot']['base'],'refresh':components['refresh_snapshot']['base'],
-      'plan':components['result_plan']['base'],'assets':components['asset_preflight']['base'],
+      'plan':components['result_plan']['base'],'assets':ac.labels['entry'],
       'miss':components['miss_addon']['base'],'transaction':components['presentation_transaction']['base'],
       'sequence_init':se['init'],'sequence_start':se['start'],'sequence_step':se['step'],
       'gpu':components['gpu_transaction']['base'],'lease_validate':la.labels['validate_active']}
@@ -114,7 +120,8 @@ def generate():
     jt=add('postcommit_token',join_token.generate(cursor,ADDR['join_token'],jo.labels['capture'],jo.labels['check'],
         root_field=0x8007253C,ready_address=ADDR['postdecode']+post.READY))
     jd=add('postcommit_dispatch',join_dispatch.generate(cursor,observe=jt.labels['observe'],reset=jt.labels['reset'],
-        resource_clear=jr.labels['clear'],bridge={n:components['receipt_bridge']['labels'][n]for n in ('dispatch','root','restore')}))
+        resource_clear=jr.labels['clear'],bridge={n:components['receipt_bridge']['labels'][n]for n in ('dispatch','root','restore')},
+        asset_cache_reset=ac.labels['reset']))
     dg=add('display_gate',gate.generate(cursor,ADDR['controller'],components['presentation_controller']['base'],
                                      ma.labels['integrity'],0x800FE024,scheduled=True,
                                      cleanup_states=(ADDR['transaction'],ADDR['gpu'],ADDR['lease'],ADDR['task']),sequence_state=ADDR['sequence'],
@@ -133,15 +140,18 @@ def generate():
                     'postcommit.normal_admit':na.labels['admit'],'postcommit.capture':jr.labels['capture'],
                     'postcommit.check':jr.labels['check'],'postcommit.owned_capture':jo.labels['capture'],
                     'postcommit.owned_check':jo.labels['check'],'postcommit.observe':jt.labels['observe'],
-                    'postcommit.mint':jt.labels['mint'],'postcommit.reset':jt.labels['reset']}
+                    'postcommit.mint':jt.labels['mint'],'postcommit.reset':jt.labels['reset'],
+                    'assetcache.preflight':components['asset_preflight']['base'],
+                    'assetcache.crc':components['asset_preflight']['labels']['crc'],
+                    'assetcache.reset':ac.labels['reset']}
     actual_words={address for p,blob in segments for address in range(p,p+len(blob),4)}
     if any(v not in actual_words for v in linked_entries.values()):raise ValueError('unresolved callback target')
     states={'old':256,'adapter':adapter.STATE_SIZE,'controller':32,'gpu':gpu.STATE_BYTES,
             'lease':lease.STATE_BYTES,'asset':32,'task':32,'postdecode':post.STATE_BYTES,'master':64,'seal':32,'sequence':sequence.SIZE,
             'transaction':transaction.STATE_BYTES,'actors':712,
-            'snapshot':112,'refresh':112,'plan':40,'join_token':join_token.SIZE,'join_resources':join_resources.STATE_BYTES}
+            'snapshot':112,'refresh':112,'plan':40,'join_token':join_token.SIZE,'join_resources':join_resources.STATE_BYTES,'asset_cache':asset_cache.CACHE_SIZE}
     for name,n in states.items():spans.append({'name':'state:'+name,'start':ADDR[name],'end':ADDR[name]+n})
-    for name,n in [('scripts',len(script)),('packed',0x5000),('pool',lease.POOL_BYTES),('backup',gpu.BUFFER_BYTES)]:
+    for name,n in [('scripts',len(script)),('packed',0x5000),('pool',lease.POOL_BYTES),('backup',gpu.BUFFER_BYTES),('pristine',asset.DECODED_BYTES)]:
         spans.append({'name':'data:'+name,'start':ADDR[name],'end':ADDR[name]+n})
     for idx,off,n,size,crc in asset.GROUPS:spans.append({'name':'decoded:'+str(idx),'start':groups[idx],'end':groups[idx]+size})
     validate_spans(spans)
@@ -158,6 +168,7 @@ def generate():
       'real_callback_entries':linked_entries,'two_pass_forward_links_resolved':True,
       'links':{'postdecode_player_target':aa.labels['player'],'bridge_adapter_observe':aa.labels['observe'],'bridge_adapter_reset':aa.labels['reset'],
                'bridge_old_dispatch':oa.labels['dispatch'],'bridge_old_root':oa.labels['root'],'bridge_old_restore':oa.labels['restore']},
+      'map_epoch_address':ADDR['postdecode']+post.EPOCH,'asset_cache_enabled':True,
       'ready_address':ADDR['postdecode']+post.READY,'texture_rect':[322,8,60,240],
       'unlinked':['complete init/CRC/readiness publication',
                   'BOOT/MAP hook publication and original preimage verification','actual GPU/gameplay acceptance'],

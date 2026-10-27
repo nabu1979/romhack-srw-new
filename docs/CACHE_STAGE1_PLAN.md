@@ -28,7 +28,7 @@ SRW3 main `6f8c633f5d7e9edb1cf815f1d03f5bf0807ceb45` の選択済み索引cache�
 4. cache無効/破損/世代不一致は元preflightの5decodeへ戻す。成功した元pristineをMISS addonより前に保存し、context再確認後cacheVALIDを最後に公開。元failureを成功へ偽装しない。
 5. 元preflight戻り、callee/SP/RA・decoder bookkeeping5語、既存MISS addon以降の表示・元commitを維持。未知SOURCE/CRC不一致は元の表示admission拒否を維持する。
 
-root/restoreでは既存VM世代、MAP再展開では専用epochを更新し、oldkeyを再利用しない。epoch0/最大値はcache不使用にしてwrap再一致を避ける。cold initは新state/dataを初期化する。実装前の案であり、追加hook/領域の配線はまだ完了していない。
+root/restoreでは既存VM世代、MAP再展開では専用epochを更新し、oldkeyを再利用しない。epoch0/最大値はcache不使用にしてwrap再一致を避ける。cold initは新state/dataを初期化する。[source配線checkpoint](ASSET_CACHE_INTEGRATION_CHECKPOINT.json)では既存hookのまま24componentsへ接続。新state80231000/pristine80232000..8023C880は旧表示終端以後に分離し、初期化終端8023D000。root/restoreの既存wrapperでcacheVALIDを明示無効化、元GEN更新は変更しない。通常battle毎にroot初期化する証拠はなく、本人state2組でもGEN据置・要求連番のみ更新だった。
 
 ## 比較・停止条件
 
@@ -36,4 +36,4 @@ root/restoreでは既存VM世代、MAP再展開では専用epochを更新し、o
 - 第1段のCD要求回数は不変が設計要件。命令数減少を実待ち短縮と呼ばない。
 - 統合後はv006の入力/HP/結果/通常○・取消・反撃・連続skip・返却・元commit回帰を維持。cold/warm/次MAP/中断復帰を分け、実時間は別試験。
 - warmでdecoder5回を省けても、コピー/検証費用で総命令数が悪化するなら採用しない。安全性を落として数字を合わせない。
-- 現段階はsource試作と測定設計。新媒体は生成しない。
+- [単体原命令比較](MAP_ASSET_DECODE_CACHE_CHECKS.json)ではbaseline1,448,107/cold1,476,622/warm906,477（warm37.4%減、warm1回でcold増分回収）。fresh入力copy/CRC＋5group出力CRC込みで、word-unroll copy改善も含む。元decoder globals/ABI/範囲・破損fallback・途中resetを確認。source配線後の連続戦闘比較は進行中で、新媒体はまだ生成しない。

@@ -18,7 +18,7 @@ class ComponentLayoutTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(code[lo-layout.CODE:hi-layout.CODE]).hexdigest(),component['sha256'])
             self.assertTrue(all(lo<=p<=hi and p%4==0 for p in component['labels'].values()))
         self.assertEqual(m['components']['old_anchored_core']['base'],0x80200000)
-        self.assertEqual(len(m['components']),23)
+        self.assertEqual(len(m['components']),24)
         self.assertTrue(m['two_pass_forward_links_resolved'])
         for name in ('presentation_master','presentation_controller','display_gate','event_sequence','presentation_transaction','normal_guard'):
             self.assertIn(name,m['components'])
@@ -31,7 +31,8 @@ class ComponentLayoutTests(unittest.TestCase):
             c=m['components'][name];off=c['base']-layout.CODE
             return set(struct.unpack('<'+'I'*(c['bytes']//4),code[off:off+c['bytes']]))
         for name,target in m['real_callback_entries'].items():
-            postcallers={'postcommit.normal_admit':'postcommit_resources',
+            postcallers={'assetcache.preflight':'asset_decode_cache','assetcache.crc':'asset_decode_cache','assetcache.reset':'postcommit_dispatch',
+                         'postcommit.normal_admit':'postcommit_resources',
                          'postcommit.capture':'postcommit_ownership','postcommit.check':'postcommit_ownership',
                          'postcommit.owned_capture':'postcommit_token','postcommit.owned_check':'postcommit_token',
                          'postcommit.observe':'postcommit_dispatch','postcommit.mint':'display_gate','postcommit.reset':'display_gate'}

@@ -1,0 +1,69 @@
+{
+  "status": "UNLINKED standalone native-instruction model; production/layout/media unchanged",
+  "source_sha256": {
+    "tools/map_asset_decode_cache.py": "601caddeff6ba1f00c72d56ac7ecbbbae0bb3efde96b846435bc317c8d3f5d66",
+    "tools/test_map_asset_decode_cache.py": "ab99ff8325957cc756e313815027fcd7f6f92483d949a7fc1a187fa53eb4eb3a"
+  },
+  "generated": {
+    "base": "0x80400000",
+    "bytes": 1848,
+    "sha256": "a31bd2f469ccb9168ac663df409a7e12dfe3ecb0037e6d631f133e070aedda2a",
+    "entry": "0x80400028",
+    "reset": "0x80400000"
+  },
+  "ownership": {
+    "cache_state_bytes": 32,
+    "pristine_bytes": 43136,
+    "stack_bytes": 96,
+    "nested_reset_extra_stack_bytes": 8,
+    "original_packed_snapshot_retained": true,
+    "mutable_MISS_destination_separate": true
+  },
+  "measurements": {
+    "unit": "executed MIPS model instructions; no CPU cycles/CD/GPU/walltime claim",
+    "baseline": 1448107,
+    "cold": 1476622,
+    "warm": 906477,
+    "cold_extra": 28515,
+    "warm_saved": 541630,
+    "warm_saved_percent": 37.40262287248111,
+    "cold_decoder_calls": 5,
+    "warm_decoder_calls": 0,
+    "warm_hits_to_amortize": 1,
+    "note": "warm reduction includes word-unrolled packed copy versus original byte copy, not solely decoder elimination"
+  },
+  "tests": {
+    "methods": 8,
+    "status": "PASS including all-GPR-except-v0 preservation",
+    "native_original_decoder": true,
+    "native_original_crc": true,
+    "native_MISS_addon": true,
+    "cases": [
+      "cold and warm identical pristine output to original preflight",
+      "actual MISS addon then warm restores pristine destination",
+      "corrupt cached image falls back to original decoder",
+      "unknown original prefix rejected",
+      "root/GEN/epoch mismatch refill",
+      "epoch0/FFFFFFFF prevents cache publication",
+      "generation drift during original decoder preserves original success but no cache publish",
+      "warm context drift falls back and no cache publish",
+      "original decoder bad return rejects",
+      "cache/native busy prevents reentry",
+      "wrong source/short input rejects",
+      "explicit reset preserves BUSY",
+      "nested actual reset + GEN change prevents publish",
+      "compile-time bounds/alias rejection"
+    ],
+    "write_set": "own state/cache/packed/decoded, original decoder bookkeeping and caller stack only; original source untouched",
+    "HI_LO": "sentinels preserved",
+    "load_delay_hazards": 0,
+    "elapsed_seconds": 45.145
+  },
+  "limits": [
+    "No production integration, hardware cache coherency, real interrupt/CD/GPU or gameplay validation.",
+    "Exact compatible original preflight and crc callable addresses are generator caller obligations.",
+    "Caller must serialize before presentation admission; cold-zero cache state and call reset before generation advance on root/restore.",
+    "CRC is accidental corruption detection, not cryptographic authentication.",
+    "Cold successful preflight copy publishes valid last without an extra CRC; next warm destination CRC validates copied cache before publishing asset VALID."
+  ]
+}
