@@ -12,10 +12,11 @@ after the previous battle has completely returned all leases; never while active
 """
 from resident_loader import Asm
 PHASE,TOKEN,GEN,INDEX,STAGE,SAVED_RA=0,4,8,12,16,20
+RETIRE_FRAME=24
 PLAN,SEAL,SIZE=64,112,160
 
 def generate(task_start,task_poll,fence,*,base=0x80600000,state=0x80602000,
-             plan=0x80603000,seal=0x80603100,end=0x80604000):
+             plan=0x80603000,seal=0x80603100,end=0x80604000,submission_barrier=False,frame_address=0x800FE024):
     if any(x&3 or not 0x80200000<=x<0x80800000 for x in (task_start,task_poll,fence,base,state,plan,seal,end)):raise ValueError('aligned highRAM contract')
     spans=((state,state+SIZE),(plan,plan+40),(seal,seal+32))
     if any(lo>=hi or hi>end for lo,hi in spans) or any(a<d and b>c for i,(a,b)in enumerate(spans)for c,d in spans[i+1:]):raise ValueError('owner overlap/capacity')
@@ -46,7 +47,12 @@ def generate(task_start,task_poll,fence,*,base=0x80600000,state=0x80602000,
     read(state+TOKEN,'a0');a.call(task_poll)
     a.li('t0',1);a.b(4,'v0','t0','pending');a.li('t0',2);a.b(5,'v0','t0','fault')
     read(state+STAGE);a.add('t0','t0',1);write(state+STAGE,'t0')
-    a.label('fence');a.li('a0',1);a.call(fence);a.negative('v0','fault');a.b(5,'v0','zero','pending')
+    if submission_barrier:
+        read(frame_address);write(state+RETIRE_FRAME,'t0');a.jump('pending')
+    a.label('fence')
+    if submission_barrier:
+        read(state+RETIRE_FRAME,'t4');read(frame_address);a.rr(43,'t1','t0','t4','sltu');a.b(5,'t1','zero','fault');a.b(4,'t0','t4','pending')
+    a.li('a0',1);a.call(fence);a.negative('v0','fault');a.b(5,'v0','zero','pending')
     read(state+STAGE);a.li('t1',1);a.b(5,'t0','t1','event_done')
     a.li('t0',2);write(state+STAGE,'t0');a.jump('launch')
     a.label('event_done');read(state+INDEX);a.add('t0','t0',1);write(state+INDEX,'t0')

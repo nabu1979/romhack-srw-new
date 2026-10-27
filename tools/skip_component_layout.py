@@ -23,6 +23,7 @@ import map_event_sequencer as sequence
 import skip_presentation_master as master
 import skip_presentation_controller as controller
 import skip_display_gate as gate
+import skip_frame_service as frame_service
 CODE=0x80200000;CODE_END=0x80210000;END=0x80231000
 ADDR={'old':0x80210000,'adapter':0x80211000,'controller':0x80211100,
  'gpu':0x80211200,'lease':0x80211400,'asset':0x80211800,'task':0x80211900,
@@ -81,7 +82,7 @@ def generate():
     # and no provisional bytecode is retained or exposed in returned segments.
     seq_base=cursor
     sizing=sequence.generate(ta.labels['start'],ta.labels['poll'],CODE_END-4,base=seq_base,
-         state=ADDR['sequence'],plan=ADDR['plan'],seal=ADDR['seal'],end=END)
+         state=ADDR['sequence'],plan=ADDR['plan'],seal=ADDR['seal'],end=END,submission_barrier=True)
     master_base=(seq_base+len(sizing[0])+15)&~15
     se=sizing[1].labels
     callbacks={'normal_admit':na.labels['admit'],'normal_live':na.labels['shared_live'],
@@ -95,20 +96,25 @@ def generate():
       gpu_state=ADDR['gpu'],task_state=ADDR['task'],sequence_state=ADDR['sequence'],
       ready=ADDR['postdecode']+post.READY,frame_address=0x800FE024)
     sr=sequence.generate(ta.labels['start'],ta.labels['poll'],mr[1].labels['fence'],base=seq_base,
-         state=ADDR['sequence'],plan=ADDR['plan'],seal=ADDR['seal'],end=END)
+         state=ADDR['sequence'],plan=ADDR['plan'],seal=ADDR['seal'],end=END,submission_barrier=True)
     if len(sr[0])!=len(sizing[0]) or sr[1].labels!=se:raise ValueError('forward-link size/label drift')
     add('event_sequence',sr);ma=add('presentation_master',mr)
     cc={name:ma.labels[name]for name in controller.NAMES}
     ca=add('presentation_controller',controller.generate(cursor,ADDR['controller'],cc))
-    add('display_gate',gate.generate(cursor,ADDR['controller'],components['presentation_controller']['base'],
-                                     ma.labels['integrity'],0x800FE024))
+    dg=add('display_gate',gate.generate(cursor,ADDR['controller'],components['presentation_controller']['base'],
+                                     ma.labels['integrity'],0x800FE024,scheduled=True,
+                                     cleanup_states=(ADDR['transaction'],ADDR['gpu'],ADDR['lease'],ADDR['task']),sequence_state=ADDR['sequence']))
+    fs=add('frame_service',frame_service.generate(cursor,ADDR['controller'],dg.labels['owner_check'],
+                                                ma.labels['integrity'],ca.base))
     # Every real callback must name an actual instruction, not a data label,
     # reserved state, padding, unresolved forward symbol or invented body.
     linked_entries={**{'master.'+k:v for k,v in callbacks.items()},
                     **{'controller.'+k:v for k,v in cc.items()},
                     'sequence.fence':ma.labels['fence'],'sequence.start':ta.labels['start'],
                     'sequence.poll':ta.labels['poll'],'gate.integrity':ma.labels['integrity'],
-                    'gate.controller':components['presentation_controller']['base']}
+                    'gate.controller':components['presentation_controller']['base'],
+                    'frame.owner':dg.labels['owner_check'],'frame.integrity':ma.labels['integrity'],
+                    'frame.controller':ca.base}
     actual_words={address for p,blob in segments for address in range(p,p+len(blob),4)}
     if any(v not in actual_words for v in linked_entries.values()):raise ValueError('unresolved callback target')
     states={'old':256,'adapter':adapter.STATE_SIZE,'controller':32,'gpu':gpu.STATE_BYTES,

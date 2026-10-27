@@ -11,6 +11,8 @@ No original unit, result, VM, HP or commit state is written.
 """
 from resident_loader import Asm
 from skip_result_plan import MAGIC,ALLOWED
+# Shared ALLOWED admits weapon selector0/1 only (bit2000 rejects2/3).
+# Copy each original record verbatim, including bit1000; never normalize flags.
 UNIT_BASE=0x801e6000;MAP_BASE=0x80100e3c;RESULT=0x800fdd00
 BYTES=112
 

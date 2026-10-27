@@ -40,6 +40,36 @@ class PlanTests(unittest.TestCase):
         for base in (0x80100000,0x80200001,0x807ffffc):
             with self.assertRaises(ValueError):generate(base=base)
 
+    def test_weapon_selector_one_preserved_and_two_three_rejected(self):
+        for count in (1,2):
+            for selector in range(4):
+                records=[(0x40c70|(selector<<12),1200)] if count==1 else [(0x870|(selector<<12),100),(0x240870|(selector<<12),50)]
+                snapshot=(count,(1000,1200),(1500,1500),(2,5),records)
+                result=run(snapshot)
+                self.assertEqual(result,reference(snapshot))
+                if selector<2:
+                    plain=(count,snapshot[1],snapshot[2],snapshot[3],[(f&~0x3000,d)for f,d in records])
+                    self.assertEqual(result,run(plain));self.assertIsNotNone(result)
+                else:self.assertIsNone(result)
+        # Actual producer-shaped prior lethal flags: same HP plan, no flag edits.
+        for flag in (0x40c70,0x41c70):
+            self.assertEqual(run((1,(2974,557),(4800,1000),(7,5),[(flag,557)])),[(5,557,557,3)])
+
+    def test_native_commit_weapon_selector_zero_one_equivalence(self):
+        from test_combat_commit_native import BOOT,MAP,run_commit,RECORD,UNITS
+        if not BOOT.is_file()or not MAP.is_file():self.skipTest('private originals unavailable')
+        b,p=BOOT.read_bytes(),MAP.read_bytes()
+        # Native non-helper commit fixtures: verify costs/HP and exact control flow.
+        # This is not a full lethal/morale-helper or damage-calculation claim.
+        for rows in [[(0x40070,0,0,7,1)],[(0x70,100,0,7,1),(0x40070,50,0,9,2)]]:
+            pair=[]
+            for selector in (0,1):
+                records=[(f|(selector<<12),*rest)for f,*rest in rows]
+                m,result=run_commit(b,p,records)
+                self.assertEqual([m.get(RECORD+i*40)for i in range(len(rows))],[r[0]for r in records])
+                pair.append((result,bytes(m.get(UNITS+i,1)for i in range(0x1000)),m.executed))
+            self.assertEqual(pair[0],pair[1])
+
     def test_native_reference_matrix(self):
         for count in (1,2):
             for flags,damage in itertools.product((0x70,0x870,0xc70,0x200870,0x200c70,0x10000,1,0x200,0x1000),(0,50,1200,1201,0xffffffff)):

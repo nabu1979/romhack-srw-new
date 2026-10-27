@@ -196,8 +196,12 @@ class Lifecycle:
             self.complete_dma()
             # Explicit GPU CLUT upload model at original main-loop ordering,
             # before VM93. Native palette callbacks execute after VM93 below.
-            self.clut=self.capture(0x80061504,0x4000)
             m.put(0x800FE024,frame)
+            # Explicit model has completed prior DMA above. Execute real linked
+            # service BEFORE next CLUT/OT window; wrapper/native enqueue timing
+            # is covered by separate native scheduling tests, not this fixture.
+            self.execute(self.components['frame_service']['labels']['service'])
+            self.clut=self.capture(0x80061504,0x4000)
             self.execute(FRAME)
             phase=m.get(self.addr['controller']);self.assert_no_gameplay_writes()
             if phase==ctl.FAULT:raise AssertionError(('controller fault',frame,m.get(self.addr['transaction']),hex(m.get(IP))))
@@ -215,7 +219,7 @@ class Lifecycle:
 @unittest.skipUnless(BOOT.is_file()and MAP.is_file(),'private originals unavailable')
 class FullLifecycleTests(unittest.TestCase):
     def test_hit_miss_zero_and_two_records(self):
-        for name,records,kinds in [('hit',[(0x40870,250)],[0,1]),('miss',[(0x40070,0)],[3,2]),('zero',[(0x40870,0)],[0,2]),('two',[(0x870,100),(0x40870,70)],[0,1,0,1])]:
+        for name,records,kinds in [('hit',[(0x40870,250)],[0,1]),('miss',[(0x40070,0)],[3,2]),('zero',[(0x40870,0)],[0,2]),('two',[(0x870,100),(0x40870,70)],[0,1,0,1]),('weapon_selector1',[(0x41870,250)],[0,1])]:
             with self.subTest(case=name):
                 f=Lifecycle(records);frames=f.run();m=f.m
                 print('lifecycle',name,frames,'frames',m.executed.total,'instructions',flush=True)

@@ -5,6 +5,7 @@ import skip_component_layout as layout
 import skip_single_press_v2 as old
 import mapped_final_prompt_adapter as adapter
 import map_postdecode_hook as post
+import skip_frame_service as frame_service
 from resident_loader import Asm,need,sha,ORIGINAL_SHA,MEM8_SHA,make_contract
 MAP_SHA='32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab'
 
@@ -46,6 +47,8 @@ def contract(original,target,map_bytes):
         patches.extend(((address,pre[0],0x08000000|((entry>>2)&0x3ffffff)),(address+4,pre[1],0)))
     need(struct.unpack_from('<II',original,2048+post.CALLSITE-0x80030000)==(post.PREIMAGE,post.DELAY),'Decode call and preserved delay')
     patches.append((post.CALLSITE,post.PREIMAGE,0x0c000000|((c['postdecode']['labels']['entry']>>2)&0x3ffffff)))
+    need(struct.unpack_from('<II',original,2048+frame_service.CALLSITE-0x80030000)==(frame_service.PREIMAGE,frame_service.DELAY),'Exact native main DrawSync call/delay')
+    patches.append((frame_service.CALLSITE,frame_service.PREIMAGE,0x0c000000|((c['frame_service']['labels']['entry']>>2)&0x3ffffff)))
     need(struct.unpack_from('<II',map_bytes,post.PATCH-0x80116370)==post.PAIR,'Runtime MAP patch preimage')
     result=make_contract(target,MEM8_SHA,core,patches,layout.CODE,layout.CODE_END,init_entry=m['init_entry'],
       metadata_ranges=[(layout.CODE_END,0x80220000)],data_ranges=[(0x80220000,layout.END)])

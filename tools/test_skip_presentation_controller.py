@@ -37,7 +37,9 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(m.get(STATE+p.PHASE),p.NORMAL_FRAME)
         self.assertEqual(self.call(m,5),(1,[]))
         self.assertEqual(self.call(m,6),(0xfffffffe,[]))
-        self.assertEqual(self.call(m,7,seq=2),(0,['admit']))
+        self.assertEqual(self.call(m,7,seq=2),(0xfffffffe,[])) # terminal owner still pending
+        m.put(STATE+p.RESULT,0) # explicit VM acknowledgement, not controller completion
+        self.assertEqual(self.call(m,8,seq=2),(0,['admit']))
     def test_pre_admission_and_clean_rollback_reject(self):
         m=self.machine();self.assertEqual(self.call(m,0,results={'admit':0}),(0xffffffff,['admit']))
         self.assertEqual(m.get(STATE+p.PHASE),p.IDLE)

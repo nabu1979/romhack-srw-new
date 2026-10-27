@@ -13,8 +13,8 @@ CALLS=dict(zip(c.NAMES,range(0x8020f000,0x8020f050,16)))
 
 @unittest.skipUnless(BOOT.is_file()and MAP.is_file(),'private originals unavailable')
 class GateTests(unittest.TestCase):
-    def setup_machine(self,caller=0x80117340,depth=3):
-        m=fixture(caller,depth);blob,_=g.generate(BASE,CTRL,ENTRY,INTEGRITY,FRAMEVAR);ctl,_=c.generate(ENTRY,CTRL,CALLS)
+    def setup_machine(self,caller=0x80117340,depth=3,scheduled=False):
+        m=fixture(caller,depth);blob,_=g.generate(BASE,CTRL,ENTRY,INTEGRITY,FRAMEVAR,scheduled=scheduled,cleanup_states=(0x80213000,0x80213100,0x80213200,0x80213300) if scheduled else None);ctl,_=c.generate(ENTRY,CTRL,CALLS)
         m.code.update(words(blob,BASE));m.code.update(words(ctl,ENTRY))
         m.code[0x800C9FD0]=(2<<26)|((BASE>>2)&0x3ffffff);m.code[0x800C9FD4]=0
         for p in range(r.STATE,r.STATE_END):m.put(p,0,1)

@@ -64,6 +64,16 @@ class SnapshotTests(unittest.TestCase):
                 m.put(RESULT+idx*40,(flag&~0x70)|(field<<4))
                 self.assertEqual(run(m),0)
 
+    def test_weapon_selector_zero_one_copy_and_two_three_reject_each_record(self):
+        for idx in (0,1):
+            for selector in range(4):
+                m=fixture();flags=m.get(RESULT+idx*40)|(selector<<12)
+                m.put(RESULT+idx*40,flags)
+                self.assertEqual(run(m),int(selector<2))
+                self.assertEqual(m.get(RESULT+idx*40),flags)
+                if selector<2:self.assertEqual(m.get(DEST+32+idx*40),flags)
+                else:self.assertEqual(m.get(DEST),0)
+
     def test_bounds(self):
         for b,d in [(BASE,BASE+4),(BASE,0x80180000),(0x807ffffc,DEST),(BASE,DEST+1)]:
             with self.assertRaises(ValueError):generate(b,d)

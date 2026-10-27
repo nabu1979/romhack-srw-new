@@ -19,7 +19,11 @@ MAGIC=0x4E525031
 # Input: magic,count,hp0,hp1,max0,max1,id0,id1; then original40B records.
 # Output: valid,count; then two {recipient,beforeHP,damage,kind}16B events.
 # Kind1=normal successful zero/nonzero,2=not successful,3=lethal.
-ALLOWED=0x240C70 # includes selector mask70; exact sentinel7 checked separately
+ALLOWED=0x241C70 # weapon selector0/1; bit2000 excluded so selectors2/3 reject
+# Native41984..419B8 copies selected weapon-slot+26 low2 into bits13:12.
+# Original3D00 consumers4200C/42328 and kill42568 distinguish only selector2.
+# Keep selector1 intact in snapshots/results; this mask does not permit2/3.
+# Effect selector mask70 is separate; exact sentinel7 checked below.
 # Field6:4 must be7: native helper return0 / no selected effect.
 # Fields0..6 are NOT inferred safe from old synthetic zero-filled fixtures.
 # Bit21 is preserved in the input: native producer408C4 and postcalculate41A34

@@ -18,7 +18,7 @@ class ComponentLayoutTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(code[lo-layout.CODE:hi-layout.CODE]).hexdigest(),component['sha256'])
             self.assertTrue(all(lo<=p<=hi and p%4==0 for p in component['labels'].values()))
         self.assertEqual(m['components']['old_anchored_core']['base'],0x80200000)
-        self.assertEqual(len(m['components']),18)
+        self.assertEqual(len(m['components']),19)
         self.assertTrue(m['two_pass_forward_links_resolved'])
         for name in ('presentation_master','presentation_controller','display_gate','event_sequence','presentation_transaction','normal_guard'):
             self.assertIn(name,m['components'])
@@ -33,7 +33,8 @@ class ComponentLayoutTests(unittest.TestCase):
         for name,target in m['real_callback_entries'].items():
             caller=('presentation_master'if name.startswith('master.')else
                     'presentation_controller'if name.startswith('controller.')else
-                    'event_sequence'if name.startswith('sequence.')else'display_gate')
+                    'event_sequence'if name.startswith('sequence.')else
+                    'frame_service'if name.startswith('frame.')else'display_gate')
             self.assertIn(0x0c000000|((target>>2)&0x03ffffff),body(caller),name)
         self.assertNotIn(0x0c000000|(((layout.CODE_END-4)>>2)&0x03ffffff),body('event_sequence'))
         self.assertEqual(m['addresses']['actors'],0x80212400)

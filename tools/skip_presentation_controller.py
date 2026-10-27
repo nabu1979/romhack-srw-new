@@ -11,7 +11,7 @@ No original result commit is called here. One normal frame follows restore.
 Outer93 guard MUST verify the original VM owner each call. Cold init zeroes state.
 """
 from resident_loader import Asm
-PHASE,GEN,SEQ,FRAME=0,4,8,12
+PHASE,GEN,SEQ,FRAME,RESULT=0,4,8,12,16
 IDLE,ACQUIRE,START,RUN,RESTORE,NORMAL_FRAME,CONSUMED,FAULT=range(8)
 NAMES=('admit','acquire','start','step','restore')
 
@@ -34,13 +34,13 @@ def generate(base,state,callbacks):
     for phase,name in ((ACQUIRE,'acquire'),(START,'start'),(RUN,'step'),(RESTORE,'restore'),(NORMAL_FRAME,'complete')):
         a.li('t0',phase);a.b(4,'s4','t0',name)
     a.jump('fault')
-    a.label('consumed');a.load('t0',GEN,'s0');a.b(5,'t0','s1','admit')
+    a.label('consumed');a.load('t0',RESULT,'s0');a.b(5,'t0','zero','wrong_owner');a.load('t0',GEN,'s0');a.b(5,'t0','s1','admit')
     a.load('t0',SEQ,'s0');a.b(5,'t0','s2','admit');a.jump('wrong_owner')
     def invoke(name):
         a.mov('a0','s1');a.mov('a1','s2');a.mov('a2','s3');a.mov('a3','s0');a.call(callbacks[name])
     def next_phase(p):
         a.li('t0',p);a.sw('t0',PHASE,'s0');a.jump('wait')
-    a.label('admit');invoke('admit');a.li('t0',1);a.b(5,'v0','t0','reject')
+    a.label('admit');a.sw('zero',RESULT,'s0');invoke('admit');a.li('t0',1);a.b(5,'v0','t0','reject')
     a.sw('s1',GEN,'s0');a.sw('s2',SEQ,'s0');a.sw('s3',FRAME,'s0');next_phase(ACQUIRE)
     a.label('acquire');invoke('acquire');a.b(4,'v0','zero','wait')
     a.li('t0',-1);a.b(4,'v0','t0','clean_reject')
@@ -48,8 +48,8 @@ def generate(base,state,callbacks):
     for name,p in (('start',RUN),('step',RESTORE),('restore',NORMAL_FRAME)):
         a.label(name);invoke(name);a.b(4,'v0','zero','wait')
         a.li('t0',1);a.b(5,'v0','t0','fault');next_phase(p)
-    a.label('complete');a.li('t0',CONSUMED);a.sw('t0',PHASE,'s0');a.li('v0',1);a.jump('return')
-    a.label('clean_reject');a.li('t0',CONSUMED);a.sw('t0',PHASE,'s0')
+    a.label('complete');a.li('t0',CONSUMED);a.sw('t0',PHASE,'s0');a.li('t0',1);a.sw('t0',RESULT,'s0');a.li('v0',1);a.jump('return')
+    a.label('clean_reject');a.li('t0',CONSUMED);a.sw('t0',PHASE,'s0');a.li('t0',-1);a.sw('t0',RESULT,'s0')
     a.label('reject');a.li('v0',-1);a.jump('return')
     a.label('wrong_owner');a.li('v0',-2);a.jump('return')
     a.label('fault');a.li('t0',FAULT);a.sw('t0',PHASE,'s0')
