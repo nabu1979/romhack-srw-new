@@ -27,3 +27,13 @@
 - 対象外/不一致は原演出。別commit・別検証で記録し、cacheの成功を本変更の検証に流用しない。
 
 実画面境界・変更後の見た目は未確認。媒体化は境界と安全遷移の根拠が揃った後に判断する。
+
+## 原資源との対応（限定source監査）
+
+[境界監査](VOLTES_SCENE_BOUNDARY_AUDIT.json)で、`BTT/A200_2FF.BIN` のoffset1000/packed65Dを展開した2673B全体と両stateの `80190000` が一致。SCEDATA table index1の展開7473B全体も両stateに一致し、元caller `801E1BA1`（return `801E1BA6`）がanimationID0200を設定する。
+
+最小の分岐候補はtask `801901A1` → `801901E1`。元graphics02/相対003Fの3byte相当で、①の音声完了待ち・最初の白転・cleanupを保持し、②の資源/結合task/待機と第二白転を通らず、③自身の資源準備へ渡す。これは**未実装の候補**である。
+
+③はgroup0/1/2を再設定し、②専用group3/4へのvisible参照は現在の限定範囲で見つからない。ただしFEにはtask終了/yield副作用があり、BEは共通slot12の座標/速度を変える。③は速度を再設定するが、②の時間経過で蓄積された位置が③背景へ与える影響は閉じていない。単に両白stateのtask0がIP以外同一だから安全とは結論しない。
+
+同資源が別話で再利用されても変更しないよう、第1話scenario identity・元caller/prefix・animation・正確なtask/siteの認証が必要。archive全体への無条件patchは採用しない。原handlerでの限定分岐と、復号後局所patchの寿命/復元を比較している。白転回数や見た目、GPU/SPU同時進行は未検証。

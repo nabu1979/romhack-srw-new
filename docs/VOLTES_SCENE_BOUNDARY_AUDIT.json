@@ -1,0 +1,99 @@
+{
+  "status": "Read-only boundary candidate; not implemented or GPU/audio validated",
+  "user_labels": {
+    "state1": "explicitly immediately before scene2, white",
+    "state2": "requested white before scene3, but user did not individually confirm timing"
+  },
+  "source": {
+    "file": "BTT/A200_2FF.BIN",
+    "runtime_file_id": 2,
+    "archive_offset": 4096,
+    "packed_bytes": 1629,
+    "decoded_bytes": 2673,
+    "runtime_base": "80190000",
+    "packed_sha256": "35e34300cfba342e6d4f6bff4f28ee5674b45d7c755a52633c37d14a4894fbdc",
+    "decoded_sha256": "1bbe5bb0ae5c04f8f4c854247df6acf3c2d10f1236e051cb47ec187d030f2600",
+    "complete_decoded_matches_both_states": true
+  },
+  "states": [
+    {
+      "state_sha256": "6fb6022325f368c88daf502a00eca498872d9ccfcb34811668f975d26020ebd7",
+      "core": "v006 all65536 bytes identity",
+      "frame": 5311,
+      "overlay": 2,
+      "VM_IP": "0x80073dae",
+      "VM_opcode": 127,
+      "return_prefix": [
+        "0x800736be",
+        "0x801e1ba6"
+      ],
+      "task0_IP": "0x801901a5",
+      "white_channel34": "0x7fff0100"
+    },
+    {
+      "state_sha256": "f45d25f4807fe3d6bb499c92c3877bc818ed7c98db952dec5f2663b8d15cf114",
+      "core": "v006 all65536 bytes identity",
+      "frame": 6106,
+      "overlay": 2,
+      "VM_IP": "0x80073dae",
+      "VM_opcode": 127,
+      "return_prefix": [
+        "0x800736be",
+        "0x801e1ba6"
+      ],
+      "task0_IP": "0x801901fa",
+      "white_channel34": "0x7fff0100"
+    }
+  ],
+  "task0_differing_word_offsets": [
+    "0xf0"
+  ],
+  "boundaries": [
+    "80190173 7B/0D argumentFD87; original handler800F294C selects native task15/type2D. Precise spoken content follows user timing, not text decode.",
+    "80190183 71/9B waits global bit27 then consumes it; preceding voice/task completion route remains before proposed cut.",
+    "80190185 34/22 writes factor0100 and color7FFF: first white. 8019018B..1A0 original72 completion-flag cleanup retained.",
+    "801901A1 starts scene2 descriptor0C/0D/0B/09 bindings; child801904B6 later installs0A/0E..13 and runs assembly sprites/sounds.",
+    "801901C8 opcode16 spawns child801904B6; native16 relative operand origin+signed16, copied parent task. 801901D1 opcode35 fades white down;801901D9 waits/consumes bit7;801901DB 34/22 second white.",
+    "801901E1 starts scene3 own descriptor18/19/17 metadata,14/15/16 images into groups0/1/2, each mapping reset by29. This preparation must remain.",
+    "Scene3 descendants80190296(background group0C),80190865(groups0/1),801908F3(groups0/1/2), their local fade children and original finalreturn remain. Source-visible group3/4 uses found in removed scene2 child, not these final-display descendants."
+  ],
+  "candidate": {
+    "site": "801901A1",
+    "target": "801901E1",
+    "replacement_instruction": "graphics opcode02, signed displacement003F from operand801901A2",
+    "width": 3,
+    "native_handler": "800E99B0..800E99CC: v0=a1+signextend16, no stack/memory writes",
+    "preserved": "scene1 voice/completion wait, first white and cleanup, all scene3 resource setup/reveal/final return",
+    "removed": "scene2 asset requests/task chain/waits/reveal and second white",
+    "ownership_scope_pending": "Exact first-episode scenario caller801E1BA6 and animation identity; archive-wide patch may also affect reuse in other episodes, so not automatically acceptable."
+  },
+  "dependencies": [
+    "Task0 full256B equal between captured white states except IP+F0, useful evidence but not proof of all globals.",
+    "Groups0/1/2 are rebuilt by scene3. Group0C background is initialized before scene1 at root0016..0034 and retained. No need to substitute old scene2 group3/4 by guessed data.",
+    "Descriptor allocation arenas change under real reads/decode. Exact resource addresses and transient task/GPU/voice concurrency after proposed jump remain unmodelled.",
+    "Skipped interval includes FE task reset and BE coordinate helper; equality of captured task0 alone does not prove linkedtask cleanup or all global side effects equivalent.",
+    "Single-white requirement: keep initial34 at185, skip later34 at1DB; preserve final scene35 white-release at258. White hold duration includes original scene3 loads, not claimed instant."
+  ],
+  "limits": [
+    "No originalscript patch, repack, media, live GPU or SPU execution.",
+    "No exact scene2 pixel classification independently verified.",
+    "First-episode-only caller ownership needs immutable scenario source proof before archive mutation."
+  ],
+  "scenario_identity": {
+    "file": "SCEDATA.BIN",
+    "table_index": 1,
+    "offset": 6204,
+    "next_offset": 10616,
+    "consumed": 4409,
+    "padding_bytes": 3,
+    "decoded_bytes": 7473,
+    "decoded_sha256": "123cca328de94552bc608a856552437e99263b7e8357b15704ba311d52e9a681",
+    "whole_decoded_matches_both": true,
+    "caller": "801E1BA1 primary72/1F, native800C4694, animationID0200 stored800FDC6E, parameter0C stored80101750, return801E1BA6"
+  },
+  "additional_native_dependency": {
+    "FE": "800EA704..78B clears current task transform/link/time fields, bit30; EB96=1; returns0. This includes a native frame termination signal; do not call it a no-op. All cleared fields are alreadyzero in state1 task0.",
+    "BE": "800EFFDC uses E934C selectorFE => pool+0C00 (slot12); writes+54/+58. Scene2 changes slot12+58 fromFFFFFD00 toFFFFFE00. Scene3 has its own BE at80190253 setting0040/FFC0 before35 reveal at258. Intermediate movement integration is not preserved by a direct jump.",
+    "resource_scope": "No verified native graphics instruction for episode equality has yet been identified. An unconditional archive patch lacks a first-episode-only proof; a scoped original asset-load/decoded script patch is a design option needing an authenticated caller and source binding."
+  }
+}
