@@ -1,7 +1,7 @@
 {
   "schema": "srw-new-integrated-v013-delivery-v1",
-  "status": "DISTRIBUTED_AWAITING_USER_TRIAL",
-  "accepted_baseline": "v011 integrated; v012 changed frames accepted, separate BATTLE panel omission reported",
+  "status": "USER_ACCEPTED_COMPLETED_FINAL",
+  "accepted_baseline": "v013",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v013_TEST_20261027T2300",
   "files": [
     {
@@ -92,6 +92,12 @@
       "md5": "c32905358a4cea3d6c0295ebbe192d47"
     }
   },
-  "runtime_acceptance": "NOT_RUN",
-  "save_identity": "SRWNEWEXE; per-game settings/card/state identification can differ. Existing user saves and old media are not renamed or deleted."
+  "runtime_acceptance": {
+    "status": "USER_ACCEPTED_COMPLETED_FINAL",
+    "record": "V013_USER_VALIDATION_20261027.json",
+    "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793144360.018799",
+    "quote": "確認した。これで完成とする"
+  },
+  "save_identity": "SRWNEWEXE; per-game settings/card/state identification can differ. Existing user saves and old media are not renamed or deleted.",
+  "media_immutable_on_acceptance": true
 }

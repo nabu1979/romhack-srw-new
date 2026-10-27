@@ -1,0 +1,20 @@
+{
+  "schema": "srw-new-user-completion-v1",
+  "version": "v013",
+  "status": "USER_ACCEPTED_COMPLETED_FINAL",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793144360.018799",
+  "quote": "確認した。これで完成とする",
+  "accepted_artifact": "SRW_NEW_INTEGRATED_v013_TEST.chd",
+  "sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
+  "bytes": 297814031,
+  "source_commit": "931d4239d2b1e16a70a445d522097fb852cdea26",
+  "boot_filename": "SRWNEW.EXE",
+  "serial": "SRWNEWEXE",
+  "interpretation": "本人が配布済みv013を確認し、本改修を完成とした。媒体名TESTを含め全配布byte不変。追加実装・再生成・改名なし。",
+  "limits": [
+    "本人の今回の確認範囲。全campaign/全特殊条件の網羅試験や性能実測を意味しない。",
+    "保留BOM cache・Special Disc等の未採用案を完成済みへ変更しない。",
+    "過去の試作・失敗・検証境界は履歴として保持。"
+  ],
+  "active_work": []
+}
