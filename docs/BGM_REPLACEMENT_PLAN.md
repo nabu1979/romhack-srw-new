@@ -1,0 +1,24 @@
+# 選定済みBGM 2曲の置換調査
+
+本人 `1793084650.860779` が指定。番号はNEWオプションのサウンドテスト表示番号であり、内部resource IDと同一とは仮定しない。
+
+| NEW表示番号・曲名 | 置換先SRW3曲名 |
+|---|---|
+| 25. Get The Funk Out | Evil Machine |
+| 35. In Chains | Intermission |
+
+メモリcache拡大とは別変更・別検証とする。勝手な編曲、他曲差替、フレーム変更は対象外。原本/既存媒体を保全し、ゲーム音声・SEQ/VAB・素材binaryはGitへ入れない。
+
+初期調査ではNEWはBGM_SEQ.BINとBGM_VAB.BINに分かれる。SRW3は原曲recordのSEQ・bank header・sample bodyの組を使う資料がある。従って曲名表だけの書換えではなく、表示番号→内部ID、SEQと使用音色/sampleの対応、loop/volume/元呼出先、各形式の互換性を原コード/素材で確認する。古いSRW3音楽resident試作の形式資料を、完成版がそのresident方式を採用した証拠へ転用しない。
+
+現時点は調査中。内部ID・曲素材・互換性・置換実装は未確定。素材の選定待ちはこの2曲について解消、フレーム素材は未決のまま。
+
+## NEWの表示番号・元形式を確認
+
+原soundtest描画 `800D30DC..D30E8` はselection`800FD888`+1を表示。`800D3844..D385C` はtable`800F818C[selection]`、D3884/88でFF00をORし`80034170`へ渡す。今回の2項目はtable恒等で、表示25→selection24→**FF18**、35→34→**FF22**。table全体は恒等ではない。
+
+元音楽pair表`800862C8`は47組(seqindex,bankindex)、今回の2組は同番号。SEQ表`800863EC`、VAB表`80086568`。ID24はSEQ offset482451/length24110、bank offset4233408/length176640。ID34はSEQ offset658795/length8459、bank offset6018544/length110080。元volume/pan表`80086388`の両値は72/127。
+
+両対象はSEQ `pQES` version1、VAB `pBAV` version7。bank24はheader7712＋sample168928（10program/21tone/11sample）、bank34は5664＋104416（6/11/8）。sample-size表合計とbody長が一致。SRW3も同系の容器だが、loop/SDK/programmap/SPU容量まで互換確定ではない。
+
+元内部ID/play/stop/呼出先を維持して該当SEQ＋bank pairだけを差し替え、offset/length表とISO領域を再構築する案。SRW3 record先頭の容器用8BはNEW SEQへ混入させない。SRW3原byte/曲名indexの同定は既存private保管媒体の復旧後に行う。これらは調査値であり置換媒体未生成。

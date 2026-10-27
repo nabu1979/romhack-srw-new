@@ -75,11 +75,11 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 戦闘スキップと追加2変更は今回の本人確認範囲で想定通り動作したv007を基準に保全する。未申告の全経路・全分類まで試験済みにはしないが、未確認項目をすべて新たな必須改修へ膨らませない。
 
 1. **主作業：8 MiBを使う再読込み・再展開削減。** 表示素材cache第1段はv007の本人試用範囲で完了。旧MAP展開cacheは別の未配布試作で、成功skipが省くMAP再構成より残る表示素材を優先した。実時間/次MAP・中断復帰の確認、CD読込み削減は今後の範囲。
-2. **明示後回し：フレーム/BGM差し替え。** 素材選定後に扱う。
+2. **BGM 2曲の置換調査。** 本人選定により[25 Get The Funk Out→SRW3 Evil Machine、35 In Chains→SRW3 Intermission](docs/BGM_REPLACEMENT_PLAN.md)へ別変更として着手。フレーム素材は未決で後回し。
 3. **検証拡大・限定対応。** [現在の受入表](docs/POSTCOMMIT_ACCEPTANCE.md)の特殊分類/未知音声child、全経路・連続利用・報酬/イベント/保存等は未確認範囲を保持する。未対応時の安全な元経路維持を、成功済みskipの失敗とは混同しない。
 4. **別盤研究：Special Disc。** [両盤識別/比較](docs/ORIGINAL_BASELINE.md)から、フリーバトル等の素材・コードの転用可能性を調べる作業が残る。移植成功とは未確定。
 
-古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v007と[現行要件](requirements/CURRENT_SCOPE.md)。追加実装はこの記録更新では開始しない。
+古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v007と[現行要件](requirements/CURRENT_SCOPE.md)。本人の追加指示で[拡張RAM第2段](docs/CACHE_STAGE2_PLAN.md)と上記BGM置換の調査へ着手。v007媒体は不変。
 
 ## 保存済みの調査・確認範囲
 
