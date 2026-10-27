@@ -55,7 +55,7 @@
     "801901A1 starts scene2 descriptor0C/0D/0B/09 bindings; child801904B6 later installs0A/0E..13 and runs assembly sprites/sounds.",
     "801901C8 opcode16 spawns child801904B6; native16 relative operand origin+signed16, copied parent task. 801901D1 opcode35 fades white down;801901D9 waits/consumes bit7;801901DB 34/22 second white.",
     "801901E1 starts scene3 own descriptor18/19/17 metadata,14/15/16 images into groups0/1/2, each mapping reset by29. This preparation must remain.",
-    "Scene3 descendants80190296(background group0C),80190865(groups0/1),801908F3(groups0/1/2), their local fade children and original finalreturn remain. Source-visible group3/4 uses found in removed scene2 child, not these final-display descendants."
+    "Scene3 descendants80190297(background group0C),80190864(groups0/1),801908F3(groups0/1/2), their local fade children and original finalreturn remain. Source-visible group3/4 uses found in removed scene2 child, not these final-display descendants."
   ],
   "candidate": {
     "site": "801901A1",
@@ -95,5 +95,193 @@
     "FE": "800EA704..78B clears current task transform/link/time fields, bit30; EB96=1; returns0. This includes a native frame termination signal; do not call it a no-op. All cleared fields are alreadyzero in state1 task0.",
     "BE": "800EFFDC uses E934C selectorFE => pool+0C00 (slot12); writes+54/+58. Scene2 changes slot12+58 fromFFFFFD00 toFFFFFE00. Scene3 has its own BE at80190253 setting0040/FFC0 before35 reveal at258. Intermediate movement integration is not preserved by a direct jump.",
     "resource_scope": "No verified native graphics instruction for episode equality has yet been identified. An unconditional archive patch lacks a first-episode-only proof; a scoped original asset-load/decoded script patch is a design option needing an authenticated caller and source binding."
+  },
+  "runtime_guard_fields": {
+    "scenario_crc32": "0x2d0290aa",
+    "script_crc32": "0xa44cb232",
+    "descriptor1": {
+      "0x80101cb0": {
+        "width": 4,
+        "value": "0x2"
+      },
+      "0x80101cb4": {
+        "width": 4,
+        "value": "0x1000"
+      },
+      "0x80101cb8": {
+        "width": 4,
+        "value": "0x65d"
+      },
+      "0x80101cc4": {
+        "width": 4,
+        "value": "0x80190000"
+      }
+    },
+    "task0": {
+      "0x80116328": {
+        "width": 4,
+        "state1": "0x80069504",
+        "state2": "0x80069504"
+      },
+      "0x80069504": {
+        "width": 4,
+        "state1": "0x80a00700",
+        "state2": "0x80a00700"
+      },
+      "0x80069508": {
+        "width": 4,
+        "state1": "0x7000001",
+        "state2": "0x7000001"
+      },
+      "0x800fe004": {
+        "width": 4,
+        "state1": "0x7fff0100",
+        "state2": "0x7fff0100"
+      },
+      "0x800fdc48": {
+        "width": 4,
+        "state1": "0x80073dae",
+        "state2": "0x80073dae"
+      },
+      "0x800fdc4c": {
+        "width": 4,
+        "state1": "0x7f",
+        "state2": "0x7f"
+      },
+      "0x800fdcf4": {
+        "width": 4,
+        "state1": "0x2",
+        "state2": "0x2"
+      },
+      "0x800fdca8": {
+        "width": 4,
+        "state1": "0x800736be",
+        "state2": "0x800736be"
+      },
+      "0x800fdcac": {
+        "width": 4,
+        "state1": "0x801e1ba6",
+        "state2": "0x801e1ba6"
+      }
+    },
+    "animation": {
+      "800FDC6E": {
+        "width": 2,
+        "value": "0x200"
+      },
+      "80101750": {
+        "width": 4,
+        "value": "0xc"
+      }
+    }
+  },
+  "final_position_dependency": {
+    "correction": "Child initializer800E977C inherits parent task flags/type, NOT parent coordinates.800E9838..9854 sets child+14/+18 fromglobal800FEB80/84.",
+    "global_positions_at_white": [
+      [
+        "0xffff8000",
+        "0x800"
+      ],
+      [
+        "0xa000",
+        "0xffffd800"
+      ]
+    ],
+    "background_child297": "Spawn atroot23E uses old global position transiently, but child297 executes originalE0 at29A (0,16) before its2B/F4 display. NativeE0 800F00FC..0150 writes both ownpositions withoutyield. No snapshot-number injection required.",
+    "body_children": "Beforechild864 andchild8F3 root1A explicitly sets (-12,32) and(0,-128) respectively. Freshposition is therefore source-defined ratherthan dependent onscene2 finalglobalposition.",
+    "scroll_slot12": "Originalgraphicsloop800E9054..90B0 integrates velocity+54/+58 into position+14/+18 each frame. Renderer type7=80038DC8 calls38E50, savesxy1235B4/B8, invokes BATTLE801187EC->8011884C across256 backgroundelements, withwidth/height remainder. Earliercut changesbackgroundphase naturally; do not injectstate2 coordinates.",
+    "minimal_contract": "Maintain existingbackgroundphase fromscene1, preserve scene3 originalBE velocity at253, keepallscene3 resource/binding/positioninitialization. Exactoldtimedbackgroundpixels are not promised.",
+    "retirement_limit": "Scene1 completionflag cleanup remains. Proposedcut neverlaunches scene2 children, avoiding a need to force theircompletion. Existing scene1 persistenttasks are not killed bynewlogic. Full liveframe/GPU/audio retirement concurrency is unverified; FE skippedyield is part ofshortenedtime, not claimed equivalentframe scheduling."
+  },
+  "native_source_ranges": [
+    {
+      "start": "0x800e99b0",
+      "end_exclusive": "0x800e99d0",
+      "sha256": "a5a0c479b31a0da44d78c81461aa70d4ff5ac8790cd0546ff40e89eee91750ff",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800edb60",
+      "end_exclusive": "0x800edb68",
+      "sha256": "c4c12b024adb0ba006844f15d9c37cccc7253c1cb337e72fd507c3683eda2ed2",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800ea704",
+      "end_exclusive": "0x800ea78c",
+      "sha256": "ec60ffda6919e9ce51c0259c7bbfb1022882bc6f5b80e4e0793532f6f141a948",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800effdc",
+      "end_exclusive": "0x800f006c",
+      "sha256": "1edb978451447d1ed574a6688d50979e0f647666a5e438119338269f2817bde8",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800e977c",
+      "end_exclusive": "0x800e997c",
+      "sha256": "1b8f66e8060af4294f22f21e38a1feefce15257d8e57df342d79249588e7bb2b",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800f00fc",
+      "end_exclusive": "0x800f0154",
+      "sha256": "b1aebeffa2f6e5db9fe6580c634ca1a287e187e95c93c49d987aaa9982cef2e7",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800e903c",
+      "end_exclusive": "0x800e90e8",
+      "sha256": "efa7f531cea6d155709fa99ffdb93323142583f0a0d3388b79effb7f1f55c8a1",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x80038dc8",
+      "end_exclusive": "0x80038e00",
+      "sha256": "dfb3d6b1e8520298c71ed9fa8061b7d47a81d7a71a7048e96da29ad68d3ba733",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x80038e50",
+      "end_exclusive": "0x80038e88",
+      "sha256": "dbc71b9e8cb016ba151ea00beade8a79d8c8b78e4a408160663b2a73b78a60cb",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800e9990",
+      "end_exclusive": "0x800e99b0",
+      "sha256": "badb17764180a5a01c5ed63aa662146cef1ac6a4f0374884d065a19b329edb60",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800e8e88",
+      "end_exclusive": "0x800e8eec",
+      "sha256": "7c8270c3e0597f6956fad4e84eb3c4f02a220ace7da03758cacabfaa53476ef9",
+      "pristine_BOOT_matches_both_captures": true
+    },
+    {
+      "start": "0x800e9134",
+      "end_exclusive": "0x800e9150",
+      "sha256": "220751048502ab7618e4665f4cc56b6324f9d6ec57d400ed44861bb58e83c571",
+      "pristine_BOOT_matches_both_captures": true
+    }
+  ],
+  "battle_background_range": {
+    "start": "801187EC",
+    "end_exclusive": "80118ADC",
+    "sha256": "9e948a6c7f4e92435a1def40bb15cdc4c33530e6b795bad7ff1a232932c6e0e4",
+    "both_captures_equal": true,
+    "pristine_BATTLE_check": "Not separately asserted by this script; runtime script/source analysis only"
+  },
+  "single_white_frame_boundary": {
+    "source_wait": "80190242 opcode01/0014 -> native800E9990 writes halfwordEB96=20, returnsIP80190245. Runner800E8EB0..8EE4 ends task iteration and storeswait19. White release35 at80190258 cannot be executed in that same task iteration.",
+    "frame_loop": "800E8E18 reads u8[801028B0] asrepeatcount;800E9144..914C loops samepool withincallback. Captures bothvalue2; do not equate20taskiterations to20realframes.",
+    "guard_recommendation": "Validate tickcount1..19 (or exactobserved2). Then eveninstantreadyresources cannot consume20waititerations in onecallback; at least oneordinaryframe boundary remains. No addedframebarrier necessary withinthisboundedcontract.",
+    "palette_gpu_limit": "Shows originaltaskyield and retainedwhitefield, not actualnewpatchedGPU pixels. Firstwhite retained at185; secondwhite1DB skipped; scene3 native35at258 retained. Otherparallel/GPU submission ordering followsoriginalscheduler, not modeled here.",
+    "observed_ticks": [
+      2,
+      2
+    ]
   }
 }

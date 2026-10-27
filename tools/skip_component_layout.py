@@ -12,6 +12,7 @@ import mapped_prompt_receipt_bridge as bridge
 import map_postdecode_hook as post
 import map_asset_preflight as asset
 import map_asset_decode_cache as asset_cache
+import voltes_scene2_cut as voltes
 import map_miss_asset as miss
 import skip_result_plan as plan
 import skip_live_snapshot as snapshot
@@ -128,6 +129,7 @@ def generate():
                                      join_mint=jt.labels['mint'],join_reset=jt.labels['reset']))
     fs=add('frame_service',frame_service.generate(cursor,ADDR['controller'],dg.labels['owner_check'],
                                                 ma.labels['integrity'],ca.base))
+    vs=add('voltes_scene2_cut',voltes.generate(cursor,components['asset_preflight']['labels']['crc']))
     # Every real callback must name an actual instruction, not a data label,
     # reserved state, padding, unresolved forward symbol or invented body.
     linked_entries={**{'master.'+k:v for k,v in callbacks.items()},
@@ -143,7 +145,8 @@ def generate():
                     'postcommit.mint':jt.labels['mint'],'postcommit.reset':jt.labels['reset'],
                     'assetcache.preflight':components['asset_preflight']['base'],
                     'assetcache.crc':components['asset_preflight']['labels']['crc'],
-                    'assetcache.reset':ac.labels['reset']}
+                    'assetcache.reset':ac.labels['reset'],
+                    'voltes.crc':components['asset_preflight']['labels']['crc']}
     actual_words={address for p,blob in segments for address in range(p,p+len(blob),4)}
     if any(v not in actual_words for v in linked_entries.values()):raise ValueError('unresolved callback target')
     states={'old':256,'adapter':adapter.STATE_SIZE,'controller':32,'gpu':gpu.STATE_BYTES,
@@ -169,6 +172,7 @@ def generate():
       'links':{'postdecode_player_target':aa.labels['player'],'bridge_adapter_observe':aa.labels['observe'],'bridge_adapter_reset':aa.labels['reset'],
                'bridge_old_dispatch':oa.labels['dispatch'],'bridge_old_root':oa.labels['root'],'bridge_old_restore':oa.labels['restore']},
       'map_epoch_address':ADDR['postdecode']+post.EPOCH,'asset_cache_enabled':True,
+      'voltes_scene2_cut':{'entry':vs.labels['entry'],'table_hook':voltes.HOOK,'original_handler':voltes.ORIGINAL,'site':voltes.SITE,'target':voltes.TARGET,'scope':'first episode animation0200 exact scenario/script/task; one white'},
       'ready_address':ADDR['postdecode']+post.READY,'texture_rect':[322,8,60,240],
       'unlinked':['complete init/CRC/readiness publication',
                   'BOOT/MAP hook publication and original preimage verification','actual GPU/gameplay acceptance'],

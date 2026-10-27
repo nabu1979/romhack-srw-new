@@ -43,8 +43,8 @@ class FullTests(unittest.TestCase):
         from resident_loader import sha
         orig=original.read_bytes();target=bytearray(orig);target[0x22f0]=8
         core,c,m=full.contract(orig,bytes(target),mp.read_bytes())
-        self.assertEqual(len(c['patches']),12)
-        self.assertEqual({p[0] for p in c['patches']},{0x800c9fd0,0x800c9fd4,0x800b6e98,0x800b6e9c,0x800b6b90,0x800b6b94,0x800b6d3c,0x800b6d40,0x800bf2a8,0x800bf2ac,post.CALLSITE,0x80031b84})
+        self.assertEqual(len(c['patches']),13)
+        self.assertEqual({p[0] for p in c['patches']},{0x800c9fd0,0x800c9fd4,0x800b6e98,0x800b6e9c,0x800b6b90,0x800b6b94,0x800b6d3c,0x800b6d40,0x800bf2a8,0x800bf2ac,post.CALLSITE,0x80031b84,0x800fcfac})
         self.assertEqual(c['aux_sha256'],sha(core));self.assertEqual(c['init_entry'],m['init_entry'])
         self.assertEqual(c['metadata_ranges'],[(0x80210000,0x80220000)])
         for bad in [(b'bad',bytes(target),mp.read_bytes()),(orig,orig,mp.read_bytes()),(orig,bytes(target),b'bad')]:

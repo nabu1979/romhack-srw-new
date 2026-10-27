@@ -1,0 +1,64 @@
+{
+  "status": "Read-only source and bounded original native dispatch/branch model; no hook/media generated",
+  "original_site": {
+    "script": "801901A1",
+    "opcode": "20",
+    "operandIP": "801901A2",
+    "operand": "0C",
+    "target": "801901E1"
+  },
+  "preferred_hook": {
+    "address": "800FCFAC",
+    "original_word": "800EDB60",
+    "meaning": "graphics opcode20 dispatch table only; primary7F02 also calls EDB60 but does not use this table"
+  },
+  "alternative_handler_hook": {
+    "address": "800EDB60",
+    "preimage_words": [
+      "27BDFFD8",
+      "AFB20018"
+    ],
+    "fallback": "replay sp-=40 and save s2 atSP+18, then jump800EDB68 with original registers; shared reader hotpath so first cheap IP test"
+  },
+  "actual_native_dispatch": {
+    "entry": "800E8E88",
+    "call": "800E8EA4 JALR v0",
+    "delay": "800E8EA8 ADDIU a1,a1,1",
+    "return": "800E8EAC",
+    "verified_arguments": [
+      "80069504",
+      "801901A2",
+      "0000000C"
+    ],
+    "instructions_executed": 9,
+    "memory_writes": [],
+    "load_hazards": []
+  },
+  "native_branch_model": {
+    "entry": "800E99B0",
+    "synthetic_operand": "003F relative to801901A2; model-only byte override, original files unchanged",
+    "v0": "801901E1",
+    "v1": "00000000",
+    "writes": [],
+    "load_hazards": [],
+    "continuation": "dispatcher copies returnedv0 to a1 at800E8EBC and re-dispatches whenEB96==0. Do not store taskF0 or set scheduler delay/yield."
+  },
+  "scope_guards": [
+    "RA800E8EAC normal task stream, a0task0=80069504 andpool80116328=80069504",
+    "a1exact801901A2/a2=0C andoriginal20opcode/sitepreimage",
+    "overlay2, animationhalfword800FDC6E=0200, parameter80101750=0C",
+    "mainVM IP80073DAE opcode7F depth2 stack800736BE,801E1BA6",
+    "script-tablebase8007253C=80072540, scenarioindexbyte800FEC0F=1, decodedscenario801E0000 full7473B expectedidentity",
+    "decodedscript80190000 full2673B expectedidentity; descriptor1 sixwords [2,1000,65D,0,0,80190000]",
+    "whitechannel800FE004=7FFF0100; expectedtask0 owner/type/active validated, no broad pool equivalence assumption"
+  ],
+  "guard_limits": [
+    "TaskF0 is frame-start savedIP, not necessarily currently-dispatchedsite; must not requireF0==801901A1.",
+    "Full CRCs are accidental mismatch detection, not cryptographic collision-proof identity. Expected SHA proof from original assets remains build/source boundary.",
+    "All nonmatching calls tail-call original handler with all input registers/SP/RA restored.",
+    "Accept path changes only next script position by returningv0. It does not itself reproduce removedFE/BE/resource/task effects. Background/dependency audit remains separate blocker.",
+    "If exact task0 state/type has unclosed mutable fields, do not pin arbitrary complete256B snapshot.",
+    "1120B remaining core is not a safety target: share existing CRC helper only under proven ABI, otherwise expand validated layout or decline.",
+    "Original postscene MAP/voice/GPU behavior not executed by this audit."
+  ]
+}

@@ -37,3 +37,13 @@
 ③はgroup0/1/2を再設定し、②専用group3/4へのvisible参照は現在の限定範囲で見つからない。ただしFEにはtask終了/yield副作用があり、BEは共通slot12の座標/速度を変える。③は速度を再設定するが、②の時間経過で蓄積された位置が③背景へ与える影響は閉じていない。単に両白stateのtask0がIP以外同一だから安全とは結論しない。
 
 同資源が別話で再利用されても変更しないよう、第1話scenario identity・元caller/prefix・animation・正確なtask/siteの認証が必要。archive全体への無条件patchは採用しない。原handlerでの限定分岐と、復号後局所patchの寿命/復元を比較している。白転回数や見た目、GPU/SPU同時進行は未検証。
+
+
+## 限定wrapperのsource統合
+
+[現在の配線と検証境界](VOLTES_SCOPED_CUT_CHECKPOINT.json)。元graphics20関数表の1語だけをresident wrapperへ接続し、共通原handler/primary7F02は変更しない。[原dispatch ABI監査](VOLTES_HOOK_ABI_AUDIT.json)に基づき、正確なtask/site/caller/scenario全体・script全体・VMprefix/overlay/animation/descriptor/白状態の一致時だけ次pointerを③準備へ返す。不一致は全入力registerを戻して原handlerへ。script・archive・taskIP保存欄・音声flagは変更しない。
+
+③背景のslot12は元スクロールを①から継続する。③本体の座標はtask0位置の継承ではなく、元1A global指定→子生成、および最初の背景子のE0明示座標で設定されることを訂正確認した。②の所要時間を再現する座標固定注入は行わない。実見た目/GPU/SPUと単一白転のframe提示は別検証であり、sourceモデルを本人確認と扱わない。候補は未配布で、battle/cache全回帰を実行中。
+
+
+③準備には元20tick待機（80190242）があり、白解除（80190258）より前に位置する。元task更新倍率を1..19（本人stateは2）へ限定して、素材が即readyでも同callback内で待機を消化して白転が消えない条件を設けた。倍率不一致は原演出へ戻す。実画面の白提示時間は未計測であり、追加の白転/delay命令は入れない。
