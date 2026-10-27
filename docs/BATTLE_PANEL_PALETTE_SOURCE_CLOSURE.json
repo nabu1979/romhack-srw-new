@@ -1,0 +1,568 @@
+{
+  "status": "PASS_BOUNDED_SHARED_BATTLE_PANEL_ASSET_CLOSURE_NOT_NEW_MEDIA_PLAYTEST",
+  "state_identity": {
+    "state_sha256": "85c9415ac06f4bc0a983f72e7e39524ec692021ed9032ac90a4df79fd0b79d41",
+    "state_bytes": 1109836,
+    "decoded_sha256": "b118928ea278cfa153391cf166808ef8b77722fc19e532b875b323acc2399f07",
+    "RAM_offset": 6754,
+    "RAM_sha256": "9325edda981be4d8f1cc027b91f21ec5abb1c1e3c4edc1b0c8885b9e358b5317",
+    "VRAM_offset": 8396256,
+    "core64_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5"
+  },
+  "cause": "CommonBOOTwindowpalette successfullychanged inv012; BATTLE animation palette asset separately suppliesCLUT487. Its goldindices7/8 remainoriginal. Callback5 inactive, native2Dquadpanel is independentpath.",
+  "patch_contract": {
+    "archive": "BTT/A200_2FF.BIN",
+    "exact_asset_copy_roots": [
+      "00000800",
+      "000D9800",
+      "00113000"
+    ],
+    "animation_ids_hex": [
+      "0200",
+      "0205",
+      "0206"
+    ],
+    "palette_entry": 32,
+    "palette_packed_offsets_hex": [
+      "0002A800",
+      "00103800",
+      "0013D000"
+    ],
+    "packed_size": 129,
+    "decoded_size": 2048,
+    "packed_literal_relative_offsets_hex": [
+      "10",
+      "11",
+      "13",
+      "14"
+    ],
+    "new_literal_bytes_hex": [
+      "E6",
+      "A0",
+      "84",
+      "94"
+    ],
+    "decoded_changed_offsets_hex": [
+      "0E",
+      "0F",
+      "10",
+      "11"
+    ],
+    "old_words": [
+      "8252",
+      "814A"
+    ],
+    "new_words": [
+      "A0E6",
+      "9484"
+    ],
+    "scope": "Only3source-identified copies ofidentical image/palette/tile/framebundle, not a globalbytepattern rewrite",
+    "preserved": [
+      "all remaining2044decoded palettebytes",
+      "allcontrol/reference/terminatorbytes andpackedlength",
+      "originalarchive directory/offsets/allotherentries",
+      "Voltesentry12673Bscript/CRC",
+      "allimage/tile/framegeometrydata",
+      "commonBOOT8Bgraypalette changes remain separate"
+    ]
+  },
+  "shared_inventory": [
+    {
+      "file": "A000_0FF.BIN",
+      "sha256": "ffbc09ebabee5a44735d0f2c15813dbfc1ed3bd84d83347c89b167befa080a15",
+      "animation_roots": 252,
+      "palette_matches": []
+    },
+    {
+      "file": "A100_1FF.BIN",
+      "sha256": "d46c790c8091e0b5618c531da4e44fa4ba1b185dfc1970aadc2add9f172be6f6",
+      "animation_roots": 196,
+      "palette_matches": []
+    },
+    {
+      "file": "A200_2FF.BIN",
+      "sha256": "d24f21fae7930e6cb96fcca267721482a21c7a5c0368b39d873e62639305130a",
+      "animation_roots": 7,
+      "palette_matches": [
+        {
+          "animation": 0,
+          "archive_root": "0x800",
+          "entry": 32,
+          "offset": "0x2a800",
+          "packed_bytes": 129,
+          "decoded_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "all2048_equal": true,
+          "image": {
+            "bytes": 28800,
+            "sha256": "11c339724144add0f46b8009f1a2fbd633e0421367c2246bad3b397b312424b2",
+            "prefix8": null
+          },
+          "tiles": {
+            "bytes": 8192,
+            "sha256": "8402b5830d6f4d7e89134a30b036da0a49bf795f1c55c8df7d4b69b92c4f2ceb",
+            "prefix8": null
+          },
+          "frames": {
+            "bytes": 2048,
+            "sha256": "1bcfa7844d618fd6e1dafd74f093df0c18d387e058884d3bd190bc82c7c0150d",
+            "prefix8": "000a140f00000100"
+          }
+        },
+        {
+          "animation": 5,
+          "archive_root": "0xd9800",
+          "entry": 32,
+          "offset": "0x103800",
+          "packed_bytes": 129,
+          "decoded_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "all2048_equal": true,
+          "image": {
+            "bytes": 28800,
+            "sha256": "11c339724144add0f46b8009f1a2fbd633e0421367c2246bad3b397b312424b2",
+            "prefix8": null
+          },
+          "tiles": {
+            "bytes": 8192,
+            "sha256": "8402b5830d6f4d7e89134a30b036da0a49bf795f1c55c8df7d4b69b92c4f2ceb",
+            "prefix8": null
+          },
+          "frames": {
+            "bytes": 2048,
+            "sha256": "1bcfa7844d618fd6e1dafd74f093df0c18d387e058884d3bd190bc82c7c0150d",
+            "prefix8": "000a140f00000100"
+          }
+        },
+        {
+          "animation": 6,
+          "archive_root": "0x113000",
+          "entry": 32,
+          "offset": "0x13d000",
+          "packed_bytes": 129,
+          "decoded_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "all2048_equal": true,
+          "image": {
+            "bytes": 28800,
+            "sha256": "11c339724144add0f46b8009f1a2fbd633e0421367c2246bad3b397b312424b2",
+            "prefix8": null
+          },
+          "tiles": {
+            "bytes": 8192,
+            "sha256": "8402b5830d6f4d7e89134a30b036da0a49bf795f1c55c8df7d4b69b92c4f2ceb",
+            "prefix8": null
+          },
+          "frames": {
+            "bytes": 2048,
+            "sha256": "1bcfa7844d618fd6e1dafd74f093df0c18d387e058884d3bd190bc82c7c0150d",
+            "prefix8": "000a140f00000100"
+          }
+        }
+      ]
+    }
+  ],
+  "actual_pixel_validation": {
+    "quadblock": "80160000",
+    "tile_count": 100,
+    "quadsize": 40,
+    "CLUT": "0,487",
+    "tpage": "0A;4bpp;640,0",
+    "only_palette_indices": [
+      7,
+      8
+    ],
+    "raw_packet_opcode": "2D texturedquad rawtexture",
+    "report": [
+      {
+        "bank": 0,
+        "mask_pixels": 2224,
+        "native_framebuffer_match_errors": 0,
+        "gold_pixels_outside_panel_texture_mask": 0,
+        "non_mask_changes": 0
+      },
+      {
+        "bank": 1,
+        "mask_pixels": 2224,
+        "native_framebuffer_match_errors": 0,
+        "gold_pixels_outside_panel_texture_mask": 0,
+        "non_mask_changes": 0
+      }
+    ],
+    "limits": "Captured packet/VRAM reconstruction only; no emulator replay; other users of asset palette not yet enumerated"
+  },
+  "future_text_and_portrait_closure": {
+    "total_frame_records": 256,
+    "nonempty_frames": 11,
+    "frames": [
+      {
+        "frame": 0,
+        "grid_bounds": [
+          0,
+          10,
+          20,
+          15
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 2224,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 1,
+        "grid_bounds": [
+          0,
+          4,
+          3,
+          7
+        ],
+        "banks": [
+          1
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 2,
+        "grid_bounds": [
+          24,
+          0,
+          30,
+          4
+        ],
+        "banks": [
+          2
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 3,
+        "grid_bounds": [
+          30,
+          0,
+          36,
+          4
+        ],
+        "banks": [
+          2,
+          3
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 4,
+        "grid_bounds": [
+          24,
+          4,
+          30,
+          8
+        ],
+        "banks": [
+          4
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 5,
+        "grid_bounds": [
+          30,
+          4,
+          36,
+          8
+        ],
+        "banks": [
+          2,
+          5
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 6,
+        "grid_bounds": [
+          3,
+          4,
+          13,
+          5
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 7,
+        "grid_bounds": [
+          3,
+          5,
+          13,
+          6
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 8,
+        "grid_bounds": [
+          3,
+          6,
+          13,
+          7
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 9,
+        "grid_bounds": [
+          3,
+          7,
+          13,
+          8
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      },
+      {
+        "frame": 10,
+        "grid_bounds": [
+          3,
+          8,
+          13,
+          9
+        ],
+        "banks": [
+          0
+        ],
+        "changed_pixels": 0,
+        "limit": "For pixelcounts, flipping tile orientation does not alter count. Image ignores any flipflag; capturedframe0 independently exact-matched nativepackets."
+      }
+    ],
+    "verified_text_frames": {
+      "6": "健一「ブイトゥゲザー！」",
+      "7": "健一「レッツッ！」",
+      "8": "健一「ボルトイン」",
+      "9": "健一「ボルテスV」",
+      "10": "健一「ファァイブッ！！」"
+    },
+    "conclusion": "Only frame0 has index7/8 withpalettebank0 (2224pixels); all5white textframes6..10 arebank0 butusezero changedpixels. Portrait/otherframes1..5 usebanks1..5 andzerochangedpixels. Earlierblankstatefuturetextgap is closed for all definedframes ofthisbundle.",
+    "pixelcount_method": "Original16x16tilegrid metadata, native UV lookup table, CLUTbanklow4bits; flipflag cannotchange pixelcount. Preview ignores flips; actual frame0 packet reconstruction independently matched bothframebuffers."
+  },
+  "native_decode_validation": {
+    "status": "PASS_ORIGINAL_NATIVE_MIPS_DECODER_6CASES_CPU_MODEL_ONLY",
+    "rows": [
+      {
+        "offset": "0x2a800",
+        "original": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "ead8fefc84cfac55c692686f27c1936027705b1e4533afb7e131ac7c103809c4",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "candidate": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "8c3b361b2160a72b372f3a6863925b9df7902f311348d9c3f25695adeae6c054",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "ac83622018f77df13ae9e4d1f5576c237972df7106a766b270b3fe145dd2c296",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "only_decoded_changed_offsets": [
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "offset": "0x103800",
+        "original": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "ead8fefc84cfac55c692686f27c1936027705b1e4533afb7e131ac7c103809c4",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "candidate": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "8c3b361b2160a72b372f3a6863925b9df7902f311348d9c3f25695adeae6c054",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "ac83622018f77df13ae9e4d1f5576c237972df7106a766b270b3fe145dd2c296",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "only_decoded_changed_offsets": [
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "offset": "0x13d000",
+        "original": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "ead8fefc84cfac55c692686f27c1936027705b1e4533afb7e131ac7c103809c4",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "fabe288695805115dbf97aa114e6d57c5e8abbf007044fd97d69ae9d0034ec63",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "candidate": {
+          "disc": "exact recoveredv012 BOOT; original772B decoder hash independently matched",
+          "boot_sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72",
+          "decoder_entry": "0x800dc570",
+          "decoder_size": 772,
+          "decoder_sha256": "2b070d05d7005adc573b522660860d897ffaea08138a752b56a8f435ade8ea1d",
+          "input_size": 129,
+          "input_sha256": "8c3b361b2160a72b372f3a6863925b9df7902f311348d9c3f25695adeae6c054",
+          "input_consumed": 129,
+          "output_size": 2048,
+          "output_sha256": "ac83622018f77df13ae9e4d1f5576c237972df7106a766b270b3fe145dd2c296",
+          "native_bytes_equal": true,
+          "return_v0": 2048,
+          "bookkeeping": {
+            "0x80101c84": "0x80116370",
+            "0x80101c88": "0x80190000",
+            "0x80101c8c": "0x80116b70",
+            "0x80101c90": "0x80190081",
+            "0x80101c94": "0x800"
+          },
+          "instructions_executed": 13029,
+          "unique_instruction_addresses": 185,
+          "load_delay_hazards": 0
+        },
+        "only_decoded_changed_offsets": [
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    ],
+    "image_decoded_equals_captured_VRAM_rectangle": [
+      642,
+      8,
+      60,
+      240
+    ],
+    "tile_and_frame_metadata_equal_captured_RAM": true,
+    "limits": [
+      "No executablecode altered; verified decoder772B hash equals original baseline, actual v012 fullBOOTsha explicitly registered only inthis privateaudit.",
+      "No GPU/audio/media execution. No archive filewritten; candidates existonlyinmemory."
+    ],
+    "source_sha256": "41ba5640d7380b3f5cd86645390cd2b816180b16f002234ed619eeb4cc970a86"
+  },
+  "limits": [
+    "No emulatorresume,newmedia/GPU/audio/timing playtest.",
+    "Only3originalA*.BINarchive tables scanned (455nonzero animationroots); candidatepalette search bounded16..512packedbytes, decoded2048 andexactfirst32palettebytes, followedallfourassetfullhashidentity. Otherformats/unrelatedassets not globallyclaimed.",
+    "No originalassetimages/data embeddedinreport orsource; privatepreviews remainprivate.",
+    "Futurealternate script palettebankoverridesoutside these definedframes are not exhaustively enumerated."
+  ],
+  "reproduction_sources": {
+    "panel_probe.py": "55c9d169ede992fce3cebb073ed246c824f303ee8499ad32da2fb6de83d930dd",
+    "archive_scan.py": "8e69a093db14b43f2bbf3348d268e84c572eb4a8bb116bae041855b169742157",
+    "all_frames.py": "be6888f45a51d5d218996e5c72700f9cd5b947ceec26e7531b0cc60517fa1479",
+    "native_palette_verify.py": "41ba5640d7380b3f5cd86645390cd2b816180b16f002234ed619eeb4cc970a86"
+  },
+  "evidence_sha256": {
+    "ARCHIVE_PANEL_PALETTE_SCAN.json": "b9e7caeba38b8eb060821a88f4448697803431e23c1ab398ae9e9f144c1b51d6",
+    "ALL_PANEL_ASSET_FRAMES.json": "1ee382e3a300d1b7b60edcedabd7aa8105f2eed9aa38d1e17870de92aae435a9",
+    "NATIVE_PALETTE_DECODE_CHECKS.json": "b253e7da4fac2ab67577c773a22516f3ed594602d477cb5afdd16df577900281",
+    "panel_probe.json": "96fc1ae02dcf751c91f18b2fd4e42b58d74ee1394241dd7941bafd85e36c1320"
+  }
+}

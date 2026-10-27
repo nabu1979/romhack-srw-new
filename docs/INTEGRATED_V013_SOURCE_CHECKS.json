@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_AND_ORIGINAL_MEDIA_PLAN_PASS_NEW_MEDIA_PENDING",
+  "source_sha256": {
+    "tools/battle_panel_palette.py": "dcadb3da794ac2c9350f3af198e198f1e7b77067809c59433a65874d9318dbd8",
+    "tools/new_window_media.py": "312a032f270a4e9010d0508734c6f958863d21f4cc1f66fdeb3e236ea2198209",
+    "tools/test_battle_panel_palette.py": "d62a4fbdcbf7891074ab06ae9a15cdb9bf2da281ffdef946bacc139e5aebfa1a",
+    "tools/new_media.py": "966748ac817d8282e08f161f3f8909492ef88d3b1de6462cbe56def1cbad37e1",
+    "tools/new_bgm_media.py": "33017d32100c3839d5c9de6e7c84037c4a7f76354d83a0ed18edd9ba945c8eba",
+    "tools/test_new_boot_identity.py": "a36817e0d7016078292d32476f4a87223cde7c06478f4ed02f53874aa93c4459"
+  },
+  "unit_test_methods": 26,
+  "native_palette_decoder_cases": 6,
+  "full_original_plan_sha256": "6f788e9af907e63b2d038cc941604892b68e3a703a9c356240011909d3b1988d",
+  "panel_sectors": [
+    24083,
+    24517,
+    24632
+  ],
+  "changed_original_sectors": 4113,
+  "ISO_identity": {
+    "boot_filename": "SRWNEW.EXE",
+    "serial": "SRWNEWEXE",
+    "system_cnf_hex": "424f4f543d6364726f6d3a5c5352574e45572e4558453b310d0a5443423d340d0a4556454e543d31300d0a535441434b3d38303166666630300d0a1a",
+    "system_cnf_bytes": 60,
+    "ISO_root_correct": true,
+    "old_wrapper_absent": true,
+    "runtime_bytes_unchanged": true
+  },
+  "unchanged_v012_files": [
+    "SLPS_005.50",
+    "NEWCORE.BIN",
+    "NEWBOOT.EXE (local filename; new ISO name SRWNEW.EXE)",
+    "BGM_SEQ.BIN",
+    "BGM_VAB.BIN"
+  ],
+  "runtime": "Not run; bounded state reconstruction and original decoder checks only"
+}

@@ -44,3 +44,10 @@ MAP80117312→menu0C/action3→DFEEC→DA9A8(0C03)→script800B3180。AUTO解除
 本人 `1793139754.794579` は変更済み部分を良好としたが、Voltes合体演出panelが黄色のままと報告した。新stateではBATTLE overlay2で共通callback5/4windowrecordはinactive、BOOT4色はgrayである。前回と異なるasset paletteがsourceを上書きしており、共通BOOT4wordだけでは全対象に届いていなかった。
 実descriptor32はfile2（既存境界監査より`BTT/A200_2FF.BIN`）offset2A800/packed81、decoded80199274を指し、CLUT487と一致。別配列のindex7/8だけが黄2色で、6/9は青/黒のため変更してはいけない。実quad/UVで抽出した2224pixelは両framebufferで一致し、2色だけgrayにする再構成で銀線/顔/濃紺/背景を保った。ただしこのstateの本文はまだ空であり、将来本文の色や他animation利用者は未検証。
 [限定監査](BATTLE_PANEL_PALETTE_OMISSION_AUDIT.json)。元archive packed→decoded一致と他参照を確認してから最小asset差分を実装する。新媒体は未生成。実環境再作成後の既存工具復元が承認待ちのため、archive抽出と媒体処理は停止中。推測で別paletteを一括置換しない。
+
+## 演出panelの元データ照合と最小修正（22:58 UTC）
+指定工具の復元は本人 `1793141441.596979`「実行してね」により再開。公式配布hashを照合し作業領域内だけへ復元した。元archiveとv012archiveは完全一致。
+`A200_2FF.BIN`のpalette129Bは元decoderで2048Bへ展開され、本人stateの全paletteと一致した。圧縮列の4literalだけを変えると復号差分はindex7/8の2語のみで、制御/参照/長さを変更せず再圧縮不要。その他2044Bと銀線/画像geometryは不変。
+3つの原BTT/A*.BINの455animation rootを調べ、同じpalette・image・tilemap・frame map全hashを持つ3組（0200/0205/0206）を確認。本人の同デザイン全箇所という範囲に合わせ、3コピー合計12byteを変更する。別archiveの類似色を一括置換するものではない。
+全256定義frame（非空11）を調べ、変更はpanel frame0の2224pixelだけ。顔等frames1..5と、白い『ブイトゥゲザー』『レッツ』『ボルトイン』『ボルテスV』『ファイブ』文字frames6..10は変更0。実VRAMと元image全28800B、tile/frame map全8192/2048Bも一致。3コピー×元/新の6ケースで原decoder命令の結果/入力消費/metadata/write-set/load delay照合に合格した。[元asset照合](BATTLE_PANEL_PALETTE_SOURCE_CLOSURE.json)。新媒体の実GPU再生や将来の独自palettebank上書き全てを実証したとはしない。
+`tools/battle_panel_palette.py`は完全原archiveSHA、全packed/decodedSHA、12literal以外不変を要求する。`new_window_media`は既存統合媒体計画へ独立3sectorだけ追加し、他ownerとの非重複を検証する。既存BOOT/core/wrapper/曲/合体scriptは全byte不変。固有IDは[SRWNEW.EXE](BOOT_IDENTITY.md)。26局所テストと実原本に対する計画が合格し、最終媒体検証へ進む。
