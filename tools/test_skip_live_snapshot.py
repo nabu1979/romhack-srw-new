@@ -7,7 +7,7 @@ from skip_result_plan import generate as plan_generate,ENTRY as PLAN_ENTRY
 BASE=0x80580000;DEST=0x80581000;STOP=0x81234560
 ROOT=Path(__file__).resolve().parents[1];BOOT=ROOT/'private/inputs/main/identity/BOOT.bin'
 
-def fixture(ids=(3,71),hp=(1000,2000),maxparts=((1900,100),(2000,200)),flags=(0x800,0x40800)):
+def fixture(ids=(3,71),hp=(1000,2000),maxparts=((1900,100),(2000,200)),flags=(0x870,0x40870)):
     blob,_=generate(BASE,DEST);regs=[i*0x10203 for i in range(32)];regs[0]=0;regs[31]=STOP
     m=Machine(words(blob,BASE),BASE,regs)
     m.put(0x801028b4,UNIT_BASE);m.put(0x80116188,ids[0],1);m.put(0x80116189,ids[1],1)
@@ -35,7 +35,7 @@ def run(m):
 
 class SnapshotTests(unittest.TestCase):
     def test_one_two_records_and_native_plan_input(self):
-        for flags in [(0x40800,0xdeadbeef),(0x800,0x40800),(0,0x40800)]:
+        for flags in [(0x40870,0xdeadbeef),(0x870,0x40870),(0x70,0x40870)]:
             m=fixture(flags=flags);self.assertEqual(run(m),1)
             header=[m.get(DEST+i*4)for i in range(8)]
             self.assertEqual(header,[MAGIC,1 if flags[0]&0x40000 else 2,1000,2000,2000,2200,3,71])
@@ -57,6 +57,13 @@ class SnapshotTests(unittest.TestCase):
         for p,v,n in edits:
             m=fixture();m.put(p,v,n);self.assertEqual(run(m),0,(hex(p),hex(v)))
             self.assertEqual(m.get(DEST),0);self.assertEqual(m.get(DEST+4),0)
+    def test_effect_selector_is_exactly_none_sentinel_for_each_record(self):
+        for idx in (0,1):
+            for field in range(7):
+                m=fixture();flag=m.get(RESULT+idx*40)
+                m.put(RESULT+idx*40,(flag&~0x70)|(field<<4))
+                self.assertEqual(run(m),0)
+
     def test_bounds(self):
         for b,d in [(BASE,BASE+4),(BASE,0x80180000),(0x807ffffc,DEST),(BASE,DEST+1)]:
             with self.assertRaises(ValueError):generate(b,d)

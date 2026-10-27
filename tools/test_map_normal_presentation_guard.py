@@ -32,6 +32,7 @@ def fixture(entry='admit'):
     m.put(0x801576DE,0x0FFE,2)
     for i in range(4096):m.put(g.GRID+2*i,0,2)
     for i,v in enumerate((0x0011,0x5702,0xD702)):m.put(g.DESCRIPTORS+2*i,v,2)
+    m.put(0x80122ACC,0);m.put(0x80122AD0,0)
     m.writes.clear();return m
 
 def run(m):
@@ -85,11 +86,60 @@ class NormalMapTests(unittest.TestCase):
         m.pc=a.labels['shared_live'];m.next_pc=m.pc+4;m.writes.clear()
         self.assertEqual(run(m)[0],1)
         with self.assertRaises(ValueError):g.generate(newbase,(TERRAIN[0]+4,TERRAIN[1]))
+    def test_callback5_exact_active_profile_or_all_inactive(self):
+        def profile():
+            m=fixture();m.put(0x80115EC0,0x800DAB20)
+            for i in range(4):m.put(0x800F83E4+i*0x11E4,0)
+            for p,v in ((0x800F83E4,0x008B0005),(0x800F83E8,0x79C0008F),(0x800F83EC,0x0000010B)):
+                m.put(p,v)
+            for p,v in ((0x800F95C0,16),(0x800F95C2,16),(0x800612A4,1024),(0x800612A6,512)):m.put(p,v,2)
+            return m
+        self.assertEqual(run(profile())[0],1)
+        m=profile();m.put(0x800F83E4,0);self.assertEqual(run(m)[0],1)
+        for p,v in [(0x800F83E8,0x7800008F),(0x800F83E4,0x00050005),
+                    (0x800F83EC,0x0000010C),(0x800F83E4+0x11E4,1),
+                    (0x800F95C0,0),(0x800612A4,512)]:
+            m=profile();m.put(p,v);self.assertEqual(run(m)[0],0)
+
+    def test_known_inactive_window_and_native_palette_callback_absence(self):
+        m=fixture();m.put(0x80115ECC,0x800BC05C);m.put(0x80103548,0x8006F504)
+        slots=[0x8006F504+b*0x588+w*0x48+0x4F4 for b in range(2)for w in range(2)]
+        for p in slots:m.put(p,0x00FF7A00)
+        m.put(0x80115ED4,0);m.put(0x801576CC,0x40000001)
+        self.assertEqual(run(m)[0],1)
+        for p in slots:
+            n=fixture();n.memory.update(m.memory);n.put(p,1<<27)
+            self.assertEqual(run(n)[0],0)
+        n=fixture();n.put(0x80115ED4,0)
+        self.assertEqual(run(n)[0],0) # no unproved mode0/10-absent acceptance
+
+    def test_exact_animation_profile_and_changed_descriptor_reject(self):
+        def profile():
+            m=fixture();m.put(0x801576CC,0x4C000191)
+            m.put(0x80122ACC,0x80123454);m.put(0x80122AD0,0x801234E1)
+            for p,vs in [(0x80159BC8,(0,255)),(0x80159860,(1,5,255)),
+                         (0x801598B0,(0,1,2,3,255,255)),
+                         (0x80123454,(1,140,1,5,15,1,139)),
+                         (0x801234E6,(1,16,5,16,2)),(0x801234FA,(2,29,5,16,10))]:
+                for i,v in enumerate(vs):m.put(p+i,v,1)
+            m.put(0x8015CF4C,74,1);m.put(0x80159B95,79,1);m.put(0x80159B99,79,1)
+            return m
+        self.assertEqual(run(profile())[0],1)
+        for p,v in [(0x80159BC9,0),(0x80159862,1),(0x801598B0,5),
+                    (0x80123458,0),(0x801234E8,0),(0x801234FE,0),
+                    (0x8015CF4C,75),(0x80159B95,80),(0x80159B99,80)]:
+            m=profile();m.put(p,v,1);self.assertEqual(run(m)[0],0)
+
+    def test_signed_scroll_matches_native_lb_and_border_bounds(self):
+        for x,y in ((22,254),(255,255),(128,128),(127,127),(0,0),(63,63)):
+            m=fixture();m.put(0x80101878,x,1);m.put(0x80101880,y,1)
+            self.assertEqual(run(m)[0],1)
+
     def test_flip_bank_scroll_edges_and_referenced_span_bounds(self):
         for scroll in(0,1,63):
             m=fixture();m.put(0x80101878,scroll,1);m.put(0x80101880,scroll,1)
             m.put(g.GRID+2*(scroll*64+scroll),0x8000,2);self.assertEqual(run(m)[0],1)
-        for p,v,w in((0x80101878,255,1),(0x801576D9,64,1),(g.GRID,0x7FFF,2),(0x801576E4,g.DESCRIPTORS+4,4)):
+        for p,v,w in((0x801576D9,64,1),(g.GRID,0x7FFF,2),(0x801576E4,g.DESCRIPTORS+4,4)):
             m=fixture();m.put(p,v,w);self.assertEqual(run(m)[0],0)
 
 if __name__=='__main__':unittest.main()

@@ -42,24 +42,31 @@ class PlanTests(unittest.TestCase):
 
     def test_native_reference_matrix(self):
         for count in (1,2):
-            for flags,damage in itertools.product((0,0x800,0xc00,0x200800,0x200c00,0x10000,1,0x200,0x1000),(0,50,1200,1201,0xffffffff)):
+            for flags,damage in itertools.product((0x70,0x870,0xc70,0x200870,0x200c70,0x10000,1,0x200,0x1000),(0,50,1200,1201,0xffffffff)):
                 records=[(flags|(0x40000 if count==1 else 0),damage)]
-                if count==2:records.append((0x40800,100))
+                if count==2:records.append((0x40870,100))
                 snapshot=(count,(1000,1200),(1500,1500),(2,5),records)
                 with self.subTest(count=count,flags=flags,damage=damage):self.assertEqual(run(snapshot),reference(snapshot))
     def test_lethal_counter_and_miss_zero_distinct(self):
-        cases=[(1,(1000,1200),(1500,1500),(2,5),[(0x40c00,1200)]),
-               (2,(1000,1200),(1500,1500),(2,5),[(0,0),(0x40c00,1000)]),
-               (2,(1000,1200),(1500,1500),(2,5),[(0x800,0),(0x40000,0)])]
+        cases=[(1,(1000,1200),(1500,1500),(2,5),[(0x40c70,1200)]),
+               (2,(1000,1200),(1500,1500),(2,5),[(0x70,0),(0x40c70,1000)]),
+               (2,(1000,1200),(1500,1500),(2,5),[(0x870,0),(0x40070,0)])]
         for s in cases:self.assertEqual(run(s),reference(s))
         self.assertEqual([r[3]for r in run(cases[-1])],[1,2])
+    def test_selected_effect_fields_zero_through_six_are_not_ordinary_none(self):
+        for field in range(7):
+            snapshot=(1,(1000,1200),(1500,1500),(2,5),[(0x40800|(field<<4),30)])
+            self.assertIsNone(reference(snapshot));self.assertIsNone(run(snapshot))
+        snapshot=(1,(1000,1200),(1500,1500),(2,5),[(0x40870,30)])
+        self.assertIsNotNone(run(snapshot))
+
     def test_invalid_snapshot_before_publication(self):
-        base=(1,(1000,1200),(1500,1500),(2,5),[(0x40800,30)])
+        base=(1,(1000,1200),(1500,1500),(2,5),[(0x40870,30)])
         for field,value in [(0,0),(0,3),(1,(0,1200)),(2,(999,1500)),(2,(0x20000,1500)),(3,(2,2)),(3,(2,256)),(4,[(0x800,30)])]:
             s=list(base);s[field]=value;self.assertIsNone(run(s))
         self.assertIsNone(run(base,magic=0))
     def test_late_rejection_never_publishes_partial_plan(self):
-        s=(2,(1000,1200),(1500,1500),(2,5),[(0x200800,100),(0x40801,0)])
+        s=(2,(1000,1200),(1500,1500),(2,5),[(0x200870,100),(0x40871,0)])
         self.assertIsNone(run(s))
     def test_native_producer_and_postcalculate_bit21(self):
         from test_combat_commit_native import BOOT,MAP,run_commit,RETURN,RECORD,ROLE_IDS
@@ -68,7 +75,7 @@ class PlanTests(unittest.TestCase):
         for status in (0,1):
             flags=[]
             for role in (0,1):
-                m,_=run_commit(b,p,[(0x800,100,0,0,0),(0x40800,100,0,0,0)],initialize_only=True)
+                m,_=run_commit(b,p,[(0x870,100,0,0,0),(0x40870,100,0,0,0)],initialize_only=True)
                 m.put(0x80100e44+ROLE_IDS[1]*32,status<<19)
                 m.r[4]=role;m.r[5]=role;m.pc=0x801408c4;m.next_pc=m.pc+4
                 for _ in range(100):

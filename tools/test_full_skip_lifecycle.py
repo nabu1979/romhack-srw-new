@@ -156,7 +156,7 @@ class Lifecycle:
         assert phases==[ctl.CONSUMED,10,4,0,0,2],phases
         assert self.pending is None and not m.dma_active
         for p in range(RECORD,RECORD+160):m.put(p,0,1)
-        m.put(RECORD,0x40000);m.put(RECORD+0x22,7,1);m.put(RECORD+0x23,1,1)
+        m.put(RECORD,0x40070);m.put(RECORD+0x22,7,1);m.put(RECORD+0x23,1,1)
         m.put(IP,0x80074046);m.put(OPCODE,0x93);m.put(DEPTH,3);m.put(CONDITION,0xA5A5A5A1);m.put(0x800FDCFC,0)
         m.put(STACK,0x80116000);m.put(STACK+4,0x801165B3);m.put(STACK+8,0x80117340)
         for off,v in((receipt.GEN,8),(receipt.REQUEST_GEN,8),(receipt.VALID,1),(receipt.STAGE,3),(receipt.CAP_DEPTH,2),(receipt.ANCHOR_DEPTH,3),(receipt.KIND,receipt.PLAYER),(BRIDGE_REQUEST_SEQ,2)):
@@ -215,7 +215,7 @@ class Lifecycle:
 @unittest.skipUnless(BOOT.is_file()and MAP.is_file(),'private originals unavailable')
 class FullLifecycleTests(unittest.TestCase):
     def test_hit_miss_zero_and_two_records(self):
-        for name,records,kinds in [('hit',[(0x40800,250)],[0,1]),('miss',[(0x40000,0)],[3,2]),('zero',[(0x40800,0)],[0,2]),('two',[(0x800,100),(0x40800,70)],[0,1,0,1])]:
+        for name,records,kinds in [('hit',[(0x40870,250)],[0,1]),('miss',[(0x40070,0)],[3,2]),('zero',[(0x40870,0)],[0,2]),('two',[(0x870,100),(0x40870,70)],[0,1,0,1])]:
             with self.subTest(case=name):
                 f=Lifecycle(records);frames=f.run();m=f.m
                 print('lifecycle',name,frames,'frames',m.executed.total,'instructions',flush=True)
@@ -273,7 +273,7 @@ class FullLifecycleTests(unittest.TestCase):
                         first_next_epoch=old_frame,second_next_epoch=f.next_frame,native_caller_route=second_route,
                         native_callback_counts=f.callback_counts(),original_3D00_calls=1,calculation_calls=0))
     def test_counter_no_audio_child_continuous_lifecycle(self):
-        f=Lifecycle([(0x40800,250)],counter=True);m=f.m;frames=f.run()
+        f=Lifecycle([(0x40870,250)],counter=True);m=f.m;frames=f.run()
         self.assertEqual(m.get(IP),0x80116F9A);self.assertEqual(m.get(DEPTH),1)
         self.assertEqual(m.executed.count(0x800B72CC),1)
         self.assertEqual(f.task_kinds,[0,1]);self.assertEqual(f.events,['backup','upload','restore'])

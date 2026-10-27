@@ -31,3 +31,7 @@ aligned owned input112B（magic/count、両者HP/maxHP/ID、40B原record×2）�
 ## 93より前のadmissionが必要
 
 93で既にscene読込みを飛ばした後の拒否を「原演出fallback」と呼ばない。元3Cで結果は先に計算され、3F内に動的scenario前処理がある。**その前処理後、93で分岐するより前**にsnapshot/分類/素材/所有権の全admissionを閉じる必要がある。元3D00直前にもsealed record/HP/participantsを再照合するが、不一致は既にbypass後の異常であり通常演出fallbackではない。post-93のcaller帰路と共有3D04を調べ、snapshotの不変境界を実証するまでは統合しない。
+
+## 2026-10-27 実計算recordによる訂正
+
+本人stateからの原3Cは`40C70`を生成した。`flags[6:4]`は効果選択fieldで、原helperの戻り0（選択効果なし）が7へ符号化される。以前の0-filled fixtureのfield0は種別1を意味し得るため通常の根拠にならなかった。現候補は**field7を厳密要求**し、0..6を未対応fallbackとする。maskへ70を足すだけの全種別許可にはしない。原record40Bを全て保存し、表示用snapshotからも70を削除しない。元scenario/visual consumerがこのfieldを使うためである。詳しくは[V003_ADMISSION_REPAIR_EVIDENCE](V003_ADMISSION_REPAIR_EVIDENCE.json)。実画面の成功を意味しない。

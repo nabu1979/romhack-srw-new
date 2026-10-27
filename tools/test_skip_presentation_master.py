@@ -12,7 +12,7 @@ class MasterTests(unittest.TestCase):
     def fixture(self):
         b,a=p.generate(B,E,**KW);m=Machine(words(b,B),B)
         for addr in range(0x80210000,0x80213000):m.put(addr,0,1)
-        self.asm=a;self.live=[MAGIC,1,1000,1200,1500,1500,1,2]+[0x40800,0,100]+[0]*17
+        self.asm=a;self.live=[MAGIC,1,1000,1200,1500,1500,1,2]+[0x40870,0,100]+[0]*17
         self.assertEqual(len(self.live),28)
         m.put(0x800851B0,0);m.put(0x800FE024,10);m.put(KW['ready'],1);m.put(p.receipt.STATE+p.receipt.GEN,7);m.put(p.receipt.STATE+p.BRIDGE_REQUEST_SEQ,1)
         for role in(1,2):

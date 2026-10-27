@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Unintegrated normal-MAP read-only admission/live guards, not runtime proof.
+"""Linked normal-MAP read-only admission/live guards, not runtime proof.
 
 admit(a0=original pool,a1=palette source,a2=dest,a3=opaque old texture)
 checks original ownership/empty tasks, then shared_live. shared_live takes no
@@ -53,8 +53,51 @@ def generate(base,terrain_packet_pointers=TERRAIN_POINTERS):
     a.add('t2','t2',256);a.add('t3','t3',-1);a.b(5,'t3','zero','old_tasks')
     a.label('shared_live')
     eq(0x80030A68,NATIVE_ROOT);eq(0x80100E38,EXPECTED_POINTERS[1]);eq(0x800FEBA8,EXPECTED_POINTERS[2]);eq(0x80116178,EXPECTED_POINTERS[1])
-    for i in range(16):eq(0x80115EAC+4*i,CALLBACKS.get(i,0))
-    mask(0x801576CC,0x2E000001,1);mask(0x801598C0,2,2);mask(0x800FECA0,8);mask(0x800FE2D0,0x12)
+    for i in range(16):
+        if i in (5,8,10):continue
+        eq(0x80115EAC+4*i,CALLBACKS.get(i,0))
+    # Native background/text callback5: either fully inactive or the reviewed
+    # record0 two-sprite profile. Keep it running; never clear its active flag.
+    read(0x80115EC0);slot5done=label('slot5done');a.b(4,'t0','zero',slot5done)
+    a.ck('t0',0x800DAB20,'reject')
+    for i in range(1,4):mask(0x800F83E4+i*0x11E4,1)
+    read(0x800F83E4);a.i(12,'t0','t0',1,'andi');a.b(4,'t0','zero',slot5done)
+    for p,v in ((0x800F83E4,0x008B0005),(0x800F83E8,0x79C0008F),(0x800F83EC,0x0000010B)):
+        eq(p,v)
+    eq(0x800F95C0,16,2);eq(0x800F95C2,16,2)
+    eq(0x800612A4,1024,2);eq(0x800612A6,512,2)
+    a.label(slot5done)
+    # Known window callback may remain installed with every window inactive.
+    read(0x80115ECC);slot8done=label('slot8');a.b(4,'t0','zero',slot8done)
+    a.ck('t0',0x800BC05C,'reject');eq(0x80103548,0x8006F504)
+    for bank in range(2):
+        for window in range(2):mask(0x8006F504+bank*0x588+window*0x48+0x4F4,1<<27)
+    a.label(slot8done)
+    # MAP palette mode1 rebuilds all4000B itself; callback10 is legitimately absent.
+    read(0x80115ED4);slot10present=label('slot10present');slot10done=label('slot10done')
+    a.b(5,'t0','zero',slot10present);mask(0x801576CC,0xC0000000,0x40000000);a.jump(slot10done)
+    a.label(slot10present);a.ck('t0',0x800EAB14,'reject');a.label(slot10done)
+    mask(0x801576CC,0x22000001,1);mask(0x801598C0,2,2);mask(0x800FECA0,8);mask(0x800FE2D0,0x12)
+    # Exact reviewed animation profile, not arbitrary descriptor acceptance.
+    # Native counters are left live; no animation flag or source data is changed.
+    def bytes_equal(p,values):
+        for i,value in enumerate(values):eq(p+i,value,1)
+    def counter(p,upper):
+        read(p,width=1);a.i(11,'t0','t0',upper,'sltiu');a.b(4,'t0','zero','reject')
+    def animation_entry(bit,name):
+        read(0x801576CC);a.li('t1',bit);a.rr(36,'t0','t0','t1','and')
+        done=label(name);a.b(4,'t0','zero',done);return done
+    move_done=animation_entry(0x04000000,'move_done')
+    mask(0x801576CC,0x1F0,0x190);eq(0x80122ACC,0x80123454)
+    bytes_equal(0x80159BC8,(0,255));bytes_equal(0x80123454,(1,140,1,5,15,1,139))
+    bytes_equal(0x801598B0,(0,1,2,3,255,255));counter(0x8015CF4C,75)
+    a.label(move_done)
+    palette_done=animation_entry(0x08000000,'palette_done')
+    eq(0x80122AD0,0x801234E1);bytes_equal(0x80159860,(1,5,255))
+    bytes_equal(0x801234E1+5,(1,16,5,16,2));bytes_equal(0x801234E1+25,(2,29,5,16,10))
+    bytes_equal(0x801598B0,(0,1,2,3,255,255))
+    counter(0x80159B94+1,80);counter(0x80159B94+5,80)
+    a.label(palette_done)
     for i,y in enumerate((0,240)):
         pair(0x80115DCC+92*i,y);eq(0x80115DCC+92*i+8,y<<16);pair(0x80115E84+20*i,y)
         for off in(16,17,18):eq(0x80115E84+20*i+off,0,1)
@@ -94,10 +137,12 @@ def generate(base,terrain_packet_pointers=TERRAIN_POINTERS):
         read(p,width=1);a.i(11,'t0','t0',64,'sltiu');a.b(4,'t0','zero','reject')
     for lo,hi in((0x801576D7,0x801576D9),(0x801576D8,0x801576DA)):
         read(lo,'t0',1);read(hi,'t1',1);a.rr(43,'t0','t1','t0','sltu');a.b(5,'t0','zero','reject')
-    for p in(0x80101878,0x80101880):
-        read(p,width=1);a.i(11,'t0','t0',64,'sltiu');a.b(4,'t0','zero','reject')
-    read(0x80101880,'t3',1);a.add('t5','t3',16);a.add('t3','t3',-1)
-    a.label('row');read(0x80101878,'t2',1);a.add('t4','t2',21);a.add('t2','t2',-1)
+    # Native terrain80124FCC/80125018 uses signed LB for scroll coordinates.
+    # Signed bounds checks below admit border cells without indexing GRID.
+    def scroll(p,r):
+        read(p,r,1);a.shift(0,r,r,24);a.shift(3,r,r,24)
+    scroll(0x80101880,'t3');a.add('t5','t3',16);a.add('t3','t3',-1)
+    a.label('row');scroll(0x80101878,'t2');a.add('t4','t2',21);a.add('t2','t2',-1)
     a.label('cell')
     for reg,lo,hi in(('t2',0x801576D7,0x801576D9),('t3',0x801576D8,0x801576DA)):
         read(lo,width=1);a.rr(42,'t1',reg,'t0','slt');a.b(5,'t1','zero','border')

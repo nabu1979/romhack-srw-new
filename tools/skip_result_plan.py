@@ -19,7 +19,9 @@ MAGIC=0x4E525031
 # Input: magic,count,hp0,hp1,max0,max1,id0,id1; then original40B records.
 # Output: valid,count; then two {recipient,beforeHP,damage,kind}16B events.
 # Kind1=normal successful zero/nonzero,2=not successful,3=lethal.
-ALLOWED=0x240C00 # visual-side metadata200000, terminal40000, accepted800, lethal400
+ALLOWED=0x240C70 # includes selector mask70; exact sentinel7 checked separately
+# Field6:4 must be7: native helper return0 / no selected effect.
+# Fields0..6 are NOT inferred safe from old synthetic zero-filled fixtures.
 # Bit21 is preserved in the input: native producer408C4 and postcalculate41A34
 # retain it; visual consumerEAFAC uses it. The HP plan does not reinterpret it.
 
@@ -31,7 +33,7 @@ def reference(snapshot):
     out=[]
     for i in range(count):
         flags,damage=records[i]
-        if flags&~ALLOWED or bool(flags&0x40000)!=(i==count-1):return None
+        if flags&~ALLOWED or flags&0x70!=0x70 or bool(flags&0x40000)!=(i==count-1):return None
         recipient=1-i;before=hps[recipient]
         if not 0<=damage<=before:return None
         accepted=bool(flags&0x800);lethal=bool(flags&0x400)
@@ -67,6 +69,7 @@ def generate(*, base=ENTRY):
             a.load('t0',4,'a0');a.li('t1',1);a.b(4,'t0','t1','success')
         a.load('t1',32+40*i,'a0')
         a.li('t2',~ALLOWED&0xffffffff);a.rr(36,'t2','t1','t2','and');a.b(5,'t2','zero','fail')
+        a.i(12,'t2','t1',0x70,'andi');a.ck('t2',0x70,'fail')
         a.li('t2',0x40000);a.rr(36,'t2','t1','t2','and')
         if i==0:
             a.load('t0',4,'a0');a.li('t3',1);a.b(4,'t0','t3','one_terminal')
@@ -82,6 +85,7 @@ def generate(*, base=ENTRY):
         a.label(f'accepted{i}');a.i(12,'t2','t1',0x400,'andi');a.b(5,'t2','zero',f'lethal{i}')
         a.b(4,'t3','t4','fail');a.li('t5',1);a.jump(f'emit{i}')
         a.label(f'lethal{i}');a.b(5,'t3','t4','fail')
+        a.i(12,'t2','t1',0x70,'andi');a.ck('t2',0x70,'fail')
         a.li('t2',0x40000);a.rr(36,'t2','t1','t2','and');a.b(4,'t2','zero','fail')
         a.li('t5',3)
         a.label(f'emit{i}');a.load('t2',28-4*i,'a0')

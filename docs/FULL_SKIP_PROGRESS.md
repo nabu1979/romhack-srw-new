@@ -1,10 +1,10 @@
 # 全要件版skip：現在地
 
-本人 `1793015300.055669` により実装再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。v002はHP/結果表示のない制御試作であり完成版ではない。現在は新しいsource-only候補を結合・検証中。**v003 TEST CHDとprivate Drive再結合は検証済み、実ゲーム確認は未実施**。[試用範囲](MAP_SKIP_V003_TRIAL.md)と[配布記録](MAP_SKIP_V003_DELIVERY.json)を参照。
+本人 `1793015300.055669` により実装再開。正本は[CURRENT_SCOPE](../requirements/CURRENT_SCOPE.md)の全受入表。v002はHP/結果表示のない制御試作であり完成版ではない。現在は新しいsource-only候補を結合・検証中。**v003 TEST CHDとprivate Drive再結合は検証済みだが、本人試用でskip不成立**。[試用範囲](MAP_SKIP_V003_TRIAL.md)と[配布記録](MAP_SKIP_V003_DELIVERY.json)を参照。
 
 ## 本人試用で判明した未成立（2026-10-27）
 
-[本人報告](V003_USER_FAILURE_20261027.json)では、タイミング改善のみ確認、移動後攻撃と反撃で通常戦闘へ進みskip未成立。以下のsource/model証拠は実ゲームの受入合格ではなかった。最新調査はreceipt維持→93→normal-map/snapshot/plan/assetsの最初の拒否点に絞り、元初期化/前処理由来の実値とfixtureの盲点を照合する。格子表示など正常featureでもrejectする条件はあるが、本人実値が未取得なので根本原因と決めつけない。
+[本人報告](V003_USER_FAILURE_20261027.json)では、タイミング改善のみ確認、移動後攻撃と反撃で通常戦闘へ進みskip未成立。以下のsource/model証拠は実ゲームの受入合格ではなかった。最新調査はreceipt維持→93→normal-map/snapshot/plan/assetsの最初の拒否点に絞り、元初期化/前処理由来の実値とfixtureの盲点を照合する。本人のstateを取得し、[同RAMの限定CPU再生](V003_CAPTURED_RAM_ADMISSION.json)でreceipt有効のままcallback5登録を理由に最初の拒否へ到達した。続いて通常の効果なしfield70をsnapshotが拒否する点も確認。[修正根拠](V003_ADMISSION_REPAIR_EVIDENCE.json)に基づき、元描画を維持する条件付きadmissionとsigned scroll、selector7の認証を修正中。実GPU・全経路受入は別であり未完了。
 
 ## 入力と元帰路
 
@@ -15,9 +15,9 @@
 
 ## 結果・表示・資源
 
-- [分類](SKIP_RESULT_PLAN.md)と[live snapshot](SKIP_LIVE_SNAPSHOT_CHECKS.json)：normal mode0の1/2record、異なる有効unitを初期subsetとする。命中/MISS/命中0、終端致死の計画を作る。特殊mode、同recipient連続攻撃、3record以上、linked recipient、未知flag等は**表示lease前**に通常経路へ戻す。最終要件をこのsubsetへ縮小したわけではない。
+- [分類](SKIP_RESULT_PLAN.md)と[live snapshot](SKIP_LIVE_SNAPSHOT_CHECKS.json)：normal mode0かつ効果なしselector7の1/2record、異なる有効unitを初期subsetとする。命中/MISS/命中0、終端致死の計画を作る。特殊mode、同recipient連続攻撃、3record以上、linked recipient、未知flag等は**表示lease前**に通常経路へ戻す。最終要件をこのsubsetへ縮小したわけではない。
 - [元MAP部品](MAP_DISPLAY_COMPONENTS.json)の数字/HP taskを[専用script](MAP_DISPLAY_SCRIPT_COMPONENT.md)へ構成。命中0は元の「1減る」演出と混同しない静止bar、自作[MISS bitmap](MAP_MISS_ARTWORK_CHECKS.json)は専用copyへ追加。元HP/数字素材はprivateのみでGitへ含めない。
-- [normal MAP guard](NORMAL_MAP_PRESENTATION_GUARD_CHECKS.json)：元terrain/unit drawingを維持し、TPage/CLUT/packet、表示22×17セル、旧96taskの退役を認証。特殊cursor/MoveImage/palette animation等はflagを変えて通さず通常fallback。profileは元initializer由来のfixtureであり、実MAPでの受理率は未測定。[前処理flag監査](NORMAL_MAP_ADMISSION_FLAGS.json)では共通22/00が93前にcursorを消すが、MoveImage/palette/secondaryとunit描画flagの全継承状態は未閉鎖。
+- [normal MAP guard](NORMAL_MAP_PRESENTATION_GUARD_CHECKS.json)：元terrain/unit drawingを維持し、TPage/CLUT/packet、表示22×17セル、旧96taskの退役を認証。cursor/未知状態はflagを変えず通常fallback。今回の修正では、本人MAPの検証済みMoveImage/palette animationとcallback5/8/10の正常profileを条件付き認証する。旧initializer fixtureの合格だけでなく、本人RAMから前処理を経た入場を確認。実GPU以降および一般的な受理率は未測定。[前処理flag監査](NORMAL_MAP_ADMISSION_FLAGS.json)では共通22/00が93前にcursorを消すが、MoveImage/palette/secondaryとunit描画flagの全継承状態は未閉鎖。
 - [master](SKIP_PRESENTATION_MASTER.md)：owner GEN/SEQ、結果112B、両unit/maprecord712Bをsealし、毎回再照合。元HP/結果を表示のために変更しない。元計算/commitは表示側から呼ばない。
 - [transaction](MAP_PRESENTATION_TRANSACTION_CHECKS.json)：原GPU primitiveとI_MASKの短時間排他、CPU lease、元task自然退役/fence、palette-only返却、元palette合成と次frame CLUTupload/fence、元texture復元/fence、bindings/旧pool返却を接続する。その後normal frameを経て元08へ戻る。
 - 表示開始前の拒否とactive faultを区別。転送不確実・owner変化等のactive faultはownershipを保持して待機し、他ownerの復元・偽の完了・二重commitはしない。active faultからの実ゲーム復旧は未証明で、待機が続きフリーズしたように見える可能性がある。これを「必ず通常へ安全復帰」と案内しない。
@@ -39,3 +39,5 @@
 5. [I/O監査](SKIP_IO_REVIEW.md)により有効93では後段のscene/assets/BATTLE overlay要求へ進まない根拠がある。必要scenario/共有後処理は維持する。全CD数・転送量・待ち時間は未測定。
 
 input-only媒体を再配布せず、未達項目をテスト数・媒体hash・転送成功で完成扱いにしない。
+
+現修正候補の受入表は [v004試用範囲](MAP_SKIP_V004_TRIAL.md) を参照。元入場の本人RAM再生と表示lifecycleは別fixtureであり、実ゲーム全体成功として合算しない。

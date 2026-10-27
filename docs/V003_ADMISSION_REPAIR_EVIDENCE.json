@@ -1,0 +1,513 @@
+{
+  "status": "CANDIDATE_ACCEPTS_CAPTURED_RAM_MODEL_GPU_NOT_VERIFIED",
+  "date": "2026-10-27",
+  "first_reject_checkpoint": "5a5a61ae44ea0eeb6a2f8a9f6519d49f025a62fc",
+  "production_changes": [
+    "Preserve native callback5 with exact reviewed record0 nonalias sprites; keep others inactive.",
+    "Accept known inactive callback8 only at original bounded owner.",
+    "Allow absent callback10 only with native callback0 full-palette mode1.",
+    "Preserve native animations under exact descriptor/counter/nonalias profile. Unknown profile rejects.",
+    "Use native signed8 scroll semantics and retain signed view clipping before GRID access.",
+    "Require exact effect-selector7/no-selected-effect, not old synthetic selector0; original records unchanged."
+  ],
+  "source_evidence": {
+    "STATE1_CALLBACK5_ACTIVE_CHECKS.json": {
+      "private_report_sha256": "16a7fd3ec5449b2770d9ac000682f1813ed3d2bc99e25651d53c18c6a6a7e4c0",
+      "status": "PASS bounded active record0 original packet construction for both flips",
+      "state_sha256": "ce8ec6945165b22c4198d7f419372441a7a5524a08469ec07c666c1b8645f1ed",
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "script_sha256": "6ad9e321a19c115d27491b71bcfed3c3e44953ac46e64bf84682055fe052d3db",
+      "limits": [
+        "No GPU or visible rendering execution; existing old OT head is not scheduler-cleared, only new prepend order is proven",
+        "No general active record admission: other flags, CLUT, UV, tpage, sizes, active records or pointers need guards or separate proof",
+        "No guarantee callback ordering/producer controls stay invariant; caller must close lifetime",
+        "Original callback body never changes active flags or callback8 owner in these cases",
+        "State1 is before square; 93 equivalent flags are separate parent evidence"
+      ],
+      "record0_flags": "008B0005",
+      "gpu_bitfield_source": "https://psx-spx.consoledev.net/graphicsprocessingunitgpu/",
+      "cases": [
+        {
+          "instructions": 1028,
+          "flip": 0,
+          "entry": "800DAB20",
+          "stop": "81234560 (synthetic return)",
+          "sprites": [
+            {
+              "packet": "0x800f94f0",
+              "draw_mode": "0x48b",
+              "uv": [
+                0,
+                0
+              ],
+              "size": [
+                256,
+                224
+              ],
+              "clut": "0x79c0",
+              "texture_halfword_rect_xyxy": [
+                704,
+                0,
+                832,
+                224
+              ],
+              "palette_halfword_rect_xyxy": [
+                0,
+                487,
+                256,
+                488
+              ]
+            },
+            {
+              "packet": "0x800f9598",
+              "draw_mode": "0x48f",
+              "uv": [
+                0,
+                0
+              ],
+              "size": [
+                64,
+                224
+              ],
+              "clut": "0x79c0",
+              "texture_halfword_rect_xyxy": [
+                960,
+                0,
+                992,
+                224
+              ],
+              "palette_halfword_rect_xyxy": [
+                0,
+                487,
+                256,
+                488
+              ]
+            }
+          ],
+          "active_body_visits": 1,
+          "protected_ranges_unchanged": true,
+          "record_flags_unchanged": true,
+          "all_executed_original_instructions_match": true,
+          "load_hazards": 0
+        },
+        {
+          "instructions": 1028,
+          "flip": 1,
+          "entry": "800DAB20",
+          "stop": "81234560 (synthetic return)",
+          "sprites": [
+            {
+              "packet": "0x800f9504",
+              "draw_mode": "0x48b",
+              "uv": [
+                0,
+                0
+              ],
+              "size": [
+                256,
+                224
+              ],
+              "clut": "0x79c0",
+              "texture_halfword_rect_xyxy": [
+                704,
+                0,
+                832,
+                224
+              ],
+              "palette_halfword_rect_xyxy": [
+                0,
+                487,
+                256,
+                488
+              ]
+            },
+            {
+              "packet": "0x800f95ac",
+              "draw_mode": "0x48f",
+              "uv": [
+                0,
+                0
+              ],
+              "size": [
+                64,
+                224
+              ],
+              "clut": "0x79c0",
+              "texture_halfword_rect_xyxy": [
+                960,
+                0,
+                992,
+                224
+              ],
+              "palette_halfword_rect_xyxy": [
+                0,
+                487,
+                256,
+                488
+              ]
+            }
+          ],
+          "active_body_visits": 1,
+          "protected_ranges_unchanged": true,
+          "record_flags_unchanged": true,
+          "all_executed_original_instructions_match": true,
+          "load_hazards": 0
+        }
+      ]
+    },
+    "CALLBACK5_GUARD_INPUTS.json": {
+      "private_report_sha256": "a91df2b1f22743d8fcbd53b6f49a240212ea544113cc223bf198ceb74e32d73c",
+      "status": "Trace completed; exact observed profile only",
+      "state_sha256": "ce8ec6945165b22c4198d7f419372441a7a5524a08469ec07c666c1b8645f1ed",
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "script_sha256": "b8cae1abe0b0a8677e56cc1d1ea59ea0805d7010b0f3cfd86542dac05514a590",
+      "limits": [
+        "Memory trace does not execute GPU",
+        "Strict ordinary DRAWENV/OT profile is a caller prerequisite",
+        "No lifetime invariant proof or producer scan",
+        "Exact record0 profile fixes referenced textures and CLUT but XY may change visible placement",
+        "Do not loosen GPU type/VRAM bounds without separate SDK review"
+      ],
+      "cases": [
+        {
+          "flip": 0,
+          "instructions": 1028
+        },
+        {
+          "flip": 1,
+          "instructions": 1028
+        }
+      ]
+    },
+    "STATE1_CALLBACK_SUBSET_CHECKS.json": {
+      "private_report_sha256": "ef0166dc79557404dbf7f3026e2562e8a9e06b5cc34ae903e3c0febe4df78db8",
+      "status": "PASS bounded CPU-only state1 subset",
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "script_sha256": "57260f8e2562562402bb6571bd183e1d5a8804804ed7a71a86d20d0d51f6d384",
+      "limits": [
+        "state1 is before square; not opcode93 timing",
+        "CPU registers/SP/return sentinel explicitly synthetic",
+        "No callback5, graphics renderer, DMA, GPU or frame scheduler execution",
+        "Inactive callback8 is not proof it stays inactive; other callbacks/producers require audit",
+        "Source palette restoration is not GPU fence or CLUT restoration proof"
+      ]
+    },
+    "STATE1_ANIMATION_FOOTPRINTS.json": {
+      "private_report_sha256": "856e175cd5ea1c44c3ce59ce5cbb80aa0eec44d56e9abc013c9a4cec853311cc",
+      "status": "PASS_ADDRESS_ONLY_STATE1_PROFILE",
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "limits": [
+        "Exact current list/descriptor/mapping/CC/palette binding only; requires immutable descriptor or recheck perframe for live admission.",
+        "No GPU helper executed or GPU status fabricated.",
+        "Palette copy block not executed; computed32B source/destination captured only.",
+        "Phase legal domains derived from native bytecounter reset at period*frameCount; malformed/outofrange counters must reject."
+      ],
+      "cases": 155,
+      "move_phase_domain": "counter0..74 = period15 * frames5",
+      "palette_phase_domain": "eachcounter0..79 = period16 * frames5; destinations independent of otherentry counter",
+      "unique_move_events": [
+        {
+          "src": [
+            688,
+            384,
+            4,
+            16
+          ],
+          "dst": [
+            684,
+            384,
+            4,
+            16
+          ]
+        },
+        {
+          "src": [
+            692,
+            384,
+            4,
+            16
+          ],
+          "dst": [
+            684,
+            384,
+            4,
+            16
+          ]
+        },
+        {
+          "src": [
+            696,
+            384,
+            4,
+            16
+          ],
+          "dst": [
+            684,
+            384,
+            4,
+            16
+          ]
+        },
+        {
+          "src": [
+            700,
+            384,
+            4,
+            16
+          ],
+          "dst": [
+            684,
+            384,
+            4,
+            16
+          ]
+        },
+        {
+          "src": [
+            640,
+            400,
+            4,
+            16
+          ],
+          "dst": [
+            684,
+            384,
+            4,
+            16
+          ]
+        }
+      ],
+      "unique_palette_events": [
+        {
+          "source": "0x8015bfe0",
+          "destination": "0x80067344",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c480",
+          "destination": "0x80067644",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c000",
+          "destination": "0x80067344",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c4a0",
+          "destination": "0x80067644",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c020",
+          "destination": "0x80067344",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c4c0",
+          "destination": "0x80067644",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c040",
+          "destination": "0x80067344",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c4e0",
+          "destination": "0x80067644",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c060",
+          "destination": "0x80067344",
+          "bytes": 32
+        },
+        {
+          "source": "0x8015c500",
+          "destination": "0x80067644",
+          "bytes": 32
+        }
+      ],
+      "borrowed_texture": [
+        322,
+        8,
+        60,
+        240
+      ],
+      "borrowed_clut": [
+        0,
+        480,
+        256,
+        1
+      ]
+    },
+    "RESULT_FIELD70_PRODUCER.json": {
+      "private_report_sha256": "36aec65278f211784d18a67974d8051672d548675e3858033339011412057b27",
+      "status": "PRODUCER_CONFIRMED_CONSUMER_REVIEW_DELEGATED",
+      "limits": [
+        "Live game records not masked or mutated.",
+        "Return0 maps to sentinel7; all other field values not approved by this audit.",
+        "Calculation executed from actual state1 RAM but BIOS srand/rand explicitly LCG model, not actual BIOS equivalence.",
+        "Commit/visual consumer review delegated to /root/audit_v003_skip_admission."
+      ]
+    }
+  },
+  "limits": [
+    "Diagnostic CPU models do not execute GPU/physical I/O.",
+    "Exact supported MAP animation/background profile only; not all MAPs.",
+    "Candidate captured-RAM replay ends after master.admit=1, before GPU acquire; display lifecycle is a separate synthetic fixture.",
+    "Media generation started after these source/model checks; delivery and CHD hashes are recorded separately."
+  ],
+  "candidate_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+  "captured_ram_candidate_replays": [
+    {
+      "status": "CANDIDATE_ADMISSION_DIAGNOSTIC",
+      "candidate_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+      "original_ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "original_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "seed_override": null,
+      "admit_return": 1,
+      "stop_pc": "0x8020baa8",
+      "instructions": 1755346,
+      "receipt_valid": 1,
+      "stage": 3,
+      "bios_fixture_counts": {
+        "0x80056b74": 2,
+        "0x80056b84": 1
+      },
+      "load_hazards": [],
+      "changes": [
+        "Copied user state1 RAM; verified original v003 64KiB hash",
+        "Replaced exactly generated candidate64KiB core and contract11 BOOT words at6 sites",
+        "Verified existing runtime MAP player hook matches unchanged candidate player entry",
+        "No metadata reset or guard/data overwrite; only mapped input80 injected"
+      ],
+      "limits": [
+        "Native 3C uses explicit BIOS srand/rand LCG model, not actual BIOS equivalence",
+        "Harness frame entry/SP; actual scheduler/IRQ/GPU unmodeled",
+        "Stop after master.admit return before GPU acquire; no presentation success claimed"
+      ],
+      "resolved_display_plan": {
+        "recipient": 2,
+        "before_hp": 800,
+        "damage": 800,
+        "kind": "lethal",
+        "events": 1
+      }
+    },
+    {
+      "status": "CANDIDATE_ADMISSION_DIAGNOSTIC",
+      "candidate_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+      "original_ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "original_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "seed_override": 1,
+      "admit_return": 1,
+      "stop_pc": "0x8020baa8",
+      "instructions": 1755346,
+      "receipt_valid": 1,
+      "stage": 3,
+      "bios_fixture_counts": {
+        "0x80056b74": 2,
+        "0x80056b84": 1
+      },
+      "load_hazards": [],
+      "changes": [
+        "Copied user state1 RAM; verified original v003 64KiB hash",
+        "Replaced exactly generated candidate64KiB core and contract11 BOOT words at6 sites",
+        "Verified existing runtime MAP player hook matches unchanged candidate player entry",
+        "No metadata reset or guard/data overwrite; only mapped input80 injected"
+      ],
+      "limits": [
+        "Native 3C uses explicit BIOS srand/rand LCG model, not actual BIOS equivalence",
+        "Harness frame entry/SP; actual scheduler/IRQ/GPU unmodeled",
+        "Stop after master.admit return before GPU acquire; no presentation success claimed"
+      ],
+      "resolved_display_plan": {
+        "recipient": 2,
+        "before_hp": 800,
+        "damage": 800,
+        "kind": "lethal",
+        "events": 1
+      }
+    },
+    {
+      "status": "CANDIDATE_ADMISSION_DIAGNOSTIC",
+      "candidate_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+      "original_ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "original_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+      "seed_override": 2,
+      "admit_return": 1,
+      "stop_pc": "0x8020baa8",
+      "instructions": 1755346,
+      "receipt_valid": 1,
+      "stage": 3,
+      "bios_fixture_counts": {
+        "0x80056b84": 1,
+        "0x80056b74": 2
+      },
+      "load_hazards": [],
+      "changes": [
+        "Copied user state1 RAM; verified original v003 64KiB hash",
+        "Replaced exactly generated candidate64KiB core and contract11 BOOT words at6 sites",
+        "Verified existing runtime MAP player hook matches unchanged candidate player entry",
+        "No metadata reset or guard/data overwrite; only mapped input80 injected"
+      ],
+      "limits": [
+        "Native 3C uses explicit BIOS srand/rand LCG model, not actual BIOS equivalence",
+        "Harness frame entry/SP; actual scheduler/IRQ/GPU unmodeled",
+        "Stop after master.admit return before GPU acquire; no presentation success claimed"
+      ],
+      "resolved_display_plan": {
+        "recipient": 2,
+        "before_hp": 800,
+        "damage": 800,
+        "kind": "lethal",
+        "events": 1
+      }
+    }
+  ],
+  "regression": {
+    "normal_guard_tests": 13,
+    "plan_snapshot_master_tests": 16,
+    "layout_input_gate_lease_transaction_tests": 29,
+    "lifecycle": {
+      "unittest_methods": 2,
+      "scenarios": [
+        "counter no-audio-child",
+        "player hit",
+        "same-machine subsequent MISS",
+        "player MISS",
+        "player zero",
+        "player two-record"
+      ],
+      "seconds": 239.608,
+      "result": "PASS",
+      "test_source_sha256": "3c58c5d25db319586fa91f25846543596e9dbdf2fc58143dd8a3b74243a47cd0",
+      "boundary": "synthetic native RAM profile and explicit DMA/CLUT model; not captured-state GPU rendering"
+    },
+    "full_discovery": {
+      "tests": 329,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [
+        {
+          "test": "test_split_trial_zip.SplitTests.test_existing_colab_join_compatibility",
+          "reason": "private existing Colab helper unavailable"
+        }
+      ],
+      "seconds": 203.286,
+      "exclusions": [
+        "test_full_skip_lifecycle run separately"
+      ],
+      "scope": "discovered tests repeat some imported classes; not distinct gameplay cases",
+      "reporter_error": "Original post-test JSON serialization failed on unittest TestCase object. This summary was reconstructed from preserved successful runner log and skip decorator, not a rerun."
+    }
+  },
+  "source_hashes": {
+    "tools/map_normal_presentation_guard.py": "c30eab61bafc6076fa2e4348d762712810b2fb9698b7e8a0f09fa2843f6474f7",
+    "tools/skip_result_plan.py": "8f552360c65067f31a58f7329f5f05a7a6689402ba363d8f10a98dd4f0d9a962",
+    "tools/skip_live_snapshot.py": "98cc537daf9292941e1281db7e8ff63bb138c5a10c4b0d1534f82ca8b274247e",
+    "tools/test_full_skip_lifecycle.py": "3c58c5d25db319586fa91f25846543596e9dbdf2fc58143dd8a3b74243a47cd0"
+  }
+}
