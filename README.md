@@ -21,6 +21,8 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 **dotがColabを操作してDrive上の原本を分割し、dotの作業環境で取得・改修する。改修成果も分割してDriveへ保存し、Colabで再結合したCHDを本人がダウンロードする。** [作業ノートブック](https://colab.research.google.com/drive/1UwbwhAmL-KsBVamnivEf14CSEjr26fQs)。必要なログイン・アクセス許可は、その時点の確認に従う。
 
+今回のv004は本人 `1793064147.405409`「分割ファイルでもいいよ」に従い、検証済み4partとmanifestをそのまま納品する。Colab結合は再開せず、単一CHDのDrive保存成功は未確認のまま。これは今回の納品方法の変更であり、過去の結合結果を変更しない。[保存先・結合手順・試用条件](docs/MAP_SKIP_V004_TRIAL.md#分割版の取得と展開)を参照。
+
 1. 入力の全4partを取得し、番号・サイズ・SHA-256を確認する。`.001`から`.004`の順にバイナリ結合し、ZIPのCRCと展開後のCHDのサイズ・SHA-256を照合する。各partを単独のZIPとして扱わない。
 2. 原本を保持した作業領域でCHDを解析・改修する。CHD内部検証、ディスク構造・版識別、差分検証を行う。
 3. 成果CHDをZIPにまとめて4分割し、版を付けた別名で`agent-work`へ保存する。各part・結合ZIP・収録CHDのサイズとSHA-256を記録する。
@@ -41,7 +43,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## v003本人試用結果（2026-10-27）
 
-[本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)の媒体検証へ進む。実画面成功はまだ未確認。
+[本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品として本人試用待ち。実画面成功はまだ未確認。
 
 ## 今回の作業境界と次段階
 

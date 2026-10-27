@@ -1,6 +1,6 @@
 # v004 TEST：入場判定修正候補
 
-**ローカル媒体とDrive分割物の検証は完了。Colab単一CHD結合は未確認で、停止後の継続確認待ち。完成版ではない。** v003で本人が報告した「□で決定するが通常戦闘が始まる」を修正する候補。入力方式やcacheは変更しない。
+**本人の指定により検証済み4partで納品。Colab結合は再開せず、単一CHDのDrive保存は未確認。完成版ではない。** v003で本人が報告した「□で決定するが通常戦闘が始まる」を修正する候補。入力方式やcacheは変更しない。
 
 ## 変更したこと
 
@@ -33,3 +33,31 @@
 [選択core・RAM配置](MAP_SKIP_V004_LAYOUT.json) はこのv004に対応する。旧部品検証JSONのhash/アドレスは旧段階の証拠であり、この媒体の現在配置へ流用しない。
 
 [配布状態](MAP_SKIP_V004_DELIVERY.json)：4partとmanifestをDriveから全内容再取得し、結合ZIP/CRC/収録CHDのhashを確認済み。単一CHDのColab保存成功とは別。
+
+## 分割版の取得と展開
+
+本人 `1793064147.405409`「分割ファイルでもいいよ」により、今回の配布は分割版で完了とする。Colabの停止操作は再開しない。
+
+保存先：[SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055](https://drive.google.com/drive/folders/1UtCtwKjrqD0KO9tlBqexZoGB4UHyyhnP)
+
+パス：`My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055/`
+
+1. `SRW_NEW_MAP_SKIP_v004_TEST.zip.001` ～ `.004` と `manifest.json` を同じフォルダへダウンロードする。
+2. 4partを番号順にバイナリ結合して `SRW_NEW_MAP_SKIP_v004_TEST.zip` にする。各partを別々に展開したり、単に拡張子を変更したりしない。
+3. 結合ZIPを通常のZIPとして展開する。収録ファイルは `SRW_NEW_MAP_SKIP_v004_TEST.chd` 1本。
+4. manifestのサイズ・SHA-256と照合する。manifest形式は `srw-zip-parts-v1`、`parts` が各分割物、`archive` が結合ZIP、`source` がCHD。
+
+Windowsのコマンドプロンプト（既存の同名ZIPがない場所）：
+```bat
+copy /b SRW_NEW_MAP_SKIP_v004_TEST.zip.001+SRW_NEW_MAP_SKIP_v004_TEST.zip.002+SRW_NEW_MAP_SKIP_v004_TEST.zip.003+SRW_NEW_MAP_SKIP_v004_TEST.zip.004 SRW_NEW_MAP_SKIP_v004_TEST.zip
+```
+
+macOS/Linux（既存の同名ZIPがない場所）：
+```sh
+cat SRW_NEW_MAP_SKIP_v004_TEST.zip.001 SRW_NEW_MAP_SKIP_v004_TEST.zip.002 SRW_NEW_MAP_SKIP_v004_TEST.zip.003 SRW_NEW_MAP_SKIP_v004_TEST.zip.004 > SRW_NEW_MAP_SKIP_v004_TEST.zip
+```
+
+展開CHDは297,780,891 B、SHA-256：
+`e5fa7534ddc246481a698f452e7c041cefcb98cc36b5ab57052846dcb4b6b990`。
+
+**8MiBを有効にしてcold boot。旧savestateは使用しない。** 提供された2個のstateは原因診断用入力であり、修正版の起動へ流用しない。元のメモリーカードsaveは保全する。

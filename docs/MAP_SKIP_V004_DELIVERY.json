@@ -1,5 +1,5 @@
 {
-  "status": "PARTS_VERIFIED_SINGLE_CHD_JOIN_UNCONFIRMED_AWAITING_CONTINUATION",
+  "status": "VERIFIED_SPLIT_DELIVERY_USER_ACCEPTED_AWAITING_GAMEPLAY",
   "parts_folder": {
     "id": "1UtCtwKjrqD0KO9tlBqexZoGB4UHyyhnP",
     "name": "SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055",
@@ -52,11 +52,22 @@
   "colab": {
     "verified": false,
     "notebook_id": "1UwbwhAmL-KsBVamnivEf14CSEjr26fQs",
-    "blocker": "Google login verified and current Drive-connect action approved by user1793063087.600829; automated approval review subsequently stopped the agent. Final connection state and single-CHD join are unconfirmed. Await explicit user continuation before inspecting/retrying the blocked action.",
+    "blocker": "Automated approval review stopped the prior agent. Last connection outcome remains uncertain; single-CHD join is not verified. User chose existing split delivery instead. Blocked Colab work is not resumed or retried.",
     "joined_chd_created": null,
-    "joined_chd_verified": false
+    "joined_chd_verified": false,
+    "resume_requested": false
   },
   "gameplay_verified": false,
   "human_parts_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055/",
-  "user_continuation_requested": "slack:D0CB4KXATJS:1792986354.615719:1793063178.954779"
+  "user_continuation_requested": "slack:D0CB4KXATJS:1792986354.615719:1793063178.954779",
+  "delivery_mode": "four_binary_zip_parts_and_manifest",
+  "delivery_authorization": {
+    "reference": "slack:D0CB4KXATJS:1792986354.615719:1793064147.405409",
+    "text": "分割ファイルでもいいよ"
+  },
+  "manifest_name": "manifest.json",
+  "manifest_format": "srw-zip-parts-v1",
+  "metadata_rechecked_at": "2026-10-27T01:26:00Z",
+  "join_instructions": "Concatenate .001, .002, .003, .004 in binary order to archive.name; extract ZIP to source.name; verify parts/archive/source sizes and SHA-256 in manifest.json.",
+  "trial": "8MiB cold boot; never load old savestates. Supplied states are diagnostic input only."
 }
