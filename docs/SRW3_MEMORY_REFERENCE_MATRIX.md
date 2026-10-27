@@ -42,3 +42,5 @@ BOMはv007でも残る固定18sector readと元F084の64KiBcopyが短い範囲�
 - `analysis/ps1-ui/expanded-ram-cache/music-resident-native/shared_pool/README.md` L7–20（容量/key/publish/refcount/LRU）。
 - `analysis/ps1-ui/expanded-ram-cache/image-bypass-diagnostic/README.md` L3–10（完成画像元経路、音楽raw保持）。
 - NEW `tools/map_asset_decode_cache.py` L55–88、`tools/bom_raw_cache.py` L57–92、`tools/skip_cache_extension.py` L49–79。音楽pop/再要求は本表の機械証跡参照。
+
+現在の適応作業：[音楽raw cacheのNEW契約と未閉鎖点](MUSIC_RAW_CACHE_ADAPTATION.md)。原94要求のpartialread監査と、完成poolのNEW配置での独立試験を分けて保存する。readerへ接続した証拠ではない。
