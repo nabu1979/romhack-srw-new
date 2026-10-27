@@ -1,0 +1,58 @@
+{
+  "status": "READ_ONLY v005 lethal dark-phase state capture, no production edits or emulation",
+  "states": [
+    {
+      "state_sha256": "c993ad6a58c1fba0e529cc07b6cccbf5d18e3efb71f2870a74f99cf5229fb94d",
+      "ram_sha256": "a5655bd4903afb923128680cee9d37eb725abf02b67278d8ba13af1b684587ef",
+      "resident_core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "cpu": {
+        "sp": "801FFFA0",
+        "ra": "8004A908",
+        "hi": "00000000",
+        "lo": "00000640",
+        "pc": "8004AA08",
+        "npc": "80000084"
+      }
+    },
+    {
+      "state_sha256": "bd8ba5652fa8da21f6b4ab2563f93c372b644cc10c08099113421a9a5d807ded",
+      "ram_sha256": "7d287ddc6c4c425db411cabba80fb314011f39bb31216e305d7286d4d840782e",
+      "resident_core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "cpu": {
+        "sp": "801FFF40",
+        "ra": "800E9328",
+        "hi": "00000000",
+        "lo": "FFFFF800",
+        "pc": "BFC02BAC",
+        "npc": "80000084"
+      }
+    }
+  ],
+  "facts": [
+    "Both full65536B cores match delivered v005 SHA74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92.",
+    "state2 frame33E9; controllerCONSUMED6 RESULT0 frame33E7; transactionDONE10 frame33E6; GPU RESTORED4; lease inactive and owned task inactive.",
+    "state2 VM IP80117C8C opcode2B depth2 returnstack80116E3A,801177A7. Native postcommit child80117C66 is active after original3D00 at1779C.",
+    "state2 CPU PC BFC02BAC RA800E9328 SP801FFF40; RAMstack801FFF58=80037DF8,801FFF70=8014CD30. Consistent with native2B00 ->80037D64 ->800E92E0 ->memset. Actual BIOS body not restored/decoded.",
+    "state2 promptrecord0head008B0004 bit0 off; state1 head008B0005 bit0 on. Callback5 remains800DAB20. RAM visibility-off does not imply previously submitted pixels gone.",
+    "palettebase80100E38 points80065504 in both; banks0/1 point801B2800 in both; full first2048B palette RAM identical, first512B also equal saved lease copy.",
+    "texture0 imagepointer800851B0 is801B3000 before,0 in state2; it is not palette pointer.",
+    "CC4DF70191 before,4FF70191 state2; callback15=80033144 before and0 state2."
+  ],
+  "source_path": [
+    {
+      "script": "8011779C 3D00 ->1779E/177A1 flag branch ->177A4 shortcall80117C66 ->177A7 original record0hide"
+    },
+    {
+      "script": "80117C82 0E0000;80117C85 2DFF00;80117C88 13000C;80117C8B 2B00;80117C8D 2B0700;80117C90 200481;80117C93 return"
+    },
+    {
+      "native": "2B00 handler8014CCD8 resets arena/pool,8014CD28 calls80037D64,8014CD94/DA4 initializes texture owners,8014CDB4 registerspalette32. Snapshot currently in pool initialization before lattercalls."
+    }
+  ],
+  "interpretation": "Dark capture is after skip display/restore handoff, inside original postcommit reinitialization, not pending custom GPU acquire/restore. Exact visual darkness producer, framebuffer/OT lifetime and fade versus absent geometry require separate GPU/source correlation.",
+  "limits": [
+    "User labels1 beforeSquare and2 dark; state1 VM is finalprompt setup child8007423C, not exact input opcode.",
+    "No live GPU execution, no renderedpixel equivalence, no cause asserted solely from pointerzero.",
+    "No hold/fade deletion, no originalcommit bypass, no asset/task imports."
+  ]
+}

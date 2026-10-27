@@ -23,4 +23,4 @@ NEWの退避は全画面/全VRAMではなく、借用texture矩形 `(322,8,60 wo
 
 ## 次の確認
 
-v005の撃破戦闘□直前state、暗転が全画面かunit周辺かの本人確認を待つ。HP0→表示hold→退役/返却→原commit→元effectの境界を分け、どこで画面/visibility/textureが切り替わるかを特定する。装飾的holdと必須同期を混同せず、delay/fadeを根拠なしに削除しない。
+本人から□直前/暗転中stateと「確認画面を除く部分が暗転」の説明を受領し、[実state照合](V005_DARK_PHASE_STATE_REVIEW.md)で元postcommit MAP再構成の途中と確認した。HP0→表示hold→退役/返却→原commit→元effectの境界を分け、どこで画面/visibility/textureが切り替わるかを特定する。装飾的holdと必須同期を混同せず、delay/fadeを根拠なしに削除しない。

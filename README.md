@@ -45,6 +45,12 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 [追加の読込み監査](docs/SKIP_IO_REVIEW.md)：v002の有効受付なら後段の資源要求・BATTLE読込/展開・MAP再読込へ進まない根拠がある。一方、前段scenarioのcold loadは保持され、受付不成立なら通常経路へ戻る。本人の観測だけで裏読込みを確定せず、実I/O数・待ち時間は未測定と区別する。
 
+## v005の表示仕上げ・暗転調査
+
+移動後攻撃の確認UIがHP表示中だけ残る点は、元record0 hideと1frameの提出/退役境界を使うsource修正を保存した。[最終8scenarioモデル証跡](docs/PLAYER_PROMPT_LIFECYCLE_CHECKS.json)。新媒体はまだ作成していない。
+
+本人提供の暗転中stateは、独自HP表示/復元が完了した後の元postcommit MAP再構成内だった。[state/source照合](docs/V005_DARK_PHASE_STATE_REVIEW.md)。元no-sceneは「scene省略」と「MAP再構成省略」を同じflagで対にしているが、v005は前者だけを選ぶ。global flagを書換えず、成功したskip一回のownerに限って元正規joinを使う[設計](docs/POSTCOMMIT_OWNED_JOIN_DESIGN.md)を検証する。元結果・撃破・報酬・シナリオを保持し、HP0→爆発の完成や暗転解消をまだ主張しない。
+
 ## v003本人試用結果（2026-10-27）
 
 [本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。

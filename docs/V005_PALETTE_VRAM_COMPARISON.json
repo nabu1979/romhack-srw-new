@@ -1,0 +1,660 @@
+{
+  "status": "BOUNDED_V005_POSTCOMMIT_LEASE_PALETTE_VRAM_COMPARISON_NOT_ROOT_CAUSE_OR_RUNTIME_COMPLETION",
+  "audit_source_sha256": "ae4dc8d50b7c12e46ed265701724fa576acfa4cd605614028f30dfc6936735d0",
+  "inputs": [
+    {
+      "state": 1,
+      "RAM_sha256": "a5655bd4903afb923128680cee9d37eb725abf02b67278d8ba13af1b684587ef",
+      "decoded_sha256": "e14b0eb165dc87db89fef7ae827985c1841f25c888a16741ab5ce3ef82dd5697",
+      "resident_core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "GPU_VRAM_payload_offset": "0x801de0",
+      "VRAM_bytes": 1048576,
+      "GPUSTAT": "0x56020400"
+    },
+    {
+      "state": 2,
+      "RAM_sha256": "7d287ddc6c4c425db411cabba80fb314011f39bb31216e305d7286d4d840782e",
+      "decoded_sha256": "e5d653fad73e2a91f8140737af211b0a97a9bf8e2c3824ddcbd333443cdc1e8c",
+      "resident_core_sha256": "74c41aeec0843ff1724c010cd865b6fa910d0f9d599890538320a42a72dc7e92",
+      "GPU_VRAM_payload_offset": "0x801de0",
+      "VRAM_bytes": 1048576,
+      "GPUSTAT": "0x56020400"
+    }
+  ],
+  "lease_fields": [
+    {
+      "address": "0x80116328",
+      "bytes": 4,
+      "field": "pool pointer",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "fd98b4196a44140db8906644eee0a8f95110478d38d1898ea9d30ab8c9a476fb",
+      "saved_sha256": "fd98b4196a44140db8906644eee0a8f95110478d38d1898ea9d30ab8c9a476fb",
+      "post_sha256": "fd98b4196a44140db8906644eee0a8f95110478d38d1898ea9d30ab8c9a476fb"
+    },
+    {
+      "address": "0x8015ba9c",
+      "bytes": 8,
+      "field": "queue current",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "b4b6c5fd2d0f2e2764a1ef44418fd965360691618abef1cb11b1fd190cc4ba5e",
+      "saved_sha256": "b4b6c5fd2d0f2e2764a1ef44418fd965360691618abef1cb11b1fd190cc4ba5e",
+      "post_sha256": "b4b6c5fd2d0f2e2764a1ef44418fd965360691618abef1cb11b1fd190cc4ba5e"
+    },
+    {
+      "address": "0x801598a0",
+      "bytes": 13,
+      "field": "position and display config",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "dc502a9a9866b26224ccce657ce53ab4a132c28eed7dd0ab8bb08fc7d5e4550f",
+      "saved_sha256": "dc502a9a9866b26224ccce657ce53ab4a132c28eed7dd0ab8bb08fc7d5e4550f",
+      "post_sha256": "dc502a9a9866b26224ccce657ce53ab4a132c28eed7dd0ab8bb08fc7d5e4550f"
+    },
+    {
+      "address": "0x80159b80",
+      "bytes": 7,
+      "field": "palette config",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "837885c8f8091aeaeb9ec3c3f85a6ff470a415e610b8ba3e49f9b33c9cf9d619",
+      "saved_sha256": "837885c8f8091aeaeb9ec3c3f85a6ff470a415e610b8ba3e49f9b33c9cf9d619",
+      "post_sha256": "837885c8f8091aeaeb9ec3c3f85a6ff470a415e610b8ba3e49f9b33c9cf9d619"
+    },
+    {
+      "address": "0x8015cee4",
+      "bytes": 1,
+      "field": "scroll copy x",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879",
+      "saved_sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879",
+      "post_sha256": "83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879"
+    },
+    {
+      "address": "0x8015cee8",
+      "bytes": 1,
+      "field": "scroll copy y",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "aa687b58b0e73e2e383f8c500d75b591e188efe0168b3ffbcd3771caaa6dd4c7",
+      "saved_sha256": "aa687b58b0e73e2e383f8c500d75b591e188efe0168b3ffbcd3771caaa6dd4c7",
+      "post_sha256": "aa687b58b0e73e2e383f8c500d75b591e188efe0168b3ffbcd3771caaa6dd4c7"
+    },
+    {
+      "address": "0x800feb38",
+      "bytes": 96,
+      "field": "graphics interpreter scratch",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "e58dfaf18ef0036c28b35774424b6ca40bae0a587d03361f36917897890f45f3",
+      "saved_sha256": "e58dfaf18ef0036c28b35774424b6ca40bae0a587d03361f36917897890f45f3",
+      "post_sha256": "e58dfaf18ef0036c28b35774424b6ca40bae0a587d03361f36917897890f45f3"
+    },
+    {
+      "address": "0x800fdc14",
+      "bytes": 13,
+      "field": "number scratch",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "088968647ac720f7cb399378eaa6b6357ff96f23684030af29001415562a541f",
+      "saved_sha256": "088968647ac720f7cb399378eaa6b6357ff96f23684030af29001415562a541f",
+      "post_sha256": "088968647ac720f7cb399378eaa6b6357ff96f23684030af29001415562a541f"
+    },
+    {
+      "address": "0x80100e38",
+      "bytes": 4,
+      "field": "palette base pointer",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02",
+      "saved_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02",
+      "post_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02"
+    },
+    {
+      "address": "0x801160f8",
+      "bytes": 8,
+      "field": "source banks0/1",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "606dce71e4e8d9f9cebd1f89a28528c0218f646f54133a61a293dd7694e27bf5",
+      "saved_sha256": "606dce71e4e8d9f9cebd1f89a28528c0218f646f54133a61a293dd7694e27bf5",
+      "post_sha256": "606dce71e4e8d9f9cebd1f89a28528c0218f646f54133a61a293dd7694e27bf5"
+    },
+    {
+      "address": "0x80116178",
+      "bytes": 4,
+      "field": "destination bank32",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02",
+      "saved_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02",
+      "post_sha256": "c0d102de22f3d4fa52f921b7a80b72e57ff1cf7f1855a8ef7ce44bfcd3225b02"
+    },
+    {
+      "address": "0x800843d8",
+      "bytes": 4,
+      "field": "metadata0 tiles",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "20b6bf5e4c9b27dac9660fa642b1550fdfd08743e2b0103575a8a7c3f5a1b48a",
+      "saved_sha256": "20b6bf5e4c9b27dac9660fa642b1550fdfd08743e2b0103575a8a7c3f5a1b48a",
+      "post_sha256": "20b6bf5e4c9b27dac9660fa642b1550fdfd08743e2b0103575a8a7c3f5a1b48a"
+    },
+    {
+      "address": "0x80081fc8",
+      "bytes": 4,
+      "field": "metadata0 frames",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "4cdac99bad1b2f8e0cea5a19d708b0b9696d292a3f30ee08db1f83caedfb65d5",
+      "saved_sha256": "4cdac99bad1b2f8e0cea5a19d708b0b9696d292a3f30ee08db1f83caedfb65d5",
+      "post_sha256": "4cdac99bad1b2f8e0cea5a19d708b0b9696d292a3f30ee08db1f83caedfb65d5"
+    },
+    {
+      "address": "0x80080db0",
+      "bytes": 3,
+      "field": "texture mapping0",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "saved_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "post_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "address": "0x800851ac",
+      "bytes": 8,
+      "field": "texture owner0",
+      "pre_equals_saved": true,
+      "post_equals_saved": false,
+      "post_saved_diff_bytes": 4,
+      "pre_sha256": "04c347fd45b9955d30282303fe0e5d3fccd5aea2a60ee6f6aaabfa13d056e7c6",
+      "saved_sha256": "04c347fd45b9955d30282303fe0e5d3fccd5aea2a60ee6f6aaabfa13d056e7c6",
+      "post_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "texture_owner_words_pre_saved_post": [
+        [
+          "0xb",
+          "0x801b3000"
+        ],
+        [
+          "0xb",
+          "0x801b3000"
+        ],
+        [
+          "0x0",
+          "0x0"
+        ]
+      ]
+    },
+    {
+      "address": "0x80079bc4",
+      "bytes": 8,
+      "field": "texture rect0",
+      "pre_equals_saved": true,
+      "post_equals_saved": true,
+      "post_saved_diff_bytes": 0,
+      "pre_sha256": "8e1bd1fcf5b266e159fc76eae2e24354d125e5386a3343da0b6490397335f700",
+      "saved_sha256": "8e1bd1fcf5b266e159fc76eae2e24354d125e5386a3343da0b6490397335f700",
+      "post_sha256": "8e1bd1fcf5b266e159fc76eae2e24354d125e5386a3343da0b6490397335f700"
+    }
+  ],
+  "palette_comparison": [
+    {
+      "address": "0x80065504",
+      "role": "native palette source",
+      "pre_post_diff_bytes": 31,
+      "pre_post_diff_offset_ranges": [
+        [
+          "0x12e3",
+          "0x12fa"
+        ],
+        [
+          "0x1e42",
+          "0x1e46"
+        ],
+        [
+          "0x2142",
+          "0x2146"
+        ]
+      ],
+      "first512_pre_post_saved_equal": true,
+      "first512_sha256": "8536a79ae964703ec158a1ad074517f4c71eea75e48e9196a38d49ae21dc3ce6",
+      "post_sha256": "8fc69a4caefae9ffa9df771aa1298df3e6fd6e7081c44cc783fd8569e74529cc"
+    },
+    {
+      "address": "0x80061504",
+      "role": "native palette destination/GPU upload source",
+      "pre_post_diff_bytes": 27,
+      "pre_post_diff_offset_ranges": [
+        [
+          "0x12e3",
+          "0x12fa"
+        ],
+        [
+          "0x1e42",
+          "0x1e44"
+        ],
+        [
+          "0x2142",
+          "0x2144"
+        ]
+      ],
+      "first512_pre_post_saved_equal": true,
+      "first512_sha256": "8536a79ae964703ec158a1ad074517f4c71eea75e48e9196a38d49ae21dc3ce6",
+      "post_sha256": "bd76b7957d6650e5dabe545798f7ac09ba46d7ff09b30fa706c2dbb71a262f43"
+    }
+  ],
+  "VRAM_regions": [
+    {
+      "name": "framebuffer0",
+      "rect_xywh": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "pre_post_diff_bytes": 39162,
+      "states": [
+        {
+          "sha256": "19ac3c47ff8d4a2b4b012a0d5959d235f018d0ccc3f31f4b0b24ac6b8f865d6e",
+          "pixels_or_halfwords": 76800,
+          "RGB_nonzero_halfwords": 76800,
+          "RGB_zero_halfwords": 0
+        },
+        {
+          "sha256": "dc880aed19f18b6d778becbbf200119c69ce64d207bd0e74fc963bfa76591435",
+          "pixels_or_halfwords": 76800,
+          "RGB_nonzero_halfwords": 76752,
+          "RGB_zero_halfwords": 48
+        }
+      ],
+      "post_black_shape": {
+        "black_per_row_runs_start_end_count": [
+          [
+            0,
+            112,
+            0
+          ],
+          [
+            112,
+            114,
+            3
+          ],
+          [
+            114,
+            115,
+            8
+          ],
+          [
+            115,
+            116,
+            7
+          ],
+          [
+            116,
+            117,
+            6
+          ],
+          [
+            117,
+            118,
+            4
+          ],
+          [
+            118,
+            119,
+            2
+          ],
+          [
+            119,
+            120,
+            3
+          ],
+          [
+            120,
+            122,
+            6
+          ],
+          [
+            122,
+            240,
+            0
+          ]
+        ],
+        "black_bbox_screen_xyxy": [
+          272,
+          112,
+          287,
+          122
+        ]
+      }
+    },
+    {
+      "name": "framebuffer1",
+      "rect_xywh": [
+        0,
+        240,
+        320,
+        240
+      ],
+      "pre_post_diff_bytes": 81920,
+      "states": [
+        {
+          "sha256": "19ac3c47ff8d4a2b4b012a0d5959d235f018d0ccc3f31f4b0b24ac6b8f865d6e",
+          "pixels_or_halfwords": 76800,
+          "RGB_nonzero_halfwords": 76800,
+          "RGB_zero_halfwords": 0
+        },
+        {
+          "sha256": "d27fe02b88ef7975a4e85861963fa74f5b98684d76b43c58257b9e7c37f016b4",
+          "pixels_or_halfwords": 76800,
+          "RGB_nonzero_halfwords": 35840,
+          "RGB_zero_halfwords": 40960
+        }
+      ],
+      "post_black_shape": {
+        "black_per_row_runs_start_end_count": [
+          [
+            0,
+            112,
+            0
+          ],
+          [
+            112,
+            240,
+            320
+          ]
+        ],
+        "black_bbox_screen_xyxy": [
+          0,
+          112,
+          320,
+          240
+        ]
+      }
+    },
+    {
+      "name": "owned_texture",
+      "rect_xywh": [
+        322,
+        8,
+        60,
+        240
+      ],
+      "pre_post_diff_bytes": 0,
+      "states": [
+        {
+          "sha256": "091d654e3225debc94c064a6bad1b46f2cef05cb75510dac9569fafbb3e55412",
+          "pixels_or_halfwords": 14400,
+          "RGB_nonzero_halfwords": 8899,
+          "RGB_zero_halfwords": 5501
+        },
+        {
+          "sha256": "091d654e3225debc94c064a6bad1b46f2cef05cb75510dac9569fafbb3e55412",
+          "pixels_or_halfwords": 14400,
+          "RGB_nonzero_halfwords": 8899,
+          "RGB_zero_halfwords": 5501
+        }
+      ],
+      "pre_post_backup_all_equal": true,
+      "saved_backup_sha256": "091d654e3225debc94c064a6bad1b46f2cef05cb75510dac9569fafbb3e55412"
+    },
+    {
+      "name": "record0_text_sheet0",
+      "rect_xywh": [
+        704,
+        0,
+        128,
+        224
+      ],
+      "pre_post_diff_bytes": 0,
+      "states": [
+        {
+          "sha256": "e663571628b58ad06023b09f037f8b8e27e596f7d7ac3275c00ee711899746d0",
+          "pixels_or_halfwords": 28672,
+          "RGB_nonzero_halfwords": 14336,
+          "RGB_zero_halfwords": 14336
+        },
+        {
+          "sha256": "e663571628b58ad06023b09f037f8b8e27e596f7d7ac3275c00ee711899746d0",
+          "pixels_or_halfwords": 28672,
+          "RGB_nonzero_halfwords": 14336,
+          "RGB_zero_halfwords": 14336
+        }
+      ]
+    },
+    {
+      "name": "record0_text_sheet1",
+      "rect_xywh": [
+        960,
+        0,
+        32,
+        224
+      ],
+      "pre_post_diff_bytes": 0,
+      "states": [
+        {
+          "sha256": "7d8abbfa6b74b2549a4f8958e9d3044b878ff1430e43206d5a5ec9eec930b6c7",
+          "pixels_or_halfwords": 7168,
+          "RGB_nonzero_halfwords": 3584,
+          "RGB_zero_halfwords": 3584
+        },
+        {
+          "sha256": "7d8abbfa6b74b2549a4f8958e9d3044b878ff1430e43206d5a5ec9eec930b6c7",
+          "pixels_or_halfwords": 7168,
+          "RGB_nonzero_halfwords": 3584,
+          "RGB_zero_halfwords": 3584
+        }
+      ]
+    },
+    {
+      "name": "all_CLUT",
+      "rect_xywh": [
+        0,
+        480,
+        256,
+        32
+      ],
+      "pre_post_diff_bytes": 27,
+      "states": [
+        {
+          "sha256": "5b76d0c32118a18aa3e988573103539233fb55edb52564df4e1414633c743303",
+          "pixels_or_halfwords": 8192,
+          "RGB_nonzero_halfwords": 2873,
+          "RGB_zero_halfwords": 5319
+        },
+        {
+          "sha256": "bd76b7957d6650e5dabe545798f7ac09ba46d7ff09b30fa706c2dbb71a262f43",
+          "pixels_or_halfwords": 8192,
+          "RGB_nonzero_halfwords": 2872,
+          "RGB_zero_halfwords": 5320
+        }
+      ],
+      "each_state_equals_native_destination_4000B": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "record0_text_CLUT",
+      "rect_xywh": [
+        0,
+        487,
+        256,
+        1
+      ],
+      "pre_post_diff_bytes": 0,
+      "states": [
+        {
+          "sha256": "e1cebab63d3f5b1cf4db990a6ff273f20b653efad4bae2a03eccc1defff2144a",
+          "pixels_or_halfwords": 256,
+          "RGB_nonzero_halfwords": 64,
+          "RGB_zero_halfwords": 192
+        },
+        {
+          "sha256": "e1cebab63d3f5b1cf4db990a6ff273f20b653efad4bae2a03eccc1defff2144a",
+          "pixels_or_halfwords": 256,
+          "RGB_nonzero_halfwords": 64,
+          "RGB_zero_halfwords": 192
+        }
+      ]
+    }
+  ],
+  "native_visibility_metadata": [
+    {
+      "address": "0x800fdf7c",
+      "field": "mode1 palette interpolation amount/color",
+      "bytes": 4,
+      "pre_post_diff_bytes": 0,
+      "words": [
+        "0x84210000",
+        "0x84210000"
+      ]
+    },
+    {
+      "address": "0x800fe004",
+      "field": "additional global control",
+      "bytes": 4,
+      "pre_post_diff_bytes": 0,
+      "words": [
+        "0x100",
+        "0x100"
+      ]
+    },
+    {
+      "address": "0x800fe008",
+      "field": "additional global control",
+      "bytes": 4,
+      "pre_post_diff_bytes": 0,
+      "words": [
+        "0x4210000",
+        "0x4210000"
+      ]
+    },
+    {
+      "address": "0x80115dcc",
+      "field": "both drawenv",
+      "bytes": 184,
+      "pre_post_diff_bytes": 0
+    },
+    {
+      "address": "0x80115e84",
+      "field": "both dispenv",
+      "bytes": 40,
+      "pre_post_diff_bytes": 0
+    },
+    {
+      "address": "0x80164fc0",
+      "field": "visible terrain grid",
+      "bytes": 748,
+      "pre_post_diff_bytes": 0
+    }
+  ],
+  "callbacks_pre_post": [
+    [
+      "0x80124a84",
+      "0x800e8ae4",
+      "0x80037f84",
+      "0x0",
+      "0x0",
+      "0x800dab20",
+      "0x0",
+      "0x0",
+      "0x800bc05c",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x80033144"
+    ],
+    [
+      "0x80124a84",
+      "0x800e8ae4",
+      "0x80037f84",
+      "0x0",
+      "0x0",
+      "0x800dab20",
+      "0x0",
+      "0x0",
+      "0x800bc05c",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0",
+      "0x0"
+    ]
+  ],
+  "record0_head_pre_post": [
+    "0x8b0005",
+    "0x8b0004"
+  ],
+  "MAP_control_pre_post": [
+    "0x4df70191",
+    "0x4ff70191"
+  ],
+  "palette_source_evidence": {
+    "original_verified_ranges": [
+      {
+        "start": "0x800dcb04",
+        "end": "0x800dcc54",
+        "sha256": "9a37b9c6d897872ebf8565db6e507a0ef79563fb74344fbabc274a0043cb4894",
+        "both_states_match_original": true
+      },
+      {
+        "start": "0x80124a84",
+        "end": "0x80124ad0",
+        "sha256": "d5bcd26b3bb39c387a08ce84286471915f37b624f468c12340b530c8ef6f8f76",
+        "both_states_match_original": true
+      }
+    ],
+    "native_mode1_call": "80124ABC a3=800FDF7C;80124AC0 calls800DCB04 for8192colors",
+    "factor0_branch": "800DCB24 readsu16factor;800DCB30->800DCB4C whenzero;800DCB54..74 copies each sourcehalfword to destination, ORbit15 only for nonzero colors.",
+    "factor256_branch": "800DCB3C->800DCB80 uses target color for nonzero source colors; intermediate factors take native interpolation branch.",
+    "captured_factor_and_color_pre_post": [
+      [
+        0,
+        "0x8421"
+      ],
+      [
+        0,
+        "0x8421"
+      ]
+    ],
+    "scope": "Only the observed native mode1 palette path. Does not assert absence of all possible screen fades, overlays, uploads, raster/scanout changes."
+  },
+  "serialization_primary_source": {
+    "url": "https://raw.githubusercontent.com/stenzek/duckstation/master/src/core/gpu.cpp",
+    "function": "GPU::DoState",
+    "rule": "GPU-VRAM marker is followed immediately byVRAM_SIZE rawbytes, thenGPUTextureCache state. Capturedmarkerboundary/length/nextmarker and actualCLUT bytes independently cross-check extraction."
+  },
+  "conclusions": [
+    "The owned texture rect matches pre-state and retainedbackup exactly; all captured palette/CLUT restoration equality checks pass.",
+    "Texture owner0flags/source are cleared inpoststate while15otherleasefields still equaltheir savedvalues. These are texture ownership fields,notpalette pointers.",
+    "Framebuffer1 hasRGBblack exactlyx0..319,y112..239; framebuffer0has48blackpixels only. This is point-in-time framebuffer data,notproof ofpersistentdisplayfailure.",
+    "The mode1 palette factor iszero inbothcaptures and takesnative sourcecopy branch; the merepresence ofanopcode13 elsewhere doesnotestablish acurrentfade cause."
+  ],
+  "missing_evidence": [
+    "No resumedemulator orlaterframe observation establishes whether nativepostcommitreset completes or stalls.",
+    "No instructiontrace here attributes framebuffer changes ortextureownerzero toaparticularwriter; nativepostcommit CPU/VM evidence is separate.",
+    "No v005savedstate ismodified,noqueue/phaseisforced,noGPUorwholegameacceptance isclaimed."
+  ]
+}
