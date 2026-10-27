@@ -13,7 +13,7 @@
 
 ## 現在の証跡
 
-[部品/linker 37 methods](POSTCOMMIT_JOIN_COMPONENT_CHECKS.json) PASS。tokenの資源callback mock、資源helperの合成positiveと実preprompt negative、native primitive＋明示DMAモデルのGPU返却契約は分けている。[4経路の連続統合](POSTCOMMIT_FOUR_SCENARIOS.json)はPASS（自機非移動・移動後・反撃・自機致死）。各ケースでHP→全返却→実資源guard→元3D00一回→正規177A7まで通過し、元flag1を変更せず17C66へ入らない。初期状態とDMA/CLUTは明示モデルで、実入力・GPU・177A7以降のtailは別範囲。既存8scenarioを含む全体回帰は進行中。
+[部品/linker 37 methods](POSTCOMMIT_JOIN_COMPONENT_CHECKS.json) PASS。tokenの資源callback mock、資源helperの合成positiveと実preprompt negative、native primitive＋明示DMAモデルのGPU返却契約は分けている。[4経路の連続統合](POSTCOMMIT_FOUR_SCENARIOS.json)はPASS（自機非移動・移動後・反撃・自機致死）。各ケースでHP→全返却→実資源guard→元3D00一回→正規177A7まで通過し、元flag1を変更せず17C66へ入らない。初期状態とDMA/CLUTは明示モデルで、実入力・GPU・177A7以降のtailは別範囲。[同coreの既存8scenario回帰](POSTCOMMIT_LIFECYCLE_FINAL.json)はPASS（2methods、425.967秒）。hit/MISS/命中0/2record/weapon1/確認UI閉鎖/反撃no-child/同machine連続hit→MISSを含む。[部品集約の最終再実行](POSTCOMMIT_AGGREGATE.json)は386 methods PASS（重複あり、既存private Colab helperの1件skip）。初回runnerのprivate同名旧test優先importを修正して全件再実行したもので、production修正による帳尻合わせではない。
 
 最初の統合では追加ownership adapterがRESTORED後もbackup-valid=1を期待してmintを拒否した。元GPU transactionは復元完了時にbackup-validを0へ消費するため、その実装に合わせて0へ訂正し、実生成transaction/原native primitiveを経由する回帰を追加した。合成fixtureの自己一致だけを正常状態の証拠にしていない。
 

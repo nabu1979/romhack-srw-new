@@ -65,16 +65,18 @@ v003は□タイミングの改善報告がある一方、移動後攻撃・反�
 [v005 TEST](../docs/MAP_SKIP_V005_TRIAL.md)は上記2修正の限定検証・媒体/分割転送確認を経て、本人が今回の演出省略・HP/敵味方ダメージ表示・戦闘終了を確認。ただし移動後攻撃のHP表示中だけ確認画面残留がある（終了後は消え、反撃では残らない）。[原文と未確認範囲](../docs/V005_USER_VALIDATION_20261027.json)。全受入を満たした完成版ではなく、[候補判断表](../docs/PREFENCE_ACCEPTANCE.md)の実GPU/入力/結果全経路等の未確認は維持する。
 
 
-## 撃破表示の接続改善（本人指示・調査段階）
+## 撃破表示の接続改善（本人指示・所有付きjoinの実装検証段階）
 
 本人 `1793070862.994879` は、現状のHP表示→待機→一瞬暗転→爆発ではなく、HPが0へ減った直後にそのまま爆発する挙動を希望し、まず元MAP兵器の処理確認を指示した。確認UIの閉鎖修正とは別件とし、まだdelay/fade削除や爆発前倒しを実装しない。元MAP兵器のHP表示・同期・実HP/死亡commit・dead queue・除去/報酬/シナリオ・表示effectの所有と順序を調べ、表示だけを分離できるかを先に確定する。元死亡処理/報酬/爆発の二重実行、致死後の反撃抑制を崩してはならない。
 
 本人 `1793071312.962989`「SRW3では出来てたからね」に従い、撃破連結の設計判断ではSRW3完成CHDの選択実装・本人検証を必ず先行参照する。NEW側の制約だけを並べて不可と結論しない。SRW3の表示終了→元commit→撃破joinと、背景/演出再構築を回避する方法をNEWの所有/順序と比較した後に実装を決める。
 
-[SRW3完成版との撃破handoff比較](../docs/LETHAL_HANDOFF_REFERENCE_COMPARISON.md)を保存。原commit/死亡処理を一回保った同一MAPから元effect tailへの接続を優先する。UIclose修正のsource/モデル成果は保持するが、新媒体はv005撃破stateと暗転範囲の確認・整理まで保留する。
+[SRW3完成版との撃破handoff比較](../docs/LETHAL_HANDOFF_REFERENCE_COMPARISON.md)を保存。原commit/死亡処理を一回保った同一MAPから元effect tailへの接続を優先する。UIclose修正のsource/モデル成果は保持する。v005撃破stateの照合を経て、成功ownerに限定した元postcommit joinを実装検証している。新媒体は統合受入・残る制限のレビューまで保留する。
 
 ### v005暗転stateとnative復帰契約
 
 [本人state照合](../docs/V005_DARK_PHASE_STATE_REVIEW.md)で、独自表示lease返却後の元postcommit MAP再構成内と確認。元flag1はscene省略と再構成省略を対にする。global flag変更ではなく、成功skipの一回ownerに限る正規join設計を検証する。元結果commit・scenario・死亡除去・敗北queue・報酬は維持し、通常/未認証経路は変更しない。表示hold短縮は別評価、新媒体はまだ保留。
 
-[所有付きpostcommit join統合状況](../docs/POSTCOMMIT_JOIN_PROGRESS.md)：source接続と部品検証を進めている。配布v005は不変、新媒体は統合/後段一回性の確認前には作成しない。
+[所有付きpostcommit join統合状況](../docs/POSTCOMMIT_JOIN_PROGRESS.md)：source接続と4経路の連続モデルは完了。元撃破tailはqueue/type33入口まで確認し、素材読込み以降の3D01は未閉鎖。配布v005は不変、新媒体は全体回帰・後段制限のレビュー前には作成しない。
+
+[今回のUI閉鎖・元撃破tail接続候補の受入表](../docs/POSTCOMMIT_ACCEPTANCE.md)に、4経路モデル成功と実GPU/3D01未確認を区別して記録する。元結果と死亡処理は各一回の要件を維持する。
