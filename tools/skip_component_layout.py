@@ -94,7 +94,7 @@ def generate():
     mr=master.generate(master_base,callbacks,state=ADDR['master'],seal=ADDR['seal'],actors=ADDR['actors'],
       snapshot=ADDR['snapshot'],refresh=ADDR['refresh'],plan=ADDR['plan'],lease_state=ADDR['lease'],
       gpu_state=ADDR['gpu'],task_state=ADDR['task'],sequence_state=ADDR['sequence'],
-      ready=ADDR['postdecode']+post.READY,frame_address=0x800FE024)
+      ready=ADDR['postdecode']+post.READY,frame_address=0x800FE024,retire_player_prompt=True)
     sr=sequence.generate(ta.labels['start'],ta.labels['poll'],mr[1].labels['fence'],base=seq_base,
          state=ADDR['sequence'],plan=ADDR['plan'],seal=ADDR['seal'],end=END,submission_barrier=True)
     if len(sr[0])!=len(sizing[0]) or sr[1].labels!=se:raise ValueError('forward-link size/label drift')

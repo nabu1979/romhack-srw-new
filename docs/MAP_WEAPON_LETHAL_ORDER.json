@@ -1,0 +1,45 @@
+{
+  "status": "read-only original MAP-weapon lethal-order audit; no production/media changes",
+  "map_weapon_order": [
+    "80117BCD 3D06 selects per-target result",
+    "80117BD3 3D08(native801438E4) queues damage presentation",
+    "80117BD5 longcall8011A7F1 drains damage/HP queue",
+    "80117BDA 3D04 then80117BDC 3D00(native80141FB4) applies original results",
+    "80117BDE/17BE1/17BE4 scenario70 child calls",
+    "80117BE7 3D07 stores target result; nativeflag branch at17BF0 controls nextpath",
+    "80117BF3 3D09(native80143A84) checks actual targetHP; onlyHP0 queues type56 viaF030",
+    "80117BF7 longcallA7F1 drains queued defeat presentation; loops then3D0A at17C04"
+  ],
+  "hp_visual_waits": {
+    "main_root": "A102 ->taskED38;ready7F0F80 atA12D;31/81 atA130;0A0A00 atA132 holds10 thenreturn",
+    "graphics": "ED38 actualgauge counter reacheszero then010F00 atED87 holds15frames;2382;7280;FF retirement",
+    "current_component": "map_display_scripts.py gauge retains native15frame finalhold; v005 adds retirement submission barrier and GPU/CLUT restoration before stockreturn",
+    "limit": "frame counts from script, not measured wallclock"
+  },
+  "dead_queue": {
+    "producer": "43ABC..43AC8 masks liveunitwordHP with3FFFE000; nonzero returns5001 withoutqueue",
+    "hp_zero": "43ADC a1=56;43AE0 F030(recipient,-recorddamage);returns6003",
+    "dispatch": "A806+4*56 table ->AA5B shortjumpABEA",
+    "destructive_entry": "ABEA 3D01(native42944) BEFORE graphicselection;42A90 clearsunit-mapbit16;42ABC setsunit-mapbit21;42AE0 writesFF tooccupancycell;otherlinked/participanthelpers alsoexist",
+    "visual_selection": "3D01 returns5000|(type<<1);branch tablethen2A15 selects effectshortroots9B80/9B9E/9BBC/9BE9 etc; wholequeue root is notpurevisual"
+  },
+  "ordinary_v005_comparison": {
+    "pipeline": "ownedHP display finishes/retirementfence/restore/normalframe then93stock08;originalcaller reaches3D00 at1779C once, later original defeat/eventqueue",
+    "lethal_commit": "801424B8 called from3D00;42508 clears liveHP;additionalkill-counter/participantmoralehelpers follow; do not invoke twice",
+    "ordinary_defeat": "common177D5..177E8 selectsqueue types33..36;177EB longcallA7F1;rootsAC78/AC8F/ACA6/ACBD include2B07resource selection,2B09,3D01 theneffectbranches",
+    "limit": "not full live v005 lethal trace; no claim specificdarkfade causedbysingleopcode"
+  },
+  "safe_boundary": [
+    "Keep original3D00/3D01/scenario/event/reward ownership exactlyonce",
+    "A requested immediate explosion needs a separately proven visual-only task andresources OR a carefully reordered original commit pipeline withallordering dependencies tested",
+    "Do not run type56 queue root early: it includes3D01 unit removal",
+    "Do not remove mandatoryGPU/OT drain basedonvisualdelay alone; pure decorativehold15/10 is separable onlyafterfullpipeline review",
+    "Do not call2B11 HPwriter inadditionto3D00"
+  ],
+  "unknown": [
+    "Exact task/texture and palette effects responsiblefor observedbriefdarkfade",
+    "Full explosion assetlease andpurevisualsubset",
+    "Lethal reward/event/linkedunit/voice branches anddouble-removal suppression",
+    "Whetheruserobservedonevsbothparticipant lethal; no currentv005state/trace"
+  ]
+}

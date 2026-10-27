@@ -1,0 +1,36 @@
+{
+  "status": "read-only source audit; v005 reported successful HP/damage/end with final prompt remaining, route unspecified",
+  "player": {
+    "prompt": "80117312:0E02 action3/menu0C; 80117319 wait; 8011731C:2A0C01",
+    "accepted": "80117331 shortcall80117C55; actual prior v004 replay returns at80117C65 then39/50/39,3C at1733D,07/3F at1733E",
+    "limit": "helper alternate route17C82 executes0E0000 but prior actual replay does not; current v005 route not captured"
+  },
+  "counter": {
+    "accepted_choice0_result1": "1753D:0E02 action0/menu0C;17541:0E02 action3/menu0C;17545 wait;17548 delay;1754B:0E0000;1754E return",
+    "limit": "result0 repoll differs; do not generalize player cleanup to counter"
+  },
+  "normal_scene_cleanup": {
+    "script": "8007405F:7F0D after93 branch",
+    "handler": "800EA9C8",
+    "clear_all_callbacks": "800EAAAC calls8003277C witha0=-1;32788..3279C clears16 callback entries",
+    "reregister": "EAABC/EAACC/EAADC set slots10/1/2 only",
+    "skip_difference": "recognizedskip\u219274048stock08 avoids7F0D including callback5 removal",
+    "warning": "Do not invoke full7F0D or clear-all as prompt fix: it resets GPU/graphics resources and removes unrelated callbacks"
+  },
+  "native_specific_window_visibility": {
+    "handler": "0E01 at800BF0AC",
+    "operands": "currentVMoperandIP+1 action, +2 record index",
+    "action0": "BF0C8..BF100 computesrecord800F83E4+index*11E4 andclears onlybit0",
+    "action1": "BF10C..BF148 setsbit0",
+    "other": "toggle",
+    "return": "6003",
+    "warning": "not direct-call ABI: reliesVMIP/scriptoperands; source is semantic reference until proper owner-specific ABI established"
+  },
+  "minimum_contract": [
+    "Authenticate exact retained final-prompt owner, currentreceiptgeneration/prefix and targetrecord identity; do not infer allvisible records belong tothisbattle",
+    "Only accepted skip that ownsresources may retire its prompt; untouched nativefallback should retain ordinary scene cleanup",
+    "Prefer afteracquire success beforefirst displaytask, withexistingframe/OT submission barrier sooldwindow packets drain; verify normalguard permitscorrect inactive state andnolease restoration resurrectsactivebit",
+    "Keep callback5 registration forotherUI; do not globallyresetwindowtables/palette/callbacks",
+    "Noimplementation orvisualproof yet; counter/player current path andactualremainingrecord needv005state orsource-backed ownerverification"
+  ]
+}

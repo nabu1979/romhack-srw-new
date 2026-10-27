@@ -1,0 +1,304 @@
+{
+  "status": "bounded original nativeclose model; no UI raster/GPU/production change",
+  "native_handler": "800BF0AC",
+  "original_postcombat_close": "801177A7 0E01 action0 record0; operandIP801177A8",
+  "original_tail": "3D00 at1779C;8B0100/92+5 at1779E..177A3 either skips call177A4 or returnsfromit,then177A7close",
+  "semantic": "selected head&~1 only; does not clear data, palette, otherrecords, callbackregistration or VMIP",
+  "idempotent": "same head on secondcall; exactsame singleSW, not resourcefree/deallocation",
+  "script_warning": "handler reads globalVMIP+1/+2; cannot call from93 withitsIPunchanged",
+  "rows": [
+    {
+      "record_index": 0,
+      "initial": "0x8b0005",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 0,
+      "initial": "0x8b0004",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 0,
+      "initial": "0xffffffff",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 0,
+      "initial": "0x0",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 1,
+      "initial": "0x8b0005",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 1,
+      "initial": "0x8b0004",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 1,
+      "initial": "0xffffffff",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 1,
+      "initial": "0x0",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 2,
+      "initial": "0x8b0005",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 2,
+      "initial": "0x8b0004",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 2,
+      "initial": "0xffffffff",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 2,
+      "initial": "0x0",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 3,
+      "initial": "0x8b0005",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 3,
+      "initial": "0x8b0004",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x8b0004",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 3,
+      "initial": "0xffffffff",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0xfffffffe",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    },
+    {
+      "record_index": 3,
+      "initial": "0x0",
+      "twice": [
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        },
+        {
+          "instructions": 26,
+          "head": "0x0",
+          "return": "6003",
+          "only_selected_head_written": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "record0usesactualpostcombatscript; otherindices syntheticoperands",
+    "fulloptionalpostcommit child80117C66 andrealGPU notexecuted",
+    "currentv005 exactwindowowner unavailable; useridentified movedplayeronly,counternoresidue"
+  ]
+}

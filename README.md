@@ -32,7 +32,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 最新の試用候補（2026-10-27）
 
-[v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)をprivate Driveの `My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244`へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**本人の今回試験では演出省略・HP/敵味方ダメージ表示・戦闘終了を確認したが、確認画面が残る不具合があり完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。[本人報告と未確認範囲](docs/V005_USER_VALIDATION_20261027.json)。試した経路は未特定で、全3経路やMISS等の合格へ拡張しない。元UIの閉鎖順序を調査中。
+[v005 TEST](docs/MAP_SKIP_V005_TRIAL.md)をprivate Driveの `My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MAP_SKIP_v005_TEST_20261027T0244`へ保存し、4part＋manifestの全再取得・ZIP/CHD hashを確認した。[配布記録](docs/MAP_SKIP_V005_DELIVERY.json)。元描画の新規投入前に所有付き表示処理を進める修正と、weapon field1の限定受理を含む。7scenarioの限定lifecycleと元queue/IRQを含むscheduler検証は通過したが、**本人の今回試験では演出省略・HP/敵味方ダメージ表示・戦闘終了を確認したが、確認画面が残る不具合があり完成版ではない**。8MiB cold boot・旧state不使用、元save保全を前提とし、停止/崩れ時は試用を止める。Colabは再開していない。[本人報告と未確認範囲](docs/V005_USER_VALIDATION_20261027.json)。追加説明では移動後攻撃のHP表示中だけ確認画面が残り、戦闘終了後は消える。反撃では残らない。全3経路やMISS等の合格へ拡張せず、自機表示前の元UI閉鎖順序を最小修正中。
 
 ## 現在の要件と位置づけ
 

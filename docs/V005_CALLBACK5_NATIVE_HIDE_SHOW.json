@@ -1,0 +1,395 @@
+{
+  "status": "PASS_BOUNDED_ORIGINAL_CALLBACK5_HIDE_SHOW_CPU_MODEL_NOT_V005_RUNTIME",
+  "input_RAM_sha256": "d1ee8a20febc7d4ad5d1f238cb8b15900ec88c1944f2e25a271f6a74401b926d",
+  "input_resident_core_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+  "original_BOOT_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "original_MAP_sha256": "32efe62514e7f78bd99c54489b6818c5bb349445f56fa9a4d74fbd3802beeeab",
+  "audit_source_sha256": "39e1802bee4c69f2e7c99a289d82af9c200c6bd8bfa5dbd30f4c4ac94f3d03a0",
+  "cases": [
+    {
+      "flip": 0,
+      "actual_capture_flip": 1,
+      "OT_slot": "0x800fe364",
+      "rows": [
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "active original callback5",
+          "instructions": 1028,
+          "active_head": "0x8b0005",
+          "new_packet_prefix": [
+            "0x800f9518",
+            "0x800f9598",
+            "0x800f9470",
+            "0x800f94f0",
+            "0x800f93f0"
+          ],
+          "new_sprite_packets": [
+            "0x800f9598",
+            "0x800f94f0"
+          ],
+          "active_body_visits": 1,
+          "outside_stack_write_ranges": [
+            [
+              "0x800f93f0",
+              "0x800f940c"
+            ],
+            [
+              "0x800f9470",
+              "0x800f948c"
+            ],
+            [
+              "0x800f94f0",
+              "0x800f94f4"
+            ],
+            [
+              "0x800f94f7",
+              "0x800f9504"
+            ],
+            [
+              "0x800f9518",
+              "0x800f9534"
+            ],
+            [
+              "0x800f9598",
+              "0x800f959c"
+            ],
+            [
+              "0x800f959f",
+              "0x800f95ac"
+            ],
+            [
+              "0x800fe364",
+              "0x800fe368"
+            ]
+          ],
+          "OT_head_before": "0xfe368",
+          "OT_head_after": "0xf9518",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "action": "hide",
+          "operand_IP": "0x801172c6",
+          "instructions": 26,
+          "return": "6003",
+          "only_write": [
+            "0x800f83e4",
+            4,
+            "0x8b0004"
+          ],
+          "VM_operand_IP_preserved": true,
+          "existing_OT_head_preserved": true,
+          "all_other_native_and_candidate_memory_unchanged": true
+        },
+        {
+          "phase": "hidden immediately: no new packets; old OT prefix deliberately remains",
+          "instructions": 80,
+          "active_head": "0x8b0004",
+          "new_packet_prefix": [],
+          "new_sprite_packets": [],
+          "active_body_visits": 0,
+          "outside_stack_write_ranges": [],
+          "OT_head_before": "0xf9518",
+          "OT_head_after": "0xf9518",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "hidden on native fresh OT bank: no record0 references added",
+          "instructions": 80,
+          "active_head": "0x8b0004",
+          "new_packet_prefix": [],
+          "new_sprite_packets": [],
+          "active_body_visits": 0,
+          "outside_stack_write_ranges": [],
+          "OT_head_before": "0xfe368",
+          "OT_head_after": "0xfe368",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "action": "show",
+          "operand_IP": "0x801172f4",
+          "instructions": 27,
+          "return": "6003",
+          "only_write": [
+            "0x800f83e4",
+            4,
+            "0x8b0005"
+          ],
+          "VM_operand_IP_preserved": true,
+          "existing_OT_head_preserved": true,
+          "all_other_native_and_candidate_memory_unchanged": true
+        },
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "native next-prompt show: record0 packets return",
+          "instructions": 1028,
+          "active_head": "0x8b0005",
+          "new_packet_prefix": [
+            "0x800f9518",
+            "0x800f9598",
+            "0x800f9470",
+            "0x800f94f0",
+            "0x800f93f0"
+          ],
+          "new_sprite_packets": [
+            "0x800f9598",
+            "0x800f94f0"
+          ],
+          "active_body_visits": 1,
+          "outside_stack_write_ranges": [
+            [
+              "0x800f93f0",
+              "0x800f940c"
+            ],
+            [
+              "0x800f9470",
+              "0x800f948c"
+            ],
+            [
+              "0x800f94f0",
+              "0x800f94f4"
+            ],
+            [
+              "0x800f94f7",
+              "0x800f9504"
+            ],
+            [
+              "0x800f9518",
+              "0x800f9534"
+            ],
+            [
+              "0x800f9598",
+              "0x800f959c"
+            ],
+            [
+              "0x800f959f",
+              "0x800f95ac"
+            ],
+            [
+              "0x800fe364",
+              "0x800fe368"
+            ]
+          ],
+          "OT_head_before": "0xfe368",
+          "OT_head_after": "0xf9518",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        }
+      ],
+      "all_executed_code_matches_original_BOOT": true,
+      "native_SDK_functions_not_stubbed": [
+        "800522DC ClearOTag",
+        "80052D78",
+        "80051408 AddPrim",
+        "800515D4",
+        "800514E4"
+      ],
+      "load_hazards": []
+    },
+    {
+      "flip": 1,
+      "actual_capture_flip": 1,
+      "OT_slot": "0x800fe764",
+      "rows": [
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "active original callback5",
+          "instructions": 1028,
+          "active_head": "0x8b0005",
+          "new_packet_prefix": [
+            "0x800f9558",
+            "0x800f95ac",
+            "0x800f94b0",
+            "0x800f9504",
+            "0x800f9430"
+          ],
+          "new_sprite_packets": [
+            "0x800f95ac",
+            "0x800f9504"
+          ],
+          "active_body_visits": 1,
+          "outside_stack_write_ranges": [
+            [
+              "0x800f9430",
+              "0x800f944c"
+            ],
+            [
+              "0x800f94b0",
+              "0x800f94cc"
+            ],
+            [
+              "0x800f9504",
+              "0x800f9508"
+            ],
+            [
+              "0x800f950b",
+              "0x800f9518"
+            ],
+            [
+              "0x800f9558",
+              "0x800f9574"
+            ],
+            [
+              "0x800f95ac",
+              "0x800f95b0"
+            ],
+            [
+              "0x800f95b3",
+              "0x800f95c0"
+            ],
+            [
+              "0x800fe764",
+              "0x800fe768"
+            ]
+          ],
+          "OT_head_before": "0xfe768",
+          "OT_head_after": "0xf9558",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "action": "hide",
+          "operand_IP": "0x801172c6",
+          "instructions": 26,
+          "return": "6003",
+          "only_write": [
+            "0x800f83e4",
+            4,
+            "0x8b0004"
+          ],
+          "VM_operand_IP_preserved": true,
+          "existing_OT_head_preserved": true,
+          "all_other_native_and_candidate_memory_unchanged": true
+        },
+        {
+          "phase": "hidden immediately: no new packets; old OT prefix deliberately remains",
+          "instructions": 80,
+          "active_head": "0x8b0004",
+          "new_packet_prefix": [],
+          "new_sprite_packets": [],
+          "active_body_visits": 0,
+          "outside_stack_write_ranges": [],
+          "OT_head_before": "0xf9558",
+          "OT_head_after": "0xf9558",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "hidden on native fresh OT bank: no record0 references added",
+          "instructions": 80,
+          "active_head": "0x8b0004",
+          "new_packet_prefix": [],
+          "new_sprite_packets": [],
+          "active_body_visits": 0,
+          "outside_stack_write_ranges": [],
+          "OT_head_before": "0xfe768",
+          "OT_head_after": "0xfe768",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        },
+        {
+          "action": "show",
+          "operand_IP": "0x801172f4",
+          "instructions": 27,
+          "return": "6003",
+          "only_write": [
+            "0x800f83e4",
+            4,
+            "0x8b0005"
+          ],
+          "VM_operand_IP_preserved": true,
+          "existing_OT_head_preserved": true,
+          "all_other_native_and_candidate_memory_unchanged": true
+        },
+        {
+          "native_ClearOTag_instructions": 2579
+        },
+        {
+          "phase": "native next-prompt show: record0 packets return",
+          "instructions": 1028,
+          "active_head": "0x8b0005",
+          "new_packet_prefix": [
+            "0x800f9558",
+            "0x800f95ac",
+            "0x800f94b0",
+            "0x800f9504",
+            "0x800f9430"
+          ],
+          "new_sprite_packets": [
+            "0x800f95ac",
+            "0x800f9504"
+          ],
+          "active_body_visits": 1,
+          "outside_stack_write_ranges": [
+            [
+              "0x800f9430",
+              "0x800f944c"
+            ],
+            [
+              "0x800f94b0",
+              "0x800f94cc"
+            ],
+            [
+              "0x800f9504",
+              "0x800f9508"
+            ],
+            [
+              "0x800f950b",
+              "0x800f9518"
+            ],
+            [
+              "0x800f9558",
+              "0x800f9574"
+            ],
+            [
+              "0x800f95ac",
+              "0x800f95b0"
+            ],
+            [
+              "0x800f95b3",
+              "0x800f95c0"
+            ],
+            [
+              "0x800fe764",
+              "0x800fe768"
+            ]
+          ],
+          "OT_head_before": "0xfe768",
+          "OT_head_after": "0xf9558",
+          "other_records_callbacks_pool_palettes_results_units_candidate_state_unchanged": true
+        }
+      ],
+      "all_executed_code_matches_original_BOOT": true,
+      "native_SDK_functions_not_stubbed": [
+        "800522DC ClearOTag",
+        "80052D78",
+        "80051408 AddPrim",
+        "800515D4",
+        "800514E4"
+      ],
+      "load_hazards": []
+    }
+  ],
+  "fixture_boundaries": [
+    "Copied immutable v004 state2 RAM; no v005 capture is claimed.",
+    "Synthetic CPU entry/SP/return and VM operand cursors172C6/172F4 are explicit; actual pristine native MAP hide/show operand bytes are used.",
+    "flip0 orflip1 is explicit case input. Original native ClearOTag for the selected bank executes before each fresh-bank packet test.",
+    "Original callback5 and all its SDK packet constructors execute without stubs. No GPU/MMIO/IRQ/whole native frame or visible pixels are modeled."
+  ],
+  "conclusions": [
+    "Native record0 hide changes only bit0 and stops subsequent callback5 record0 packet/OT construction; other records and all callback registrations survive.",
+    "Native next-prompt show reenables the same record and restores both sprite packets plus three draw-env packets.",
+    "Hide does not remove an already linked/submitted packet. The production retire frame+next native enqueue/drain barrier remains necessary."
+  ],
+  "limits": [
+    "No source/media changes or raw RAM copies emitted; JSON contains hashes/counts/addresses/derived flags only.",
+    "This proves source-native hide/render/show semantics, not direct identification of the users v005 visible prompt or GPU presentation success."
+  ]
+}

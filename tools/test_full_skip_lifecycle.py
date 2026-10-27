@@ -29,7 +29,7 @@ class Trace:
 class LifecycleMachine(HardwareModel,ArithmeticMachine):pass
 
 class Lifecycle:
-    def __init__(self,records,counter=False):
+    def __init__(self,records,counter=False,prompt_active=False):
         self.counter=counter;self.caller_ip=0x80116F9A if counter else 0x80117341
         raw,self.manifest=resident.generate();self.addr=self.manifest['addresses'];self.components=self.manifest['components']
         code=load_code();code.update(words(raw,layout.CODE))
@@ -39,6 +39,14 @@ class Lifecycle:
         for base,data in ((0x80030000,BOOT.read_bytes()[2048:]),(0x80116370,MAP.read_bytes()),(layout.CODE,raw),(SOURCE,read_original_asset('MAP/ANIME.DAT')[:PREFIX])):
             m.memory.update({base+i:v for i,v in enumerate(data)})
         profile=normal_fixture();m.memory.update(profile.memory)
+        self.prompt_active=prompt_active;self.prompt_frames=[]
+        if prompt_active:
+            # Source-backed final player text record profile, not captured GPU.
+            for p,v in ((0x80115EC0,0x800DAB20),(0x800F83E4,0x008B0005),
+                        (0x800F83E8,0x79C0008F),(0x800F83EC,0x0000010B)):
+                m.put(p,v)
+            m.put(0x800F95C0,16,2);m.put(0x800F95C2,16,2)
+            m.put(0x800612A4,1024,2);m.put(0x800612A6,512,2)
         # profile's private code at805B0000 is outside resident ownership and unused.
         for p in range(0x80061504,0x80069504):m.put(p,(p*7)&255,1)
         for p in(0x800FDF7C,0x800FE004,0x800FE008):m.put(p,0)
@@ -111,7 +119,13 @@ class Lifecycle:
         for _ in range(budget):
             if m.pc==stop:return
             if m.pc==DISPATCH and m.get(IP)==self.caller_ip:return
-            if m.pc==self.components['task_driver']['labels']['start']:self.task_kinds.append(m.r[5])
+            if m.pc==self.components['task_driver']['labels']['start']:
+                self.task_kinds.append(m.r[5])
+                if self.prompt_active and not self.counter:
+                    import skip_presentation_master as master
+                    assert m.get(0x800F83E4)==0x008B0004
+                    assert m.get(0x800FE024)>m.get(self.addr['master']+master.PROMPT_FRAME)
+                    self.prompt_frames.append(m.get(0x800FE024))
             if m.pc in(0x80053904,0x800536B0):
                 assert m.get(0x1F801074,2)==0
                 assert tuple(m.get(m.r[4]+2*i,2)for i in range(4))==(322,8,60,240)
@@ -219,9 +233,9 @@ class Lifecycle:
 @unittest.skipUnless(BOOT.is_file()and MAP.is_file(),'private originals unavailable')
 class FullLifecycleTests(unittest.TestCase):
     def test_hit_miss_zero_and_two_records(self):
-        for name,records,kinds in [('hit',[(0x40870,250)],[0,1]),('miss',[(0x40070,0)],[3,2]),('zero',[(0x40870,0)],[0,2]),('two',[(0x870,100),(0x40870,70)],[0,1,0,1]),('weapon_selector1',[(0x41870,250)],[0,1])]:
+        for name,records,kinds in [('hit',[(0x40870,250)],[0,1]),('miss',[(0x40070,0)],[3,2]),('zero',[(0x40870,0)],[0,2]),('two',[(0x870,100),(0x40870,70)],[0,1,0,1]),('weapon_selector1',[(0x41870,250)],[0,1]),('player_prompt_retire',[(0x40870,250)],[0,1])]:
             with self.subTest(case=name):
-                f=Lifecycle(records);frames=f.run();m=f.m
+                f=Lifecycle(records,prompt_active=name=='player_prompt_retire');frames=f.run();m=f.m
                 print('lifecycle',name,frames,'frames',m.executed.total,'instructions',flush=True)
                 self.assertEqual(f.task_kinds,kinds);self.assertEqual(f.events,['backup','upload','restore'])
                 self.assertEqual(f.vram,f.original_vram);self.assertEqual(f.capture(0x80069504,24576),f.original_pool)
@@ -254,6 +268,7 @@ class FullLifecycleTests(unittest.TestCase):
                     lifecycle_stop='original3D00 returned to original3D dispatcher80141FA4 after continuous player caller path',
                     cold_init_instructions=f.init_steps,resident_code_sha256=f.manifest['code_sha256'],
                     original_3D00=actual,original_3D00_calls=1,calculation_calls=0,native_caller_route=route,
+                    prompt_active_fixture=f.prompt_active,prompt_task_frames=f.prompt_frames,
                     native_callback_counts=f.callback_counts(),caller_to_commit_VM_path_executed=True,GPU='explicit DMA/CLUT model, no hardware'))
                 self.assertFalse(m.load_hazards)
                 for pc in (0x80127904,0x80127AC4,0x80127E50,0x80127F18):self.assertGreater(m.executed.count(pc),0,hex(pc))

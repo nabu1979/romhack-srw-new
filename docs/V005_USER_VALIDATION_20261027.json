@@ -11,14 +11,23 @@
     "Damage numbers for both enemy and ally were understandable",
     "Battle completed"
   ],
-  "reported_defect": "Final confirmation screen remained visible",
+  "reported_defect": "Moved-player final confirmation screen remains only during HP presentation; disappears after battle. Counter confirmation does not remain.",
   "not_established": [
-    "Which attack/counter route was tested",
     "All three routes",
     "MISS/hit-zero/lethal outcomes",
     "Normal Circle/cancel/repeat behavior",
     "All rewards/events/audio/save/CD counts",
-    "Exact UI owner and close point; duration after battle completion"
+    "Non-moving player route and independent identification of residual pixels remain unverified"
   ],
-  "next_scope": "Trace native final-confirm UI close/retirement ownership and its ordering before MAP result presentation; preserve successful prefence/calculation/commit; no arbitrary framebuffer clear or unknown task removal."
+  "next_scope": "Trace native final-confirm UI close/retirement ownership and its ordering before MAP result presentation; preserve successful prefence/calculation/commit; no arbitrary framebuffer clear or unknown task removal.",
+  "clarifications": [
+    {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793070664.640219",
+      "quote": "移動後攻撃だよ。反撃は確認画面が異なるし、残らなかった"
+    },
+    {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793070686.500369",
+      "quote": "確認画面はhp表示中だけのこった"
+    }
+  ]
 }

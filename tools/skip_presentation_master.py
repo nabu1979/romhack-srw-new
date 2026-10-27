@@ -14,9 +14,11 @@ from mapped_prompt_receipt_bridge import BRIDGE_REQUEST_SEQ
 FIELDS=('normal_admit','normal_live','snapshot','refresh','plan','assets','miss',
         'transaction','sequence_init','sequence_start','sequence_step','gpu','lease_validate')
 GEN,SEQ,COOKIE,VALID=0,4,8,12
+PROMPT_RETIRE,PROMPT_FRAME=16,20
+PROMPT_RECORD=0x800F83E4;PROMPT_CALLBACK=0x80115EC0
 
 def generate(base,entries,*,state,seal,actors,snapshot,refresh,plan,lease_state,gpu_state,
-             task_state,sequence_state,ready,frame_address=0x800FE024):
+             task_state,sequence_state,ready,frame_address=0x800FE024,retire_player_prompt=False):
     if set(entries)!=set(FIELDS):raise ValueError('all real callback entries required')
     pointers=(base,state,seal,actors,snapshot,refresh,plan,lease_state,gpu_state,task_state,sequence_state,ready,*entries.values())
     if any(p&3 or not 0x80200000<=p<0x80800000 for p in pointers):raise ValueError('aligned highRAM ownership')
@@ -56,6 +58,8 @@ def generate(base,entries,*,state,seal,actors,snapshot,refresh,plan,lease_state,
     a.load('t0',8,'sp');a.b(4,'t0','zero','no')
     a.load('t0',4,'sp');a.add('t0','t0',1);a.b(4,'t0','zero','no');write(state+COOKIE,'t0')
     write(state+VALID,'zero');write(seal,'zero')
+    if retire_player_prompt:
+        write(state+PROMPT_RETIRE,'zero');write(state+PROMPT_FRAME,'zero')
     a.li('a0',0x80069504);a.li('a1',0x80065504);a.li('a2',0x80061504);read(0x800851B0,'a3')
     call('normal_admit');a.ck('v0',1,'no')
     call('snapshot');a.ck('v0',1,'no')
@@ -74,6 +78,12 @@ def generate(base,entries,*,state,seal,actors,snapshot,refresh,plan,lease_state,
     a.li('t0',UNIT_BASE);write(seal+28,'t0');a.li('t0',1);write(seal,'t0')
     call('sequence_init');a.li('t0',1);write(state+VALID,'t0');leave(1)
     enter('integrity');check(state+VALID,1);check(ready,1)
+    if retire_player_prompt:
+        read(state+PROMPT_RETIRE);a.b(4,'t0','zero','prompt_integrity_ok')
+        a.add('t1','t0',-1);a.i(11,'t1','t1',2,'sltiu');a.b(4,'t1','zero','no')
+        check(receipt.STATE+receipt.KIND,receipt.PLAYER);check(PROMPT_CALLBACK,0x800DAB20)
+        check(PROMPT_RECORD,0x008B0004);check(PROMPT_RECORD+4,0x79C0008F);check(PROMPT_RECORD+8,0x0000010B)
+        a.label('prompt_integrity_ok')
     for local,native in ((GEN,receipt.GEN),(SEQ,BRIDGE_REQUEST_SEQ)):
         read(state+local,'t0');read(receipt.STATE+native,'t1');a.b(5,'t0','t1','no')
     read(state+GEN);a.add('t0','t0',1);read(state+COOKIE,'t1');a.b(5,'t0','t1','no')
@@ -88,7 +98,27 @@ def generate(base,entries,*,state,seal,actors,snapshot,refresh,plan,lease_state,
     for name,op in(('acquire',0),('restore',1)):
         enter(name);a.li('a0',op);read(state+SEQ,'a1');read(state+COOKIE,'a2');read(frame_address,'a3')
         call('transaction');leave()
-    enter('start');read(state+SEQ,'a0');read(state+COOKIE,'a1');call('sequence_start')
+    enter('start')
+    if retire_player_prompt:
+        # Native0E01/action0 at BF0AC clears only record head bit0. Original
+        # postcombat177A7 repeats this idempotently;172F3 reopens next prompt.
+        # No VMIP substitution, shared callback removal or VRAM clear.
+        check(state+VALID,1,'fault');read(state+PROMPT_RETIRE)
+        a.b(4,'t0','zero','prompt_first');a.ck('t0',1,'fault')
+        check(receipt.STATE+receipt.KIND,receipt.PLAYER,'fault');check(PROMPT_CALLBACK,0x800DAB20,'fault')
+        check(PROMPT_RECORD,0x008B0004,'fault');check(PROMPT_RECORD+4,0x79C0008F,'fault');check(PROMPT_RECORD+8,0x0000010B,'fault')
+        read(state+PROMPT_FRAME,'t4');read(frame_address)
+        a.rr(43,'t1','t0','t4','sltu');a.b(5,'t1','zero','fault');a.b(4,'t0','t4','pending')
+        a.li('t0',2);write(state+PROMPT_RETIRE,'t0');a.jump('prompt_sequence')
+        a.label('prompt_first');read(receipt.STATE+receipt.KIND)
+        a.li('t1',receipt.COUNTER);a.b(4,'t0','t1','prompt_sequence');a.ck('t0',receipt.PLAYER,'fault')
+        read(PROMPT_CALLBACK);a.b(4,'t0','zero','prompt_sequence');a.ck('t0',0x800DAB20,'fault')
+        read(PROMPT_RECORD);a.i(12,'t1','t0',1,'andi');a.b(4,'t1','zero','prompt_sequence')
+        a.ck('t0',0x008B0005,'fault');check(PROMPT_RECORD+4,0x79C0008F,'fault');check(PROMPT_RECORD+8,0x0000010B,'fault');read(PROMPT_RECORD);a.li('t1',0xFFFFFFFE);a.rr(36,'t0','t0','t1','and');write(PROMPT_RECORD,'t0')
+        a.li('t0',1);write(state+PROMPT_RETIRE,'t0');read(frame_address);write(state+PROMPT_FRAME,'t0');leave(0)
+        # One native enqueue/next-prefence-drain is required before first task.
+        a.label('prompt_sequence')
+    read(state+SEQ,'a0');read(state+COOKIE,'a1');call('sequence_start')
     a.ck('v0',1,'fault');leave(1)
     enter('step');read(state+SEQ,'a0');read(state+COOKIE,'a1');call('sequence_step')
     a.li('t0',1);a.b(4,'v0','t0','pending');a.li('t0',2);a.b(5,'v0','t0','fault');leave(1)
