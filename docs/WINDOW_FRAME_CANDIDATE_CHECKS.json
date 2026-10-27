@@ -1,0 +1,108 @@
+{
+  "status": "SOURCE_CANDIDATE_VERIFIED_SHARED_DYNAMIC_TEXT_SCOPE_PENDING_NO_MEDIA_BUILD",
+  "baseline": "v011 user accepted",
+  "source_hashes": {
+    "tools/window_frame_target.py": "87eb2fe5a0a29b3c025cb0740cc11530185117f6250ce222ece49dcb3ad9e765",
+    "tools/test_window_frame_target.py": "0cbb8b73c3af79f5d51e833905a2f566f4957668f034732475df79f788b67254",
+    "tools/audit_window_frame_palette.py": "d5e82b111907264bdb52a450fb7778a38c1315a0a4a93853cb4a2b0da6da493a",
+    "tools/resident_loader.py": "5b9f9c224203aac19a3bfe0e2aa7f93f1dd461df1984eb86172b4e00e255860a",
+    "tools/new_media.py": "76b27223f3d3c6a2054ec38f2aa2de8dcd4ee9cf80261dab4cc3c214fd20b74b"
+  },
+  "candidate": {
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
+    },
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "0477c8fad77d51cd6ec9d8f31e223c0f9e497430891013987a3429de960bd1fe"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 81920,
+      "sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491"
+    }
+  },
+  "only_change": {
+    "BOOT_palette_address": "800B1E04",
+    "bytes": 8,
+    "old_words": [
+      "9F39",
+      "8252",
+      "814A",
+      "8085"
+    ],
+    "new_words": [
+      "B58C",
+      "A0E6",
+      "9484",
+      "9062"
+    ],
+    "wrapper": "2 expected full-body CRC immediates (4 byte values), unchanged instruction geometry",
+    "core": "all81920 bytes identical to accepted v011",
+    "hooks": 19
+  },
+  "source_tests": {
+    "aggregate_methods": 40,
+    "aggregate_executed": 33,
+    "aggregate_skipped": 7,
+    "restored_hook_tests_reexecuted": 5,
+    "remaining_skips": [
+      "music replacement original SRW3 archive regeneration (native archives unchanged and hash-verified)",
+      "legacy v007 saved-build manifest (core inherited and exact byte-verified)"
+    ],
+    "targeted_window_methods": 3,
+    "independent_review": "3 new tests +1 original BGM target test +4 bad-profile media admission cases; no source blocker; not visual acceptance"
+  },
+  "glyph_test": {
+    "native_entry": "800D761C",
+    "glyphs": 122,
+    "changed_frame_tiles": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      20,
+      24,
+      26,
+      27,
+      104,
+      113,
+      114
+    ],
+    "load_hazards": 0,
+    "mode": "original source-derived native glyph bank; synthetic descriptor/record fixture",
+    "palette_words_unchanged": 252,
+    "geometry_glyph_bytes_unchanged": true
+  },
+  "strict_startup": {
+    "conditions": 15,
+    "success_hooks": 19,
+    "fault_conditions": 14,
+    "fault_hooks": 0,
+    "separate_native_CRC_success": true,
+    "fault_report_sha256": "06d770af373574758017876b1e98d35d53fbd94a4438c20b415954539b8cefc2",
+    "native_CRC_report_sha256": "56b4b9b2b9b17ae1c28393946e595f153750c61bdaf72ecaeccceab6033b2f84",
+    "limits": "BIOS read/syscall/cache boundaries are model services, not emulator boot"
+  },
+  "media_plan": {
+    "changed_from_v011_sectors": [
+      284,
+      276287
+    ],
+    "all_other_sectors_and_audio_byte_identical": true,
+    "full_comparison_report_sha256": "738e687858c2040d3bdb863b2d2a51d85e4fa3c1cec82dd01c688d19b4a20982",
+    "CHD_built": false
+  },
+  "pending": [
+    "Visible v011 dialogue and intermission/menu state for dynamic font/tile-bank consumers",
+    "All same-design screen/inner silver/text/portrait noninterference actual-state and later user trial",
+    "No allscreens acceptance or new distribution yet"
+  ]
+}

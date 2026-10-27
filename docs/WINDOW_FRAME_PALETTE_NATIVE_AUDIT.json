@@ -1,0 +1,954 @@
+{
+  "boot_sha256": "71c9794bb0c45c643e4ac12b70352a50da4a7b3965f0b478598043f5f31be0e0",
+  "native_entry": "800D761C",
+  "code_sha256": "fbf81095205cfabdf07d61eaf5db7387dc813a321cb3d3928f249bda6cb83e59",
+  "fixture": "source-derived WN4b descriptor slot0; synthetic record flags4100; original native glyph raster only; no GPU/full scene validation",
+  "new_words": [
+    "B58C",
+    "A0E6",
+    "9484",
+    "9062"
+  ],
+  "glyphs": [
+    {
+      "tile": 0,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 1,
+      "bank": 0,
+      "changed_pixels": 48,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 2,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 3,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 4,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 5,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 6,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 7,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 8,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 9,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 10,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 11,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 12,
+      "bank": 0,
+      "changed_pixels": 48,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 13,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 14,
+      "bank": 0,
+      "changed_pixels": 48,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 15,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 16,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 17,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 18,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 19,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 20,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 21,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 22,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 23,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 24,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 25,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 26,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 27,
+      "bank": 0,
+      "changed_pixels": 48,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 28,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 29,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 30,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 31,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 32,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 33,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 34,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 35,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 36,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 37,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 38,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 39,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 40,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 41,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 42,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 43,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 44,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 45,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 46,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 47,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 48,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 49,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 50,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 51,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 52,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 53,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 54,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 55,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 56,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 57,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 58,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 59,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 60,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 61,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 62,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 63,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 64,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 65,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 66,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 67,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 68,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 69,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 70,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 71,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 72,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 73,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 74,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 75,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 76,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 77,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 78,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 79,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 80,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 81,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 82,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 83,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 84,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 85,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 86,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 87,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 88,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 89,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 90,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 91,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 92,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 93,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 94,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 95,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 96,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 97,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 98,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 99,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 100,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 101,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 102,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 103,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 104,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 105,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 106,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 107,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 108,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 109,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 110,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 111,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 112,
+      "bank": 0,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 113,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 114,
+      "bank": 0,
+      "changed_pixels": 32,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 115,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 116,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 117,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 118,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 119,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 120,
+      "bank": 3,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    },
+    {
+      "tile": 121,
+      "bank": 1,
+      "changed_pixels": 0,
+      "instructions": 451,
+      "load_hazards": 0
+    }
+  ],
+  "palette_contract": {
+    "source": "800B1DF8",
+    "indices": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "old_words": [
+      "9F39",
+      "8252",
+      "814A",
+      "8085"
+    ],
+    "new_words": [
+      "B58C",
+      "A0E6",
+      "9484",
+      "9062"
+    ],
+    "target_rgb": [
+      [
+        97,
+        102,
+        110
+      ],
+      [
+        50,
+        55,
+        63
+      ],
+      [
+        29,
+        34,
+        42
+      ],
+      [
+        16,
+        21,
+        29
+      ]
+    ],
+    "quantized_rgb": [
+      [
+        99,
+        99,
+        107
+      ],
+      [
+        49,
+        57,
+        66
+      ],
+      [
+        33,
+        33,
+        41
+      ],
+      [
+        16,
+        24,
+        33
+      ]
+    ],
+    "unchanged": "252 other palette words; all glyph bytes/geometry/UV/record flags unchanged"
+  },
+  "source_chain": {
+    "initializer": "0E00:800BEDB0; palette relative pointer800B0C40 resolves800B1DF8; BEDD0..BEE68 copies512B to [80100E38]+E00",
+    "glyph_register": "BEE74..BEE88 calls D83B0 slot0 with WN4b800B0DA0",
+    "raster": "D6DF8..D6E08 calls D761C; D7754..D77CC chooses glyph nibblebank iff record+8 bit4000; D7908..D7950 expands4bpp into8bpp indexed sheet",
+    "bank_mode": "text F7 handlerD9DE4 tableFCB98: input bit7 maps record+8 bit4000; common textresourceB1FFC entries contain F7 9080",
+    "clut": "callback5 DACC8..DAD04 computes CLUT from record+6 plus record+8 bits10..13; initialCLUT79C0=(0,487),256color sheet"
+  },
+  "coverage_limitations": [
+    "All122 native glyphs tested under glyph-bank mode; fullGPU/frame not executed.",
+    "Common script enables glyph-bank mode; every dialogue/intermission/menu script override not enumerated.",
+    "If a script explicitly recolors nonframe glyphs to bank0, those pixels can share indices6..9; no proof that this never occurs.",
+    "Portraits/background rendering not globally executed; their original asset bytes remain unchanged, but sharing must be checked on representative live screens.",
+    "Private atlas previews use authentic native8x8 index outputs placed in synthetic16column layout, not a recreation of user screenshot."
+  ],
+  "model_extension": "Private in-memory native_mips model adds architectural SRAV only; no original instruction patched.",
+  "files": {
+    "native_preview.py": "8d57562babd7dd4e6d836e3d795205ff01a3ff828cd9929b69964811b0b9924d",
+    "native_original.png": "c8f9e17ad1ef992837946753a7635a7f056f67ba01e673b986851f380ee22faa",
+    "native_gray.png": "fe493b566674354ba03901f3fb4e94eac193a7788b2f42a5079ec8f7b5610647"
+  }
+}

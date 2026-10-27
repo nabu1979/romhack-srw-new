@@ -158,7 +158,11 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
     if target_profile is None:
         need(sha(t)==TARGET_SHA,'reviewed MEM8 target only')
     else:
-        from bgm_target_contract import validate as validate_target
+        from bgm_target_contract import SCHEMA as MUSIC_TARGET_SCHEMA
+        if target_profile.get('schema')==MUSIC_TARGET_SCHEMA:
+            from bgm_target_contract import validate as validate_target
+        else:
+            from window_frame_target import validate as validate_target
         validate_target(t,target_profile)
     extents,end=new_extent_layout(c,len(w),scatter_manifest)
     with regular(track1) as f,regular(track2) as audio:

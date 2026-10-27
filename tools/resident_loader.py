@@ -86,7 +86,11 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
     if target_profile is None:
         need(expected_sha == MEM8_SHA and sha(target)==expected_sha,'Reviewed SetMem8 NEW BOOT required for resident publication')
     else:
-        from bgm_target_contract import validate as validate_target
+        from bgm_target_contract import SCHEMA as MUSIC_TARGET_SCHEMA
+        if target_profile.get('schema')==MUSIC_TARGET_SCHEMA:
+            from bgm_target_contract import validate as validate_target
+        else:
+            from window_frame_target import validate as validate_target
         validate_target(target,target_profile)
         need(expected_sha==sha(target),'Exact authenticated BGM target SHA')
     need(target[:8]==b'PS-X EXE','PS-X EXE header')
@@ -203,7 +207,8 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     need(target_name == TARGET_NAME, 'Exact independently identified NEW target name')
     if 'target_profile' in c:
         from bgm_target_contract import SCHEMA
-        need(c['target_profile'].get('schema')==SCHEMA and c['target_profile'].get('target_sha256')==c['target_sha256'],'Target profile identity binding')
+        from window_frame_target import SCHEMA as WINDOW_SCHEMA
+        need(c['target_profile'].get('schema') in (SCHEMA,WINDOW_SCHEMA) and c['target_profile'].get('target_sha256')==c['target_sha256'],'Target profile identity binding')
     extents=_scatter_check(c) if 'scatter_manifest' in c else None
     chunks=c['chunks']
     need(1<=len(chunks)<=(3 if extents else 2) and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')

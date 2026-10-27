@@ -15,3 +15,15 @@
 
 ## 現在の固定基準
 v011配布SHA `c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834` をDrive全4part/ZIPCRC/CHD hashで復元。元dataと媒体は変更せず保持。今回のexecutorで旧作業dirが存在しなかったためrepo全379blobをGit SHA照合で復元した。実装・全画面・新媒体は未完。
+
+## 8byte候補と確認済み範囲（18:36 UTC）
+元0E00 initializer BEDB0がB0C40相対tableからpalette B1DF8を解決し512Bを共通source+E00へcopy、元CLUT uploadは行487へ送る。WN4b B0DA0のglyph slot0を共通sheetに展開する。外枠はbank0 indices6..9。本人見本をPS1 5bitへ最寄り量子化し `B58C A0E6 9484 9062`（RGB99/99/107、49/57/66、33/33/41、16/24/33）へ置換する候補を作った。残り252palette語・全glyph/geometryは不変。
+原D761Cを全122glyphへ実行し、native自動bankでは18枠部品のみ変化、内線・数字/HP/EN/記号は不変。private比較PNGは元glyph出力を部品表へ配置したもので、実ゲーム画面のスクリーンショットではない。
+
+### 尚残るconsumer条件
+共通F7 9080はglyphbank自動、攻撃確認menuC action3のF7 1080は明示bank。動的本文font/queue展開とtileword最終値を原stateなしで仮定しない。共有initとdefault4record CLUTは確認したが、全intermission/menuの上書きと非枠gold文字の不存在はまだ証明していない。会話・intermission/menuの表示中stateを本人へ依頼して確認する。8byteだから全画面安全、という結論にはしない。
+
+### 統合を維持する仕組み
+新typed target profileは4語だけを戻すとaccepted v011 BOOTへ完全一致し、その後旧BGM2table契約で元MEM8へ戻ることを検証。新BOOT full-body CRCに合わせwrapperの期待値2即値だけが変わり、全core81,920B・19hook・全曲dataは不変。現generatorで旧v010/v011 wrapperも完全再生成一致。未知schema/追加byte改変は拒否。媒体計画をv011全trackと比較し、BOOT palette sector284とwrapper CRC sector276287の2sector以外は全byte同一、音声track不変。まだCHD作成・配布はしていない。
+
+[候補検査](WINDOW_FRAME_CANDIDATE_CHECKS.json)／[native palette-glyph監査](WINDOW_FRAME_PALETTE_NATIVE_AUDIT.json)／[全CRC原命令起動モデル](WINDOW_FRAME_STRICT_NATIVE_STARTUP.json)。正常19hooks、14故障条件0hooks。これらは実画面の完了条件を代替しない。
