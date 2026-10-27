@@ -98,3 +98,11 @@ v003は□タイミングの改善報告がある一方、移動後攻撃・反�
 本人 `1793084565.209179` により[残存readと追加RAM配置の第2段調査](../docs/CACHE_STAGE2_PLAN.md)へ着手。v007を保全し、既に省くreadや元resident cacheを重複最適化しない。
 
 本人 `1793084650.860779` により[2曲の置換](../docs/BGM_REPLACEMENT_PLAN.md)を別変更として調査：サウンドテスト25 Get The Funk Out→SRW3 Evil Machine、35 In Chains→SRW3 Intermission。表示番号/内部ID・素材形式を照合する。フレーム素材とSpecial Discは今回着手しない。
+
+## 現在の優先作業：SRW3完成音楽raw cacheのNEW適応
+
+本人 `1793087556.184229` の再指示と `1793087862.041519`「そうしてね」により、**次の主作業をSRW3完成済み音楽raw cacheの適応**に置く。[選択済み前例→NEW発行site/寿命/採否の対応表](../docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を実装着手・候補変更・媒体化の判断に先立って照合する。前例を単に引用して、局所実装の容易さだけで対象を選び直さない。
+
+NEWの元音楽residentはpop/close後に再読する経路がある。既存residentがあるだけでrawcache不要/後順位とは扱わない。NEW同期partialreadのsector padding・adjusted return pointer・成功境界を原sourceで適応し、元SEQ/VAB/SPUconsumerを保つ。曲差替の音楽同定とは別作業・別commit。
+
+BOM raw候補はsource/試験/既生成rawを保全するが、v008のCHD/ZIP生成と配布は保留。現行受入媒体はv007。音楽比較を経ずBOMを用途拡大の唯一解/次配布として確定しない。

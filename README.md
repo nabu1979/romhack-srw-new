@@ -94,3 +94,7 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 本人から追加されたstateでは、□後に通常戦闘へ入らず進行不能との別症状が報告された。[読取り専用の状態比較](docs/V004_CAPTURED_FREEZE_20261027.json)で配布coreとBOOT/MAP hook一致、表示admission通過、取得前BACKUP待機を確認。保存瞬間はFAULTではなく、永久停止箇所の確定でもない。先の全3経路通常戦闘報告とは分けて調査した。続くv005の根拠・未確認範囲は上記リンク参照。
 
 原因調査とsource修正は[現在の調査記録](docs/V004_RUNTIME_INVESTIGATION.md)を参照。元GPU投入後にidleを待つ設計の進行性反例と、weapon-slot field1の拒否を確認し、元fence直後の所有付きserviceと限定分類修正を限定モデルで統合検証した。本人の全3失敗・追加停止の完全な再現や実GPU成功は未証明。
+
+### 現在の拡張RAM作業順序
+
+[SRW3完成実装との対応表](docs/SRW3_MEMORY_REFERENCE_MATRIX.md)を判断基準に、**次は音楽raw cacheのNEW適応**へ進む。元音楽residentのpop後に再読する原経路を確認した。BOM候補は保全・配布保留、受入媒体v007は不変。前例→NEWの具体site/寿命/採否を照合する前に別用途の媒体へ進まない。

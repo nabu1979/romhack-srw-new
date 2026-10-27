@@ -1,0 +1,32 @@
+{
+  "status": "PASS_NATIVE_LOOKUP_POP_FIRST_READ_BOUNDARY",
+  "boot_sha256": "72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50",
+  "before_lookup": [
+    "0x800823c8",
+    "0x800823d8"
+  ],
+  "after_lookup": [
+    0,
+    0
+  ],
+  "SPU_close_stub_calls": [
+    3
+  ],
+  "descriptor_count_after_pop": 0,
+  "record_count_after_pop": 0,
+  "next_request_first_read": {
+    "caller": "0x80034204",
+    "args": [
+      "0xc",
+      "0x801b0000",
+      "0x75c93",
+      "0x5e2e"
+    ],
+    "instructions": 106
+  },
+  "limits": [
+    "Synthetic one-pair resident stack, no actual song-change gameplay trace.",
+    "SPU close43328 is an explicit stub; CD32A8C not executed (stopped at boundary).",
+    "Proves native resident eviction can cause reread, not actual frequency or rawcache performance."
+  ]
+}
