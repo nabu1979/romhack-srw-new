@@ -1,0 +1,527 @@
+{
+  "status": "PASS_CAPTURED_TWO_SCENES_PALETTE_ONLY_COUNTERFACTUAL_RECONSTRUCTION_NOT_EMULATOR_REPLAY",
+  "inputs": [
+    {
+      "state": 1,
+      "screen": "two portrait dialogue windows",
+      "identity": {
+        "state_sha256": "6f7c8c1cae2592d37f3bf02c2e82a9015c1cf4585c1ed932a42e6d11f049ab60",
+        "state_bytes": 1204663,
+        "format_version": 82,
+        "decoded_bytes": 10108613,
+        "ram_offset": 6754,
+        "ram_bytes": 8388608,
+        "ram_sha256": "36206f78c99a6356eaf143feefc15a12f4d45e7b623ca179abc682818e998b52",
+        "resident_core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+        "core_identity": "SHA256 over all 65536 resident bytes matches immutable expected core",
+        "sources": [
+          "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+          "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+        ],
+        "limitations": [
+          "Does not resume emulator or establish state timing at opcode93.",
+          "No VRAM/GPU, physical I/O or game acceptance is inferred."
+        ]
+      },
+      "decoded_sha256": "959a87a2a1c7118ffa4c8b39fd37e94c49d7f22db5f4215e77208e72d3aae1ac",
+      "VRAM_sha256": "a8dc5dd8b851b1568c5d9d8ad248ea0d6fc9db8c41c65e2f6629dbdb581581b9",
+      "glyph_and_full_palette_source_matches_v011_BOOT": true,
+      "source_palette_equals_actual_CLUT487": true,
+      "source4words": [
+        "9F39",
+        "8252",
+        "814A",
+        "8085"
+      ]
+    },
+    {
+      "state": 2,
+      "screen": "intermission menu, title, chapter/units/money/status and lower help box",
+      "identity": {
+        "state_sha256": "96abc333a14ea69f921bfbf93c19aa6680c48528bb8b132df09557ae7138c0bf",
+        "state_bytes": 1168952,
+        "format_version": 82,
+        "decoded_bytes": 10109453,
+        "ram_offset": 6754,
+        "ram_bytes": 8388608,
+        "ram_sha256": "72e73bc53295a926d6929d8e6bf66fd7734818f5a462db7a4723ca5c92d91028",
+        "resident_core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+        "core_identity": "SHA256 over all 65536 resident bytes matches immutable expected core",
+        "sources": [
+          "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+          "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+        ],
+        "limitations": [
+          "Does not resume emulator or establish state timing at opcode93.",
+          "No VRAM/GPU, physical I/O or game acceptance is inferred."
+        ]
+      },
+      "decoded_sha256": "b6c9458574eb400047abad43358b033d21f2d19feb26d156db3aa5c54726677b",
+      "VRAM_sha256": "ea4a139c090f80dfee39d532067207571b8d1d884256a47f91a1aadfaa1ded11",
+      "glyph_and_full_palette_source_matches_v011_BOOT": true,
+      "source_palette_equals_actual_CLUT487": true,
+      "source4words": [
+        "9F39",
+        "8252",
+        "814A",
+        "8085"
+      ]
+    }
+  ],
+  "source_identity": "FULL_CODE_IDENTITY.json independently verifies all81920residentbytes and19publishedhooks match acceptedv011",
+  "static_native_glyph_proof": "prior122glyph/244nativecall model; only18glyph tiles contain changedbank0indices6..9",
+  "palette_change": {
+    "RAM_source": "800B1E04..800B1E0B",
+    "CLUT": "x0 y487 indices6..9",
+    "old": [
+      "9F39",
+      "8252",
+      "814A",
+      "8085"
+    ],
+    "new": [
+      "B58C",
+      "A0E6",
+      "9484",
+      "9062"
+    ],
+    "achieved_RGB": [
+      [
+        99,
+        99,
+        107
+      ],
+      [
+        49,
+        57,
+        66
+      ],
+      [
+        33,
+        33,
+        41
+      ],
+      [
+        16,
+        24,
+        33
+      ]
+    ],
+    "preserved": "all252otherpaletteentries, indices/texturegeometry/silverlines; no inputstate or sourceasset modified"
+  },
+  "actual_sheet_evidence": [
+    {
+      "state": 1,
+      "record": 0,
+      "head": "0x970005",
+      "flags": "0x141fe",
+      "tpages": [
+        "0x97",
+        "0x99"
+      ],
+      "clut_xy": [
+        0,
+        487
+      ],
+      "changed_pixels": 6016,
+      "changed_by_original_tileword": {
+        "0001": 48,
+        "0002": 1216,
+        "000E": 48,
+        "000B": 192,
+        "0014": 192,
+        "000C": 48,
+        "001B": 48,
+        "000D": 1216,
+        "0000": 3008
+      },
+      "shared_palette": true,
+      "index_sha256": "435496640445e86d281561c9b625ec2496144d62ecbf9f8e939dfb077fb6f545"
+    },
+    {
+      "state": 2,
+      "record": 0,
+      "head": "0x8b0005",
+      "flags": "0x420b",
+      "tpages": [
+        "0x8b",
+        "0x8f"
+      ],
+      "clut_xy": [
+        0,
+        487
+      ],
+      "changed_pixels": 8384,
+      "changed_by_original_tileword": {
+        "0000": 8384
+      },
+      "shared_palette": true,
+      "index_sha256": "836c2ecea450f8abe1a7574da0d00033f31b0adc929b276329c7004d63e9b80f"
+    },
+    {
+      "state": 2,
+      "record": 3,
+      "head": "0x960005",
+      "flags": "0x103",
+      "tpages": [
+        "0x96",
+        "0x98"
+      ],
+      "clut_xy": [
+        0,
+        486
+      ],
+      "changed_pixels": 0,
+      "changed_by_original_tileword": {},
+      "shared_palette": false,
+      "index_sha256": "86d4f05f56bffee73ab61a354916c41b8b5ae05ff203ebdfb154178c8ba9ede9"
+    }
+  ],
+  "framebuffer_comparison": [
+    {
+      "state": 1,
+      "bank": 0,
+      "masked_pixels": 6016,
+      "mask_to_framebuffer_mismatch": 0,
+      "gold_color_pixels_outside_mask": 0,
+      "outside_mask_change_count": 0,
+      "mismatch_first10": [],
+      "outside_first10": []
+    },
+    {
+      "state": 1,
+      "bank": 1,
+      "masked_pixels": 6016,
+      "mask_to_framebuffer_mismatch": 0,
+      "gold_color_pixels_outside_mask": 0,
+      "outside_mask_change_count": 0,
+      "mismatch_first10": [],
+      "outside_first10": []
+    },
+    {
+      "state": 2,
+      "bank": 0,
+      "masked_pixels": 8384,
+      "mask_to_framebuffer_mismatch": 0,
+      "gold_color_pixels_outside_mask": 0,
+      "outside_mask_change_count": 0,
+      "mismatch_first10": [],
+      "outside_first10": []
+    },
+    {
+      "state": 2,
+      "bank": 1,
+      "masked_pixels": 8384,
+      "mask_to_framebuffer_mismatch": 0,
+      "gold_color_pixels_outside_mask": 0,
+      "outside_mask_change_count": 0,
+      "mismatch_first10": [],
+      "outside_first10": []
+    }
+  ],
+  "actual_frame_glyph_identity": [
+    {
+      "state": 1,
+      "changed_cells": 184,
+      "all_gold_pixel_patterns_match_original_frame_glyphs": true,
+      "full64index_match_cells": 184,
+      "unmatched_gold_cells": []
+    },
+    {
+      "state": 2,
+      "changed_cells": 254,
+      "all_gold_pixel_patterns_match_original_frame_glyphs": true,
+      "full64index_match_cells": 254,
+      "unmatched_gold_cells": []
+    }
+  ],
+  "interpretation": [
+    "Both active record0 sheets have native glyph-auto flag4000 set.",
+    "Every affected8x8cell exactly matches one original frameglyph64indexedpixels (allowing native flips), including all silver/interiorpixels; no affectedtext/digit/portraitcell found.",
+    "Intermission record3 background usesCLUT486, untouched; title,selectiontext,chaptertext,numbers remain outside change mask.",
+    "Dialogue faces/text are separate fromrecord0sheet; both actualframebuffers show zero goldoutside framemask and no occlusion mismatch.",
+    "Actual RAM tilemaps are partly/allcleared afterraster: state1 halfgoldcells tileword0, state2 allgoldcells0. Classification therefore uses authoritative savedVRAM sheet and originalglyph patterns, not stale tileword alone."
+  ],
+  "limits": [
+    "No game/emulator resumed; simulatedpalette replacement uses already-rendered saved nativeindexed sheet, with allmaskedsourcecolors verified against both nativeframebuffers before replacement.",
+    "Both providedscreeninstances verified, not every unusedscreen, selection,scene, or runtimepaletteoverride.",
+    "Counterfactual framebuffer copies preserve every outside-maskpixel byconstruction; zero mask-to-originalmismatch and exactglyphidentity are independentchecks supporting this reconstruction.",
+    "GPU packet ordering/driverbehavior aftermedia patch is not rerun. Usertrial remains needed."
+  ],
+  "sources": {
+    "inspect.py": "247ddec8c5226e402c50c876e20c5674450d27e1e3f4beaaa40ce48abbdcd263",
+    "sheet_audit.py": "cb060c2403675cd7345a71b912e09944b95ba848233da3cc0f24005a1d3c0f39",
+    "frame_compare.py": "b338826a3381ae19db8839eac57a323c0c5dd2dcce5347dc16215332bcaaaad6",
+    "frame_pattern_audit.py": "a2f078b9c99010412aeb06dae7db5695f70c5f02956c0ccf9cf412df5c3d5ea6"
+  },
+  "private_artifact_hashes": {
+    "state1_fb1_palette_reconstruction_gray.png": "83ac0ccb2f64d5741f1906bea03fb07e97462c1c8d8c249c1b6b789d98be15ad",
+    "state2_fb0_palette_reconstruction_gray.png": "ae9c75413b11f885312a7a0cbf3696dccfbe668eb7de29acb4c727f4e7901a9b",
+    "state2_fb1_palette_reconstruction_gray.png": "ae9c75413b11f885312a7a0cbf3696dccfbe668eb7de29acb4c727f4e7901a9b",
+    "state1_fb0_palette_reconstruction_gray.png": "83ac0ccb2f64d5741f1906bea03fb07e97462c1c8d8c249c1b6b789d98be15ad"
+  },
+  "full_resident_identity": {
+    "1": {
+      "extents": [
+        {
+          "name": "legacy_core",
+          "bytes": 65536,
+          "sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5"
+        },
+        {
+          "name": "music_extension",
+          "bytes": 16384,
+          "sha256": "6f967f816916b955661019df43d106a26278d82bed0a963e7487dd05ceeeb3d7"
+        }
+      ],
+      "resident_hooks": [
+        {
+          "address": "800C9FD0",
+          "actual": "08083B98",
+          "expected": "08083B98",
+          "match": true
+        },
+        {
+          "address": "800C9FD4",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6E98",
+          "actual": "08090177",
+          "expected": "08090177",
+          "match": true
+        },
+        {
+          "address": "800B6E9C",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6B90",
+          "actual": "08090180",
+          "expected": "08090180",
+          "match": true
+        },
+        {
+          "address": "800B6B94",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6D3C",
+          "actual": "08090189",
+          "expected": "08090189",
+          "match": true
+        },
+        {
+          "address": "800B6D40",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800BF2A8",
+          "actual": "0808074A",
+          "expected": "0808074A",
+          "match": true
+        },
+        {
+          "address": "800BF2AC",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800BE858",
+          "actual": "0C080BCC",
+          "expected": "0C080BCC",
+          "match": true
+        },
+        {
+          "address": "80031B84",
+          "actual": "0C083D8C",
+          "expected": "0C083D8C",
+          "match": true
+        },
+        {
+          "address": "800FCFAC",
+          "actual": "8020F950",
+          "expected": "8020F950",
+          "match": true
+        },
+        {
+          "address": "80034204",
+          "actual": "0C08F998",
+          "expected": "0C08F998",
+          "match": true
+        },
+        {
+          "address": "80034240",
+          "actual": "0C08F998",
+          "expected": "0C08F998",
+          "match": true
+        },
+        {
+          "address": "80031FB4",
+          "actual": "0C09015C",
+          "expected": "0C09015C",
+          "match": true
+        },
+        {
+          "address": "8004C610",
+          "actual": "0C090165",
+          "expected": "0C090165",
+          "match": true
+        },
+        {
+          "address": "8004C700",
+          "actual": "0C09016E",
+          "expected": "0C09016E",
+          "match": true
+        },
+        {
+          "address": "800BE860",
+          "actual": "0C090264",
+          "expected": "0C090264",
+          "match": true
+        }
+      ],
+      "matches": 19
+    },
+    "2": {
+      "extents": [
+        {
+          "name": "legacy_core",
+          "bytes": 65536,
+          "sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5"
+        },
+        {
+          "name": "music_extension",
+          "bytes": 16384,
+          "sha256": "6f967f816916b955661019df43d106a26278d82bed0a963e7487dd05ceeeb3d7"
+        }
+      ],
+      "resident_hooks": [
+        {
+          "address": "800C9FD0",
+          "actual": "08083B98",
+          "expected": "08083B98",
+          "match": true
+        },
+        {
+          "address": "800C9FD4",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6E98",
+          "actual": "08090177",
+          "expected": "08090177",
+          "match": true
+        },
+        {
+          "address": "800B6E9C",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6B90",
+          "actual": "08090180",
+          "expected": "08090180",
+          "match": true
+        },
+        {
+          "address": "800B6B94",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800B6D3C",
+          "actual": "08090189",
+          "expected": "08090189",
+          "match": true
+        },
+        {
+          "address": "800B6D40",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800BF2A8",
+          "actual": "0808074A",
+          "expected": "0808074A",
+          "match": true
+        },
+        {
+          "address": "800BF2AC",
+          "actual": "00000000",
+          "expected": "00000000",
+          "match": true
+        },
+        {
+          "address": "800BE858",
+          "actual": "0C080BCC",
+          "expected": "0C080BCC",
+          "match": true
+        },
+        {
+          "address": "80031B84",
+          "actual": "0C083D8C",
+          "expected": "0C083D8C",
+          "match": true
+        },
+        {
+          "address": "800FCFAC",
+          "actual": "8020F950",
+          "expected": "8020F950",
+          "match": true
+        },
+        {
+          "address": "80034204",
+          "actual": "0C08F998",
+          "expected": "0C08F998",
+          "match": true
+        },
+        {
+          "address": "80034240",
+          "actual": "0C08F998",
+          "expected": "0C08F998",
+          "match": true
+        },
+        {
+          "address": "80031FB4",
+          "actual": "0C09015C",
+          "expected": "0C09015C",
+          "match": true
+        },
+        {
+          "address": "8004C610",
+          "actual": "0C090165",
+          "expected": "0C090165",
+          "match": true
+        },
+        {
+          "address": "8004C700",
+          "actual": "0C09016E",
+          "expected": "0C09016E",
+          "match": true
+        },
+        {
+          "address": "800BE860",
+          "actual": "0C090264",
+          "expected": "0C090264",
+          "match": true
+        }
+      ],
+      "matches": 19
+    }
+  }
+}

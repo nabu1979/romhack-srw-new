@@ -11,10 +11,10 @@
 1080×2272の同画面2枚を比較。主な外枠色は RGB(206,206,58)/(148,148,0)/(82,82,0)/(41,33,0) から (97,102,110)/(50,55,63)/(29,34,42)/(16,21,29) へ。PS1の色量子化に合わせる場合も陰影段階を保持する。これは参考画像の比較であり、ゲームパレットの同定・共有の証明ではない。
 
 ## 調査中の具体候補
-実v011 BOOTには元画像4色と一致するBGR555+bit15の4語 `9F39 8252 814A 8085` が `800B1E04..800B1E0A` に連続する。8byteの最小候補だが、現時点でconsumer/他glyph共有は未確定、まだ変更していない。callback5/D6C64のsheet描画・palette初期化・各window利用者を追う。SRW3前例のtile/CLUT限定同定と枠外pixel不変検査を参照し、アドレス/素材は流用しない。
+実v011 BOOTには元画像4色と一致するBGR555+bit15の4語 `9F39 8252 814A 8085` が `800B1E04..800B1E0A` に連続する。8byteの最小候補だが、当初はconsumer未確定だったが、下記の原描画と本人2state照合により限定候補を検証した。callback5/D6C64のsheet描画・palette初期化・各window利用者を追う。SRW3前例のtile/CLUT限定同定と枠外pixel不変検査を参照し、アドレス/素材は流用しない。
 
 ## 現在の固定基準
-v011配布SHA `c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834` をDrive全4part/ZIPCRC/CHD hashで復元。元dataと媒体は変更せず保持。今回のexecutorで旧作業dirが存在しなかったためrepo全379blobをGit SHA照合で復元した。実装・全画面・新媒体は未完。
+v011配布SHA `c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834` をDrive全4part/ZIPCRC/CHD hashで復元。元dataと媒体は変更せず保持。今回のexecutorで旧作業dirが存在しなかったためrepo全379blobをGit SHA照合で復元した。v012候補は8byte配色変更とwrapper CRC期待値更新のみ。全画面実操作の網羅は未完。
 
 ## 8byte候補と確認済み範囲（18:36 UTC）
 元0E00 initializer BEDB0がB0C40相対tableからpalette B1DF8を解決し512Bを共通source+E00へcopy、元CLUT uploadは行487へ送る。WN4b B0DA0のglyph slot0を共通sheetに展開する。外枠はbank0 indices6..9。本人見本をPS1 5bitへ最寄り量子化し `B58C A0E6 9484 9062`（RGB99/99/107、49/57/66、33/33/41、16/24/33）へ置換する候補を作った。残り252palette語・全glyph/geometryは不変。
@@ -30,3 +30,9 @@ v011配布SHA `c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834`
 
 ### 攻撃側決定本文の追加限定根拠
 MAP80117312→menu0C/action3→DFEEC→DA9A8(0C03)→script800B3180。AUTO解除後も、31B7..31BFはF1 base0→F4 foreground1/background0→F7 textmodeを指定し、本文は動的font rendererの色1/0を使う。この本文の色は変更4indicesではない。全122glyphについてAUTOと明示同bankの244 native callsが一致した。一方、実動的queueの変数/数値と他画面のoverrideを未取得stateで仮定しない。表示中state待ちとし、この資料だけで全画面適合や新媒体完成を宣言しない。
+
+## 本人の2実stateによる検証（現行、19:00 UTC）
+依頼に応じて渡された2stateを実スクリーンショットで識別：1は上下顔付き会話、2はインターミッション（左メニュー・見出し・中央情報・下説明）。両方の全81,920B residentと公開済み19hookはaccepted v011と完全一致した。
+実source paletteとVRAM CLUT487が一致。実8bpp sheetの変更4indicesは会話6,016pixel、intermission8,384pixel。変更を含む438個の8×8cellは元枠glyphの64pixel索引と全一致（元flip許容）、不明cell0。本文/数字/顔を古いRAM tilewordから推定せず、描画後に残る実VRAMと元glyphを照合した。両framebufferで変更maskと元色が一致し、mask外に同4色pixelは0。内線・濃紺内部・文字・顔・背景はこの2画面で不変。intermission背景record3は別CLUT486である。
+比較画像は保存済みnative VRAMの索引を使ったパレット差替え再構成であり、エミュレータ再開のスクリーンショットではない。親担当と実pixelを視認し、本人見本の控えめなグレーと銀内線維持を確認。未使用menu/選択状態/上書きまで実操作を網羅したとはしない。
+[実state監査](WINDOW_FRAME_ACTUAL_STATES_AUDIT.json)。候補の本体8byte/CRC期待値のみを固定し、統合v012試用媒体の生成・最終検証へ進む。v011本人受入基準を保持し、新色の本人受入は未確認。

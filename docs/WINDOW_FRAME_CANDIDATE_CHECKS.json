@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_CANDIDATE_VERIFIED_SHARED_DYNAMIC_TEXT_SCOPE_PENDING_NO_MEDIA_BUILD",
+  "status": "PASS_TWO_CAPTURED_SCENES_CANDIDATE_FROZEN_MEDIA_BUILD_IN_PROGRESS",
   "baseline": "v011 user accepted",
   "source_hashes": {
     "tools/window_frame_target.py": "87eb2fe5a0a29b3c025cb0740cc11530185117f6250ce222ece49dcb3ad9e765",
@@ -102,8 +102,8 @@
     "CHD_built": false
   },
   "pending": [
-    "Visible v011 dialogue and intermission/menu state for dynamic font/tile-bank consumers",
-    "All same-design screen/inner silver/text/portrait noninterference actual-state and later user trial",
-    "No allscreens acceptance or new distribution yet"
-  ]
+    "Final CHD and actual-extracted strict boot/roundtrip/part verification",
+    "User runtime trial; two captured scenes do not cover every menu/selection/override"
+  ],
+  "actual_state_audit": "WINDOW_FRAME_ACTUAL_STATES_AUDIT.json"
 }
