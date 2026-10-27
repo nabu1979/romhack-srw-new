@@ -1,49 +1,43 @@
-# 第1話ボルテスV合体：中間場面だけの短縮
+# ボルテスV合体：中間場面だけの短縮
 
-## 本人の指定（2026-10-27）
+## 現行要件
 
-出典 `slack:D0CB4KXATJS:1792986354.615719:1793079616.646359`。本人が説明した3場面のうち **2だけをカット**する。
+本人 `1793079616.646359` が、第1話冒頭の演出を以下の3場面として指定した。
 
 1. 先頭機のフェードインから5機が順番に集合し、「ボルトイン」の音声へ進む：保持。
-2. 先頭から順に5機が結合し、白転する中間場面：カット対象。
+2. 先頭から順に5機が結合する中間場面：カット。
 3. 合体後のボルテスVが表示され、元MAP/会話へ戻る：保持。
 
-追加指示 `1793080298.776069`「白転はどちらかのみ残してね」に従い、**ボルトイン音声→白転1回→合体後表示**とする。2回の白転を連続して残さない。どちらの白転処理を使うかは素材準備/タスク遷移の安全条件に基づいて選択する。
+追加指示 `1793080298.776069`「白転はどちらかのみ残してね」に従い、**ボルトイン音声→白転1回→合体後表示**とする。さらに `1793081756.994129`「演出の識別だけでいいよ」に従い、**話数・scenario・VM callerで制限しない**。同じ演出が別場面で再利用されても対象とし、異なる演出には適用しない。高速化cache、戦闘結果skip、UI/BGM素材変更とは独立した変更。
 
-高速化cache、戦闘結果skip、UI/BGM素材変更とは独立した変更。第1話冒頭の対象演出以外の合体や他話には適用しない。既存戦闘skipを丸ごと適用しない。
+## 原資源と境界
 
-## 現在地
+[本人の白転2stateと原資源の監査](VOLTES_SCENE_BOUNDARY_AUDIT.json)。本人 `1793080230.055999` はstate1を「②直前の白転」と指定。state2は会話で②→③白転として依頼したものだが個別の本人断定とは分ける。両resident64KiBはv006と一致。
 
-原 `BATTLE.LZB` の通常入口 `80116450` は資源読込み/task起動列で、上記の見た目3場面と対応するscript/scene IDはまだ同定していない。ファイル一覧に専用Voltes名がないことは、特定のBTT演出IDを裏付けない。現時点ではproductionコード・媒体を変更していない。
+- `BTT/A200_2FF.BIN` offset1000/packed65Dを展開した2673B全体と、両stateの演出script `80190000` が一致。
+- `SCEDATA.BIN` table index1の展開7473B全体も両stateに一致。原caller `801E1BA1` がliteral animation0200を設定する。
+- [全128登録scenarioの限定参照調査](VOLTES_SCENARIO_REFERENCE_AUDIT.json)では、対象0200の指定は実stateで確認した第1話1箇所のみ。他話再利用は発見していない。未確認の再利用を事実として扱わない。現行実装は本人の指示どおり、このcallerへ依存しない。
 
-②に③の素材準備、音声完了待ち、白転/タスク退役が含まれる可能性を排除できていないため、単なるIP飛越しは実装しない。本人から白転境界の2stateを受領。本人 `1793080230.055999` は1を「②直前の白転」と指定。2は会話上②→③白転として依頼したものだが、本人の個別位置断定とは分ける。両stateのresident64KiBはv006と一致。mainVMは同一BATTLE待機、graphics task0のIPが801901A5→801901FAへ進むことから、局所演出task内の境界として解析中。通常battle VM93と同じ入口とは扱わない。state本体やゲーム素材はrepoに保存しない。
+元task `801901A1` から `801901E1` へ渡すことで、①の音声完了待ち・最初の白転・cleanupを保持し、②の資源/結合task/待機と第二白転を通らず、③自身の準備へ接続する。
 
-## 変更前に閉じる条件
+## 必要な③準備と白転
 
-- 第1話対象と①/②/③の実script・発行元・task所有者を元コードとstateで対応付ける。
-- ①の集合・音声完了を維持し、白転を1回だけにして③へ接続する。③の必要素材/状態準備は残す。
-- ②の表示専用処理と後続必須の準備/退役/復元を区別する。
-- ③の表示と元MAP/会話への正規帰路、音声・BGM・資源寿命を維持する。
-- 対象外/不一致は原演出。別commit・別検証で記録し、cacheの成功を本変更の検証に流用しない。
+③はgroup0/1/2を再設定する。元1Aが子の生成座標を指定し、最初の背景子は表示前E0で自分の位置を上書きする。親task0の位置をそのまま継承するという説明は誤りで、原命令に基づき訂正済み。
 
-実画面境界・変更後の見た目は未確認。媒体化は境界と安全遷移の根拠が揃った後に判断する。
+共通slot12は背景スクロールの位置/速度を持つ。②を削った経過時間分を固定座標で注入せず、①から自然に継続し、③の元BE速度指定を通す。元③と全pixelの位相一致は主張しない。本体位置・背景の自然な継続は実試用で確認する。
 
-## 原資源との対応（限定source監査）
+③準備には資源readとは独立した元20tick待機 `80190242` があり、白解除 `80190258` より前にある。元task更新倍率1..19（本人stateは2）だけを許可し、即readyでも同callbackで待機を全消化して白転が消えない条件を維持する。新しいdelayや白転命令は足さない。実画面の提示時間は未計測。
 
-[境界監査](VOLTES_SCENE_BOUNDARY_AUDIT.json)で、`BTT/A200_2FF.BIN` のoffset1000/packed65Dを展開した2673B全体と両stateの `80190000` が一致。SCEDATA table index1の展開7473B全体も両stateに一致し、元caller `801E1BA1`（return `801E1BA6`）がanimationID0200を設定する。
+## 実装方式と検証境界
 
-最小の分岐候補はtask `801901A1` → `801901E1`。元graphics02/相対003Fの3byte相当で、①の音声完了待ち・最初の白転・cleanupを保持し、②の資源/結合task/待機と第二白転を通らず、③自身の資源準備へ渡す。これは**未実装の候補**である。
+[source接続checkpoint](VOLTES_SCOPED_CUT_CHECKPOINT.json)。元graphics20関数表1語だけをresident wrapperへ接続し、共通原handler/primary7F02は変更しない。[原dispatch ABI監査](VOLTES_HOOK_ABI_AUDIT.json)を基に以下を照合する。
 
-③はgroup0/1/2を再設定し、②専用group3/4へのvisible参照は現在の限定範囲で見つからない。ただしFEにはtask終了/yield副作用があり、BEは共通slot12の座標/速度を変える。③は速度を再設定するが、②の時間経過で蓄積された位置が③背景へ与える影響は閉じていない。単に両白stateのtask0がIP以外同一だから安全とは結論しない。
+- 当該演出script全体CRC、animation0200とdescriptor identity。
+- 正確なscene2 operand、元graphics dispatch呼出し、task0/元pool/owner profile。
+- 白状態と、上記の更新倍率安全条件。
 
-同資源が別話で再利用されても変更しないよう、第1話scenario identity・元caller/prefix・animation・正確なtask/siteの認証が必要。archive全体への無条件patchは採用しない。原handlerでの限定分岐と、復号後局所patchの寿命/復元を比較している。白転回数や見た目、GPU/SPU同時進行は未検証。
+一致時は次pointerを③準備へ返すだけ。不一致は全入力registerを戻して原handlerへ。script/archive、taskIP保存欄、音声flagを変更しない。話数、scenario本文CRC、VMroot/VMprefix、呼出し元parameterの照合は現行仕様から除去した。別scenario/VMcallerでも同演出を受理するテストを追加した。
 
+16局所/loaderテストを確認。元dispatch→helper→③の元resource handler入口、各guard拒否、全register/HI-LO/stack、cold init/13word全preimage後の公開を検証した。完全なopening再生ではなく、本人RAMの明示されたopcode境界からの原命令モデルである。battle/cache全回帰は実行中。
 
-## 限定wrapperのsource統合
-
-[現在の配線と検証境界](VOLTES_SCOPED_CUT_CHECKPOINT.json)。元graphics20関数表の1語だけをresident wrapperへ接続し、共通原handler/primary7F02は変更しない。[原dispatch ABI監査](VOLTES_HOOK_ABI_AUDIT.json)に基づき、正確なtask/site/caller/scenario全体・script全体・VMprefix/overlay/animation/descriptor/白状態の一致時だけ次pointerを③準備へ返す。不一致は全入力registerを戻して原handlerへ。script・archive・taskIP保存欄・音声flagは変更しない。
-
-③背景のslot12は元スクロールを①から継続する。③本体の座標はtask0位置の継承ではなく、元1A global指定→子生成、および最初の背景子のE0明示座標で設定されることを訂正確認した。②の所要時間を再現する座標固定注入は行わない。実見た目/GPU/SPUと単一白転のframe提示は別検証であり、sourceモデルを本人確認と扱わない。候補は未配布で、battle/cache全回帰を実行中。
-
-
-③準備には元20tick待機（80190242）があり、白解除（80190258）より前に位置する。元task更新倍率を1..19（本人stateは2）へ限定して、素材が即readyでも同callback内で待機を消化して白転が消えない条件を設けた。倍率不一致は原演出へ戻す。実画面の白提示時間は未計測であり、追加の白転/delay命令は入れない。
+**未配布・実画面未確認。** ①集合/声→白転1回→③本体/元MAP会話の見た目、GPU/SPU同時進行・task退役は本人試用で別に確認する。cacheの成功をこの演出の成功に流用しない。ゲーム素材・state本体はrepoへ保存しない。

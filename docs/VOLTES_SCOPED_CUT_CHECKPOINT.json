@@ -1,21 +1,21 @@
 {
   "status": "SOURCE_INTEGRATED_NATIVE_BOUNDARY_PASS; full regressions running; no media",
-  "core_sha256": "0491f913367bd5346f921bda75bfd9d8a8159d4a0737a60486b617ab4e5228fb",
+  "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
   "component": {
     "base": 2149644624,
-    "bytes": 960,
-    "sha256": "40f02e9475118229f656a312b79390f5798a97fb8efee169dba321fd4550c2c2",
-    "crc32": "37ce592d",
+    "bytes": 684,
+    "sha256": "7b551ed814f62c36417ab14672474244a6917d78d2791283debd0b4eb70787c3",
+    "crc32": "4a0ca437",
     "labels": {
       "entry": 2149644624,
-      "fallback": 2149645508
+      "fallback": 2149645232
     }
   },
-  "free_code_bytes": 160,
+  "free_code_bytes": 432,
   "hooks": 13,
   "new_hook": "800FCFAC graphics20 table word -> bounded helper; original800EDB60 unchanged",
-  "runtime_patch": "No archive/script/task/global mutation; return next pointer only for exact first-episode identity",
-  "tested": "15 tests PASS: 20 scalar guards, tick range1..19/reject0+20+255,2completeCRC mismatches,unknowncall ABI/native dispatcher\u2192originalscene3 resource entry,linker/coldinit/preimage/loader contract",
+  "runtime_patch": "No archive/script/task/global mutation; exact animation identity + scene2 task boundary only. No episode/scenario/caller restriction per user1793081756.994129.",
+  "tested": "16 tests PASS:12scalar identity/safety guards,tick1..19/fullscriptCRC,independent episode/scenario/VMcaller/parameter changes still admitted,native dispatcher\u2192scene3 resource,ABI/linker/coldinit/13word publication",
   "limits": [
     "White/GPU/SPU/frame scheduling not executed",
     "Native dispatch begins at explicit opcode boundary using captured RAM, not full opening replay",
@@ -23,9 +23,9 @@
     "Full battle/cache regressions running on this exact core"
   ],
   "source_sha256": {
-    "tools/voltes_scene2_cut.py": "667cfa1f62f9a2b248e708dcef65ff6cb7d602246fa03ec55d1532ecc3c0e031",
-    "tools/test_voltes_scene2_cut.py": "25a964e88dfa7b2b4acf428a0fd4e20d470f7dba23f34d905fc6cdc52a5bca56",
-    "tools/skip_component_layout.py": "d91cf2ee420aa37bc872bdad8811471e728397d8930c3f467b503bd9386f364e",
+    "tools/voltes_scene2_cut.py": "32030d008f93608be74eda6979c17e94d75e3dc2a888db850142922b9f09fa44",
+    "tools/test_voltes_scene2_cut.py": "76d252e115965788b7cc203c7111193512863d8acaa88dfd455f42d8ba1e244d",
+    "tools/skip_component_layout.py": "593b9415f57ee0f4432282e032c18599c557a8b4b5f649c0aae62e343479d322",
     "tools/skip_full_resident.py": "16274dab6b8ff132996ae679db5a4d7d4476dc4f5c3a95d97f84c50d4c7ed147",
     "tools/test_full_skip_candidate.py": "e25fa3928ec50d93bcf474c1b609ca5a761cb769ba20a9fed35f384af1112e7f",
     "tools/test_skip_component_layout.py": "e6ca32b983b668671317b960fc317639d7f7835c23d5e3a40ef2799085a48f9e",

@@ -35,11 +35,17 @@ class ScopedCutTests(unittest.TestCase):
   self.assertEqual(m.r,expected)
   self.assertTrue(all(r[29]-cut.FRAME<=a<a+n<=r[29] for a,n,_ in m.writes))
   return m.pc==r[31]
- def test_exact_episode_branch_and_immutable_sources(self):
+ def test_exact_animation_branch_and_immutable_sources(self):
   m=self.fixture();self.assertTrue(self.call(m))
   for address,n,_ in cut.SOURCES:self.assertEqual(bytes(m.get(address+i,1)for i in range(n)),self.ram[address&0x7fffff:(address&0x7fffff)+n])
   # No task/script/white/voice flag mutation; only result pointer changes.
   self.assertEqual(m.get(0x800695F4),int.from_bytes(self.ram[0x695f4:0x695f8],'little'))
+ def test_episode_scenario_and_VM_caller_do_not_restrict_animation(self):
+  m=self.fixture()
+  for address,width in ((0x8007253C,4),(0x800FDC48,4),(0x800FDC4C,4),(0x800FDCF4,4),(0x800FDCA8,4),(0x800FDCAC,4),(0x800FEC0F,1),(0x80101750,4)):
+   m.put(address,m.get(address,width)^1,width)
+  m.put(0x801E0010,m.get(0x801E0010,1)^1,1)
+  self.assertTrue(self.call(m))
  def test_every_identity_guard_falls_back(self):
   m=self.fixture()
   for address,value,width in cut.GUARDS:

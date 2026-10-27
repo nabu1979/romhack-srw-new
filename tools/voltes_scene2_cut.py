@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-"""Scoped graphics-op20 branch candidate; no asset/script mutation.
-Not integrated: exact episode/task/source guards precede the original scene3
+"""Animation-identified graphics-op20 branch; no asset/script mutation.
+Exact animation/task/source guards precede the original scene3
 preparation. Any mismatch tail-calls the untouched native handler.
 """
 from resident_loader import Asm,need
@@ -11,17 +11,15 @@ TARGET=0x801901E1
 TICKS=0x801028B0
 SAVED=('v0','a0','a1','t0','t1','t4','t7','ra')
 FRAME=32
-# CRCs bind the complete original first-episode scenario and animation script.
-SOURCES=((0x801E0000,7473,0x2D0290AA),(0x80190000,2673,0xA44CB232))
+# Complete original animation script only: no episode/scenario/caller restriction.
+SOURCES=((0x80190000,2673,0xA44CB232),)
 
 GUARDS=(
- (0x8010289C,2,4),(0x8007253C,0x80072540,4),
- (0x800FDC48,0x80073DAE,4),(0x800FDC4C,0x7F,4),
- (0x800FDCF4,2,4),(0x800FDCA8,0x800736BE,4),(0x800FDCAC,0x801E1BA6,4),
- (0x800FDC6E,0x200,2),(0x80101750,12,4),(0x800FEC0F,1,1),
+ (0x8010289C,2,4),(0x800FDC6E,0x200,2),
  (0x80116328,0x80069504,4),(0x80069504,0x80A00700,4),(0x80069508,0x07000001,4),
  (0x800FE004,0x7FFF0100,4),
- (0x80101CB0,2,4),(0x80101CB4,0x1000,4),(0x80101CB8,0x65D,4),(0x80101CBC,0,4),(0x80101CC0,0,4),(0x80101CC4,0x80190000,4))
+ (0x80101CB0,2,4),(0x80101CB4,0x1000,4),(0x80101CB8,0x65D,4),
+ (0x80101CBC,0,4),(0x80101CC0,0,4),(0x80101CC4,0x80190000,4))
 
 def generate(base,crc_entry,guards=GUARDS):
     need(base%4==0 and crc_entry%4==0,'Aligned code entries')

@@ -172,7 +172,7 @@ def generate():
       'links':{'postdecode_player_target':aa.labels['player'],'bridge_adapter_observe':aa.labels['observe'],'bridge_adapter_reset':aa.labels['reset'],
                'bridge_old_dispatch':oa.labels['dispatch'],'bridge_old_root':oa.labels['root'],'bridge_old_restore':oa.labels['restore']},
       'map_epoch_address':ADDR['postdecode']+post.EPOCH,'asset_cache_enabled':True,
-      'voltes_scene2_cut':{'entry':vs.labels['entry'],'table_hook':voltes.HOOK,'original_handler':voltes.ORIGINAL,'site':voltes.SITE,'target':voltes.TARGET,'scope':'first episode animation0200 exact scenario/script/task; one white'},
+      'voltes_scene2_cut':{'entry':vs.labels['entry'],'table_hook':voltes.HOOK,'original_handler':voltes.ORIGINAL,'site':voltes.SITE,'target':voltes.TARGET,'scope':'animation0200 exact script/task/scene2; any episode, one white'},
       'ready_address':ADDR['postdecode']+post.READY,'texture_rect':[322,8,60,240],
       'unlinked':['complete init/CRC/readiness publication',
                   'BOOT/MAP hook publication and original preimage verification','actual GPU/gameplay acceptance'],
