@@ -1,0 +1,80 @@
+{
+  "schema": "srw-new-integrated-v011-delivery-v1",
+  "status": "DELIVERED_AWAITING_USER_TRIAL",
+  "accepted_baseline": "v010",
+  "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v011_TEST_20261027T1058",
+  "files": [
+    {
+      "name": "SRW_NEW_INTEGRATED_v011_TEST.zip.001",
+      "bytes": 74453552,
+      "sha256": "1c7f2ca58079ecd63237fd15eba92695c55729cc02175469bc0c1bf8e9a7b9a0"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v011_TEST.zip.002",
+      "bytes": 74453552,
+      "sha256": "426f9478f7d8db0992f4d8f06d73ba1864d9e34452202799716643138f203423"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v011_TEST.zip.003",
+      "bytes": 74453552,
+      "sha256": "d2111894192454c532853235e0f2e0198bdfca774d33410774a01d881bfcf5b3"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v011_TEST.zip.004",
+      "bytes": 74453552,
+      "sha256": "afecce366b539ed099f440e682617abb14cbd43a6c52f37e9c088437c6fe6240"
+    }
+  ],
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 2530,
+    "sha256": "4e29b6202f3e9bfd7d7a06f6aed985ba94505850e0cd8ec08bb9a7885e5c2774"
+  },
+  "archive": {
+    "name": "SRW_NEW_INTEGRATED_v011_TEST.zip",
+    "bytes": 297814208,
+    "sha256": "23ecf042e0767fa58850c4f7014a557d545c5db02a7b83bc25686cbb15970601",
+    "md5": "4a2bbf4976464c801da53cb0916f5bdd"
+  },
+  "CHD": {
+    "name": "SRW_NEW_INTEGRATED_v011_TEST.chd",
+    "bytes": 297814030,
+    "sha256": "c347f9b72eb04dca909a276606f920edf7302aa954faeb50337093d297f5a834",
+    "md5": "3e7b640904bee50664084f42eda9b3f3"
+  },
+  "source_evidence_commit": "12124faf155ad192e0e4216994dc2193dd98f919",
+  "core_sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491",
+  "validation": {
+    "Drive_all_parts_manifest_full_readback": true,
+    "ZIP_CRC_actual_extracted_CHD_hash": true,
+    "CHD_verify_both_track_full_byte_roundtrip": true,
+    "EDC_ECC_changed_sectors": 4109,
+    "other_original_owner_contents_unchanged": 71,
+    "ISO_NEWCORE_logical_bytes": 81920,
+    "old_v010_executable74400_and_two_music_data_unchanged": true,
+    "actual_embedded_native_CRC_init_once_flush_twice_hooks": 19,
+    "strict_fault_cases_all_zero_hooks": 14,
+    "media_report_sha256": "3d912213a0842142032ce68f11dfed3e6054143fcf229812519ddd0203806e31",
+    "actual_startup_report_sha256": "b559809bc21a56c767b412355e6548726ae2d1ee3adee5859620e3c8a871e51b"
+  },
+  "independent_review": {
+    "source_and_wrapper_regeneration_match": true,
+    "early_test_methods": 23,
+    "strict_conditions": 15,
+    "noowner_and_invalidation_ABI_cases": 6,
+    "noowner_final_adapter_cases": 4,
+    "queued_square_twice_request_sequences": [
+      1,
+      1
+    ],
+    "scope": "bounded generated-code/model review, not live BIOS/gameplay"
+  },
+  "change": "Player Circle/Square input buffered during original battle music preparation; consumed once at original final confirmation. Cancel/context changes invalidate. No BGM reorder or added SE.",
+  "limits": [
+    "v011 early input actual gameplay not yet tested; v010 remains accepted baseline.",
+    "BIOS pad IRQ update and samples between passive polling points remain unmeasured; no zero-loss guarantee.",
+    "BIOS I/O, timing and GPU/SPU model boundaries are not real-device acceptance."
+  ],
+  "Colab_resumed": false,
+  "runtime_verified": false
+}
