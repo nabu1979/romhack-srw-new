@@ -22,4 +22,4 @@
 | BGM配置 | 2曲本人試聴確定。2表以外BOOT不変、SEQ10/45同byteだけalias、SE_SEQ内容不変で移設。virtual ISO3file全byte一致 | 実ゲームのBGM/SE呼出、全場面SPU空き/fragmentationは未確認 |
 | 実速度 | warm要求で原reader呼出1→0を確認 | モデル命令数/CD要求数を秒数やゲーム速度率としない |
 
-2曲の試聴同定合格はゲーム内load/play合格ではない。配布前は媒体EDC/ECC・CHD両track roundtrip・分割readbackを別に閉じる。本人試用は2曲の再生、曲切替→同曲への再訪、元SEと既存skip/合体の確認が対象。元v007は保持する。
+2曲の試聴同定合格はゲーム内load/play合格ではない。v009の媒体EDC/ECC・CHD両track roundtrip・分割readbackは[配布記録](MUSIC_CACHE_V009_DELIVERY.json)で閉じた。本人試用は2曲の再生、曲切替→同曲への再訪、元SEと既存skip/合体の確認が対象。元v007は保持する。

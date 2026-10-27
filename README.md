@@ -101,4 +101,4 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## 音楽raw cache＋確定2曲の統合候補
 
-SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人受入基準は引き続きv007で、これは未配布・実音声未確認の候補。BOM単独v008は保留。
+SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人受入基準は引き続きv007で、[v009 TEST](docs/MUSIC_CACHE_V009_TRIAL.md)として分割納品・全読戻し済み、実音声は本人試用待ち。BOM単独v008は保留。

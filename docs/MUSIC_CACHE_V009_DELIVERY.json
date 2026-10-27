@@ -1,0 +1,85 @@
+{
+  "schema": "srw-new-music-cache-v009-delivery-v1",
+  "status": "DELIVERED_TEST_WAITING_USER_RUNTIME",
+  "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_MUSIC_CACHE_v009_TEST_20261027T0908",
+  "files": [
+    {
+      "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.zip.001",
+      "bytes": 74453205,
+      "sha256": "02781c3d5d1ac688b8530ca118946f583cb1480057ec825df3bdc360de51bb32"
+    },
+    {
+      "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.zip.002",
+      "bytes": 74453205,
+      "sha256": "aafecdd6f23794914c521a2ace9c93ae4869b716922166a65457d202842a28d4"
+    },
+    {
+      "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.zip.003",
+      "bytes": 74453205,
+      "sha256": "bcbd29ba0f9625eb0f0ff1f3cb403319bf6e8fa43c09df05a64ecd23d3d05e0f"
+    },
+    {
+      "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.zip.004",
+      "bytes": 74453205,
+      "sha256": "31a3a367640987042014085c49dd4a96b5eea644b5468b17cb7f6ace75e8a817"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 2302,
+      "sha256": "aa44ea10bf3fb572cfdd46c2bd1e1754d75f85f813469f41febd1ec3bde99150"
+    }
+  ],
+  "chd": {
+    "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.chd",
+    "bytes": 297812640,
+    "sha256": "8163596057a014b682a2fb8a3ae9dc6344e48bb5bee7fd6dcdd51d1315b780d7",
+    "md5": "ca6ad0568b0766da73ff987620694bd2"
+  },
+  "archive": {
+    "name": "SRW_NEW_MUSIC_CACHE_v009_TEST.zip",
+    "bytes": 297812820,
+    "sha256": "cc6e37b8b0c4cf1ed417d804ebefd69c92726071bc6875432fd112744ab2ad4f",
+    "md5": "7486667b12eac459a0290c09f3a0c070"
+  },
+  "source_commit": "c863587d0987794173ba98ecac3f3bd67f1c5a76",
+  "core_sha256": "df70c88f0dda16c01e2e7271e7fc93b504e3bca8c60d54de67c3fd0e97d0011e",
+  "local_media": {
+    "plan_sha256": "79ff1eee23df26cda98e44402431640934ee99be7e09cdd6145069272a3a2db7",
+    "changed_sectors": 4106,
+    "roundtrip": [
+      {
+        "track": 1,
+        "bytes": 650139840,
+        "sha256": "55e8a20b021b3b1913d513cb09b9f20bc85a8f6f6314af7ac960f9fdaa78226d",
+        "full_byte_compare": true
+      },
+      {
+        "track": 2,
+        "bytes": 32104800,
+        "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+        "full_byte_compare": true
+      }
+    ],
+    "unchanged_owner_contents_count": 71,
+    "named_wrapper_core_target_exact": true,
+    "changed_sector_edcecc": true,
+    "last_sector_exception_unchanged": true,
+    "raw_and_overall_chd_verify": true,
+    "standalone_parent_sha1_zero": true,
+    "source_and_candidate_hash_freeze_unchanged": true,
+    "no_bom_v008_component": true
+  },
+  "drive_readback": {
+    "full_Drive_parts_readback": true,
+    "manifest_bytes_equal": true,
+    "virtual_ZIP_CRC_member_hash": true,
+    "actual_CHD_reconstructed_and_hashed": true,
+    "source_files_unchanged": true
+  },
+  "runtime_verified": false,
+  "limits": [
+    "Actual CD/SPU playback, looping, volume, timing and cache-hit rate not verified.",
+    "Original accepted v007 retained.",
+    "No Colab join; delivered four ZIP parts."
+  ]
+}
