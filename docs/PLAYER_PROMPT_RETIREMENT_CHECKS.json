@@ -1,0 +1,34 @@
+{
+  "status": "SOURCE_MODEL_VERIFIED_UNPUBLISHED_PROMPT_FIX",
+  "source_checkpoint": "6f766cfcce3cc519c477b4562887cd19360b202c",
+  "core_sha256": "d8ae872d659164fb0dd901bb184c674f49f712f79f0cfd29526a537426cb2f89",
+  "aggregate": {
+    "methods": 358,
+    "seconds": 216.54,
+    "skipped": 1,
+    "skip_reason": "private existing Colab helper unavailable; not resumed",
+    "duplicates": "Imported TestCase discovery includes repeats; not independent gameplay scenarios",
+    "success": true
+  },
+  "lifecycle": {
+    "methods": 2,
+    "scenarios": 8,
+    "seconds": 418.073,
+    "success": true,
+    "file": "PLAYER_PROMPT_LIFECYCLE_CHECKS.json"
+  },
+  "targeted": {
+    "new_prompt_tests": 7,
+    "existing_master_tests": 4,
+    "native_hide_show": "V005_CALLBACK5_NATIVE_HIDE_SHOW.json",
+    "native_original_close": "V005_NATIVE_PROMPT_CLOSE_MODEL.json"
+  },
+  "source_hashes": {
+    "tools/skip_presentation_master.py": "c98f9a95b4e371c1f81b4997ff69d63aa695452071fbfd586bc86750af879aae",
+    "tools/skip_component_layout.py": "0a544fbbe9b60f3b3cdbd60a91fb3d84e9608f9a4ab67dc7c0e45da6cf0e472f",
+    "tools/test_player_prompt_retirement.py": "3d8c5ad9e53c743fd62348166e5a8161fc1a11bc008cf9dc351ff784d9008368",
+    "tools/test_full_skip_lifecycle.py": "db7d8d5ec7db9642584e2bcb4cb47c7fc228fd3a34e9f871bac1d00ceee392d3"
+  },
+  "unchanged": "No scene skip/prefence scheduling/original result commit changes; counter hide path unchanged; no explosion/hold/fade modification",
+  "runtime": "v005 partial user success with player UI residue, this fix not yet user-tested"
+}

@@ -1,0 +1,60 @@
+{
+  "status": "bounded read-only explosion visual candidate audit; no implementation",
+  "roots": [
+    {
+      "main": "80119B80",
+      "task_start": "80119B8C",
+      "graphics": "8011B1CD"
+    },
+    {
+      "main": "80119B9E",
+      "task_start": "80119BAA",
+      "graphics": "8011B232"
+    },
+    {
+      "main": "80119BBC",
+      "task_start": "80119BD7",
+      "graphics": "8011B2A9"
+    },
+    {
+      "main": "80119BE9",
+      "task_start": "80119BF5",
+      "graphics": "8011B64D"
+    }
+  ],
+  "root_common": [
+    "longcall8011680A: originalwindow0hide andunit-map31/81; notpurevisual",
+    "shortcallA1B2 ->A17B bindsdescriptor0..3 toassetgroups8/9/A/B then4/5 toC/D; distinctfromHPminimalassets",
+    "2B05 placement;2B01 fixedslot0 startsgraphics;7F0F80wait;31/81;10framehold;return"
+  ],
+  "child": {
+    "confirmed_parents": [
+      "B1CD",
+      "B232",
+      "B64D"
+    ],
+    "common_child": "8011B742 via graphics18 ->native800EA340 taskclone/spawn; nestedchildB762",
+    "opcode7C00": "800F3068 resolvescurrentqueue recipient andlinkedremap; StoreImage521B4 atF3130;LoadImage52150 atF3308",
+    "source_rectangle": "w4halfwords,h16; x=(unit-map spriteIndex<<2)|960; y=(spriteIndex&F0)+256",
+    "destination_rectangle": "effecttexture origin322,8 plusnativeindex/bank offsets; overlapsfutureownedcopy region, mustlease",
+    "opcode7C01": "800F3340; mode0 atchildB75B clearsrecipient/linked-map recordbit16 viaF33AC; mode1sets viaF33E4",
+    "limits": "B2A9 haslargerchildtree/resources; notfullyexpanded; taskitselfnotcertifiedpurevisual"
+  },
+  "not_fade_proof": [
+    "FC05 uses800EFE68 toset task flags25/18..19, notglobalpalettefade",
+    "FD01/FD00 selects tasklocal modebits13..15 via800EA674, notbyitselfglobalfade",
+    "7C13 routes sound80034DFC/34E68",
+    "No explicit proven full-screen fade opcode identified in boundedroots; observedbriefdarkphase stillneedsruntime/source correlation"
+  ],
+  "duplicate_frontier": {
+    "mapweapon": "3D09 queues56 afteractualHP0;type56 AA5B->ABEA3D01->branchselection->root9B80etc",
+    "ordinary": "3D00 once at1779C thenpostcommitqueue33..36+callA7F1 at177EB;type33..36 rootsAC78/AC8F/ACA6/ACBD include3D01 andoriginaleffectbranch",
+    "implication": "Addingownvisualbeforecommit whileleavingstockpostcommitqueueunchanged canrenderdefeateffectagain. Suppressingentirequeue wouldalso suppress3D01 removal andlinked/event branches; mustseparatevisualcompletion tokenfromgameplaycommit ifeverimplemented"
+  },
+  "safe_unknown_boundary": [
+    "Candidatesidentified, no task safe-to-reuse claim",
+    "Newassetgroups8..D, queuebinding, linkedunitmapflag/VRAMrestore andchildretirement unproved",
+    "Original3D00/3D01/rewards/scenario/events remainuntouched andmustexecuteonce",
+    "No hold/fade edits; no gameplaytest"
+  ]
+}

@@ -21,6 +21,6 @@ hideしたframe Fではsequenceを開始せずpending。元mainがFの未送信O
 
 - 追加7＋既存master4の11 component tests PASS。原hideとのhead一致・他bits/他records保持、F/F+1、再開始拒否、owner drift、new admission resetを確認。callbacksは明示fixture。
 - active prompt profileを与えたlifecycleで73frame、first task frame8（hide後）、原3D00一回、load hazard0。元task/VM/commitは実命令、GPU/DMA/CLUTはモデル。callback5実描画は別の上記native診断で扱う。
-- 新core `d8ae872d659164fb0dd901bb184c674f49f712f79f0cfd29526a537426cb2f89` の全体回帰・全8scenarioを実行中。媒体化・本人画面での修正成功はまだない。
+- 新core `d8ae872d659164fb0dd901bb184c674f49f712f79f0cfd29526a537426cb2f89` で全体358 method（import重複あり、Colab helper不在1skip）と全8scenarioがPASS。[検証一覧](PLAYER_PROMPT_RETIREMENT_CHECKS.json)、[lifecycle](PLAYER_PROMPT_LIFECYCLE_CHECKS.json)。媒体化・本人画面での修正成功はまだない。
 
 撃破時HP0→爆発の希望は別の調査。[元MAP兵器の順序](MAP_WEAPON_LETHAL_ORDER.json)は表示後に原commit/scenario/除去を挟むため、敗北root丸ごとの前倒しやhold/fade削除をこの修正へ混ぜない。
