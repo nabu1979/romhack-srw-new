@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_commit": "f9e1f09f18b0faec0a3fbf824c70d7d0929695f7",
+  "chd": {
+    "bytes": 297814029,
+    "sha256": "c25671e8d2aba84688bad91f57c1365c9887378debdf3abafb8f24540dbc3bde",
+    "md5": "226f4a4aaa577c5a255eafc06df9de63"
+  },
+  "plan_sha256": "4c8d182945c3a06fdabf0c3e36bd077842473fc26be9d05c70703c60b76def05",
+  "patch_sectors": 4110,
+  "changed_vs_v011": [
+    284,
+    276287
+  ],
+  "all_other_raw_sectors_and_audio_unchanged": true,
+  "preimages_inverse_original_and_full_output_reread": true,
+  "all_changed_sector_edc_ecc": true,
+  "native_chd_verify": true,
+  "both_tracks_full_byte_roundtrip": true,
+  "actual_embedded_exact": true,
+  "strict_19_hooks_and_14_fault_zero": true,
+  "native_crc_19_hooks": true,
+  "source_candidate_freeze_unchanged": true,
+  "limits": "UI actual-state reconstruction comparison passed per parent; new-media live runtime/GPU/audio not verified.",
+  "local_source_commit": "c28a02125b715479e04aad2c85416e6c36f08cd3",
+  "source_tree": "fd2ace78d515a75dce94bd8ab1de02351eda8a6d",
+  "completion_local_doc_commit": "a707f527c6f4eba7f103db9e2943a8f3beb8f0d4"
+}

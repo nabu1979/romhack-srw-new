@@ -1,0 +1,94 @@
+{
+  "schema": "srw-new-integrated-v012-delivery-v1",
+  "status": "DELIVERED_TRIAL_RUNTIME_ACCEPTANCE_PENDING",
+  "accepted_baseline": "v011",
+  "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v012_TEST_20261027T1900",
+  "files": [
+    {
+      "name": "SRW_NEW_INTEGRATED_v012_TEST.zip.001",
+      "bytes": 74453552,
+      "sha256": "c12c75662889d07ea4b51966843fb8584d1ee58ece38044189dbb37898784ddd"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v012_TEST.zip.002",
+      "bytes": 74453552,
+      "sha256": "426f9478f7d8db0992f4d8f06d73ba1864d9e34452202799716643138f203423"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v012_TEST.zip.003",
+      "bytes": 74453552,
+      "sha256": "d2111894192454c532853235e0f2e0198bdfca774d33410774a01d881bfcf5b3"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v012_TEST.zip.004",
+      "bytes": 74453551,
+      "sha256": "d315c068c4218ad76f9845f0cb1d2cce0d82112c82f6340cc2eaf83410f467f1"
+    }
+  ],
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 2233,
+    "sha256": "f1b4475143d7502344857e01519bfafb88c96d20f19de0e922b7ab675f60b330"
+  },
+  "archive": {
+    "name": "SRW_NEW_INTEGRATED_v012_TEST.zip",
+    "bytes": 297814207,
+    "sha256": "543baf953658ad8bdaac874224dd665a68d214e6593d9f8ac1b7f1fdb5bc9504",
+    "md5": "fd9c99008b438b73c1eb89c29271d385"
+  },
+  "CHD": {
+    "name": "SRW_NEW_INTEGRATED_v012_TEST.chd",
+    "bytes": 297814029,
+    "sha256": "c25671e8d2aba84688bad91f57c1365c9887378debdf3abafb8f24540dbc3bde",
+    "md5": "226f4a4aaa577c5a255eafc06df9de63"
+  },
+  "source_commit": "f9e1f09f18b0faec0a3fbf824c70d7d0929695f7",
+  "actual_state_audit_commit": "1e8c6ae1a4a723710bbb0580f6497b34c1c44b2e",
+  "change": "Four outer-frame palette words (8B); wrapper exact-body CRC expectations updated, no runtime algorithm change",
+  "unchanged": [
+    "All81920resident bytes and19hook contract",
+    "Battle skip/HP-hit-miss/native commit/UI/postcommit join",
+    "HPdecode cache/Voltes scene2cut/music raw cache/two native songs/early confirmation buffer",
+    "All other raw sectors and audio track"
+  ],
+  "validation": {
+    "status": "PASS",
+    "source_commit": "f9e1f09f18b0faec0a3fbf824c70d7d0929695f7",
+    "chd": {
+      "bytes": 297814029,
+      "sha256": "c25671e8d2aba84688bad91f57c1365c9887378debdf3abafb8f24540dbc3bde",
+      "md5": "226f4a4aaa577c5a255eafc06df9de63"
+    },
+    "plan_sha256": "4c8d182945c3a06fdabf0c3e36bd077842473fc26be9d05c70703c60b76def05",
+    "patch_sectors": 4110,
+    "changed_vs_v011": [
+      284,
+      276287
+    ],
+    "all_other_raw_sectors_and_audio_unchanged": true,
+    "preimages_inverse_original_and_full_output_reread": true,
+    "all_changed_sector_edc_ecc": true,
+    "native_chd_verify": true,
+    "both_tracks_full_byte_roundtrip": true,
+    "actual_embedded_exact": true,
+    "strict_19_hooks_and_14_fault_zero": true,
+    "native_crc_19_hooks": true,
+    "source_candidate_freeze_unchanged": true,
+    "limits": "UI actual-state reconstruction comparison passed per parent; new-media live runtime/GPU/audio not verified.",
+    "local_source_commit": "c28a02125b715479e04aad2c85416e6c36f08cd3",
+    "source_tree": "fd2ace78d515a75dce94bd8ab1de02351eda8a6d",
+    "completion_local_doc_commit": "a707f527c6f4eba7f103db9e2943a8f3beb8f0d4"
+  },
+  "drive_verification": {
+    "all5files_full_readback": true,
+    "all_bytes_equal_local": true,
+    "virtual_zip_CRC": true,
+    "member_CHD_sha256": "c25671e8d2aba84688bad91f57c1365c9887378debdf3abafb8f24540dbc3bde",
+    "report_sha256": "70f09201419bad6f7e4c23324dcbef8532028f4234700c4594cff93ae9aa8aca"
+  },
+  "limits": [
+    "Two provided actual screen instances verified through indexed-VRAM palette reconstruction, not emulator replay",
+    "Untested menus/selections/runtime overrides not exhaustively certified",
+    "New-media user runtime acceptance pending; v011 retained"
+  ]
+}

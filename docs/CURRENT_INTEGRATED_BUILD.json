@@ -35,7 +35,7 @@
   },
   "excluded": [
     "Paused BOM raw cache v008",
-    "New outer-frame recolor pending implementation",
+    "Outer-frame recolor not yet promoted from v012 trial",
     "Special Disc transplantation"
   ],
   "build_profile": {
@@ -80,5 +80,13 @@
     "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49",
     "Player Circle/Square buffered in owned battle-music preparation window and consumed once"
   ],
-  "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee."
+  "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
+  "latest_trial": {
+    "version": "v012",
+    "status": "DELIVERED_USER_RUNTIME_PENDING",
+    "delivery_record": "INTEGRATED_V012_DELIVERY.json",
+    "artifact_name": "SRW_NEW_INTEGRATED_v012_TEST.chd",
+    "artifact_sha256": "c25671e8d2aba84688bad91f57c1365c9887378debdf3abafb8f24540dbc3bde",
+    "change": "Outer-frame four-color grayscale; allv011runtimecode/music retained"
+  }
 }

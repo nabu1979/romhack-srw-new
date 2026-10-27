@@ -36,3 +36,6 @@ MAP80117312→menu0C/action3→DFEEC→DA9A8(0C03)→script800B3180。AUTO解除
 実source paletteとVRAM CLUT487が一致。実8bpp sheetの変更4indicesは会話6,016pixel、intermission8,384pixel。変更を含む438個の8×8cellは元枠glyphの64pixel索引と全一致（元flip許容）、不明cell0。本文/数字/顔を古いRAM tilewordから推定せず、描画後に残る実VRAMと元glyphを照合した。両framebufferで変更maskと元色が一致し、mask外に同4色pixelは0。内線・濃紺内部・文字・顔・背景はこの2画面で不変。intermission背景record3は別CLUT486である。
 比較画像は保存済みnative VRAMの索引を使ったパレット差替え再構成であり、エミュレータ再開のスクリーンショットではない。親担当と実pixelを視認し、本人見本の控えめなグレーと銀内線維持を確認。未使用menu/選択状態/上書きまで実操作を網羅したとはしない。
 [実state監査](WINDOW_FRAME_ACTUAL_STATES_AUDIT.json)。候補の本体8byte/CRC期待値のみを固定し、統合v012試用媒体の生成・最終検証へ進む。v011本人受入基準を保持し、新色の本人受入は未確認。
+
+## v012媒体・配布検証
+[統合試用v012](INTEGRATED_V012_TRIAL.md)を保存、全4partとmanifestをDriveから再取得し全byte・ZIP CRC・内包CHD hash一致。実CHD抽出のBOOT/coreで正常19hook公開、14故障条件0hook、元CRC命令検査に合格。CHD nativeverify・両track全byte往復・変更4110sectorのEDC/ECC、v011比較2sector以外不変を確認した。現在の本人受入基準はv011のまま、新色v012の試用結果を待つ。
