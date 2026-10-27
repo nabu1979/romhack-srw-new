@@ -1,0 +1,28 @@
+{
+  "status": "local component and linker verification; full integration still in progress",
+  "success": true,
+  "method_count": 37,
+  "elapsed_seconds": 11.678385972976685,
+  "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+  "source_sha256": {
+    "tools/postcommit_runtime_contract.py": "bc92655329a39ef3beaecfebeddd20073cc5d5d4b4598a442ca2dc04cce123b3",
+    "tools/postcommit_join_native.py": "9df58f958c12b8aac0328b0c6f8595ff4bebfc1e67a90f944357b53d7eeb7cc8",
+    "tools/postcommit_join_model.py": "e0e69952cab340385a23b7142c26b4f3d320a482a6af660684dab49487f30043",
+    "tools/postcommit_dispatch_wrapper.py": "ef46721bc14102ec03edbaf5ccc1e379bdceeb85b15f30a3a4d13602a876938e",
+    "tools/postcommit_resource_guard.py": "ee1f553ebea1d97f7f4426b6ab6b200fbd58d6d5387e0582d0410b2a04818881",
+    "tools/test_postcommit_runtime_contract.py": "d5850d423e2546afb405ef370b898586eb3544144edc763e1749acf3545019f1",
+    "tools/test_postcommit_join_native.py": "96a2febd3dfb3b685025ab9edd970013a38b8541ad168d284c52e4707123d786",
+    "tools/test_postcommit_dispatch_wrapper.py": "0ea5a5d6ad36508e289e8508c2842dcbe7f6b85cafd52bf29cd00926e4beae2a",
+    "tools/test_postcommit_join_model.py": "e13f568d5d90089e4af17568bb55f0122ef907866b51601542bac42c2a034b3a",
+    "tools/test_postcommit_resource_guard.py": "3ad3c679c83b7b7c20569d596c75797a8d140d4fce7aef79300e76d149ff7cfb",
+    "tools/skip_component_layout.py": "168fe0e78486c2ba51a61b83de7887deaeb80c05f50ee1a17f5fb4cc765bc6a1",
+    "tools/skip_display_gate.py": "6be09455a13904db3da42aa4c3dd05005585e3c92087afa51436d1095bb05f7c",
+    "tools/skip_full_resident.py": "48ce7d0024e7b7ac7632cc01c5f614492f74a189f8a26551b597d978042afb07"
+  },
+  "limitations": [
+    "Token unit resource callbacks are mock; resource helper synthetic positives and actual preprompt negative distinguished.",
+    "GPU restore state contract cross-check executes real generated GPU transaction/native primitives with explicit DMA model, not hardware.",
+    "First one-player linked HP/restore/commit/join model passed; four-route/lethal and full regression pending.",
+    "No new media or user gameplay success for this source."
+  ]
+}

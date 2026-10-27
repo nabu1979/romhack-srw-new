@@ -24,12 +24,17 @@ import skip_presentation_master as master
 import skip_presentation_controller as controller
 import skip_display_gate as gate
 import skip_frame_service as frame_service
+import postcommit_resource_guard as join_resources
+import postcommit_runtime_contract as join_ownership
+import postcommit_join_native as join_token
+import postcommit_dispatch_wrapper as join_dispatch
 CODE=0x80200000;CODE_END=0x80210000;END=0x80231000
 ADDR={'old':0x80210000,'adapter':0x80211000,'controller':0x80211100,
  'gpu':0x80211200,'lease':0x80211400,'asset':0x80211800,'task':0x80211900,
  'postdecode':0x80211a00,'master':0x80211b00,'seal':0x80211c00,
  'sequence':0x80211d00,'transaction':0x80211e00,'actors':0x80212400,'snapshot':0x80212000,
  'refresh':0x80212080,'plan':0x80212100,'scripts':0x80212200,
+ 'join_token':0x80212700,'join_resources':0x80212800,
  'packed':0x80213000,'decoded':0x80218000,'pool':0x80223000,'backup':0x80229000}
 
 def validate_spans(spans):
@@ -101,9 +106,19 @@ def generate():
     add('event_sequence',sr);ma=add('presentation_master',mr)
     cc={name:ma.labels[name]for name in controller.NAMES}
     ca=add('presentation_controller',controller.generate(cursor,ADDR['controller'],cc))
+    jr=add('postcommit_resources',join_resources.generate(cursor,ADDR['join_resources'],na.labels['admit'],
+        lease_state=ADDR['lease'],asset_state=ADDR['asset'],packed_ptr=ADDR['packed']))
+    jo=add('postcommit_ownership',join_ownership.generate(cursor,controller=ADDR['controller'],master=ADDR['master'],
+        transaction=ADDR['transaction'],gpu=ADDR['gpu'],lease=ADDR['lease'],task=ADDR['task'],sequence=ADDR['sequence'],
+        ready=ADDR['postdecode']+post.READY,capture=jr.labels['capture'],check=jr.labels['check']))
+    jt=add('postcommit_token',join_token.generate(cursor,ADDR['join_token'],jo.labels['capture'],jo.labels['check'],
+        root_field=0x8007253C,ready_address=ADDR['postdecode']+post.READY))
+    jd=add('postcommit_dispatch',join_dispatch.generate(cursor,observe=jt.labels['observe'],reset=jt.labels['reset'],
+        resource_clear=jr.labels['clear'],bridge={n:components['receipt_bridge']['labels'][n]for n in ('dispatch','root','restore')}))
     dg=add('display_gate',gate.generate(cursor,ADDR['controller'],components['presentation_controller']['base'],
                                      ma.labels['integrity'],0x800FE024,scheduled=True,
-                                     cleanup_states=(ADDR['transaction'],ADDR['gpu'],ADDR['lease'],ADDR['task']),sequence_state=ADDR['sequence']))
+                                     cleanup_states=(ADDR['transaction'],ADDR['gpu'],ADDR['lease'],ADDR['task']),sequence_state=ADDR['sequence'],
+                                     join_mint=jt.labels['mint'],join_reset=jt.labels['reset']))
     fs=add('frame_service',frame_service.generate(cursor,ADDR['controller'],dg.labels['owner_check'],
                                                 ma.labels['integrity'],ca.base))
     # Every real callback must name an actual instruction, not a data label,
@@ -114,13 +129,17 @@ def generate():
                     'sequence.poll':ta.labels['poll'],'gate.integrity':ma.labels['integrity'],
                     'gate.controller':components['presentation_controller']['base'],
                     'frame.owner':dg.labels['owner_check'],'frame.integrity':ma.labels['integrity'],
-                    'frame.controller':ca.base}
+                    'frame.controller':ca.base,
+                    'postcommit.normal_admit':na.labels['admit'],'postcommit.capture':jr.labels['capture'],
+                    'postcommit.check':jr.labels['check'],'postcommit.owned_capture':jo.labels['capture'],
+                    'postcommit.owned_check':jo.labels['check'],'postcommit.observe':jt.labels['observe'],
+                    'postcommit.mint':jt.labels['mint'],'postcommit.reset':jt.labels['reset']}
     actual_words={address for p,blob in segments for address in range(p,p+len(blob),4)}
     if any(v not in actual_words for v in linked_entries.values()):raise ValueError('unresolved callback target')
     states={'old':256,'adapter':adapter.STATE_SIZE,'controller':32,'gpu':gpu.STATE_BYTES,
             'lease':lease.STATE_BYTES,'asset':32,'task':32,'postdecode':post.STATE_BYTES,'master':64,'seal':32,'sequence':sequence.SIZE,
             'transaction':transaction.STATE_BYTES,'actors':712,
-            'snapshot':112,'refresh':112,'plan':40}
+            'snapshot':112,'refresh':112,'plan':40,'join_token':join_token.SIZE,'join_resources':join_resources.STATE_BYTES}
     for name,n in states.items():spans.append({'name':'state:'+name,'start':ADDR[name],'end':ADDR[name]+n})
     for name,n in [('scripts',len(script)),('packed',0x5000),('pool',lease.POOL_BYTES),('backup',gpu.BUFFER_BYTES)]:
         spans.append({'name':'data:'+name,'start':ADDR[name],'end':ADDR[name]+n})

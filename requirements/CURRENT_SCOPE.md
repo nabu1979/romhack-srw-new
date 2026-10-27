@@ -76,3 +76,5 @@ v003は□タイミングの改善報告がある一方、移動後攻撃・反�
 ### v005暗転stateとnative復帰契約
 
 [本人state照合](../docs/V005_DARK_PHASE_STATE_REVIEW.md)で、独自表示lease返却後の元postcommit MAP再構成内と確認。元flag1はscene省略と再構成省略を対にする。global flag変更ではなく、成功skipの一回ownerに限る正規join設計を検証する。元結果commit・scenario・死亡除去・敗北queue・報酬は維持し、通常/未認証経路は変更しない。表示hold短縮は別評価、新媒体はまだ保留。
+
+[所有付きpostcommit join統合状況](../docs/POSTCOMMIT_JOIN_PROGRESS.md)：source接続と部品検証を進めている。配布v005は不変、新媒体は統合/後段一回性の確認前には作成しない。

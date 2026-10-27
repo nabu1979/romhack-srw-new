@@ -1,0 +1,141 @@
+{
+  "native_commit_logical_writes_and_full_units_equal_between_arms": true,
+  "status": "explicit mixedstate fixture, original native code no functionstubs",
+  "identity": "state1 unit7 andunit1 all324B each exactlyequal state2 admitted precommit actor seals; state1 currentparticipants7/255 differ because targetnotyetselected, so participant7/1 explicitlyinstalled fromstate2snapshot.",
+  "changes": "Copy state2 resolved160B records and participantIDs7/1 onto state1 RAM; syntheticVM3D00 entry,depth1 stack16E3A,SP/RA; flag1armsfixtureonly. No resource/guardvalueforcing.",
+  "rows": [
+    {
+      "flag1_fixture": 0,
+      "stop_pc": "0x800b6e98",
+      "instructions": 6714,
+      "error": null,
+      "original3D00_entries": 1,
+      "boundaries": [
+        [
+          "0x3d",
+          "0x8011779d"
+        ],
+        [
+          "0x8b",
+          "0x8011779f"
+        ],
+        [
+          "0x92",
+          "0x801177a2"
+        ],
+        [
+          "0x5",
+          "0x801177a5"
+        ],
+        [
+          "0x20",
+          "0x80117c67"
+        ]
+      ],
+      "hp": [
+        2974,
+        0
+      ],
+      "load_hazards": [],
+      "unit_outcomes": [
+        {
+          "id": 7,
+          "sha256": "bdd11159e37e08f8ce6964b3fa2c6554b95f0f5d7b9ac94574c48cf25355da0d",
+          "HP": 2974,
+          "EN": 211
+        },
+        {
+          "id": 1,
+          "sha256": "fb913729255eab5e25e392450dc7de374eb81585db0d7296623f86d5338aedd1",
+          "HP": 0,
+          "EN": 100
+        }
+      ],
+      "result_records_unchanged": true,
+      "resource_and_owned_spans_unchanged": {
+        "0x80101c98": true,
+        "0x801160f0": true,
+        "0x80116328": true,
+        "0x800851ac": true,
+        "0x80065504": true,
+        "0x80210000": true
+      },
+      "writes_summary": {
+        "count": 93,
+        "canonical_json_sha256": "4fd647fd3da655873797d67b150948eef514207fb0fb85f938093c46240e2b80"
+      },
+      "original_commit_logical_writes_summary": {
+        "count": 56,
+        "canonical_json_sha256": "3328712ae137a99780bc52e771997f7e3ef01e35b61d3d76dfe483a45168548e"
+      }
+    },
+    {
+      "flag1_fixture": 1,
+      "stop_pc": "0x800b6e98",
+      "instructions": 6669,
+      "error": null,
+      "original3D00_entries": 1,
+      "boundaries": [
+        [
+          "0x3d",
+          "0x8011779d"
+        ],
+        [
+          "0x8b",
+          "0x8011779f"
+        ],
+        [
+          "0x92",
+          "0x801177a2"
+        ],
+        [
+          "0xe",
+          "0x801177a8"
+        ]
+      ],
+      "hp": [
+        2974,
+        0
+      ],
+      "load_hazards": [],
+      "unit_outcomes": [
+        {
+          "id": 7,
+          "sha256": "bdd11159e37e08f8ce6964b3fa2c6554b95f0f5d7b9ac94574c48cf25355da0d",
+          "HP": 2974,
+          "EN": 211
+        },
+        {
+          "id": 1,
+          "sha256": "fb913729255eab5e25e392450dc7de374eb81585db0d7296623f86d5338aedd1",
+          "HP": 0,
+          "EN": 100
+        }
+      ],
+      "result_records_unchanged": true,
+      "resource_and_owned_spans_unchanged": {
+        "0x80101c98": true,
+        "0x801160f0": true,
+        "0x80116328": true,
+        "0x800851ac": true,
+        "0x80065504": true,
+        "0x80210000": true
+      },
+      "writes_summary": {
+        "count": 88,
+        "canonical_json_sha256": "72eaf3ebcabc8ace457e65a98f4a8b7dc443141ec08bd8d92ac3d4f5cbcf8d7a"
+      },
+      "original_commit_logical_writes_summary": {
+        "count": 56,
+        "canonical_json_sha256": "3328712ae137a99780bc52e771997f7e3ef01e35b61d3d76dfe483a45168548e"
+      }
+    }
+  ],
+  "limits": [
+    "Not actual input progression or complete CPU/scheduler/BIOS/GPU emulation",
+    "State2 resolvedrecord issamefight captured aftercommit; beforeactoridentity proven byfull324B seals",
+    "Only standardunsigneddivision/multiplication/SRAV model extensions; no gamehelperstubs",
+    "No production or media modifications",
+    "Detailed native write values remain private; this repo summary retains only counts and canonical JSON SHA256, plus bounded outcome metadata."
+  ]
+}

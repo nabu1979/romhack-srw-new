@@ -25,3 +25,7 @@
 末端のprefix/資源pointer一致だけでは、途中childがVRAMを書き換えて同じbindingに戻したことを検出できない。成功93→3D00の全dispatchを原VMから採った既知経路で認証し、counter追加音声/読込みchildや未知scenarioへ入った時点でtokenを破棄する。通常経路そのものは実行し、省略権だけを捨てる。3D00→8B→92だけの監視では不十分。
 
 postcommitではnormal_guard.admitを保存済みtexture sourceで再確認し（current値をexpectedとして自己照合しない）、元pool・palette base/source/destination・metadata・texture mapping/owner/RECTの資源bindingをlease保存値と比較する。controller/transaction/GPUの所有付き返却完了とlease/task inactiveを確認する。queue/scratch/位置設定やunit/maprecord全域は正当な結果処理で変わるので資源identityと混同しない。厳密範囲を満たせない場合は元再構成を残す。
+
+92は元frameのGPU新規投入後に実行される。ここへglobal GPU queue空/DrawSync待機を追加すると位置依存の進行性問題を再導入するため、GPU RESTOREDの所有と既知producer寿命を検証し、新しい転送待機を作らない。
+
+[全dispatch 15ケース](NATIVE_POSTCOMMIT_PATHS.json)と[今回の致死record比較](LETHAL_COMMIT_FIXTURE.json)を追加した。後者は□前のunit全324Bとstate2保存actorの同一性を確認した明示mixedstate fixtureで、実入力再現ではない。元3D00各一回、同じ結果書込み・HP/EN/弾数、資源保持を確認。join後3D01/敗北queue/報酬までの受入は別に残る。

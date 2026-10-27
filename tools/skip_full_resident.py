@@ -40,7 +40,7 @@ def contract(original,target,map_bytes):
     need(sha(map_bytes)==MAP_SHA,'Exact original decoded MAP required')
     core,m=generate();c=m['components'];patches=[]
     sites=[(old.HOOKS['branch'],c['display_gate']['base'])]
-    sites += [(old.HOOKS[n],c['receipt_bridge']['labels'][n]) for n in ('dispatch','root','restore')]
+    sites += [(old.HOOKS[n],c['postcommit_dispatch']['labels'][n]) for n in ('dispatch','root','restore')]
     sites += [(adapter.HOOKS['counter'],c['mapped_adapter']['labels']['counter'])]
     for (address,pre),entry in sites:
         need(struct.unpack_from('<II',original,2048+address-0x80030000)==pre,'Hook preimage')

@@ -1,0 +1,2963 @@
+{
+  "status": "14 native synthetic cases PASS, all dispatch points, no production hook",
+  "rows": [
+    {
+      "route": "player_165B3",
+      "decision": 0,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x80116000",
+              "0x801165b3",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165b4",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            3,
+            [
+              "0x80116000",
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116000",
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_165B3",
+      "decision": 0,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x80116000",
+              "0x801165b3",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x801165b3"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165b4",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116000",
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 0,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            2,
+            [
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 0,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 1,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x53",
+          "ip": "0x801171e4",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            2,
+            [
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 1,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x53",
+          "ip": "0x801171e4",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 2,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            2,
+            [
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 2,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 3,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            2,
+            [
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 3,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 4,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            2,
+            [
+              "0x80116e3a",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116e3a",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "player_171CD",
+      "decision": 4,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            3,
+            [
+              "0x801165a2",
+              "0x801171cd",
+              "0x80117340"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80117341",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x80117344",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x80117346",
+          "stack": [
+            2,
+            [
+              "0x801165a2",
+              "0x801171cd"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801171ce",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x50",
+          "ip": "0x801171d5",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x2a",
+          "ip": "0x801171d7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x11",
+          "ip": "0x801171e7",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8",
+          "ip": "0x801171e9",
+          "stack": [
+            1,
+            [
+              "0x801165a2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x12",
+          "ip": "0x801165a3",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116e38",
+          "stack": [
+            0,
+            []
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            1,
+            [
+              "0x80116e3a"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116e3a"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "counter",
+      "decision": 0,
+      "fixture_flag1": false,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116f99"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80116f9a",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80116f9d",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116fa0",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x801177a5",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80117c67",
+          "stack": [
+            3,
+            [
+              "0x80116000",
+              "0x80116fa2",
+              "0x801177a7"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0x20",
+      "stop_ip": "0x80117c67",
+      "stop_stack": [
+        "0x80116000",
+        "0x80116fa2",
+        "0x801177a7"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 400,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    },
+    {
+      "route": "counter",
+      "decision": 0,
+      "fixture_flag1": true,
+      "dispatch_path": [
+        {
+          "opcode": "0x8",
+          "ip": "0x80074049",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116f99"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x20",
+          "ip": "0x80116f9a",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xf",
+          "ip": "0x80116f9d",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x5",
+          "ip": "0x80116fa0",
+          "stack": [
+            1,
+            [
+              "0x80116000"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x80117795",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x80117797",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x8011779a",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x3d",
+          "ip": "0x8011779d",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x8b",
+          "ip": "0x8011779f",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0x92",
+          "ip": "0x801177a2",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        },
+        {
+          "opcode": "0xe",
+          "ip": "0x801177a8",
+          "stack": [
+            2,
+            [
+              "0x80116000",
+              "0x80116fa2"
+            ]
+          ]
+        }
+      ],
+      "stop_opcode": "0xe",
+      "stop_ip": "0x801177a8",
+      "stop_stack": [
+        "0x80116000",
+        "0x80116fa2"
+      ],
+      "original3D00_entries": 1,
+      "hp_after": [
+        1000,
+        970
+      ],
+      "record_flags_unchanged": true,
+      "global_flag1_preserved_by_native_path": true,
+      "instructions_after_commit_boundary": 355,
+      "named_reader_entries_seen": [],
+      "native_calls": [
+        "0x80141fb4"
+      ]
+    }
+  ],
+  "source_test_sha256": "41cadc30538f1ab02b75ead2526348b28cc1593b0fca20c8dbbff549449d03d5",
+  "owner_contract_candidate": {
+    "mint": "Only after successful display controller result1 and fully restored GPU/CPU lease, accepted93 owner GEN/SEQ plus fullreturnstack authenticated; never cleanfallback/cancel/FAULT.",
+    "expected_stack_transform": {
+      "player165B3": "P+[165B3,17340] -> P+[16E3A]",
+      "player171CD": "P+[165A2,171CD,17340] -> P+[16E3A]",
+      "counter": "P+[16F99] -> P+[16FA2]"
+    },
+    "matching": "Exact MAP identity/overlay1, native opcode92 operandIP177A2, expected transformed fullprefix/depth, same VM root/generation and successfulone-shot token. Reject mismatched prefix/depth, priorcommitunobserved, restore/rootinit, newprompt/newseq, unknownroute.",
+    "original_commit": "3D00 must execute originally once beforejoin. Tokenmust notcall3D00 itself, modifyresults/flags, orskip scenario/death/rewardqueue. Recordobservedcommit completion separately ifstrict assurance required.",
+    "consume": "At authenticated177A2 only, one-shot success receipt may choose original177A7join withoutwritingglobalflag1. Repeated/expired/cancel/fallback shouldexecute original92.",
+    "conservative_frontier": "Counter optionalchild has BIOS/CD frontier inexistingtest; model doesnotcloseit. Prefixtransform inferredfrom nochildsyntheticpath mustnotlicense skip ofchild."
+  },
+  "callee_effects_and_gap": [
+    "20/00..03 MAPrenderstate/geometry/resources/VRAM rebuild",
+    "30/00,30/02,26,24/01,31/01,22/01,27/01,27/11 and2DFF owner/visibility/updateeffects incompletelyaudited",
+    "0E0000 UIreset",
+    "13/00/0C paletteinterpolationcontrol (captured0 notblack)",
+    "2B00 resetsall96tasks/arena/textureowners",
+    "2B0700 reloadsMAP/ANIME resources",
+    "20/04/80 then81 callbackregistration"
+  ],
+  "native_flag1_contract": "Original flag1set skipsbothbattle-scene suffix andwhole17C66 rebuild. This provesanexistingpairedpath, notallpartialskipvariants satisfyitsresourceinvariants. Successfullease/restoration plusrouteowner conditions requireintegrationproof.",
+  "limits": [
+    "Fixturesstartafter93 atstock08, notrealfinalinputcapture; resultrecord/unit/UI decisions synthesized as documented in test_post3f_commit_route.py.",
+    "Only helper-free nonlethal3D00 tested here; actuallethalstate establishespostcommitchild capture butnotmodelkill/rewards equivalence.",
+    "Stopbefore original177A7close or17C66child firstopcode. Later scenario3D01/reward/defeatqueue preserved by proposedjoin location, notexecuted inthese6cases.",
+    "No policy wrapper/MIPSproduction implementation, no media or source edits."
+  ],
+  "counter_child_reject_frontier": {
+    "path": [
+      {
+        "opcode": "0x8",
+        "ip": "0x80074049",
+        "stack": [
+          2,
+          [
+            "0x80116000",
+            "0x80116f99"
+          ]
+        ]
+      },
+      {
+        "opcode": "0x20",
+        "ip": "0x80116f9a",
+        "stack": [
+          1,
+          [
+            "0x80116000"
+          ]
+        ]
+      },
+      {
+        "opcode": "0xf",
+        "ip": "0x80116f9d",
+        "stack": [
+          1,
+          [
+            "0x80116000"
+          ]
+        ]
+      },
+      {
+        "opcode": "0xf",
+        "ip": "0x8007420a",
+        "stack": [
+          2,
+          [
+            "0x80116000",
+            "0x80116f9f"
+          ]
+        ]
+      }
+    ],
+    "stop": "0F operand8007420A before native voice/read child; invalidate proposed postcommit-skip token rather than manufacture child completion",
+    "original3D00_executed": false,
+    "note": "Existing counter_child_frontier() independently proves subsequent original file0C native read request before BIOSA0, not completedI/O."
+  },
+  "unique_dispatch_sites": [
+    [
+      "0x11",
+      "0x801171e7"
+    ],
+    [
+      "0x11",
+      "0x80117344"
+    ],
+    [
+      "0x12",
+      "0x801165a3"
+    ],
+    [
+      "0x12",
+      "0x801165b4"
+    ],
+    [
+      "0x12",
+      "0x801171ce"
+    ],
+    [
+      "0x20",
+      "0x80116f9a"
+    ],
+    [
+      "0x20",
+      "0x80117c67"
+    ],
+    [
+      "0x2a",
+      "0x801171d7"
+    ],
+    [
+      "0x3d",
+      "0x80117795"
+    ],
+    [
+      "0x3d",
+      "0x8011779d"
+    ],
+    [
+      "0x5",
+      "0x80116e38"
+    ],
+    [
+      "0x5",
+      "0x80116fa0"
+    ],
+    [
+      "0x5",
+      "0x801177a5"
+    ],
+    [
+      "0x50",
+      "0x801171d5"
+    ],
+    [
+      "0x53",
+      "0x801171e4"
+    ],
+    [
+      "0x8",
+      "0x80074049"
+    ],
+    [
+      "0x8",
+      "0x801171e9"
+    ],
+    [
+      "0x8",
+      "0x80117346"
+    ],
+    [
+      "0x8b",
+      "0x80117797"
+    ],
+    [
+      "0x8b",
+      "0x8011779f"
+    ],
+    [
+      "0x92",
+      "0x8011779a"
+    ],
+    [
+      "0x92",
+      "0x801177a2"
+    ],
+    [
+      "0xe",
+      "0x801177a8"
+    ],
+    [
+      "0xf",
+      "0x80116f9d"
+    ],
+    [
+      "0xf",
+      "0x80117341"
+    ]
+  ],
+  "allowlist_scope": "Observed14synthetic nochild paths only. Use exact opcode,operandIP and route-relativefullstack shapes, not addressranges; anyunlisted dispatch or counterchild invalidates. These tests do not prove every original handler transitively free of resource effects; namedreader absence is a narrower fact.",
+  "total_cases": 15
+}

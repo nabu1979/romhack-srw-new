@@ -103,6 +103,12 @@ class Lifecycle:
         for i in range(2 if counter else 3):m.put(receipt.STATE+receipt.PREFIX+4*i,m.get(STACK+4*i))
         m.put(self.manifest['ready_address'],1)
         gate=self.components['display_gate']['base'];m.code[0x800C9FD0]=(2<<26)|((gate>>2)&0x3ffffff);m.code[0x800C9FD4]=0
+        # Actual newly linked dispatch/root/restore wrappers; no direct token mint.
+        for name in ('dispatch','root','restore'):
+            address,preimage=receipt.HOOKS[name]
+            assert (m.code[address],m.code[address+4])==preimage
+            target=self.components['postcommit_dispatch']['labels'][name]
+            m.code[address]=(2<<26)|((target>>2)&0x3ffffff);m.code[address+4]=0
         m.r[29]=SP;m.r[31]=STOP;m.executed=Trace();m.writes=[]
         self.pending=None;self.primitive_return=None;self.events=[];self.task_kinds=[]
         self.vram=bytes((i*17+3)&255 for i in range(28800));self.original_vram=self.vram
