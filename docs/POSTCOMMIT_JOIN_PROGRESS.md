@@ -1,6 +1,6 @@
 # 所有付きpostcommit join：統合中
 
-配布v005は変更していない。今回のsource候補は確認UIclose修正と、sceneへ入らなかった表示成功ownerだけの元MAP再構成省略を結合した。新媒体は未生成であり、HP0→爆発の実画面完成を主張しない。
+配布v005は変更していない。今回のsource候補は確認UIclose修正と、sceneへ入らなかった表示成功ownerだけの元MAP再構成省略を結合した。このsourceのv006媒体を納品し、本人は今回の戦闘スキップを想定通りと確認した。[原文と範囲](V006_USER_VALIDATION_20261027.json)。全条件のHP0→爆発/死亡報酬tailの計測済みとは拡張しない。
 
 ## 接続したもの
 
@@ -19,7 +19,7 @@
 
 [致死recordの元3D00対照](LETHAL_COMMIT_FIXTURE.json)では同じbefore actor/recordの両元分岐で結果・kill-helper書込みが一致した。これは明示mixedstate fixtureであり、全実入力/全後段scenario/3D01・報酬queueの受入とは別。後段には通常frame callbackによるrecipient更新があり、VMだけ進めた結果をそのまま撃破tail成功/失敗とは扱わない。
 
-表示holdの短縮、爆発追加、元死亡処理の再実行はしていない。本人へ次版試用を依頼する前に、統合結果と未確認範囲を更新する。
+表示holdの短縮、爆発追加、元死亡処理の再実行はしていない。統合結果と未確認範囲を明示したv006試用は本人の今回成功報告を得て区切りとし、追加実装を止める。
 
 ## 元撃破tailの有限確認
 

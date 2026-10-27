@@ -45,23 +45,30 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 [追加の読込み監査](docs/SKIP_IO_REVIEW.md)：v002の有効受付なら後段の資源要求・BATTLE読込/展開・MAP再読込へ進まない根拠がある。一方、前段scenarioのcold loadは保持され、受付不成立なら通常経路へ戻る。本人の観測だけで裏読込みを確定せず、実I/O数・待ち時間は未測定と区別する。
 
-## v006 TEST：確認UI閉鎖・元MAP維持候補
+## 現在の基準：v006（本人確認済みの範囲）
+
+本人が「確認した。戦闘スキップが想定通り動いた」と確認した。[原文・対象媒体・未確認範囲](docs/V006_USER_VALIDATION_20261027.json)。今回の本人確認範囲で想定通り動作したv006を現在の基準として保持する。全campaign・全経路・全特殊効果の試験完了とは広げず、追加実装・媒体更新は停止する。
+
+### v005で見つかった表示問題とv006の修正
 
 移動後攻撃の確認UIがHP表示中だけ残る点は、元record0 hideと1frameの提出/退役境界を使うsource修正を保存した。[現coreの8scenarioモデル証跡](docs/POSTCOMMIT_LIFECYCLE_FINAL.json)。[v006 TESTの4分割を保存・全内容再取得確認済み](docs/MAP_SKIP_V006_TRIAL.md)。確認UI前closeと成功ownerの元MAP再構成省略を含むが、hold短縮・独自爆発前倒しではない。
 
-本人提供の暗転中stateは、独自HP表示/復元が完了した後の元postcommit MAP再構成内だった。[state/source照合](docs/V005_DARK_PHASE_STATE_REVIEW.md)。元no-sceneは「scene省略」と「MAP再構成省略」を同じflagで対にしているが、v005は前者だけを選ぶ。global flagを書換えず、成功したskip一回のownerに限って元正規joinを使う[設計](docs/POSTCOMMIT_OWNED_JOIN_DESIGN.md)を実装し、4経路モデルと[受入表](docs/POSTCOMMIT_ACCEPTANCE.md)を保存した。元結果・撃破・報酬・シナリオを保持し、HP0→爆発の完成や暗転解消をまだ主張しない。
+本人提供の暗転中stateは、独自HP表示/復元が完了した後の元postcommit MAP再構成内だった。[state/source照合](docs/V005_DARK_PHASE_STATE_REVIEW.md)。元no-sceneは「scene省略」と「MAP再構成省略」を同じflagで対にしているが、v005は前者だけを選ぶ。global flagを書換えず、成功したskip一回のownerに限って元正規joinを使う[設計](docs/POSTCOMMIT_OWNED_JOIN_DESIGN.md)を実装し、4経路モデルと[受入表](docs/POSTCOMMIT_ACCEPTANCE.md)を保存した。元結果・撃破・報酬・シナリオを保持する方針で、上記の本人成功報告を得た。v005のUI残留・暗転観測は旧版の記録として保持し、v006の現行未解決問題とは断定しない。個別項目の試験範囲は本人報告を越えて広げない。
 
 ## v003本人試用結果（2026-10-27）
 
 [本人報告](docs/V003_USER_FAILURE_20261027.json)：□を押せるタイミングは正しくなったが、**移動後攻撃・反撃とも通常戦闘へ進み、期待したskipは成立していない**。HP/MISS表示込み候補の受入成功ではない。入力hookの動作、receiptの維持、93での表示admissionを分離して原因調査を再開した。人工的なnormal-map fixtureのPASSを実ゲーム入場の証拠にしない。[本人RAMによる拒否点再現と修正証拠](docs/V003_ADMISSION_REPAIR_EVIDENCE.json)を保存。修正候補は本人RAMからのadmissionと限定表示回帰を通過し、[v004 TEST](docs/MAP_SKIP_V004_TRIAL.md)は媒体・Drive全part再取得検証を終え、分割納品後、本人試用では移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移し、skipは成立しなかった。実画面受入は失敗。この結果を受けて原因調査を行い、下記v005では根拠を得た2点だけを修正した。
 
-## 今回の作業境界と次段階
+## 残作業と後回しの項目
 
-前例・要件見直しを保存後、本人 `1793015300.055669`「進めてね」により**全受入条件を対象に実装作業を再開**した。まず元MAP兵器表示・結果ABI・task寿命・実決定入力を確定する。局所returnだけの不完全な媒体を再配布せず、本人試験を依頼する前に全受入表の達成/未確認を示す。
+戦闘スキップは今回の本人確認範囲で想定通り動作したv006を基準に保全する。未申告の全経路・全分類まで試験済みにはしないが、未確認項目をすべて新たな必須改修へ膨らませない。
 
-次に実装を進める段階では、(1)自機非移動/移動後/反撃の実決定画面と入力・計算・共有後処理・結果確定の対応、(2)『新』の元MAP兵器HP/数字/命中部品と結果形式、(3)task/metadata/palette/VRAMの所有・退役・復元、(4)表示完了後の元結果適用一回を先に確定する。未知分類は安全な元経路へ戻し、通常○、取消、連続戦闘、結果/報酬/イベント、通常UI復帰を分けて検証する。具体的な受入項目は[要件](requirements/CURRENT_SCOPE.md#再開後の実施順序)を参照。
+1. **主な未完：8 MiBを使う再読込み・再展開削減。** MAP展開cacheには[未配布のnativeモデル試作](docs/MAP_DECODE_CACHE_NATIVE_CHECKS.json)があるが、元CD読込みは維持しv006へ未搭載。読込み削減・安全な寿命管理・skipとの併用・実時間効果はこれから。
+2. **明示後回し：フレーム/BGM差し替え。** 素材選定後に扱う。
+3. **検証拡大・限定対応。** [現在の受入表](docs/POSTCOMMIT_ACCEPTANCE.md)の特殊分類/未知音声child、全経路・連続利用・報酬/イベント/保存等は未確認範囲を保持する。未対応時の安全な元経路維持を、成功済みskipの失敗とは混同しない。
+4. **別盤研究：Special Disc。** [両盤識別/比較](docs/ORIGINAL_BASELINE.md)から、フリーバトル等の素材・コードの転用可能性を調べる作業が残る。移植成功とは未確定。
 
-[全要件版の現在地](docs/FULL_SKIP_PROGRESS.md)：後段の実決定入力、元MAP数字/HP＋自作MISS、資源退役/復元をsource-only候補へ結合した。限定CPUモデルでは表示から元caller/commitまで連続実行し、同一結果のHP/EN/弾数一致を確認。実GPU・入力画面・全結果/通常進行は未確認。HP/MISS込みの [v003試用候補](docs/MAP_SKIP_V003_TRIAL.md) をprivate Driveへ保存し、[配布/再結合](docs/MAP_SKIP_V003_DELIVERY.json)を検証した。完成版ではない。
+古い[全要件版checkpoint](docs/FULL_SKIP_PROGRESS.md)やv003試作資料は再現のため保持する。現在の媒体・本人受入の正本は上記v006と[現行要件](requirements/CURRENT_SCOPE.md)。次の作業着手は本人の指示に従い、ここで追加実装は行わない。
 
 ## 保存済みの調査・確認範囲
 

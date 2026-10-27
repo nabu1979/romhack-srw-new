@@ -1,6 +1,6 @@
 # 確認UI閉鎖・元撃破tail接続候補の受入状況
 
-配布済みv005とは別の未媒体化source候補。元flag1は変更せず、既に成功したskip owner一回だけ元no-sceneのpostcommit joinを使う。HP0の瞬間に独自爆発を新設する変更ではない。実画面の連続感・待ち時間は未確認。
+このsourceを収録したv006は分割納品済みで、本人が今回の戦闘スキップを想定通りと確認した。[本人証拠](V006_USER_VALIDATION_20261027.json)。表はsource/modelの個別検証境界を保持し、総合成功報告から未申告の経路/分類試験を推定しない。元flag1は変更せず、既に成功したskip owner一回だけ元no-sceneのpostcommit joinを使う。HP0の瞬間に独自爆発を新設する変更ではない。実時間/全条件の個別計測は未確認。
 
 | 対象 | 現在の根拠 | 残る確認 |
 |---|---|---|
@@ -19,4 +19,4 @@
 
 局所独立reviewではcore再生成一致、新配線の明白なsource blockerなし。実生成wrapper/token/reset/resource_clear/既存bridgeを用いた無owner dispatch/root/restore比較は全32GPR・HI/LO・pending-loadと非所有memoryが一致、追加書込みはroot/restoreで所有metadataの無効化のみ。これは合成零metadataの有限ABI試験であり、実GPUや撃破tail完走の証明ではない。
 
-最終集約は[386 methods PASS・1既存private helper skip](POSTCOMMIT_AGGREGATE.json)、全8scenarioと4経路joinは別実行。重複テストを含むため合計件数を網羅性へ換算しない。core SHA-256 は全証跡で `22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f` と一致。新媒体はまだ生成していない。
+最終集約は[386 methods PASS・1既存private helper skip](POSTCOMMIT_AGGREGATE.json)、全8scenarioと4経路joinは別実行。重複テストを含むため合計件数を網羅性へ換算しない。core SHA-256 は全証跡で `22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f` と一致。v006媒体/転送照合と本人試用成功は、それぞれ別の証拠として保存済み。

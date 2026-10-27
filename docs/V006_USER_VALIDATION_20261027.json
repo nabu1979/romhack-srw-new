@@ -1,0 +1,24 @@
+{
+  "status": "USER_CONFIRMED_EXPECTED_BEHAVIOR_WITHIN_REPORTED_TRIAL",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793078640.853719",
+  "message_timestamp": "1793078640.853719",
+  "message_time_utc": "2026-10-27T05:24:00.853719+00:00",
+  "quote": "確認した。戦闘スキップが想定通り動いた",
+  "candidate": "SRW_NEW_MAP_SKIP_v006_TEST.chd",
+  "chd_sha256": "c8612b8e24dd2ad142ea4b83b87b4c496da50f89f9e19c0680416b0e9a066bd8",
+  "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
+  "delivery_commit": "12e24ba31e80886bfbd6612c7d65188937f66cfe",
+  "observed_by_user": [
+    "Battle skip worked as expected in the reported v006 trial"
+  ],
+  "current_baseline": "v006; no code or media changes following confirmation",
+  "scope_note": "User gave overall success for this trial, not a per-route/per-outcome checklist. Do not infer every prior issue, all three routes, MISS, lethal rewards, or full campaign individually tested. Prior v005 confirmation residue/dark-state observations remain historical; current v006 is accepted within this reported scope.",
+  "not_established": [
+    "All campaign/maps and all three input routes",
+    "All special result/effect classes, MISS/hit-zero and counter audio child",
+    "All reward/event/death3D01 paths and exact once-only runtime instrumentation",
+    "Save/Continue, long repeated use, all emulator configurations",
+    "Measured CD counts, bytes, timing, or zero-wait HP0-to-explosion"
+  ],
+  "next_action": "Keep v006 current baseline; no further implementation/media until new user direction or reported issue."
+}

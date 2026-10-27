@@ -1,5 +1,5 @@
 {
-  "status": "SPLIT_DELIVERED_UNVERIFIED_GAMEPLAY_TEST",
+  "status": "SPLIT_DELIVERED_USER_CONFIRMED_EXPECTED_TRIAL",
   "source_commit": "f76d1b2b67ea5a58292c4c4d48a0a521f51e4ca2",
   "evidence_commit": "de542966d3226eee6d3f70eace2d0d653df81c80",
   "core_sha256": "22e0de72c76a4aa78ef6d8d4a17c4afdae00a0e1e9dd411c6ff21124d8787b8f",
@@ -61,9 +61,11 @@
     "No custom explosion or duplicated death/commit"
   ],
   "limits": [
-    "Actual GPU and HP0-to-explosion continuity not verified",
+    "User confirmed this trial worked as expected; full GPU/result matrix and measured continuity remain unverified",
     "Separate mixed-state lethal-tail probe stopped before3D01 at unfinished reader; completion/rewards not proved",
     "Unknown owner/resource changes retain original MAP reconstruction",
     "Active FAULT can retain resources and wait indefinitely"
-  ]
+  ],
+  "user_validation": "V006_USER_VALIDATION_20261027.json",
+  "gameplay_verified_note": "Full acceptance remains unproven; user confirmed expected battle-skip behavior within this reported v006 trial."
 }
