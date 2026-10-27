@@ -103,4 +103,10 @@ CHD/BIN/BIOS・抽出素材・セーブ・生RAM・認証情報はGitに保存�
 
 ## v009音楽試用と全機能統合の訂正
 
-SRW3完成済み共有poolをNEW同期partial-readerへ適応。旧v007 core不変＋追加8,864B、5MiB raw pool、2つの発行siteのみ。元lowRAMへ戻し元SEQ/VAB/SPU consumerを保持する。[受入範囲](docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)と[原命令差分結果](docs/MUSIC_RAW_NATIVE_CONSUMER_CHECKS.json)を参照。本人 `1793093605.606239`「確認した。とても良い。では統合して」により、今回の本人確認範囲でv009を現在の統合基準として受け入れた。[原文・対象・限定](docs/V009_USER_VALIDATION_20261027.json)。 [現在の成果物・再現profile](docs/CURRENT_INTEGRATED_BUILD.json)を正本とする。配布済みv009のbyteとTEST名は同一性保持のため変更しない。戦闘skip／HP素材cache／Voltescutを含む既存統合構成へ音楽cacheと2曲を追加済みで、再buildや再配布は不要。BOM単独v008は保留。全campaignや実速度・cache hit率の実測合格には広げない。
+本人の音楽試用への好評を、戦闘skip・デモ短縮まで含む全機能統合の受入へ広げた判断は撤回した。本人 `1793094026.479499`「9にはそれらは入ってなかったよ」に従い、確認済みv007を基礎として統合し直す。[不備と修正根拠](docs/V009_INTEGRATION_FAILURE.md)。
+
+v009は末尾8,864BのBIOS readがCDの2,048B単位に合わず、仕様準拠境界で全hook未公開のまま元ゲームへ戻る。修正は末尾の明示zero padding・格納長・CRC・ISO logical sizeの統一。従来の命令と2曲データは保持する。コードが媒体に存在することと起動時に有効化することを分け、実抽出artifactで全15hook公開まで再検証する。
+
+現在の修正候補は **v010：戦闘skip／マップ上HP・命中表示／確認UIと元撃破tailへの接続／HP素材cache／ボルテスV合体②cut／音楽raw cache／確定2曲** の一体構成。BOM単独v008は含めない。v007とv009は保全、v010の実ゲーム確認は未実施。現在artifactは[固定表](docs/CURRENT_INTEGRATED_BUILD.json)で区別する。
+
+[v010修正統合版](docs/INTEGRATED_V010_TRIAL.md)を上記の一体構成で分割保存・全内容読戻し済み。保存folderは `SRW_NEW_INTEGRATED_v010_TEST_20261027T0950`。実媒体から抽出した起動処理で15hook公開を再検証した。本人の全機能試用結果は待機中。

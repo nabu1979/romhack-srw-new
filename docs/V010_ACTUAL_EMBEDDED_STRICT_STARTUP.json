@@ -1,0 +1,79 @@
+{
+  "aux_length": 75776,
+  "schema": "music-loader-sector-reject-actual-init-v2",
+  "status": "PASS",
+  "cases": [
+    {
+      "fault": "none",
+      "target_entered": true,
+      "patch_stores": 15,
+      "flushes": 2,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "read_requests": [
+        {
+          "file": "SLPS_005.50;1",
+          "offset": 0,
+          "requested": 2048,
+          "returned": 2048,
+          "rejected_unaligned": false
+        },
+        {
+          "file": "SLPS_005.50;1",
+          "offset": 2048,
+          "requested": 944128,
+          "returned": 944128,
+          "rejected_unaligned": false
+        },
+        {
+          "file": "NEWCORE.BIN;1",
+          "offset": 0,
+          "requested": 32768,
+          "returned": 32768,
+          "rejected_unaligned": false
+        },
+        {
+          "file": "NEWCORE.BIN;1",
+          "offset": 32768,
+          "requested": 32768,
+          "returned": 32768,
+          "rejected_unaligned": false
+        },
+        {
+          "file": "NEWCORE.BIN;1",
+          "offset": 65536,
+          "requested": 10240,
+          "returned": 10240,
+          "rejected_unaligned": false
+        }
+      ],
+      "init_calls": 1,
+      "all_hooks_published": true
+    }
+  ],
+  "runtime_validated": false,
+  "crc_stubbed": false,
+  "bios_high_ram_reads": 0,
+  "sector_aligned": true,
+  "seconds": 45.45988321304321,
+  "input_basis": "fresh actual CHD reextracted ISO named files; not candidate directory",
+  "ISO_core_logical_bytes": 75776,
+  "original_v007_65536_prefix_byte_equal": true,
+  "v009_74400_prefix_byte_equal": true,
+  "tail1376_zero": true,
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "7f5fbf7ef36127642495352df532909e8b3f9036422436acb411ff6dfac5f65f"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 75776,
+      "sha256": "9df39dcfd5a3924c6ddac6de1169e5a2bc3988688505c45e806846144ed24b19"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "71c9794bb0c45c643e4ac12b70352a50da4a7b3965f0b478598043f5f31be0e0"
+    }
+  },
+  "media_validation_sha256": "d2571257f692d7549a35da53b53d8f6c78915ec703eaf4230654356e2dc9c238"
+}

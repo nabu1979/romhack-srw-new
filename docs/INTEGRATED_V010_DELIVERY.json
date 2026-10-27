@@ -1,0 +1,71 @@
+{
+  "schema": "srw-new-integrated-v010-delivery-v1",
+  "status": "DELIVERED_REPAIRED_ALL_FEATURE_TEST_PENDING_USER",
+  "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v010_TEST_20261027T0950",
+  "files": [
+    {
+      "name": "SRW_NEW_INTEGRATED_v010_TEST.zip.001",
+      "bytes": 74453204,
+      "sha256": "9d487886ee6b04b5121ae6eb498fc7eb7d2b0d40134f904a0447116a6c66e1b0"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v010_TEST.zip.002",
+      "bytes": 74453204,
+      "sha256": "7e3716ebc652e3012382c61d245b6ee766b64bbd8f146bfb0d6ea9a8c93d7ede"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v010_TEST.zip.003",
+      "bytes": 74453204,
+      "sha256": "44b307425431b707adfbc258ab5ecb36d126968d85817d678a2e0a20fcf204a1"
+    },
+    {
+      "name": "SRW_NEW_INTEGRATED_v010_TEST.zip.004",
+      "bytes": 74453201,
+      "sha256": "d8b612862759504589f0f84234d41b0ed0fd87ae835f6528ad7ef8addb837abd"
+    }
+  ],
+  "manifest": {
+    "name": "manifest.json",
+    "bytes": 2473,
+    "sha256": "fe4c185da2db620ef788afb9d4f708d3b5a17805ee8bea8d95659f33f0aa1f32"
+  },
+  "archive": {
+    "name": "SRW_NEW_INTEGRATED_v010_TEST.zip",
+    "bytes": 297812813,
+    "sha256": "267ca338bfb5b9fb8694bcbb10602fb16fcbd289a130717bfc8da537d2a3651c",
+    "md5": "5da3d195b214a4133672e1c322001d5d"
+  },
+  "chd": {
+    "name": "SRW_NEW_INTEGRATED_v010_TEST.chd",
+    "bytes": 297812635,
+    "sha256": "89e37827bede1b338f4496212099e1de61fdb9198b8acf3fcab8883997b05021",
+    "md5": "9bcfca19efd7285eb14cad22777f937b"
+  },
+  "source_commit": "d6d31dd7755a95134fdd5b1e968db7eb431ff847",
+  "core_sha256": "9df39dcfd5a3924c6ddac6de1169e5a2bc3988688505c45e806846144ed24b19",
+  "media_validation_sha256": "d2571257f692d7549a35da53b53d8f6c78915ec703eaf4230654356e2dc9c238",
+  "actual_iso_core_logical_bytes": 75776,
+  "actual_embedded_startup_report": "V010_ACTUAL_EMBEDDED_STRICT_STARTUP.json",
+  "local_validation": {
+    "changed_sector_edcecc": true,
+    "both_tracks_full_roundtrip": true,
+    "chd_raw_and_overall_verify": true,
+    "original_audio_track_unchanged": true,
+    "other_original_owner_contents_unchanged": 71,
+    "no_bom_component": true,
+    "actual_embedded_strict_BIOS_native_CRC_init_and_15hooks": true
+  },
+  "drive_readback": {
+    "full_Drive_parts_readback": true,
+    "manifest_bytes_equal": true,
+    "virtual_ZIP_CRC_member_hash": true,
+    "actual_CHD_reconstructed_and_hashed": true
+  },
+  "runtime_verified": false,
+  "limits": [
+    "BIOS services are modeled even in native CRC/init test.",
+    "Actual combined battle skip/demo cut/music playback awaits user trial.",
+    "Original v007/v009 and original media preserved."
+  ],
+  "independent_review": "Astra bounded source review found no clear blocker; padding/ranges/CRC/root logical length and strict startup checked, not actual hardware approval."
+}

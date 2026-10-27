@@ -115,6 +115,6 @@ BOM raw候補はsource/試験/既生成rawを保全するが、v008のCHD/ZIP生
 
 現候補・成功証拠・stub・未確認は[音楽cache受入表](../docs/MUSIC_RAW_CACHE_ACCEPTANCE.md)。本人受入基準はv009へ更新。v007は保全し、モデルのread削減を実機性能の計測と置き換えない。
 
-## 現在の統合基準（本人確認後）
+## 全機能統合の修正
 
-本人 `1793093605.606239`「確認した。とても良い。では統合して」により、今回の本人確認範囲でv009を現在の統合基準として受け入れた。[原文・対象・限定](../docs/V009_USER_VALIDATION_20261027.json)。 既存skip／HP素材cache／Voltescut＋音楽rawcache＋確定2曲を含む配布済みv009をそのまま採用する。[現在のbuild/profile](../docs/CURRENT_INTEGRATED_BUILD.json)。code・媒体byteは変更せず、BOM保留・フレーム未選定・Special Disc別研究を維持。全campaign/特殊分類/全端末/実速度・hit率の測定を合格へ拡張しない。
+本人 `1793093605.606239` の音楽試用への好評は保持するが、その後 `1793094026.479499`「9にはそれらは入ってなかったよ」と指摘があったため、v009全機能統合の受入は撤回する。v007の戦闘skip・デモ短縮と音楽cache/2曲を、一つの起動可能なCHDとして再統合する。[v009のBIOS read単位不備と修正](../docs/V009_INTEGRATION_FAILURE.md)。改名や格納hashのみでは完了としない。起動時の全hook公開と実ゲームの全対象機能を区別して確認する。BOM保留・フレーム未選定・Special Disc別研究は不変。

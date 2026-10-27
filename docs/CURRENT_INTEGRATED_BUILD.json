@@ -1,21 +1,21 @@
 {
   "schema": "srw-new-current-integrated-build-v1",
-  "status": "INTEGRATION_REJECTED_BY_USER_REPAIR_IN_PROGRESS",
-  "version": "v007-functional-baseline; v009-integration-failed",
-  "source_commit": "c863587d0987794173ba98ecac3f3bd67f1c5a76",
-  "delivery_record": "MUSIC_CACHE_V009_DELIVERY.json",
-  "user_validation": "V009_USER_VALIDATION_20261027.json",
-  "artifact_name": "SRW_NEW_MUSIC_CACHE_v009_TEST.chd",
-  "artifact_sha256": "8163596057a014b682a2fb8a3ae9dc6344e48bb5bee7fd6dcdd51d1315b780d7",
-  "artifact_bytes": 297812640,
+  "status": "REPAIRED_ALL_FEATURE_CANDIDATE_NOT_YET_USER_VALIDATED",
+  "version": "v010",
+  "source_commit": "d6d31dd7755a95134fdd5b1e968db7eb431ff847",
+  "delivery_record": "INTEGRATED_V010_DELIVERY.json",
+  "user_validation": "Pending v010; prior v009 music feedback does not certify integration",
+  "artifact_name": "SRW_NEW_INTEGRATED_v010_TEST.chd",
+  "artifact_sha256": "89e37827bede1b338f4496212099e1de61fdb9198b8acf3fcab8883997b05021",
+  "artifact_bytes": 297812635,
   "assets": {
     "NEWCORE.BIN": {
-      "bytes": 74400,
-      "sha256": "df70c88f0dda16c01e2e7271e7fc93b504e3bca8c60d54de67c3fd0e97d0011e"
+      "bytes": 75776,
+      "sha256": "9df39dcfd5a3924c6ddac6de1169e5a2bc3988688505c45e806846144ed24b19"
     },
     "NEWBOOT.EXE": {
       "bytes": 38912,
-      "sha256": "c1dc1d9b224ab6fee48b5c994d36877dc2f1f3ad1cd09de1a1af039a558b894f"
+      "sha256": "7f5fbf7ef36127642495352df532909e8b3f9036422436acb411ff6dfac5f65f"
     },
     "SLPS_005.50": {
       "bytes": 946176,
@@ -30,8 +30,8 @@
       "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
     },
     "contract.json": {
-      "bytes": 8399,
-      "sha256": "f38a1311dd228ec29ad6ab55020bcbb11279aa6f469f91789316a2c9453c974d"
+      "bytes": 8402,
+      "sha256": "ad70864d7252bda434fa02463d25e63906cb6d94c018b5e23a18ad72a0051341"
     },
     "music_profile.json": {
       "bytes": 5421,
@@ -64,9 +64,9 @@
     "resident_loader.generate(contract)",
     "new_bgm_media.prepare with original tracks and exact candidate artifacts"
   ],
-  "promotion": "Withdrawn after user reported battle skip/demo cut absent; v009 bytes are retained as failure evidence, not current all-feature release.",
+  "promotion": "v009 promotion withdrawn; v010 repairs resident startup, not merely names. User acceptance pending.",
   "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
-  "validation": "Byte inclusion was confirmed, but startup integration failed under BIOS-aligned read contract. See V009_INTEGRATION_FAILURE.md.",
+  "validation": "Strict sector-based BIOS read boundary and native CRC/init publication plus actual media extraction; hardware still pending.",
   "limits": [
     "User overall confirmation in reported trial only",
     "No measured hardware speedup/hit-rate claim",
@@ -77,9 +77,9 @@
     "quote": "9にはそれらは入ってなかったよ",
     "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
   },
-  "current_functional_baseline": "v007 retained; music changes separately verified by user; combined startup under repair",
+  "current_functional_baseline": "v007 retained; v010 combined repaired artifact awaiting user trial",
   "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
-  "attempted_v009_features": [
+  "candidate_features": [
     "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
     "v007 HP material decode reuse",
     "v007 identified Voltes scene2 cut with one white transition",
