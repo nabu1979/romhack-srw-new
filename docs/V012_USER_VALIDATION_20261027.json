@@ -1,0 +1,10 @@
+{
+  "version": "v012",
+  "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793139754.794579",
+  "quote": "確認した。変更した部分はすべてよし。ただし、ボルテスVの合体演出のパネルが黄色いままだったので知られること。またchdのシリアルを再検討することスーパーロボット大戦exはこうしている SRWEXMODEXE。NEWBOOTEXEだと他と被る",
+  "status": "CHANGED_PARTS_ACCEPTED_BATTLE_PANEL_OMISSION_REMAINS",
+  "accepted": "Changed shared-window outer frames in reported user trial",
+  "not_accepted": "All same-design screens: Voltes combination battle panel remains yellow",
+  "next": "Identify and minimally recolor distinct battle UI asset; assign a unique EX-style boot identity",
+  "limits": ["Not exhaustive screen/campaign acceptance", "Old artifacts and user saves remain unchanged"]
+}

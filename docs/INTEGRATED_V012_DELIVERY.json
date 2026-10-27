@@ -1,6 +1,6 @@
 {
   "schema": "srw-new-integrated-v012-delivery-v1",
-  "status": "DELIVERED_TRIAL_RUNTIME_ACCEPTANCE_PENDING",
+  "status": "USER_ACCEPTED_CHANGED_PARTS_BATTLE_PANEL_OMISSION",
   "accepted_baseline": "v011",
   "folder_path": "My Drive/Projects/romhack-srw-new/agent-work/SRW_NEW_INTEGRATED_v012_TEST_20261027T1900",
   "files": [
@@ -90,5 +90,6 @@
     "Two provided actual screen instances verified through indexed-VRAM palette reconstruction, not emulator replay",
     "Untested menus/selections/runtime overrides not exhaustively certified",
     "New-media user runtime acceptance pending; v011 retained"
-  ]
+  ],
+  "user_validation": "V012_USER_VALIDATION_20261027.json"
 }

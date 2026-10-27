@@ -77,7 +77,7 @@ def validate_owners(entries, base_extents):
 
 def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, *,
             seq_archive, bank_archive, expected_bgm_hashes,
-            scatter_manifest=None, target_profile=None):
+            scatter_manifest=None, target_profile=None, boot_filename="NEWBOOT.EXE"):
     need(target_profile is not None, 'typed two-table target profile required')
     blobs = {}
     for name, path in [('BGM_SEQ.BIN', seq_archive), ('BGM_VAB.BIN', bank_archive)]:
@@ -102,7 +102,7 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, *,
     with n.regular(track1) as source, n.regular(track2) as audio:
         input_fingerprints = (n.fingerprint(source), n.fingerprint(audio))
     base, base_pairs = n.prepare(track1, track2, wrapper, core, target, expected_artifact_hashes,
-                                scatter_manifest=scatter_manifest, target_profile=target_profile)
+                                scatter_manifest=scatter_manifest, target_profile=target_profile, boot_filename=boot_filename)
     need(base['artifacts']['SLPS_005.50']['sha256'] == n.sha(target_bytes), 'same target across plans')
     pairs = dict(base_pairs)
     with n.regular(track1) as f:

@@ -22,6 +22,13 @@ BOOT_SHA = '72062905696ec39575ed3593f3d3a93f6fc330263d7f1328afb76e737ac05a50'
 TARGET_SHA = '8dc72f4cc556c91dac7cd249def738f3f57334bb2e5bcf4bc22a65ba47ac5476'
 LAST_SHA = '92400596a8f8635685f6fba99283fa951a651b371e7a35480d33b4f770ef10ab'
 NAMES = ('NEWBOOT.EXE', 'NEWCORE.BIN', 'SLPS_005.50')
+BOOT_FILENAMES = ('NEWBOOT.EXE', 'SRWNEW.EXE')
+
+def validate_boot_filename(name):
+    need(name in BOOT_FILENAMES, 'reviewed 8.3 boot identity only')
+    base, extension = name.split('.')
+    need(1 <= len(base) <= 8 and extension == 'EXE', 'boot ISO 8.3 format')
+    return name
 need = xa.need
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -99,6 +106,7 @@ def inventory(f):
     return found
 
 def root_edit(data, extents, system_size):
+    need(len(set(extents).intersection(BOOT_FILENAMES)) <= 1, 'single wrapper owner')
     rows=records(data); need(rows[0][1]['id']==b'\0' and rows[1][1]['id']==b'\1','root dot entries')
     old={r['id']:b for b,r in rows[2:]}
     need(len(old)==len(rows)-2 and list(old)==sorted(old),'sorted unique root')
@@ -107,7 +115,7 @@ def root_edit(data, extents, system_size):
     ext_at=33+template[32]+(template[32]%2==0)
     suffix=template[ext_at:]  # Preserve original XA system-use attributes.
     for name,(lba,size) in extents.items():
-        need(name in NAMES[:2], 'only new wrapper/core owner')
+        need(name in BOOT_FILENAMES + ('NEWCORE.BIN',), 'only new wrapper/core owner')
         ident=(name+';1').encode(); need(ident not in old,'no existing owner replacement')
         n=33+len(ident)+(len(ident)%2==0)+len(suffix)
         r=bytearray(n);r[0]=n;r[2:10]=bi(lba);r[10:18]=bi(size);r[18:25]=template[18:25]
@@ -122,8 +130,9 @@ def free_sector(b,lba):
     need(b[:12]==xa.SYNC and b[12:15]==xa.address(lba) and b[15]==2,'free sector address')
     need(not any(b[16:2072]) and xa.regenerated(b)==b,'free zero/parity preimage')
 
-def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None):
+def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None, boot_filename="NEWBOOT.EXE"):
     """Pure named-artifact geometry; no disc I/O or write authorization."""
+    validate_boot_filename(boot_filename)
     need(wrapper_size==38912,'wrapper bounded geometry')
     if scatter_manifest is None:
         need(len(core)==65536,'legacy core size')
@@ -134,7 +143,7 @@ def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None):
             from resident_scatter_contract import validate
         validate(scatter_manifest,core)
         need(65536<len(core)<=81920,'bounded scatter core size')
-    extents={'NEWBOOT.EXE':(FREE_BEGIN,wrapper_size),'NEWCORE.BIN':(FREE_BEGIN+19,len(core))}
+    extents={boot_filename:(FREE_BEGIN,wrapper_size),'NEWCORE.BIN':(FREE_BEGIN+19,len(core))}
     end=FREE_BEGIN+19+(len(core)+DATA-1)//DATA
     need(end<=FREE_END,'new extents fit reviewed free region')
     return extents,end
@@ -145,7 +154,8 @@ def new_extent_submode(lba,end):
     return 0x89 if lba in (FREE_BEGIN+18,end-1) else 8
 
 
-def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, scatter_manifest=None, target_profile=None):
+def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, scatter_manifest=None, target_profile=None, boot_filename="NEWBOOT.EXE"):
+    validate_boot_filename(boot_filename)
     blobs={}
     for name,path in zip(NAMES,(wrapper,core,target)):
         with regular(path) as f:
@@ -164,7 +174,7 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
         else:
             from window_frame_target import validate as validate_target
         validate_target(t,target_profile)
-    extents,end=new_extent_layout(c,len(w),scatter_manifest)
+    extents,end=new_extent_layout(c,len(w),scatter_manifest,boot_filename)
     with regular(track1) as f,regular(track2) as audio:
         fps=[fingerprint(x) for x in (f,audio)]
         need(fps[0][2]==SECTORS*RAW and hashfile(f)==TRACK1_SHA,'original Track1 SHA/size')
@@ -173,7 +183,7 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
         need(end<=FREE_END and all(end<=lo or hi<=FREE_BEGIN for lo,hi in owners),'new extents unowned')
         sys=readfile(f,entries['SYSTEM.CNF'])
         need(sys.count(b'SLPS_005.50')==1 and sys.count(b'BOOT')==1,'single original BOOT declaration')
-        newsys=sys.replace(b'SLPS_005.50',b'NEWBOOT.EXE');need(len(newsys)<DATA,'bounded SYSTEM.CNF')
+        newsys=sys.replace(b'SLPS_005.50',boot_filename.encode('ascii'));need(len(newsys)<DATA,'bounded SYSTEM.CNF')
         root,used=root_edit(xa.validate_sector(sector(f,22),22),extents,len(newsys))
         payloads={22:root,entries['SYSTEM.CNF']['lba']:newsys.ljust(DATA,b'\0')}
         oldboot=readfile(f,entries['SLPS_005.50'])
@@ -189,7 +199,8 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
                 l=entries['SLPS_005.50']['lba']+i;payload=xa.validate_sector(sector(f,l),l)
                 need(payload[:len(old)]==old,'BOOT sector preimage');payloads[l]=new+payload[len(new):]
         for name in NAMES[:2]:
-            start,_=extents[name];blob=blobs[name]
+            media_name=boot_filename if name==NAMES[0] else name
+            start,_=extents[media_name];blob=blobs[name]
             for i in range((len(blob)+DATA-1)//DATA):payloads[start+i]=blob[i*DATA:(i+1)*DATA].ljust(DATA,b'\0')
         pairs={}; changes=[]
         for l,payload in sorted(payloads.items()):
@@ -204,6 +215,8 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
         need(sha(sector(f,SECTORS-1))==LAST_SHA,'last original sector preserved')
         need([fingerprint(x) for x in (f,audio)]==fps,'original stability')
     report=dict(schema='srw-new-named-wrapper-media-v1',artifacts={n:dict(bytes=len(b),sha256=sha(b)) for n,b in blobs.items()},new_extents=extents,root_bytes_used=used,root_bytes_spare=DATA-used,track1_sha256=TRACK1_SHA,track2_sha256=TRACK2_SHA,last_sector_sha256=LAST_SHA,changed_sectors=changes,runtime_verified=False)
+    if boot_filename!=NAMES[0]:
+        report["boot_identity"]={"ISO_filename":boot_filename,"SYSTEM_CNF_boot": "cdrom:\\"+boot_filename+";1","derived_DuckStation_ID":boot_filename.replace(".",""),"local_wrapper_artifact":NAMES[0]}
     return report,pairs
 
 def write_track(source,dest,pairs,sectors,expected_sha):
@@ -230,11 +243,11 @@ def write_track(source,dest,pairs,sectors,expected_sha):
     need(initial==fingerprint(source),'source changed during write/readback')
     return after.hexdigest()
 
-def write(track1,track2,wrapper,core,target,expected_artifact_hashes,expected_plan_hash,private_output,scatter_manifest=None):
+def write(track1,track2,wrapper,core,target,expected_artifact_hashes,expected_plan_hash,private_output,scatter_manifest=None,boot_filename="NEWBOOT.EXE"):
     if scatter_manifest is None:
-        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes)
+        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes,boot_filename=boot_filename)
     else:
-        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes,scatter_manifest=scatter_manifest)
+        report,pairs=prepare(track1,track2,wrapper,core,target,expected_artifact_hashes,scatter_manifest=scatter_manifest,boot_filename=boot_filename)
     need(plan_hash(report)==expected_plan_hash,'reviewed complete plan SHA')
     out=Path(private_output).absolute()
     need(out.resolve()==out and 'private' in out.parts and not os.path.lexists(out),'fresh private output')
