@@ -1,6 +1,6 @@
 # 未配布の結果admission部品
 
-> 現在は [全要件版](FULL_SKIP_PROGRESS.md) のsource-only residentへ結合済み。以下の「未統合」「仮単体layout」は部品単体時の説明であり、現行RAM配置は [結合layout](SKIP_COMPONENT_LAYOUT.json)、cold init/BOOT契約は [初期化検証](FULL_SKIP_COLD_INIT_CHECKS.json) を参照。実ゲーム受入・新CHD配布の完了を意味しない。
+> 現在は [全要件版](FULL_SKIP_PROGRESS.md) のsource-only residentへ結合済み。以下の「未統合」「仮単体layout」は部品単体時の説明であり、現行RAM配置は [v004結合layout](MAP_SKIP_V004_LAYOUT.json)、cold init/BOOT契約は [初期化検証](FULL_SKIP_COLD_INIT_CHECKS.json) を参照。v004のローカル媒体検証は[媒体記録](MAP_SKIP_V004_MEDIA.json)を参照。実ゲーム受入やDrive配布完了を意味しない。
 
 
 2026-10-26。[MIPS生成元](../tools/skip_result_plan.py)と[限定試験](../tools/test_skip_result_plan.py)。production hook、93分岐、表示、元commit、CHDとは未接続。成功戻りだけを使って演出を省略してはいけない。

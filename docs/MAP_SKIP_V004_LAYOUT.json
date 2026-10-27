@@ -1,0 +1,925 @@
+{
+  "status": "UNVERIFIED_HARDWARE_CANDIDATE",
+  "source_only": true,
+  "installable": false,
+  "code_base": 2149580800,
+  "code_capacity": 65536,
+  "code_used_through": 2149630976,
+  "code_free_tail": 15360,
+  "code_sha256": "cb40e4645cb9b2739349fc930d93a54d0759eaac4621cddff7952553398c5fa1",
+  "code_crc32": "600cb6c9",
+  "components": {
+    "old_anchored_core": {
+      "base": 2149580800,
+      "bytes": 6628,
+      "sha256": "6cd7c08ed4fde37418a54ae54be40260d7cbb6aeae3bde3b84529dcbd88b9031",
+      "crc32": "6226df41",
+      "labels": {
+        "branch": 2149580800,
+        "prefix2": 2149581024,
+        "prefix_done1": 2149581068,
+        "anchor_counter3": 2149581116,
+        "anchor_kind_done4": 2149581124,
+        "anchor_child5": 2149581308,
+        "anchor_done6": 2149581364,
+        "branch_clear": 2149581660,
+        "branch_fallback": 2149581668,
+        "raw": 2149581808,
+        "raw_done": 2149581972,
+        "poll": 2149582112,
+        "capture7": 2149582472,
+        "capture_done8": 2149582504,
+        "poll_other": 2149582612,
+        "prefix10": 2149582764,
+        "prefix_done9": 2149582808,
+        "anchor_counter11": 2149582856,
+        "anchor_kind_done12": 2149582864,
+        "anchor_child13": 2149583048,
+        "anchor_done14": 2149583104,
+        "poll_other_preparation": 2149583112,
+        "poll_clear": 2149583132,
+        "poll_done": 2149583140,
+        "player": 2149583280,
+        "player_outer_ok": 2149583600,
+        "player_edge": 2149583720,
+        "capture15": 2149583824,
+        "capture_done16": 2149583856,
+        "player_other": 2149584028,
+        "prefix18": 2149584180,
+        "prefix_done17": 2149584224,
+        "anchor_counter19": 2149584272,
+        "anchor_kind_done20": 2149584280,
+        "anchor_child21": 2149584464,
+        "anchor_done22": 2149584520,
+        "player_clear": 2149584528,
+        "player_fallback": 2149584536,
+        "root": 2149584668,
+        "restore": 2149584916,
+        "dispatch": 2149585164,
+        "prefix24": 2149585364,
+        "prefix_done23": 2149585408,
+        "seal_counter": 2149585564,
+        "seal_common": 2149585632,
+        "dispatch_stage3": 2149585716,
+        "prefix26": 2149585832,
+        "prefix_done25": 2149585876,
+        "anchor_counter27": 2149585924,
+        "anchor_kind_done28": 2149585932,
+        "anchor_child29": 2149586116,
+        "anchor_done30": 2149586172,
+        "dispatch_stage1": 2149586180,
+        "counter_base": 2149586384,
+        "counter_next0": 2149586456,
+        "counter_next1": 2149586496,
+        "stage1_player": 2149586504,
+        "player_base": 2149586660,
+        "dispatch_calculate": 2149586740,
+        "dispatch_clear": 2149586816,
+        "dispatch_done": 2149586824,
+        "init": 2149586964
+      }
+    },
+    "mapped_adapter": {
+      "base": 2149587440,
+      "bytes": 3252,
+      "sha256": "691963cd7bc4b9198c0a12a803299537c6da6d544eb9732c70ffcedfe634bc08",
+      "crc32": "66c903c1",
+      "labels": {
+        "player": 2149587440,
+        "top1": 2149587720,
+        "player_pressed": 2149587780,
+        "compare2": 2149587924,
+        "player_arm": 2149587996,
+        "capture3": 2149588028,
+        "player_clear": 2149588100,
+        "player_done": 2149588116,
+        "player_mode_skip4": 2149588256,
+        "counter": 2149588264,
+        "counter_pressed": 2149588640,
+        "compare5": 2149588784,
+        "counter_arm": 2149588856,
+        "capture6": 2149588888,
+        "counter_clear": 2149588960,
+        "counter_done": 2149588976,
+        "observe": 2149589116,
+        "compare7": 2149589456,
+        "observe_player": 2149589584,
+        "top8": 2149589704,
+        "compare9": 2149589808,
+        "observe_wait": 2149589936,
+        "observe_clear": 2149589972,
+        "observe_done": 2149589988,
+        "reset": 2149590120,
+        "init": 2149590356
+      }
+    },
+    "receipt_bridge": {
+      "base": 2149590704,
+      "bytes": 2168,
+      "sha256": "45a0e9f364f74bc5914ed0a6cedba194166338242fdea57a6c4528ee0fad023e",
+      "crc32": "78a25dae",
+      "labels": {
+        "dispatch": 2149590704,
+        "topok2": 2149590992,
+        "notprompt1": 2149591000,
+        "topok4": 2149591176,
+        "notprompt3": 2149591184,
+        "notprompt5": 2149591352,
+        "notprompt6": 2149591520,
+        "player_event": 2149591744,
+        "topok7": 2149591920,
+        "owner": 2149591936,
+        "compare": 2149592036,
+        "capready": 2149592132,
+        "copy": 2149592160,
+        "publish": 2149592192,
+        "not_ready": 2149592244,
+        "observe": 2149592260,
+        "root": 2149592408,
+        "restore": 2149592640
+      }
+    },
+    "postdecode": {
+      "base": 2149592880,
+      "bytes": 6008,
+      "sha256": "5226f5bace793484566dab1f036526fe8acf951a8506de8948509a55e7a6e223",
+      "crc32": "7712fe9b",
+      "labels": {
+        "entry": 2149592880,
+        "call_native": 2149593380,
+        "post_native": 2149593652,
+        "patch_stored": 2149594184,
+        "flush_returned": 2149594192,
+        "finish": 2149594208,
+        "return": 2149594236,
+        "init": 2149594512,
+        "crc32": 2149594576,
+        "crc_word": 2149594628,
+        "crc_tail": 2149594724,
+        "crc_byte": 2149594732,
+        "crc_done": 2149594780,
+        "table0": 2149594792,
+        "table1": 2149595816,
+        "table2": 2149596840,
+        "table3": 2149597864
+      }
+    },
+    "asset_preflight": {
+      "base": 2149598896,
+      "bytes": 2944,
+      "sha256": "509758ac37472282b2ceb9aa15b3f4e453146e4bc2b4feea7dedba524cfbac73",
+      "crc32": "efe924ca",
+      "labels": {
+        "copy": 2149599152,
+        "decode0": 2149599236,
+        "decode1": 2149599496,
+        "decode2": 2149599756,
+        "decode3": 2149600016,
+        "decode7": 2149600276,
+        "fail": 2149600532,
+        "restore": 2149600536,
+        "busy": 2149600724,
+        "crc": 2149600736,
+        "crc_loop": 2149600748,
+        "table": 2149600816
+      }
+    },
+    "miss_addon": {
+      "base": 2149601840,
+      "bytes": 1300,
+      "sha256": "9b7d35b8a64d3412736896b87c5e1843e210ad2bff8d89cd94b171f185939f5b",
+      "crc32": "2b861590",
+      "labels": {
+        "copy0": 2149601860,
+        "copy1": 2149601912,
+        "copy2": 2149601964,
+        "copy3": 2149602016,
+        "copy4": 2149602068,
+        "copy5": 2149602120,
+        "copy6": 2149602172,
+        "copy7": 2149602224,
+        "copy8": 2149602276,
+        "copy9": 2149602328,
+        "copy10": 2149602380,
+        "copy11": 2149602432,
+        "copy12": 2149602484,
+        "copy13": 2149602536,
+        "copy14": 2149602588,
+        "copy15": 2149602640,
+        "copy16": 2149602692,
+        "copy17": 2149602744,
+        "copy18": 2149602796,
+        "patch0": 2149602840,
+        "patch1": 2149602856,
+        "patch2": 2149602872,
+        "patch3": 2149602888,
+        "patch4": 2149602904,
+        "patch5": 2149602920,
+        "patch6": 2149602936,
+        "patch7": 2149602952,
+        "patch8": 2149602968,
+        "patch9": 2149602984,
+        "patch10": 2149603000,
+        "patch11": 2149603016,
+        "patch12": 2149603032,
+        "patch13": 2149603048,
+        "patch14": 2149603064,
+        "patch15": 2149603080,
+        "patch16": 2149603096,
+        "patch17": 2149603128,
+        "patch18": 2149603132
+      }
+    },
+    "result_plan": {
+      "base": 2149603152,
+      "bytes": 808,
+      "sha256": "a5595fc091c3f52e44de9fb9e294e6012a8f249ca88630e855851778e25bf377",
+      "crc32": "7542da6d",
+      "labels": {
+        "one_terminal": 2149603476,
+        "terminal_ok0": 2149603484,
+        "accepted0": 2149603556,
+        "lethal0": 2149603588,
+        "emit0": 2149603636,
+        "accepted1": 2149603816,
+        "lethal1": 2149603848,
+        "emit1": 2149603896,
+        "success": 2149603920,
+        "fail": 2149603948
+      }
+    },
+    "live_snapshot": {
+      "base": 2149603968,
+      "bytes": 1016,
+      "sha256": "847956101c268e595e86ced5b8a6d54a95cbf85d4c94b8ef29c4092aa57662d7",
+      "crc32": "9e4944dd",
+      "labels": {
+        "records": 2149604640,
+        "clear_second": 2149604904,
+        "publish": 2149604944,
+        "fail": 2149604968
+      }
+    },
+    "refresh_snapshot": {
+      "base": 2149604992,
+      "bytes": 1016,
+      "sha256": "8fda84b5f154261ed343e814c773c0575a30d8a11bf42cb3128b82b61fd7fbef",
+      "crc32": "cc36a4e4",
+      "labels": {
+        "records": 2149605664,
+        "clear_second": 2149605928,
+        "publish": 2149605968,
+        "fail": 2149605992
+      }
+    },
+    "cpu_lease": {
+      "base": 2149606016,
+      "bytes": 4648,
+      "sha256": "0498d024cad584ff4989ae0eb0474c4f5676ac949e35ca6cc780fa876260698d",
+      "crc32": "698e1564",
+      "labels": {
+        "setup": 2149606016,
+        "alias_a1_0": 2149606228,
+        "alias_a1_1": 2149606272,
+        "alias_a1_2": 2149606316,
+        "alias_a1_3": 2149606360,
+        "alias_a1_4": 2149606404,
+        "alias_a1_5": 2149606448,
+        "alias_a1_6": 2149606492,
+        "alias_a1_7": 2149606536,
+        "alias_a1_8": 2149606580,
+        "alias_a1_9": 2149606624,
+        "alias_a1_10": 2149606668,
+        "alias_a1_11": 2149606712,
+        "alias_a1_12": 2149606756,
+        "alias_a1_13": 2149606800,
+        "alias_a1_14": 2149606844,
+        "alias_a1_15": 2149606888,
+        "alias_a2_0": 2149606932,
+        "alias_a2_1": 2149606976,
+        "alias_a2_2": 2149607020,
+        "alias_a2_3": 2149607064,
+        "alias_a2_4": 2149607108,
+        "alias_a2_5": 2149607152,
+        "alias_a2_6": 2149607196,
+        "alias_a2_7": 2149607240,
+        "alias_a2_8": 2149607284,
+        "alias_a2_9": 2149607328,
+        "alias_a2_10": 2149607372,
+        "alias_a2_11": 2149607416,
+        "alias_a2_12": 2149607460,
+        "alias_a2_13": 2149607504,
+        "alias_a2_14": 2149607548,
+        "alias_a2_15": 2149607592,
+        "dynamic_disjoint": 2149607624,
+        "check_empty_start": 2149607860,
+        "save_0x80116328": 2149607972,
+        "save_0x8015ba9c": 2149608024,
+        "save_0x801598a0": 2149608076,
+        "save_0x80159b80": 2149608128,
+        "save_0x8015cee4": 2149608180,
+        "save_0x8015cee8": 2149608232,
+        "save_0x800feb38": 2149608284,
+        "save_0x800fdc14": 2149608336,
+        "save_0x80100e38": 2149608388,
+        "save_0x801160f8": 2149608440,
+        "save_0x80116178": 2149608492,
+        "save_0x800843d8": 2149608544,
+        "save_0x80081fc8": 2149608596,
+        "save_0x80080db0": 2149608648,
+        "save_0x800851ac": 2149608700,
+        "save_0x80079bc4": 2149608752,
+        "save_palette": 2149608800,
+        "install_palette": 2149608968,
+        "validate_active": 2149609044,
+        "restore_palette_only": 2149609056,
+        "restore": 2149609068,
+        "restore_checks": 2149609100,
+        "check_empty_return": 2149609632,
+        "restore_palette": 2149609696,
+        "restore_fields": 2149609760,
+        "restore_0x8015ba9c": 2149609780,
+        "restore_0x801598a0": 2149609832,
+        "restore_0x80159b80": 2149609884,
+        "restore_0x8015cee4": 2149609936,
+        "restore_0x8015cee8": 2149609988,
+        "restore_0x800feb38": 2149610040,
+        "restore_0x800fdc14": 2149610092,
+        "restore_0x80100e38": 2149610144,
+        "restore_0x801160f8": 2149610196,
+        "restore_0x80116178": 2149610248,
+        "restore_0x800843d8": 2149610300,
+        "restore_0x80081fc8": 2149610352,
+        "restore_0x80080db0": 2149610404,
+        "restore_0x800851ac": 2149610456,
+        "restore_0x80079bc4": 2149610508,
+        "restore_pool_last": 2149610560,
+        "validate_success": 2149610640,
+        "reject": 2149610652
+      }
+    },
+    "gpu_transaction": {
+      "base": 2149610672,
+      "bytes": 1484,
+      "sha256": "4e0a17ed77cb10609a345614467952a93d751af0717e9840cf345e4471def639",
+      "crc32": "bbdae05a",
+      "labels": {
+        "fence": 2149611368,
+        "fence_restored": 2149611412,
+        "begin": 2149611436,
+        "restore": 2149611452,
+        "upload": 2149611484,
+        "require_backup": 2149611496,
+        "poll": 2149611524,
+        "acquire": 2149611544,
+        "issue_restore": 2149611776,
+        "issue_upload": 2149611816,
+        "accepted": 2149611848,
+        "complete": 2149611924,
+        "restored": 2149611972,
+        "uploaded": 2149611992,
+        "done": 2149612000,
+        "uncertain": 2149612012,
+        "reject": 2149612020,
+        "wait": 2149612032,
+        "out": 2149612036,
+        "unlocked": 2149612072
+      }
+    },
+    "task_driver": {
+      "base": 2149612160,
+      "bytes": 1808,
+      "sha256": "69ef88a382da4229d924529abc06b33de9f4a3062c0cda0360baad6064ca3781",
+      "crc32": "79cf5a56",
+      "labels": {
+        "start": 2149612160,
+        "ordinary_kind": 2149612384,
+        "kind_ok": 2149612404,
+        "start_empty": 2149612452,
+        "start_number": 2149612684,
+        "start_gauge": 2149612912,
+        "start_gauge_zero": 2149613140,
+        "start_miss": 2149613368,
+        "fault": 2149613596,
+        "return_saved": 2149613644,
+        "poll": 2149613668,
+        "poll_empty": 2149613824,
+        "poll_fault": 2149613920,
+        "running": 2149613944,
+        "reject": 2149613956
+      }
+    },
+    "normal_guard": {
+      "base": 2149613968,
+      "bytes": 6720,
+      "sha256": "5bd69c2ef046a7cd7ef1e74f70841b69da5f08368188ef6d6151742aba3f85f5",
+      "crc32": "0bac3359",
+      "labels": {
+        "admit": 2149613968,
+        "old_tasks": 2149614152,
+        "shared_live": 2149614220,
+        "slot5done1": 2149615104,
+        "slot82": 2149615336,
+        "slot10present3": 2149615412,
+        "slot10done4": 2149615428,
+        "move_done5": 2149616128,
+        "palette_done6": 2149616784,
+        "rect7": 2149617328,
+        "rect8": 2149617400,
+        "table_address_patch": 2149617928,
+        "clut_loop": 2149617948,
+        "terrain_packets9": 2149618132,
+        "terrain_packets10": 2149618204,
+        "unit_packets11": 2149618308,
+        "unit_packets12": 2149618452,
+        "unit_packets13": 2149618596,
+        "unit_packets14": 2149618724,
+        "row": 2149619040,
+        "cell": 2149619072,
+        "desc15": 2149619316,
+        "desc16": 2149619368,
+        "desc17": 2149619420,
+        "border": 2149619428,
+        "desc18": 2149619488,
+        "cell_done": 2149619488,
+        "reject": 2149619524,
+        "clut_expected_table": 2149619536,
+        "code_end": 2149620688
+      }
+    },
+    "presentation_transaction": {
+      "base": 2149620688,
+      "bytes": 2108,
+      "sha256": "b7f1e6668543faa7a6c35dd0f485ea8b066bb39e0ae5cb2d1a603f4ceb0a6379",
+      "crc32": "194d49cb",
+      "labels": {
+        "require_acquire": 2149620932,
+        "acquired": 2149620948,
+        "terminal": 2149620976,
+        "new_owner": 2149621036,
+        "new_clean_owner": 2149621092,
+        "new_gpu_safe": 2149621120,
+        "fresh": 2149621224,
+        "frame": 2149621316,
+        "execute": 2149621336,
+        "backup": 2149621468,
+        "backup_begin": 2149621536,
+        "backup_result": 2149621560,
+        "setup": 2149621624,
+        "setup_ok": 2149621748,
+        "upload": 2149621792,
+        "upload_begin": 2149621864,
+        "upload_result": 2149621888,
+        "acquire_wait": 2149621956,
+        "restore_fence": 2149622016,
+        "palette_wait": 2149622104,
+        "restore_gpu": 2149622164,
+        "clean_gpu": 2149622172,
+        "gpu_restore_shared": 2149622348,
+        "restore_begin": 2149622400,
+        "restore_poll": 2149622432,
+        "restore_result": 2149622456,
+        "restore_cpu": 2149622532,
+        "clean_done": 2149622644,
+        "fault": 2149622660,
+        "reject": 2149622668,
+        "clean_reject": 2149622680,
+        "pending": 2149622692,
+        "success": 2149622704,
+        "out": 2149622708,
+        "unlocked": 2149622728
+      }
+    },
+    "event_sequence": {
+      "base": 2149622800,
+      "bytes": 2972,
+      "sha256": "6cabbfe4d38488e5bf8897bac712ad679cef68c5b20d1ee9e2a6c69b085b3a09",
+      "crc32": "cfede95c",
+      "labels": {
+        "init": 2149622800,
+        "start": 2149622980,
+        "step": 2149623628,
+        "fence": 2149623840,
+        "event_done": 2149623924,
+        "launch": 2149623992,
+        "gauge_kind": 2149624120,
+        "call_start": 2149624136,
+        "pending": 2149624172,
+        "done": 2149624184,
+        "fault": 2149624212,
+        "reject_saved": 2149624228,
+        "return_saved": 2149624240,
+        "reject_direct": 2149624264,
+        "validate": 2149624276,
+        "hit0": 2149625468,
+        "miss0": 2149625484,
+        "eventok0": 2149625492,
+        "hit1": 2149625724,
+        "miss1": 2149625740,
+        "eventok1": 2149625748,
+        "valid": 2149625748,
+        "invalid": 2149625760
+      }
+    },
+    "presentation_master": {
+      "base": 2149625776,
+      "bytes": 2520,
+      "sha256": "0941213a1bf7f76502ea5c4056c1dc20bacc003cb664f3e8c2a223737d67084b",
+      "crc32": "64d9396f",
+      "labels": {
+        "admit": 2149625776,
+        "gpu_reusable": 2149625920,
+        "admit_records": 2149626188,
+        "seal_unit0": 2149626296,
+        "seal_map0": 2149626376,
+        "seal_unit1": 2149626472,
+        "seal_map1": 2149626552,
+        "integrity": 2149626860,
+        "live_records": 2149627124,
+        "live_unit0": 2149627232,
+        "live_map0": 2149627324,
+        "live_unit1": 2149627432,
+        "live_map1": 2149627524,
+        "integrity_ok": 2149627628,
+        "acquire": 2149627652,
+        "restore": 2149627756,
+        "start": 2149627860,
+        "step": 2149627960,
+        "fence": 2149628072,
+        "fence_busy": 2149628200,
+        "pending": 2149628224,
+        "fault": 2149628248,
+        "no": 2149628272
+      }
+    },
+    "presentation_controller": {
+      "base": 2149628304,
+      "bytes": 696,
+      "sha256": "643a1882eeee92d94d8e1b3e36dab60b6fb198e2bde8dba8e8a4fc2d42185a54",
+      "crc32": "aadfffa0",
+      "labels": {
+        "consumed": 2149628520,
+        "admit": 2149628560,
+        "acquire": 2149628624,
+        "start": 2149628696,
+        "step": 2149628756,
+        "restore": 2149628816,
+        "complete": 2149628876,
+        "clean_reject": 2149628896,
+        "reject": 2149628904,
+        "wrong_owner": 2149628916,
+        "fault": 2149628928,
+        "wait": 2149628936,
+        "return": 2149628940
+      }
+    },
+    "display_gate": {
+      "base": 2149629008,
+      "bytes": 1368,
+      "sha256": "ec5e9d6de73b7331dcdc6cf60481a9b15cdb6491c07243676d256f55199ad687",
+      "crc32": "2dd07624",
+      "labels": {
+        "prefix": 2149629420,
+        "counter": 2149629528,
+        "valid": 2149629544,
+        "service": 2149629680,
+        "invalid": 2149629776,
+        "freeze": 2149629812,
+        "wait": 2149629828,
+        "clean_reject": 2149629988,
+        "fallback": 2149630004,
+        "complete": 2149630168
+      }
+    }
+  },
+  "spans": [
+    {
+      "name": "code:old_anchored_core",
+      "start": 2149580800,
+      "end": 2149587428
+    },
+    {
+      "name": "code:mapped_adapter",
+      "start": 2149587440,
+      "end": 2149590692
+    },
+    {
+      "name": "code:receipt_bridge",
+      "start": 2149590704,
+      "end": 2149592872
+    },
+    {
+      "name": "code:postdecode",
+      "start": 2149592880,
+      "end": 2149598888
+    },
+    {
+      "name": "code:asset_preflight",
+      "start": 2149598896,
+      "end": 2149601840
+    },
+    {
+      "name": "code:miss_addon",
+      "start": 2149601840,
+      "end": 2149603140
+    },
+    {
+      "name": "code:result_plan",
+      "start": 2149603152,
+      "end": 2149603960
+    },
+    {
+      "name": "code:live_snapshot",
+      "start": 2149603968,
+      "end": 2149604984
+    },
+    {
+      "name": "code:refresh_snapshot",
+      "start": 2149604992,
+      "end": 2149606008
+    },
+    {
+      "name": "code:cpu_lease",
+      "start": 2149606016,
+      "end": 2149610664
+    },
+    {
+      "name": "code:gpu_transaction",
+      "start": 2149610672,
+      "end": 2149612156
+    },
+    {
+      "name": "code:task_driver",
+      "start": 2149612160,
+      "end": 2149613968
+    },
+    {
+      "name": "code:normal_guard",
+      "start": 2149613968,
+      "end": 2149620688
+    },
+    {
+      "name": "code:presentation_transaction",
+      "start": 2149620688,
+      "end": 2149622796
+    },
+    {
+      "name": "code:event_sequence",
+      "start": 2149622800,
+      "end": 2149625772
+    },
+    {
+      "name": "code:presentation_master",
+      "start": 2149625776,
+      "end": 2149628296
+    },
+    {
+      "name": "code:presentation_controller",
+      "start": 2149628304,
+      "end": 2149629000
+    },
+    {
+      "name": "code:display_gate",
+      "start": 2149629008,
+      "end": 2149630376
+    },
+    {
+      "name": "state:old",
+      "start": 2149646336,
+      "end": 2149646592
+    },
+    {
+      "name": "state:adapter",
+      "start": 2149650432,
+      "end": 2149650560
+    },
+    {
+      "name": "state:controller",
+      "start": 2149650688,
+      "end": 2149650720
+    },
+    {
+      "name": "state:gpu",
+      "start": 2149650944,
+      "end": 2149650976
+    },
+    {
+      "name": "state:lease",
+      "start": 2149651456,
+      "end": 2149652232
+    },
+    {
+      "name": "state:asset",
+      "start": 2149652480,
+      "end": 2149652512
+    },
+    {
+      "name": "state:task",
+      "start": 2149652736,
+      "end": 2149652768
+    },
+    {
+      "name": "state:postdecode",
+      "start": 2149652992,
+      "end": 2149653024
+    },
+    {
+      "name": "state:master",
+      "start": 2149653248,
+      "end": 2149653312
+    },
+    {
+      "name": "state:seal",
+      "start": 2149653504,
+      "end": 2149653536
+    },
+    {
+      "name": "state:sequence",
+      "start": 2149653760,
+      "end": 2149653920
+    },
+    {
+      "name": "state:transaction",
+      "start": 2149654016,
+      "end": 2149654080
+    },
+    {
+      "name": "state:actors",
+      "start": 2149655552,
+      "end": 2149656264
+    },
+    {
+      "name": "state:snapshot",
+      "start": 2149654528,
+      "end": 2149654640
+    },
+    {
+      "name": "state:refresh",
+      "start": 2149654656,
+      "end": 2149654768
+    },
+    {
+      "name": "state:plan",
+      "start": 2149654784,
+      "end": 2149654824
+    },
+    {
+      "name": "data:scripts",
+      "start": 2149655040,
+      "end": 2149655302
+    },
+    {
+      "name": "data:packed",
+      "start": 2149658624,
+      "end": 2149679104
+    },
+    {
+      "name": "data:pool",
+      "start": 2149724160,
+      "end": 2149748736
+    },
+    {
+      "name": "data:backup",
+      "start": 2149748736,
+      "end": 2149777536
+    },
+    {
+      "name": "decoded:0",
+      "start": 2149679104,
+      "end": 2149707904
+    },
+    {
+      "name": "decoded:1",
+      "start": 2149707904,
+      "end": 2149709952
+    },
+    {
+      "name": "decoded:2",
+      "start": 2149709952,
+      "end": 2149718144
+    },
+    {
+      "name": "decoded:3",
+      "start": 2149718144,
+      "end": 2149720192
+    },
+    {
+      "name": "decoded:7",
+      "start": 2149720192,
+      "end": 2149722240
+    },
+    {
+      "name": "code:cold_init_and_selfauthored_scripts",
+      "start": 2149630384,
+      "end": 2149630976
+    }
+  ],
+  "addresses": {
+    "old": 2149646336,
+    "adapter": 2149650432,
+    "controller": 2149650688,
+    "gpu": 2149650944,
+    "lease": 2149651456,
+    "asset": 2149652480,
+    "task": 2149652736,
+    "postdecode": 2149652992,
+    "master": 2149653248,
+    "seal": 2149653504,
+    "sequence": 2149653760,
+    "transaction": 2149654016,
+    "actors": 2149655552,
+    "snapshot": 2149654528,
+    "refresh": 2149654656,
+    "plan": 2149654784,
+    "scripts": 2149655040,
+    "packed": 2149658624,
+    "decoded": 2149679104,
+    "pool": 2149724160,
+    "backup": 2149748736
+  },
+  "decoded_groups": {
+    "0": 2149679104,
+    "1": 2149707904,
+    "2": 2149709952,
+    "3": 2149718144,
+    "7": 2149720192
+  },
+  "script_labels": {
+    "main": 2149655040,
+    "main_number": 2149655040,
+    "main_gauge": 2149655067,
+    "main_gauge_zero": 2149655094,
+    "number": 2149655121,
+    "spawn_digit": 2149655136,
+    "digit": 2149655161,
+    "wait_digits": 2149655176,
+    "gauge": 2149655192,
+    "gauge_step": 2149655211,
+    "gauge_zero": 2149655231,
+    "main_miss": 2149655254,
+    "miss": 2149655281
+  },
+  "script_sha256": "ed3b061ef1e572806172b58c948bbf45b0bba91dabe0566fc1cf55fc2a6d9340",
+  "real_callback_entries": {
+    "master.normal_admit": 2149613968,
+    "master.normal_live": 2149614220,
+    "master.snapshot": 2149603968,
+    "master.refresh": 2149604992,
+    "master.plan": 2149603152,
+    "master.assets": 2149598896,
+    "master.miss": 2149601840,
+    "master.transaction": 2149620688,
+    "master.sequence_init": 2149622800,
+    "master.sequence_start": 2149622980,
+    "master.sequence_step": 2149623628,
+    "master.gpu": 2149610672,
+    "master.lease_validate": 2149609044,
+    "controller.admit": 2149625776,
+    "controller.acquire": 2149627652,
+    "controller.start": 2149627860,
+    "controller.step": 2149627960,
+    "controller.restore": 2149627756,
+    "sequence.fence": 2149628072,
+    "sequence.start": 2149612160,
+    "sequence.poll": 2149613668,
+    "gate.integrity": 2149626860,
+    "gate.controller": 2149628304
+  },
+  "two_pass_forward_links_resolved": true,
+  "links": {
+    "postdecode_player_target": 2149587440,
+    "bridge_adapter_observe": 2149589116,
+    "bridge_adapter_reset": 2149590120,
+    "bridge_old_dispatch": 2149585164,
+    "bridge_old_root": 2149584668,
+    "bridge_old_restore": 2149584916
+  },
+  "ready_address": 2149652996,
+  "texture_rect": [
+    322,
+    8,
+    60,
+    240
+  ],
+  "unlinked": [
+    "actual GPU/gameplay acceptance; no media publication authorized by this generator"
+  ],
+  "forbidden_old_hook_publication": [
+    "old raw",
+    "old poll",
+    "old player21",
+    "old branch bypass"
+  ],
+  "note": "Old core bytes retained only for anchored dispatch/root/restore dependencies; presence is not permission to publish its former hooks. No fake callback bodies exist.",
+  "init_entry": 2149630384,
+  "init_calls": [
+    2149586964,
+    2149590356,
+    2149594512,
+    2149622800
+  ],
+  "init_bytes": 592,
+  "selected_candidate": "SRW_NEW_MAP_SKIP_v004_TEST.chd",
+  "selected_chd_sha256": "e5fa7534ddc246481a698f452e7c041cefcb98cc36b5ab57052846dcb4b6b990",
+  "evidence_status": "Generated layout used in verified local v004 TEST media; no real GPU/gameplay acceptance."
+}

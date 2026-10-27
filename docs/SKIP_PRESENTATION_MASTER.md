@@ -1,6 +1,6 @@
 # real component master callbacks（結合試験中・未配布）
 
-> 現在は [全要件版](FULL_SKIP_PROGRESS.md) のsource-only residentへ結合済み。以下の「未統合」「仮単体layout」は部品単体時の説明であり、現行RAM配置は [結合layout](SKIP_COMPONENT_LAYOUT.json)、cold init/BOOT契約は [初期化検証](FULL_SKIP_COLD_INIT_CHECKS.json) を参照。実ゲーム受入・新CHD配布の完了を意味しない。
+> 現在は [全要件版](FULL_SKIP_PROGRESS.md) のsource-only residentへ結合済み。以下の「未統合」「仮単体layout」は部品単体時の説明であり、現行RAM配置は [v004結合layout](MAP_SKIP_V004_LAYOUT.json)、cold init/BOOT契約は [初期化検証](FULL_SKIP_COLD_INIT_CHECKS.json) を参照。v004のローカル媒体検証は[媒体記録](MAP_SKIP_V004_MEDIA.json)を参照。実ゲーム受入やDrive配布完了を意味しない。
 
 
 `skip_presentation_master.py` は `admit/acquire/start/step/restore/integrity/fence` を実部品へ結ぶ。`skip_component_layout.py` はnormal-map guard、live snapshot、結果plan、素材preflight/MISS、VRAM＋CPU transaction、event sequencer、controller、93 gateの実addressを解決する。仮の成功callbackをresidentへ埋め込まない。初期化・BOOTへの公開・実ゲーム受入は別の未完条件。

@@ -509,5 +509,27 @@
     "tools/skip_result_plan.py": "8f552360c65067f31a58f7329f5f05a7a6689402ba363d8f10a98dd4f0d9a962",
     "tools/skip_live_snapshot.py": "98cc537daf9292941e1281db7e8ff63bb138c5a10c4b0d1534f82ca8b274247e",
     "tools/test_full_skip_lifecycle.py": "3c58c5d25db319586fa91f25846543596e9dbdf2fc58143dd8a3b74243a47cd0"
+  },
+  "independent_local_review": {
+    "scope": "Astra bounded read-only result selector producer/consumer/native commit audit; not whole-game acceptance",
+    "producer": "80141188..801411F0 encodes (((helper_return&7)-1)&7)<<4; helper801456A0..80145A30 type0..5; type0/no selected effect maps tofield7.",
+    "consumers": [
+      "80150708..50714 and80150BC0..BCC preserve selector during scenario record reconstruction.",
+      "80156A78..A94 tests selector; never erase metadata from live or sealed records."
+    ],
+    "natural_commit_case": {
+      "input": "captured-state-derived record0 flags40C70, unchanged",
+      "instructions": 6474,
+      "return": "6001",
+      "load_hazards": 0,
+      "records_160B_unchanged": true,
+      "terminal_record0_stops_before_record1": true,
+      "record_reads": "main3D00 and killhelper80142560; latter usesbits12..13, not4..6"
+    },
+    "limits": [
+      "Pre93 BIOS random is explicit LCG model.",
+      "Direct native commit after computed state, not integrated display/GPU/postcommit event acceptance."
+    ],
+    "decision": "Require exact selector7; unknown/selected effect0..6 rejects before display lease."
   }
 }
