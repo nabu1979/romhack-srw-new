@@ -1,6 +1,6 @@
 # v004 TEST：入場判定修正候補
 
-**本人の指定により検証済み4partで納品。Colab結合は再開せず、単一CHDのDrive保存は未確認。完成版ではない。** v003で本人が報告した「□で決定するが通常戦闘が始まる」を修正する候補。入力方式やcacheは変更しない。
+**本人試用失敗：移動後攻撃・反撃・移動なし攻撃すべて通常戦闘へ遷移。要求したskipは実現していない。新媒体配布を停止し原因調査中。** 分割物の媒体・転送整合は確認済みだが、実ゲーム成功を意味しない。Colab結合は再開せず、単一CHDのDrive保存は未確認。 v003で本人が報告した「□で決定するが通常戦闘が始まる」を修正する候補。入力方式やcacheは変更しない。
 
 ## 変更したこと
 
@@ -61,3 +61,11 @@ cat SRW_NEW_MAP_SKIP_v004_TEST.zip.001 SRW_NEW_MAP_SKIP_v004_TEST.zip.002 SRW_NE
 `e5fa7534ddc246481a698f452e7c041cefcb98cc36b5ab57052846dcb4b6b990`。
 
 **8MiBを有効にしてcold boot。旧savestateは使用しない。** 提供された2個のstateは原因診断用入力であり、修正版の起動へ流用しない。元のメモリーカードsaveは保全する。
+
+## 本人試用結果と再調査（2026-10-27）
+
+本人 `1793065509.159129`：「移動後攻撃、反撃、移動せず攻撃すべて戦闘シーンに遷移したよ。むりなのかな」。全3経路でskip不成立。診断状態からの限定CPU admission成功を、実ゲームの入場成功へ一般化できない。
+
+前回再生は旧v003のRAMへ候補coreと11 BOOThook語を入れ、元入力からmaster.admitの戻りまで実行した。外側scheduler、per-frame callback、IRQ/DMA/GPUは実行せず、実BOOT cold initや新MAPロードを通した試験でもない。3seedは乱数差だけで、frame進行差を試していない。入場後のacquireも対象外。これらを実経路との差として監査する。
+
+新stateでは配布core/BOOTpatch/MAP再ロードの同一性を先に検査し、receipt生成→世代/文脈→93→normal guard/snapshot/plan/assets→clean acquire拒否の順で最初の拒否を探す。通常戦闘へ戻るclean fallbackと、active faultの待機を区別する。根拠のないguard緩和や推測修正版の再配布はしない。

@@ -1,5 +1,5 @@
 {
-  "status": "VERIFIED_SPLIT_DELIVERY_USER_ACCEPTED_AWAITING_GAMEPLAY",
+  "status": "SPLIT_DELIVERED_GAMEPLAY_FAILED_ALL_THREE_ROUTES",
   "parts_folder": {
     "id": "1UtCtwKjrqD0KO9tlBqexZoGB4UHyyhnP",
     "name": "SRW_NEW_MAP_SKIP_v004_TEST_20261027T0055",
@@ -69,5 +69,11 @@
   "manifest_format": "srw-zip-parts-v1",
   "metadata_rechecked_at": "2026-10-27T01:26:00Z",
   "join_instructions": "Concatenate .001, .002, .003, .004 in binary order to archive.name; extract ZIP to source.name; verify parts/archive/source sizes and SHA-256 in manifest.json.",
-  "trial": "8MiB cold boot; never load old savestates. Supplied states are diagnostic input only."
+  "trial": "8MiB cold boot; never load old savestates. Supplied states are diagnostic input only.",
+  "user_trial": {
+    "reference": "slack:D0CB4KXATJS:1792986354.615719:1793065509.159129",
+    "result": "Moved attack, counterattack, and unmoved attack all entered normal battle scene; skip not achieved.",
+    "acceptance": "FAILED",
+    "next": "First-rejection investigation only; no new media distribution."
+  }
 }
