@@ -39,3 +39,8 @@ MAP80117312→menu0C/action3→DFEEC→DA9A8(0C03)→script800B3180。AUTO解除
 
 ## v012媒体・配布検証
 [統合試用v012](INTEGRATED_V012_TRIAL.md)を保存、全4partとmanifestをDriveから再取得し全byte・ZIP CRC・内包CHD hash一致。実CHD抽出のBOOT/coreで正常19hook公開、14故障条件0hook、元CRC命令検査に合格。CHD nativeverify・両track全byte往復・変更4110sectorのEDC/ECC、v011比較2sector以外不変を確認した。現在の本人受入基準はv011のまま、新色v012の試用結果を待つ。
+
+## 本人確認後に判明した演出側の取り漏れ
+本人 `1793139754.794579` は変更済み部分を良好としたが、Voltes合体演出panelが黄色のままと報告した。新stateではBATTLE overlay2で共通callback5/4windowrecordはinactive、BOOT4色はgrayである。前回と異なるasset paletteがsourceを上書きしており、共通BOOT4wordだけでは全対象に届いていなかった。
+実descriptor32はfile2（既存境界監査より`BTT/A200_2FF.BIN`）offset2A800/packed81、decoded80199274を指し、CLUT487と一致。別配列のindex7/8だけが黄2色で、6/9は青/黒のため変更してはいけない。実quad/UVで抽出した2224pixelは両framebufferで一致し、2色だけgrayにする再構成で銀線/顔/濃紺/背景を保った。ただしこのstateの本文はまだ空であり、将来本文の色や他animation利用者は未検証。
+[限定監査](BATTLE_PANEL_PALETTE_OMISSION_AUDIT.json)。元archive packed→decoded一致と他参照を確認してから最小asset差分を実装する。新媒体は未生成。実環境再作成後の既存工具復元が承認待ちのため、archive抽出と媒体処理は停止中。推測で別paletteを一括置換しない。

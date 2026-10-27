@@ -1,0 +1,128 @@
+{
+  "status": "READ_ONLY_CAPTURED_BATTLE_PANEL_OMISSION_IDENTIFIED_NO_PATCH",
+  "identity": {
+    "state_sha256": "85c9415ac06f4bc0a983f72e7e39524ec692021ed9032ac90a4df79fd0b79d41",
+    "state_bytes": 1109836,
+    "decoded_sha256": "b118928ea278cfa153391cf166808ef8b77722fc19e532b875b323acc2399f07",
+    "RAM_offset": 6754,
+    "RAM_sha256": "9325edda981be4d8f1cc027b91f21ec5abb1c1e3c4edc1b0c8885b9e358b5317",
+    "VRAM_offset": 8396256,
+    "core64_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5"
+  },
+  "screen": "Voltes combination scene with sky background and lower Kenichi portrait dialogue panel; user reports yellow panel omission",
+  "native_state": {
+    "overlay": 2,
+    "VM_IP": "80073DAE",
+    "callback5": 0,
+    "common4windowrecords_inactive": true,
+    "v012_BOOT_gray_palette4words": [
+      "B58C",
+      "A0E6",
+      "9484",
+      "9062"
+    ]
+  },
+  "separate_resource": {
+    "archive": "BTT/A200_2FF.BIN",
+    "archive_identity_reason": "ExistingVoltes source audit descriptor1 file2/off1000/packed65D/runtime190000 matches capture; fullarchive bytes pending restoration",
+    "descriptor_index": 32,
+    "descriptor_address": "80101F98",
+    "file_id": 2,
+    "packed_offset": 174080,
+    "packed_length": 129,
+    "decoded_palette_address": "80199274",
+    "palette_pointer_table_slot7": "80116114",
+    "native_palette_source": "80066304",
+    "native_palette_destination": "80062304",
+    "VRAM_CLUT_xy": [
+      0,
+      487
+    ],
+    "first32bytes_equal_at_allfour_locations": true,
+    "first32bytes_sha256": "1f4c5f94e8340318772aa4033288471d70b9eeb046352f405f331a9f4e91550e",
+    "changed_indices": [
+      7,
+      8
+    ],
+    "old_words": [
+      "8252",
+      "814A"
+    ],
+    "proposed_words": [
+      "A0E6",
+      "9484"
+    ],
+    "do_not_change_indices6_9": "These are9442 blue and8421 black here, not the commonwindow gold shades",
+    "resource_siblings": {
+      "image_entry31": [
+        "file2",
+        "29000",
+        "1575"
+      ],
+      "tile_entry33": [
+        "file2",
+        "2B000",
+        "1BD"
+      ],
+      "frame_entry34": [
+        "file2",
+        "2B800",
+        "60"
+      ]
+    }
+  },
+  "pixel_validation": {
+    "quadblock": "80160000",
+    "tile_count": 100,
+    "quadsize": 40,
+    "CLUT": "0,487",
+    "tpage": "0A;4bpp;640,0",
+    "only_palette_indices": [
+      7,
+      8
+    ],
+    "raw_packet_opcode": "2D texturedquad rawtexture",
+    "report": [
+      {
+        "bank": 0,
+        "mask_pixels": 2224,
+        "native_framebuffer_match_errors": 0,
+        "gold_pixels_outside_panel_texture_mask": 0,
+        "non_mask_changes": 0
+      },
+      {
+        "bank": 1,
+        "mask_pixels": 2224,
+        "native_framebuffer_match_errors": 0,
+        "gold_pixels_outside_panel_texture_mask": 0,
+        "non_mask_changes": 0
+      }
+    ],
+    "limits": "Captured packet/VRAM reconstruction only; no emulator replay; other users of asset palette not yet enumerated"
+  },
+  "limits": [
+    "Only captured scene and storedpacket block tested; no emulator replay, audio, GPU timing or newmedia validation.",
+    "Asset decodedpalette matches nativeCLUT, but exactpackedsource/repacking not yet confirmed from restored archive.",
+    "Other animation references toentry32 and other BTT archives remain unaudited. No globalpalette remap should be inferred.",
+    "This sample has no dialogue text currently visible; portrait,silver,navy,background preserved in bothframebuffers; futuretextpalette use stillneeds sourceorrepresentatives."
+  ],
+  "private_outputs": {
+    "fb0_panel_gray_reconstruction.png": "b2eac2fb66aa826a307b00765bbe8635a8455f20e0c5c34b88caac6729491565",
+    "fb1_panel_gray_reconstruction.png": "5454a7397e706ce052b1f59ae9320fda7a4e4a4c7e4a4ec58b842e433c5cd586"
+  },
+  "source_sha256": "55c9d169ede992fce3cebb073ed246c824f303ee8499ad32da2fb6de83d930dd",
+  "bounded_text_followup": {
+    "status": "SOURCE_FRONTIER_NOT_FUTURE_TEXT_NONINTERFERENCE_PROOF",
+    "current_graphics_task0_IP": "8011674B; resident BATTLE script, not Voltes decodedscript190000 at capture",
+    "BATTLE_CLUT_initializer": "80121094 copies sourcepalette+C00 to+E00 and subsequent banks;80121304/18/2C/40 build CLUTs row487 x0/16/32/48 into8012354A..3550",
+    "generic_palette_callback": "800EAB14 applies DC B04 palette interpolation/copy to source/destination, no callback5 window drawing",
+    "consumer_examples": "80121A6C reads CLUT354A(x0,487);80121B74 reads354C(x16,487);80121C40 reads354E(x32,487);80121D64 reads3550(x48,487). Their final semantic screen roles not closed.",
+    "future_text": "No code-backed proof yet that all later dialogueglyphs avoid palette0 indices7/8. Blank capturedpanel alone cannot establish this.",
+    "not_adopted": "A scan found stale sprite buffers using CLUT494; without liveowner/source identification these were NOT claimed to be dialoguefont.",
+    "stopping_condition": "Parent requested finite checkpoint pending authorized archive extraction; no further generic scan or decoder/tool bypass."
+  },
+  "sources": {
+    "panel_probe.py": "55c9d169ede992fce3cebb073ed246c824f303ee8499ad32da2fb6de83d930dd",
+    "dis.py": "7c3e34c4abee0c040a5081ce1c2e79ce58540d9103e09a57da9679d943826566"
+  }
+}
