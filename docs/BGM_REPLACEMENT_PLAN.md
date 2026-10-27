@@ -53,3 +53,5 @@ VAB増量のため元extentへの上書きではなくISO再配置が必要。�
 配置はSEQ LBA1046、VAB LBA1404（終端5315）、元内容不変のSE_SEQ22,639BだけLBA276407..276419へ。SE_VAB以降・track長・音声track2・PVD/path tableは維持。元初期化は55filenameをCdSearchFileで検索し24B CdlFILEをRAM directoryへ置くため、SE_SEQの確認済み読込みはISO記録から新位置を得る。全overlayの隠れ固定LBA参照を網羅した証明ではない。
 
 `bgm_target_contract.py` はBOOTの2×47行offset/length表だけを許可し、逆patchでexact MEM8 hashに戻ることを要求する。任意BOOT変更を許すものではない。ISO書込みと実SE/BGM再生は別の検証ゲート。
+
+媒体planner `new_bgm_media.py` は、認証済みwrapper/core/targetへ上記3extentを限定合成する。rootの既存wrapper2recordを保ち、既存音楽3recordのextent/sizeだけを更新する。4106変更sectorのvirtual ISOでSEQ/VAB/SE_SEQを全byte読み戻し一致、他owner領域・末尾特殊sectorを不変更と確認。[機械結果](BGM_MEDIA_LAYOUT_CHECKS.json)。まだraw track/CHDを書き出した証拠ではない。

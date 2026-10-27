@@ -1,0 +1,87 @@
+{
+  "status": "PASS_VIRTUAL_ISO_PLAN_ONLY",
+  "plan_sha256": "79ff1eee23df26cda98e44402431640934ee99be7e09cdd6145069272a3a2db7",
+  "source_report_sha256": "de7659e7cfc4f62861f8bef5f412a0c8afe361a821f328f526aa6cc3f0a1e9b7",
+  "changed_sectors": 4106,
+  "layout": {
+    "BGM_SEQ.BIN": [
+      1046,
+      731523
+    ],
+    "BGM_VAB.BIN": [
+      1404,
+      8008768
+    ],
+    "SE_SEQ.BIN": [
+      276407,
+      22639
+    ]
+  },
+  "old_layout": {
+    "BGM_SEQ.BIN": [
+      1046,
+      767507
+    ],
+    "BGM_VAB.BIN": [
+      1421,
+      7950576
+    ],
+    "SE_SEQ.BIN": [
+      5304,
+      22639
+    ]
+  },
+  "replacement_content": {
+    "BGM_SEQ.BIN": {
+      "bytes": 731523,
+      "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+    },
+    "BGM_VAB.BIN": {
+      "bytes": 8008768,
+      "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+    },
+    "SE_SEQ.BIN": {
+      "bytes": 22639,
+      "sha256": "8cfd753bd1c0327207b179de85f20376b0d4bf364f909508e45f857ab79029d3"
+    }
+  },
+  "virtual_iso_file_sha256": {
+    "BGM_SEQ.BIN": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0",
+    "BGM_VAB.BIN": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de",
+    "SE_SEQ.BIN": "8cfd753bd1c0327207b179de85f20376b0d4bf364f909508e45f857ab79029d3"
+  },
+  "preserved": {
+    "other_iso_owner_extents": true,
+    "other_iso_owner_sectors": true,
+    "se_seq_contents": true,
+    "track1_sector_count": 276420,
+    "track2_sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+    "volume_sectors": 290070,
+    "last_sector_sha256": "92400596a8f8635685f6fba99283fa951a651b371e7a35480d33b4f770ef10ab",
+    "path_tables": true
+  },
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "c1dc1d9b224ab6fee48b5c994d36877dc2f1f3ad1cd09de1a1af039a558b894f"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 74400,
+      "sha256": "df70c88f0dda16c01e2e7271e7fc93b504e3bca8c60d54de67c3fd0e97d0011e"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "71c9794bb0c45c643e4ac12b70352a50da4a7b3965f0b478598043f5f31be0e0"
+    }
+  },
+  "limits": [
+    "No media write/CHD generation yet",
+    "Virtual file readback is not playback or physical disc verification",
+    "Original sector/authenticated inputs checked; final streaming write must recheck preimages and both fulltrack hashes"
+  ],
+  "source_hashes": {
+    "tools/new_bgm_media.py": "f828e4154724d21b2cd2934fcdc524c7e22a6ad645fa0e9fef46e458e70fcb77",
+    "tools/new_media.py": "831b0fadd4b415174d4140ac0bcf0f65da64aa8e0c069af5f976c0febf1b27af",
+    "tools/test_new_bgm_media.py": "29f2e93af00972e64352d7424c1a38b1b7fa13bfbd91ee0250db3dc8f14cb79b"
+  }
+}

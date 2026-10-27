@@ -128,7 +128,10 @@ def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None):
     if scatter_manifest is None:
         need(len(core)==65536,'legacy core size')
     else:
-        from resident_scatter_contract import validate
+        if scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
+            from music_scatter_contract import validate
+        else:
+            from resident_scatter_contract import validate
         validate(scatter_manifest,core)
         need(65536<len(core)<=81920,'bounded scatter core size')
     extents={'NEWBOOT.EXE':(FREE_BEGIN,wrapper_size),'NEWCORE.BIN':(FREE_BEGIN+19,len(core))}
@@ -142,7 +145,7 @@ def new_extent_submode(lba,end):
     return 0x89 if lba in (FREE_BEGIN+18,end-1) else 8
 
 
-def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, scatter_manifest=None):
+def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, scatter_manifest=None, target_profile=None):
     blobs={}
     for name,path in zip(NAMES,(wrapper,core,target)):
         with regular(path) as f:
@@ -152,7 +155,11 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
     need(len(w)==38912 and w[:8]==b'PS-X EXE' and struct.unpack_from('<IIII',w,0x10)==(0x801e8000,0,0x801e0000,36864),'wrapper bounded geometry')
     need(struct.unpack_from('<I',w,0x30)[0]==0x801ffff0,'original stack geometry')
     need(b'cdrom:\\SLPS_005.50;1\0' in w and b'cdrom:\\NEWCORE.BIN;1\0' in w,'new wrapper names')
-    need(sha(t)==TARGET_SHA,'reviewed MEM8 target only')
+    if target_profile is None:
+        need(sha(t)==TARGET_SHA,'reviewed MEM8 target only')
+    else:
+        from bgm_target_contract import validate as validate_target
+        validate_target(t,target_profile)
     extents,end=new_extent_layout(c,len(w),scatter_manifest)
     with regular(track1) as f,regular(track2) as audio:
         fps=[fingerprint(x) for x in (f,audio)]
@@ -167,7 +174,11 @@ def prepare(track1, track2, wrapper, core, target, expected_artifact_hashes, sca
         payloads={22:root,entries['SYSTEM.CNF']['lba']:newsys.ljust(DATA,b'\0')}
         oldboot=readfile(f,entries['SLPS_005.50'])
         need(len(oldboot)==len(t) and oldboot[:2048]==t[:2048],'target header/extent preserved')
-        need([i for i,(a,b) in enumerate(zip(oldboot,t)) if a!=b]==[0x22f0] and (oldboot[0x22f0],t[0x22f0])==(2,8),'only reviewed MEM8 byte')
+        need(sha(oldboot)==BOOT_SHA,'exact original BOOT')
+        if target_profile is None:
+            need([i for i,(a,b) in enumerate(zip(oldboot,t)) if a!=b]==[0x22f0] and (oldboot[0x22f0],t[0x22f0])==(2,8),'only reviewed MEM8 byte')
+        else:
+            validate_target(t,target_profile) # reverse exact two tables must reconstruct MEM8
         for i in range((len(t)+DATA-1)//DATA):
             old,new=oldboot[i*DATA:(i+1)*DATA],t[i*DATA:(i+1)*DATA]
             if old!=new:
