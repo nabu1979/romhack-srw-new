@@ -1,5 +1,5 @@
 {
-  "status": "USER_REPORTED_SKIP_NOT_ENTERED_CAUSE_UNDETERMINED",
+  "status": "USER_FAILURE_FIRST_REJECT_REPRODUCED_IN_CAPTURED_RAM_CPU_MODEL",
   "date": "2026-10-27",
   "tested_candidate": "SRW_NEW_MAP_SKIP_v003_TEST.chd",
   "recorded_chd_sha256": "6d99f78846f5e301123d3323c649eb29d5579d089e54f478dabca9ac38628bfe",
@@ -23,15 +23,77 @@
     "移動後攻撃と反撃の両方で通常戦闘へ進み、期待したskipは成立しなかった"
   ],
   "not_confirmed": [
-    "当該実行のreceipt生成/維持、93到達、最初のadmission拒否位置",
-    "normal-map実RAM値、HP/MISS表示、結果同値性、実GPU/実I/O",
-    "再生成coreと配布記録hashは一致したが、今回本人が実際に読込んだCHDの再hashは未取得"
+    "実emulatorの93時点trace（同RAMからのCPUモデル再生は確認、BIOS乱数/外側scheduler/IRQ/GPUは未実行）",
+    "HP/MISS表示、結果同値性、実GPU/実I/O",
+    "本人が実際に読込んだCHD全体の再hash（resident64KiB一致は実stateで確認）"
   ],
   "source_findings": [
     "normal_admitはsnapshot/plan/assetsより先に走る。normal-map fixtureは原BOOT/MAP RAMへ人工的な受理値を上書きするので、実ゲームの入場可能性の証明ではなかった。",
-    "普通MAPの格子表示FECA0 mask8でもguardが拒否する。本人の当該bitは未観測であり、原因と断定しない。",
+    "普通MAPの格子表示FECA0 mask8でもguardが拒否するが、今回の本人state1と93モデル到達時はmask8が0であり、今回のfirst rejectではない。",
     "元入力hook/receipt/gateとadmission各拒否を区別し、正常init/prelude由来値とfirst-rejectを優先する。",
     "active GPU/owner faultの待機停止と、事前拒否で元演出へ戻る現象を混同しない。"
   ],
-  "next": "元MAP正常初期化/共通prelude、受付receipt寿命、normal-map/snapshot/plan/assetsの最初の拒否点を追う。根拠なしのguard緩和やinput-only再配布をしない。"
+  "next": "callback5/8およびnormal-map animationの実所有範囲を確認し、表示資源を壊さない正常状態のadmissionへ改訂する。安全guardを一律無効化しない。",
+  "state_evidence": {
+    "user_timing_reference": "slack:D0CB4KXATJS:1792986354.615719:1793060304.952999",
+    "timing": [
+      "1が□押す直前",
+      "2が□を押して戦闘画面に遷移した直後"
+    ],
+    "identity": [
+      {
+        "state_sha256": "ce8ec6945165b22c4198d7f419372441a7a5524a08469ec07c666c1b8645f1ed",
+        "state_bytes": 1125166,
+        "format_version": 82,
+        "decoded_bytes": 10110573,
+        "ram_offset": 6754,
+        "ram_bytes": 8388608,
+        "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+        "resident_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+        "core_identity": "all 65536 bytes match current generated v003 core",
+        "sources": [
+          "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+          "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+        ],
+        "limitations": [
+          "Does not resume emulator or establish state timing at opcode93.",
+          "No VRAM/GPU, physical I/O or game acceptance is inferred."
+        ]
+      },
+      {
+        "state_sha256": "dbb5209b8de0300764843afe923f1c8b1d3ab2c98e7f818802b414068c9dff7b",
+        "state_bytes": 1010432,
+        "format_version": 82,
+        "decoded_bytes": 10108378,
+        "ram_offset": 6754,
+        "ram_bytes": 8388608,
+        "ram_sha256": "744743efe6beb7e4930bfc1e488369fdb254a64a2e3c358accbdc548de16ee9f",
+        "resident_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+        "core_identity": "all 65536 bytes match current generated v003 core",
+        "sources": [
+          "https://github.com/stenzek/duckstation/blob/master/src/core/save_state_version.h",
+          "https://github.com/stenzek/duckstation/blob/master/src/core/bus.cpp"
+        ],
+        "limitations": [
+          "Does not resume emulator or establish state timing at opcode93.",
+          "No VRAM/GPU, physical I/O or game acceptance is inferred."
+        ]
+      }
+    ],
+    "observations": [
+      "両stateは8MiB RAMを含み、実residentコード65536Bは再生成v003と完全一致。",
+      "入力bridge request serialは2→3、GEN1不変。player owner prefixは165A2/171CD/17340へ更新。今回の□入力はcaptureされており、毎frame restoreによるGEN失効仮説には合わない。",
+      "□直前stateのnormalguard単独実行はcallback5=800DAB20（expected0）で初回reject。codePC80208338、1755命令。元RAM無変更。これは93時点の再現ではない。",
+      "□直前CC=4DF70191、FECA0=4。格子bit8は今回直前stateには立っていない。animation bits04000000/08000000は立っているが、93時点での残存は追跡中。",
+      "callback2の実値/実生成定数はともに80037F84で一致。要約の80137F84記載を根拠とした誤定数仮説は撤回。",
+      "master COOKIE2はGEN+1であってrequest serialではない。COOKIE据置から今回のmaster未到達とは推論できない。"
+    ],
+    "private_data": "入力sav/decoded/RAMはprivate保存、Gitには入れない。"
+  },
+  "first_reject_replay": {
+    "evidence": "docs/V003_CAPTURED_RAM_ADMISSION.json",
+    "summary": "本人state1のcopyで原final input→setup→3C→07→70前処理→93まで実行し、receiptVALID1/STAGE3のままmaster入場。normalguardはcallback5 actual800DAB20 expected0で拒否。BIOS srand/randのみ明示モデル、seed3caseで同位置。元RAM guard値の書換え無し。",
+    "next": "callback5/8およびnormal-map animationの実所有範囲を確認し、表示資源を壊さない正常状態のadmissionへ改訂する。安全guardを一律無効化しない。"
+  }
 }
+

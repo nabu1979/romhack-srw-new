@@ -1,0 +1,168 @@
+{
+  "status": "CAPTURED_RAM_CPU_REPLAY_NOT_EMULATOR_RUNTIME",
+  "date": "2026-10-27",
+  "source_core_sha256": "56cae7abda102bd4707aa604783f850baf928f49e5acbf9a9eba04bb7f0e1288",
+  "cases": [
+    {
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "seed_override": null,
+      "stop_scope": "actual state1 input to93/admit with synthetic BIOS srand/rand only",
+      "callbacks": [
+        "0x80124a84",
+        "0x800e8ae4",
+        "0x80037f84",
+        "0x0",
+        "0x0",
+        "0x800dab20",
+        "0x0",
+        "0x0",
+        "0x800bc05c",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "fields": {
+        "0x800851ac": "0xb",
+        "0x801576cc": "0x4df70191",
+        "0x801598c0": "0x1a42",
+        "0x800feca0": "0x4",
+        "0x80116328": "0x80069504",
+        "0x80100e38": "0x80065504",
+        "0x80116178": "0x80065504"
+      },
+      "old_pool_nonzero_bytes": 0,
+      "receipt_valid": 1,
+      "stage": 3,
+      "request_seq": 3,
+      "generation": 1,
+      "native_vm_boundaries": "USER_STATE1_RECEIPT_TRACE.txt",
+      "limitations": [
+        "BIOS srand/rand replaced with explicit LCG; not actual BIOS/random equivalence",
+        "Initial CPU entry/frame/SP are harness values; no scheduler, interrupts or GPU execution",
+        "Original private RAM is copied; only input bank values80 externally injected before execution",
+        "SRAV/MULTU/DIVU standard integer semantics added locally; no game function skipped"
+      ],
+      "first_reject": "80115EC0 callback index5 actual800DAB20 expected0",
+      "guard_branch": "80208338",
+      "load_hazards": [],
+      "bios_model_counts": {
+        "0x80056b84": 1,
+        "0x80056b74": 2
+      }
+    },
+    {
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "seed_override": 1,
+      "stop_scope": "actual state1 input to93/admit with synthetic BIOS srand/rand only",
+      "callbacks": [
+        "0x80124a84",
+        "0x800e8ae4",
+        "0x80037f84",
+        "0x0",
+        "0x0",
+        "0x800dab20",
+        "0x0",
+        "0x0",
+        "0x800bc05c",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "fields": {
+        "0x800851ac": "0xb",
+        "0x801576cc": "0x4df70191",
+        "0x801598c0": "0x1a42",
+        "0x800feca0": "0x4",
+        "0x80116328": "0x80069504",
+        "0x80100e38": "0x80065504",
+        "0x80116178": "0x80065504"
+      },
+      "old_pool_nonzero_bytes": 0,
+      "receipt_valid": 1,
+      "stage": 3,
+      "request_seq": 3,
+      "generation": 1,
+      "native_vm_boundaries": "USER_STATE1_RECEIPT_TRACE.txt",
+      "limitations": [
+        "BIOS srand/rand replaced with explicit LCG; not actual BIOS/random equivalence",
+        "Initial CPU entry/frame/SP are harness values; no scheduler, interrupts or GPU execution",
+        "Original private RAM is copied; only input bank values80 externally injected before execution",
+        "SRAV/MULTU/DIVU standard integer semantics added locally; no game function skipped"
+      ],
+      "first_reject": "80115EC0 callback index5 actual800DAB20 expected0",
+      "guard_branch": "80208338",
+      "load_hazards": [],
+      "bios_model_counts": {
+        "0x80056b74": 2,
+        "0x80056b84": 1
+      }
+    },
+    {
+      "ram_sha256": "f4bb9d5c847cc01e2fb422a9eb37d92c89575d534c8da85b1773716c54389b1f",
+      "seed_override": 2,
+      "stop_scope": "actual state1 input to93/admit with synthetic BIOS srand/rand only",
+      "callbacks": [
+        "0x80124a84",
+        "0x800e8ae4",
+        "0x80037f84",
+        "0x0",
+        "0x0",
+        "0x800dab20",
+        "0x0",
+        "0x0",
+        "0x800bc05c",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "fields": {
+        "0x800851ac": "0xb",
+        "0x801576cc": "0x4df70191",
+        "0x801598c0": "0x1a42",
+        "0x800feca0": "0x4",
+        "0x80116328": "0x80069504",
+        "0x80100e38": "0x80065504",
+        "0x80116178": "0x80065504"
+      },
+      "old_pool_nonzero_bytes": 0,
+      "receipt_valid": 1,
+      "stage": 3,
+      "request_seq": 3,
+      "generation": 1,
+      "native_vm_boundaries": "USER_STATE1_RECEIPT_TRACE.txt",
+      "limitations": [
+        "BIOS srand/rand replaced with explicit LCG; not actual BIOS/random equivalence",
+        "Initial CPU entry/frame/SP are harness values; no scheduler, interrupts or GPU execution",
+        "Original private RAM is copied; only input bank values80 externally injected before execution",
+        "SRAV/MULTU/DIVU standard integer semantics added locally; no game function skipped"
+      ],
+      "first_reject": "80115EC0 callback index5 actual800DAB20 expected0",
+      "guard_branch": "80208338",
+      "load_hazards": [],
+      "bios_model_counts": {
+        "0x80056b74": 2,
+        "0x80056b84": 1
+      }
+    }
+  ],
+  "scope": "Read-only diagnosis on a copy; production implementation and media unchanged. Captured RAM/state bytes not in repository.",
+  "source_limits": [
+    "Native setup/calculation/prelude instructions execute, but the harness enters VM frame directly with fixture SP/register initialization.",
+    "Only input bank Square80 is injected before execution; normal-map guard values are not overwritten.",
+    "BIOS srand/rand replaced by stated LCG model, so this is not battle result/random equivalence.",
+    "Outer scheduler, interrupts, GPU/display and physical I/O are not replayed.",
+    "Callback2 address typo hypothesis was disproved: actual generated guard and actual state both80037F84."
+  ]
+}
