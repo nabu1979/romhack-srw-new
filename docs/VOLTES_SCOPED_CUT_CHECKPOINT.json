@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_INTEGRATED_NATIVE_BOUNDARY_PASS; full regressions running; no media",
+  "status": "SOURCE_INTEGRATED_NATIVE_BOUNDARY_PASS;413aggregate and8lifecycle scenarios confirmed; remaining4joins+sameGENpair rerunning after transport interruption; no media",
   "core_sha256": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
   "component": {
     "base": 2149644624,
@@ -31,5 +31,18 @@
     "tools/test_skip_component_layout.py": "e6ca32b983b668671317b960fc317639d7f7835c23d5e3a40ef2799085a48f9e",
     "tools/test_full_skip_lifecycle.py": "dd5e5a4ed1657f0c3a2a503da022aa766b83f15d2e6b15f7e7842f193027a760"
   },
-  "white_contract": "Original scene3 wait20 at80190242 retained before white-release258; admit native ticks1..19 (observed2) to prevent same-callback completion. Actual displayed frames unmeasured."
+  "white_contract": "Original scene3 wait20 at80190242 retained before white-release258; admit native ticks1..19 (observed2) to prevent same-callback completion. Actual displayed frames unmeasured.",
+  "regression_recovery": {
+    "interruption_utc": "2026-10-27T06:28:00Z",
+    "workspace_recovered": true,
+    "source_retained": true,
+    "aggregate": "413 tests PASS,1privateColabhelper skip; final JSON source before/after exact",
+    "lifecycle": "2 completed unittest methods/8scenarios recovered from stdout before incomplete join method; not a whole interrupted-run PASS",
+    "remaining": "4nativejoins plus sameGEN cold/warm2battle rerun on same frozen core; final pending",
+    "evidence": [
+      "VOLTES_ANIMATION_AGGREGATE.json",
+      "VOLTES_LIFECYCLE_RECOVERED.json",
+      "VOLTES_COMPONENT_IDENTITY.json"
+    ]
+  }
 }

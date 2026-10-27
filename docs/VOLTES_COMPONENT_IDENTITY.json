@@ -1,0 +1,188 @@
+{
+  "status": "PASS exact24component identity",
+  "baseline_core": "7073ac0b7380aad40e60aec425576e63f6566790432b8638846a14f3122f5e4f",
+  "candidate_core": "b6037bcce6d0c3d563c894a380be61cc00654c443b834bbde72c86b36257bba5",
+  "unchanged_components": [
+    {
+      "component": "old_anchored_core",
+      "base": 2149580800,
+      "bytes": 6628,
+      "sha256": "6cd7c08ed4fde37418a54ae54be40260d7cbb6aeae3bde3b84529dcbd88b9031",
+      "exact": true
+    },
+    {
+      "component": "mapped_adapter",
+      "base": 2149587440,
+      "bytes": 3252,
+      "sha256": "691963cd7bc4b9198c0a12a803299537c6da6d544eb9732c70ffcedfe634bc08",
+      "exact": true
+    },
+    {
+      "component": "receipt_bridge",
+      "base": 2149590704,
+      "bytes": 2168,
+      "sha256": "45a0e9f364f74bc5914ed0a6cedba194166338242fdea57a6c4528ee0fad023e",
+      "exact": true
+    },
+    {
+      "component": "postdecode",
+      "base": 2149592880,
+      "bytes": 6056,
+      "sha256": "7074bb33c80a64bb62e1b226ac8e303c82dc0fd0a6b09838ba483815e8d594a3",
+      "exact": true
+    },
+    {
+      "component": "asset_preflight",
+      "base": 2149598944,
+      "bytes": 2944,
+      "sha256": "3bee180819c4424033163c53c49ad2f9f7efb069d19166f2f61ad5584773ca51",
+      "exact": true
+    },
+    {
+      "component": "asset_decode_cache",
+      "base": 2149601888,
+      "bytes": 1848,
+      "sha256": "77814e42adeed28e755692b0ac7959df4723ee31ba998a5b2a50382d062d5dd8",
+      "exact": true
+    },
+    {
+      "component": "miss_addon",
+      "base": 2149603744,
+      "bytes": 1300,
+      "sha256": "a02ff25ab07285adbfe9b25f401754861e4c55b10e84ddb2df9cc3fd174d4954",
+      "exact": true
+    },
+    {
+      "component": "result_plan",
+      "base": 2149605056,
+      "bytes": 808,
+      "sha256": "1a99c70ae523c749235bdf925d8d2e0a5a250ad09e8e1036e97bc3536386e040",
+      "exact": true
+    },
+    {
+      "component": "live_snapshot",
+      "base": 2149605872,
+      "bytes": 1016,
+      "sha256": "1b3a8611b308f7bb473de64bdd63b1bf3570dc04a615047ee85b19ae9e2e65a7",
+      "exact": true
+    },
+    {
+      "component": "refresh_snapshot",
+      "base": 2149606896,
+      "bytes": 1016,
+      "sha256": "69a6e5abb0ca3886b8da8245d4e5df314d03afb7c7cd92d38e3491599fce4a3f",
+      "exact": true
+    },
+    {
+      "component": "cpu_lease",
+      "base": 2149607920,
+      "bytes": 4648,
+      "sha256": "58bed30258a61571ff46b065be472b62caef55682e89bfff5bc079060b19a8a0",
+      "exact": true
+    },
+    {
+      "component": "gpu_transaction",
+      "base": 2149612576,
+      "bytes": 1484,
+      "sha256": "1d6322cce9c5234ce1561afdee684743e6a291e5f3844249d601c3cb3bd2f4cc",
+      "exact": true
+    },
+    {
+      "component": "task_driver",
+      "base": 2149614064,
+      "bytes": 1808,
+      "sha256": "03909b6081666a2120aa65d4d3484db74b9b90faafac3e6e65da2f81f13bb5c6",
+      "exact": true
+    },
+    {
+      "component": "normal_guard",
+      "base": 2149615872,
+      "bytes": 6720,
+      "sha256": "9e03ed6e9d41612f964701994f578b480d09e4f2125d43339a7d00de26bbdda6",
+      "exact": true
+    },
+    {
+      "component": "presentation_transaction",
+      "base": 2149622592,
+      "bytes": 2108,
+      "sha256": "bbf7a7ab96d5ad042ca8ff56860b82f5ea990f1ede51141f76367da60a1f4877",
+      "exact": true
+    },
+    {
+      "component": "event_sequence",
+      "base": 2149624704,
+      "bytes": 3060,
+      "sha256": "0e444ce4e6b29dba8de6bbaf5a35d7d003fd19edf5f0871aa9343de2f37fbf4c",
+      "exact": true
+    },
+    {
+      "component": "presentation_master",
+      "base": 2149627776,
+      "bytes": 3320,
+      "sha256": "8418b17d3f6375a4600e7f4bfe39e7da6f4c9f924f643e3e1b77af59b42a80d8",
+      "exact": true
+    },
+    {
+      "component": "presentation_controller",
+      "base": 2149631104,
+      "bytes": 732,
+      "sha256": "e9e2ae77071c04712b1e8f7afc8c3c8e1a5d2df4a457ea1212cd741b62343fe2",
+      "exact": true
+    },
+    {
+      "component": "postcommit_resources",
+      "base": 2149631840,
+      "bytes": 2856,
+      "sha256": "40870ec8c9ab7325fefaab1fbf1ccdf3c2f22e826e77213203a19292553b244f",
+      "exact": true
+    },
+    {
+      "component": "postcommit_ownership",
+      "base": 2149634704,
+      "bytes": 1800,
+      "sha256": "958ce69d1eb8d14cda8a49fbbff9a1b14f28b65c56bb2e33f84b25d13187eb3e",
+      "exact": true
+    },
+    {
+      "component": "postcommit_token",
+      "base": 2149636512,
+      "bytes": 4548,
+      "sha256": "448d9a904946a44ec4a6fcd3083ef640c6a20ccc47e65ffcb7af8aba2f586c33",
+      "exact": true
+    },
+    {
+      "component": "postcommit_dispatch",
+      "base": 2149641072,
+      "bytes": 752,
+      "sha256": "e85ba721989986daaadba60d236ab5a8edbfa941352fa389f2e8a4be3010ea66",
+      "exact": true
+    },
+    {
+      "component": "display_gate",
+      "base": 2149641824,
+      "bytes": 1988,
+      "sha256": "0cbb826f5f8ef8fb59c7cab2ba9d20d1e050b65f3e87b7159c34ccd012f77ba9",
+      "exact": true
+    },
+    {
+      "component": "frame_service",
+      "base": 2149643824,
+      "bytes": 792,
+      "sha256": "9e40d26fef750a27a754aec1eb575a5fe0bd0ed47d82754193de30e36a5cfbf8",
+      "exact": true
+    }
+  ],
+  "added_component": {
+    "base": 2149644624,
+    "bytes": 684,
+    "sha256": "7b551ed814f62c36417ab14672474244a6917d78d2791283debd0b4eb70787c3",
+    "crc32": "4a0ca437",
+    "labels": {
+      "entry": 2149644624,
+      "fallback": 2149645232
+    }
+  },
+  "cold_init": "relocated after appended helper; actual cold-init/loader contract tests separately pass",
+  "data_spans_unchanged": true,
+  "limits": "Byte identity preserves prior component evidence, not new animation/GPU/gameplay proof."
+}
