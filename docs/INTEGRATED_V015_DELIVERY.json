@@ -1,0 +1,142 @@
+{
+  "chd": {
+    "name": "SRW_NEW_F_STYLE_v015_TEST.chd",
+    "bytes": 297816300,
+    "sha256": "cc3db1fbe426e88a22484d2ba57400cc039999abd1a884ba00f6e5ab2784799f"
+  },
+  "archive": {
+    "name": "SRW_NEW_F_STYLE_v015_TEST.zip",
+    "bytes": 297816456,
+    "sha256": "67468767066f5a168e5ba26ba02017f2242da2c3e6e6ac103589bb9a2b7af8be"
+  },
+  "parts": [
+    {
+      "name": "SRW_NEW_F_STYLE_v015_TEST.zip.001",
+      "bytes": 74454114,
+      "sha256": "7aacd5dd2fd8cd39fe8d5231c5adaa07b2a96bb0641a95142b55523a27af22fa",
+      "drive_id": "1edcHIDPPP58n03CaxZodlJ9UBSa94Jyb"
+    },
+    {
+      "name": "SRW_NEW_F_STYLE_v015_TEST.zip.002",
+      "bytes": 74454114,
+      "sha256": "bd2debe6b902bd70e237fa8f7885c70588f509e2bf95ec34bce8f1b9f63c1b47",
+      "drive_id": "18Sg8GAMyLkfGn7J9DDNW_-LvqYrMvSAl"
+    },
+    {
+      "name": "SRW_NEW_F_STYLE_v015_TEST.zip.003",
+      "bytes": 74454114,
+      "sha256": "72e8731f6ac93058d5ec0157b4d87df79ccf397cee35173024449b6a2e7fce5f",
+      "drive_id": "1L5IXGKbFBBsO6F5LAGuv0hsy6tEixcX1"
+    },
+    {
+      "name": "SRW_NEW_F_STYLE_v015_TEST.zip.004",
+      "bytes": 74454114,
+      "sha256": "7e29140e1da0f1b4324b7ca25ab3385cdd94b7aa4ebc7d22cf03d6d929c0e7e0",
+      "drive_id": "1YTvjYPtIH6eHx52cUv3e7-YZmDgrOrFe"
+    }
+  ],
+  "source": {
+    "name": "SRW_NEW_v015_SOURCE.zip",
+    "bytes": 1042509,
+    "sha256": "a745abd6e41531a003a7578967d0370a3923f4d52b7ee55e972c1f076d23571e"
+  },
+  "source_commit": "56b2d0c0efb415cac64e25be8ee65d289ce0c13d",
+  "runtime_verified": false,
+  "visual_equality_verified": false,
+  "schema": "srw-new-v015-delivery-v1",
+  "status": "DELIVERED_AWAITING_USER_TRIAL",
+  "folder_id": "1-cDFMdScZ4AVPyVQcsoB4HW54CCZ5v1c",
+  "folder_url": "https://drive.google.com/drive/folders/1-cDFMdScZ4AVPyVQcsoB4HW54CCZ5v1c",
+  "slack_delivery": "slack:D0CB4KXATJS:1792986354.615719:1793657973.400959",
+  "source_drive_id": "16ohV9qFU5CUVt5x4mnvwV-ZcCmiE6qOY",
+  "readme_drive_id": "1vf_CPnPCfbNNXa17ZC63X0nZVhQIiljh",
+  "manifest_drive_id": "1WWgGunSx8dsDtb1rOxWYxg2Djw3ijVCW",
+  "cloud_readback": {
+    "all_four_parts_sha256": true,
+    "joined_zip_sha256_and_crc": true,
+    "extracted_chd_sha256": true,
+    "source_zip": true,
+    "readme_and_manifest": true
+  },
+  "native_chd_verify": true,
+  "track_roundtrip": [
+    {
+      "track": "track1.bin",
+      "sha256": "71a98bace95bae7d7f0014b78935f1563a2855a8deceb9f19633c51b7affcd0b",
+      "full_bytes_equal": true
+    },
+    {
+      "track": "track2.bin",
+      "sha256": "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f",
+      "full_bytes_equal": true
+    }
+  ],
+  "actual_media_native_loader": {
+    "aux_length": 104448,
+    "schema": "music-loader-sector-reject-actual-init-v2",
+    "status": "PASS",
+    "cases": [
+      {
+        "fault": "none",
+        "target_entered": true,
+        "patch_stores": 21,
+        "flushes": 2,
+        "probe_words_restored": true,
+        "aux_opened": true,
+        "read_requests": [
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 0,
+            "requested": 2048,
+            "returned": 2048,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "SLPS_005.50;1",
+            "offset": 2048,
+            "requested": 944128,
+            "returned": 944128,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 0,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 32768,
+            "requested": 32768,
+            "returned": 32768,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 65536,
+            "requested": 10240,
+            "returned": 10240,
+            "rejected_unaligned": false
+          },
+          {
+            "file": "NEWCORE.BIN;1",
+            "offset": 75776,
+            "requested": 28672,
+            "returned": 28672,
+            "rejected_unaligned": false
+          }
+        ],
+        "init_calls": 1,
+        "all_hooks_published": true
+      }
+    ],
+    "runtime_validated": false,
+    "crc_stubbed": false,
+    "bios_high_ram_reads": 0,
+    "sector_aligned": true
+  },
+  "accepted_baseline_unchanged": "v013",
+  "v014_preserved": true,
+  "source_commit_tree_all_426_blobs_match_zip": true
+}

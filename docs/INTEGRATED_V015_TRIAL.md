@@ -1,10 +1,12 @@
-# v015 修正候補（未配布）
+# v015 表示修正版・試用（本人受入待ち）
 
-2026-11-02：修正ソースを復旧・保存する段階。媒体生成・Drive保存・全読戻し・本人試用は未完了。過去に中断前のローカルCHDが存在したが、現在の配布成功とは扱わない。
+2026-11-02：修正ソースを先に保存後、媒体を再生成。Drive保存・全4part読戻し・ZIP CRC・抽出CHD hashを確認し配布済み。実画面と本人受入は未確認。中断前とcore/wrapper/CHDが同じhashで再現された。
+
+[配布フォルダ](https://drive.google.com/drive/folders/1-cDFMdScZ4AVPyVQcsoB4HW54CCZ5v1c)／[全hash・検証記録](INTEGRATED_V015_DELIVERY.json)／[ソースcommit](https://github.com/nabu1979/romhack-srw-new/commit/56b2d0c0efb415cac64e25be8ee65d289ce0c13d)。
 
 [本人報告と修正根拠](V014_USER_DISPLAY_FAILURE.md)。v014は未受入、v013受入版は不変。
 
-## 試用条件（配布完了後）
+## 試用条件
 
 - 8 MiB RAMを有効にしてcold boot。旧版のsave stateを持ち込まない。
 - Android向けZIP。接続上限により分割する場合、単一ZIPのbyte分割 `.zip.001`〜`.004` であり、raw CHD分割ではない。全4本を同じフォルダへ保存し、分割ZIP対応アプリで `.001` から展開する。

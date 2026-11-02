@@ -82,16 +82,15 @@
   "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
   "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
   "latest_trial": {
-    "version": "v014",
-    "status": "USER_REPORTED_DISPLAY_FAILURE_NOT_ACCEPTED",
-    "trial_record": "INTEGRATED_V014_TRIAL.md",
-    "validation": "V014_VALIDATION.json",
-    "artifact_name": "SRW_NEW_F_STYLE_v014_TEST.chd",
-    "artifact_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
-    "accepted_baseline_unchanged": "v013",
-    "delivery_record": "INTEGRATED_V014_DELIVERY.json",
-    "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
-    "failure_record": "V014_USER_DISPLAY_FAILURE.md"
+    "version": "v015",
+    "status": "DELIVERED_AWAITING_USER_TRIAL",
+    "trial_record": "INTEGRATED_V015_TRIAL.md",
+    "validation": "V015_VALIDATION.json",
+    "delivery_record": "INTEGRATED_V015_DELIVERY.json",
+    "artifact_name": "SRW_NEW_F_STYLE_v015_TEST.chd",
+    "artifact_sha256": "cc3db1fbe426e88a22484d2ba57400cc039999abd1a884ba00f6e5ab2784799f",
+    "source_commit": "56b2d0c0efb415cac64e25be8ee65d289ce0c13d",
+    "accepted_baseline_unchanged": "v013"
   },
   "boot_filename": "SRWNEW.EXE",
   "serial": "SRWNEWEXE",
@@ -108,11 +107,23 @@
   "active_work": [
     {
       "version": "v015",
-      "status": "FIX_SOURCE_RESTORED_MEDIA_NOT_DELIVERED",
+      "status": "AWAITING_USER_TRIAL",
       "request": "slack:D0CB4KXATJS:1792986354.615719:1793634435.491919",
       "continuation": "slack:D0CB4KXATJS:1792986354.615719:1793656884.212639",
       "specification": "V014_USER_DISPLAY_FAILURE.md",
       "accepted_baseline_unchanged": "v013"
     }
-  ]
+  ],
+  "previous_failed_trial": {
+    "version": "v014",
+    "status": "USER_REPORTED_DISPLAY_FAILURE_NOT_ACCEPTED",
+    "trial_record": "INTEGRATED_V014_TRIAL.md",
+    "validation": "V014_VALIDATION.json",
+    "artifact_name": "SRW_NEW_F_STYLE_v014_TEST.chd",
+    "artifact_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+    "accepted_baseline_unchanged": "v013",
+    "delivery_record": "INTEGRATED_V014_DELIVERY.json",
+    "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
+    "failure_record": "V014_USER_DISPLAY_FAILURE.md"
+  }
 }
