@@ -1,0 +1,25 @@
+{
+  "schema": "srw-new-v015-user-acceptance-v1",
+  "version": "v015",
+  "status": "USER_ACCEPTED_COMPLETED_FINAL",
+  "source": "slack:D0CB4KXATJS:1792986354.615719:1793658498.628359",
+  "quote": "とても良くなった。受け入れ完了とする",
+  "sent_at_utc": "2026-11-02T22:28:18.628Z",
+  "sent_date_asia_tokyo": "2026-11-03",
+  "accepted_artifact": "SRW_NEW_F_STYLE_v015_TEST.chd",
+  "artifact_sha256": "cc3db1fbe426e88a22484d2ba57400cc039999abd1a884ba00f6e5ab2784799f",
+  "source_commit": "56b2d0c0efb415cac64e25be8ee65d289ce0c13d",
+  "delivery_record": "INTEGRATED_V015_DELIVERY.json",
+  "meaning": "本人のv015に対する受入完了宣言。追加実装・媒体再生成を終了する。",
+  "limits": [
+    "本人が個別テストの全通過を列挙したわけではない。",
+    "Fとの画素単位の完全一致を新たに証明する発言とは扱わない。",
+    "自動環境の実画面・音声・実GPU未検証という検証境界は維持する。"
+  ],
+  "preservation": [
+    "v013旧受入記録",
+    "v014本人不具合記録と旧試用成果物",
+    "配布済v015 ZIP/CHD/source archiveの名前・bytes・hash"
+  ],
+  "active_work": []
+}

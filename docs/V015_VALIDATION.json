@@ -793,5 +793,11 @@
     "original_commit_once_each": true,
     "not_real_frame_timing": true
   },
-  "source_zip_sha256": "a745abd6e41531a003a7578967d0370a3923f4d52b7ee55e972c1f076d23571e"
+  "source_zip_sha256": "a745abd6e41531a003a7578967d0370a3923f4d52b7ee55e972c1f076d23571e",
+  "user_acceptance": {
+    "status": "USER_ACCEPTED_COMPLETED_FINAL",
+    "record": "V015_USER_ACCEPTANCE_20261103.json",
+    "individual_test_coverage_not_inferred": true,
+    "automated_runtime_visual_limits_unchanged": true
+  }
 }

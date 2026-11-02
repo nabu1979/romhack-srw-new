@@ -1,119 +1,121 @@
 {
   "schema": "srw-new-current-integrated-build-v1",
   "status": "USER_ACCEPTED_COMPLETED_FINAL",
-  "version": "v013",
-  "source_commit": "931d4239d2b1e16a70a445d522097fb852cdea26",
-  "delivery_record": "INTEGRATED_V013_DELIVERY.json",
-  "user_validation": "V013_USER_VALIDATION_20261027.json",
-  "artifact_name": "SRW_NEW_INTEGRATED_v013_TEST.chd",
-  "artifact_sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
-  "artifact_bytes": 297814031,
-  "assets": {
-    "NEWCORE.BIN": {
-      "bytes": 81920,
-      "sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491"
-    },
-    "SLPS_005.50": {
-      "bytes": 946176,
-      "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
-    },
-    "BGM_SEQ.BIN": {
-      "bytes": 731523,
-      "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
-    },
-    "BGM_VAB.BIN": {
-      "bytes": 8008768,
-      "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
-    },
-    "music_profile.json": {
-      "bytes": 5421,
-      "sha256": "6f0150166e81fe47699789669a3775672692302e8212c07966bafa72dd83936e"
-    },
-    "SRWNEW.EXE": {
-      "sha256": "0477c8fad77d51cd6ec9d8f31e223c0f9e497430891013987a3429de960bd1fe",
-      "local_builder_alias": "NEWBOOT.EXE"
-    },
-    "BTT/A200_2FF.BIN": {
-      "sha256": "6e161202c683fde83158b251aff3c67348ae2a63ced0dc6c5dcbd25dd7e0597a",
-      "bytes": 1361920
-    }
-  },
-  "excluded": [
-    "BOM raw cache v008 retained but not adopted; no active work",
-    "Special Disc transplantation not implemented; no active work"
-  ],
-  "build_profile": {
-    "compact_equal_seq": true,
-    "table_rows": 94,
-    "unique_tuples": 93,
-    "revision": 1639163913,
-    "seq_lba": 1046,
-    "vab_lba": 1404,
-    "se_seq_lba": 276407
-  },
-  "reproduction_order": [
-    "bgm_replacement.build(..., compact_equal_seq=True)",
-    "bgm_target_contract.build / validate",
-    "music_media_profile.build with replacement tables and final extents",
-    "music_cache_extension.contract with target_profile",
-    "resident_loader.generate(contract)",
-    "new_bgm_media.prepare with original tracks and exact candidate artifacts",
-    "early_input_extension.contract with unchanged accepted music profile",
-    "resident_loader.generate with typed early confirmation profile; validate 19 hooks",
-    "Apply verified shared-window palette and corresponding typed target CRC profile (v012)",
-    "battle_panel_palette.build: exact original A200 archive, three identical palettes / 12 literal bytes",
-    "new_window_media.prepare with boot_filename=SRWNEW.EXE; retain v012 runtime and music bytes",
-    "Actual ISO extraction + strict 19-hook startup/fault cases + media/parts readback"
-  ],
-  "promotion": "User confirmed v013 and declared completion. Delivered filename and every media byte remain unchanged.",
-  "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
-  "validation": "Actual-media 19 hooks / 14 fault zero, native CRC, both-track roundtrip and Drive full readback; user subsequently accepted v013. Model boundaries and non-exhaustive coverage retained.",
-  "limits": [
-    "User overall confirmation in reported trial only",
-    "No measured hardware speedup/hit-rate claim",
-    "Not exhaustive campaign/IRQ/SPU/audio timing certification"
-  ],
-  "later_user_report": {
-    "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793094026.479499",
-    "quote": "9にはそれらは入ってなかったよ",
-    "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
-  },
-  "current_functional_baseline": "v013 completed; prior media retained",
-  "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
-  "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
+  "version": "v015",
+  "source_commit": "56b2d0c0efb415cac64e25be8ee65d289ce0c13d",
+  "delivery_record": "INTEGRATED_V015_DELIVERY.json",
+  "user_validation": "V015_USER_ACCEPTANCE_20261103.json",
+  "artifact_name": "SRW_NEW_F_STYLE_v015_TEST.chd",
+  "artifact_sha256": "cc3db1fbe426e88a22484d2ba57400cc039999abd1a884ba00f6e5ab2784799f",
+  "artifact_bytes": 297816300,
   "latest_trial": {
     "version": "v015",
-    "status": "DELIVERED_AWAITING_USER_TRIAL",
+    "status": "USER_ACCEPTED_COMPLETED_FINAL",
     "trial_record": "INTEGRATED_V015_TRIAL.md",
     "validation": "V015_VALIDATION.json",
     "delivery_record": "INTEGRATED_V015_DELIVERY.json",
     "artifact_name": "SRW_NEW_F_STYLE_v015_TEST.chd",
     "artifact_sha256": "cc3db1fbe426e88a22484d2ba57400cc039999abd1a884ba00f6e5ab2784799f",
     "source_commit": "56b2d0c0efb415cac64e25be8ee65d289ce0c13d",
-    "accepted_baseline_unchanged": "v013"
+    "accepted_baseline_unchanged": "v013",
+    "user_acceptance": "V015_USER_ACCEPTANCE_20261103.json"
   },
-  "boot_filename": "SRWNEW.EXE",
-  "serial": "SRWNEWEXE",
-  "integrated_features": [
-    "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
-    "v007 HP material decode reuse",
-    "v007 identified Voltes scene2 cut with one white transition",
-    "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
-    "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49",
-    "Player Circle/Square buffered in owned battle-music preparation window and consumed once",
-    "Accepted shared outer-frame gray palette and separate BATTLE panel gray palette",
-    "Unique ISO boot identity SRWNEW.EXE / SRWNEWEXE"
-  ],
-  "active_work": [
-    {
-      "version": "v015",
-      "status": "AWAITING_USER_TRIAL",
-      "request": "slack:D0CB4KXATJS:1792986354.615719:1793634435.491919",
-      "continuation": "slack:D0CB4KXATJS:1792986354.615719:1793656884.212639",
-      "specification": "V014_USER_DISPLAY_FAILURE.md",
-      "accepted_baseline_unchanged": "v013"
-    }
-  ],
+  "previous_accepted_baseline": {
+    "schema": "srw-new-current-integrated-build-v1",
+    "status": "USER_ACCEPTED_COMPLETED_FINAL",
+    "version": "v013",
+    "source_commit": "931d4239d2b1e16a70a445d522097fb852cdea26",
+    "delivery_record": "INTEGRATED_V013_DELIVERY.json",
+    "user_validation": "V013_USER_VALIDATION_20261027.json",
+    "artifact_name": "SRW_NEW_INTEGRATED_v013_TEST.chd",
+    "artifact_sha256": "ce2360a998c4ed0ed0cee278b6b7498bf68411d4371da741864180163a535591",
+    "artifact_bytes": 297814031,
+    "assets": {
+      "NEWCORE.BIN": {
+        "bytes": 81920,
+        "sha256": "dc37a9ffc75381fa0743a2b22abef5de46667e599e7520cb735e56ede45a3491"
+      },
+      "SLPS_005.50": {
+        "bytes": 946176,
+        "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
+      },
+      "BGM_SEQ.BIN": {
+        "bytes": 731523,
+        "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+      },
+      "BGM_VAB.BIN": {
+        "bytes": 8008768,
+        "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+      },
+      "music_profile.json": {
+        "bytes": 5421,
+        "sha256": "6f0150166e81fe47699789669a3775672692302e8212c07966bafa72dd83936e"
+      },
+      "SRWNEW.EXE": {
+        "sha256": "0477c8fad77d51cd6ec9d8f31e223c0f9e497430891013987a3429de960bd1fe",
+        "local_builder_alias": "NEWBOOT.EXE"
+      },
+      "BTT/A200_2FF.BIN": {
+        "sha256": "6e161202c683fde83158b251aff3c67348ae2a63ced0dc6c5dcbd25dd7e0597a",
+        "bytes": 1361920
+      }
+    },
+    "excluded": [
+      "BOM raw cache v008 retained but not adopted; no active work",
+      "Special Disc transplantation not implemented; no active work"
+    ],
+    "build_profile": {
+      "compact_equal_seq": true,
+      "table_rows": 94,
+      "unique_tuples": 93,
+      "revision": 1639163913,
+      "seq_lba": 1046,
+      "vab_lba": 1404,
+      "se_seq_lba": 276407
+    },
+    "reproduction_order": [
+      "bgm_replacement.build(..., compact_equal_seq=True)",
+      "bgm_target_contract.build / validate",
+      "music_media_profile.build with replacement tables and final extents",
+      "music_cache_extension.contract with target_profile",
+      "resident_loader.generate(contract)",
+      "new_bgm_media.prepare with original tracks and exact candidate artifacts",
+      "early_input_extension.contract with unchanged accepted music profile",
+      "resident_loader.generate with typed early confirmation profile; validate 19 hooks",
+      "Apply verified shared-window palette and corresponding typed target CRC profile (v012)",
+      "battle_panel_palette.build: exact original A200 archive, three identical palettes / 12 literal bytes",
+      "new_window_media.prepare with boot_filename=SRWNEW.EXE; retain v012 runtime and music bytes",
+      "Actual ISO extraction + strict 19-hook startup/fault cases + media/parts readback"
+    ],
+    "promotion": "User confirmed v013 and declared completion. Delivered filename and every media byte remain unchanged.",
+    "legacy_builder": "tools/build_full_skip_candidate.py reproduces legacy v007, not the current music-integrated media.",
+    "validation": "Actual-media 19 hooks / 14 fault zero, native CRC, both-track roundtrip and Drive full readback; user subsequently accepted v013. Model boundaries and non-exhaustive coverage retained.",
+    "limits": [
+      "User overall confirmation in reported trial only",
+      "No measured hardware speedup/hit-rate claim",
+      "Not exhaustive campaign/IRQ/SPU/audio timing certification"
+    ],
+    "later_user_report": {
+      "message_reference": "slack:D0CB4KXATJS:1792986354.615719:1793094026.479499",
+      "quote": "9にはそれらは入ってなかったよ",
+      "interpretation": "Battle skip/demo cut integration not accepted. Prior music trial feedback is not whole-feature acceptance."
+    },
+    "current_functional_baseline": "v013 completed; prior media retained",
+    "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
+    "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
+    "boot_filename": "SRWNEW.EXE",
+    "serial": "SRWNEWEXE",
+    "integrated_features": [
+      "v007 battle skip/HP-hit-miss/native commit and UI/postcommit join",
+      "v007 HP material decode reuse",
+      "v007 identified Voltes scene2 cut with one white transition",
+      "SRW3-based music raw cache, two synchronous sites, 5MiB pool",
+      "NEW record24 from PS1 SRW3 record60; NEW record34 from PS1 SRW3 record49",
+      "Player Circle/Square buffered in owned battle-music preparation window and consumed once",
+      "Accepted shared outer-frame gray palette and separate BATTLE panel gray palette",
+      "Unique ISO boot identity SRWNEW.EXE / SRWNEWEXE"
+    ]
+  },
   "previous_failed_trial": {
     "version": "v014",
     "status": "USER_REPORTED_DISPLAY_FAILURE_NOT_ACCEPTED",
@@ -125,5 +127,7 @@
     "delivery_record": "INTEGRATED_V014_DELIVERY.json",
     "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
     "failure_record": "V014_USER_DISPLAY_FAILURE.md"
-  }
+  },
+  "active_work": [],
+  "artifacts_unchanged_on_acceptance": true
 }

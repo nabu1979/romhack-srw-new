@@ -44,7 +44,7 @@
   "runtime_verified": false,
   "visual_equality_verified": false,
   "schema": "srw-new-v015-delivery-v1",
-  "status": "DELIVERED_AWAITING_USER_TRIAL",
+  "status": "USER_ACCEPTED_COMPLETED_FINAL",
   "folder_id": "1-cDFMdScZ4AVPyVQcsoB4HW54CCZ5v1c",
   "folder_url": "https://drive.google.com/drive/folders/1-cDFMdScZ4AVPyVQcsoB4HW54CCZ5v1c",
   "slack_delivery": "slack:D0CB4KXATJS:1792986354.615719:1793657973.400959",
@@ -138,5 +138,7 @@
   },
   "accepted_baseline_unchanged": "v013",
   "v014_preserved": true,
-  "source_commit_tree_all_426_blobs_match_zip": true
+  "source_commit_tree_all_426_blobs_match_zip": true,
+  "user_acceptance": "V015_USER_ACCEPTANCE_20261103.json",
+  "artifacts_unchanged_on_acceptance": true
 }
