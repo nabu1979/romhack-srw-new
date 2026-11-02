@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Reproducible private v014 builder; never claims live visual acceptance."""
+"""Reproducible private v015 builder; never claims live visual acceptance."""
 import argparse,json
 from pathlib import Path
 from build_mem8_diagnostic import destination
@@ -17,7 +17,7 @@ def build(original_path,map_path,v013_raw,f_effect,output):
  blobs={'NEWBOOT.EXE':generated['exe'],'NEWCORE.BIN':image,'SLPS_005.50':adopted['SLPS_005.50'],
         'BGM_SEQ.BIN':adopted['BGM_SEQ.BIN'],'BGM_VAB.BIN':adopted['BGM_VAB.BIN']}
  source={p.name:sha(p.read_bytes())for p in sorted(Path(__file__).parent.glob('*.py'))}
- report=dict(schema='new-f-style-private-build-v1',version='v014',status='UNVERIFIED_LIVE_TRIAL_CANDIDATE',
+ report=dict(schema='new-f-style-private-build-v1',version='v015',status='UNVERIFIED_LIVE_TRIAL_CANDIDATE',
     runtime_verified=False,visual_equality_verified=False,media_created=False,
     inputs=dict(original_boot=sha(original),original_map=sha(map_bytes),f_effect=sha(effect),v013_track1=f_style_inputs.TRACK1_SHA,f_metadata=f_style_assets.META_SHA),
     source_sha256=source,music_profile=mp,loader_contract=contract,layout=layout,
@@ -25,7 +25,7 @@ def build(original_path,map_path,v013_raw,f_effect,output):
     limits=['Expanded 8MiB RAM; cold boot, no old savestate substitute.',
             'Source/native-instruction/asset checks are not a real GPU, audio or campaign test.',
             'F06 glyph/palette source equality is distinct from live visual/timing equality.',
-            'User accepted v013 remains unchanged; v014 user acceptance is pending.'])
+            'User accepted v013 remains unchanged; v014 has user-reported display failures and is preserved; v015 user acceptance is pending.'])
  out=destination(output);out.mkdir(parents=True,mode=0o700)
  for name,data in blobs.items():(out/name).write_bytes(data);need((out/name).read_bytes()==data,'artifact readback')
  encoded=json.dumps(report,indent=2)+'\n';(out/'BUILD.json').write_text(encoded)

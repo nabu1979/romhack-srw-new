@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Integration primitives for NEW v014; source models do not prove live visuals."""
+"""Integration primitives for NEW v015; source models do not prove live visuals."""
 import struct
 from resident_loader import Asm,need
 
@@ -52,7 +52,7 @@ def prepared_components(core,legacy,base=0x80260000):
  edits+=changed_words(old,replacement,x['base'])
  x=c['postdecode'];off=x['base']-layout.CODE;old=core[off:off+x['bytes']]
  edits+=p.postdecode_core_edits(old,x['base'],c['mapped_adapter']['labels']['player'],a.labels['player'],da.labels['after_native'])
- return out,dict(adapter_entries=dict(a.labels),postdecode_entries=dict(da.labels),core_edits=edits,bytes=len(out),base=base)
+ return out,dict(adapter_entries=dict(a.labels),postdecode_entries=dict(da.labels),core_edits=edits,bytes=len(out),base=base,boot_hooks=[(p.FORMATTER_TABLE,p.NATIVE_FORMATTER,a.labels['formatter'])])
 
 def generate(original,target,map_bytes,music_profile,target_profile,f_assets):
  """Build the complete F-style candidate; no input-only delivery mode."""
@@ -95,7 +95,7 @@ def generate(original,target,map_bytes,music_profile,target_profile,f_assets):
  image=replace_core_words(core,edits)+baseline[65536:]+extension
  patches=music.old_patches(legacy)+[(p,scatter.old.ORIGINAL_READ_JAL,0x0c000000|((meta['reader_entry']>>2)&0x3ffffff))for p in scatter.old.MUSIC_SITES]
  patches=[(address,before,(0x08000000|((pm['adapter_entries']['counter']>>2)&0x3ffffff)) if address==adapter.HOOKS['counter'][0] else (0x0c000000|((pm['postdecode_entries']['entry']>>2)&0x3ffffff)) if address==post.CALLSITE else after)for address,before,after in patches]
- patches+=tm['boot_hooks']
+ patches+=pm['boot_hooks']+tm['boot_hooks']
  contract=loader.make_contract(target,loader.sha(target),image,patches,layout.CODE,layout.CODE_END,init_entry=ia.labels['init'],metadata_ranges=[(0x80210000,0x80220000)],data_ranges=[(0x80220000,layout.END),tuple(sm['metadata']),scatter.STATE,scatter.old.PAYLOAD],scatter_manifest=sm,target_profile=target_profile)
  report=dict(schema='new-f-style-combined-candidate-v1',status='UNVERIFIED_LIVE_TRIAL_CANDIDATE',prepared=pm,display=tm,asset_callbacks=dict(aa.labels),asset_patch_count=len(aa.patch_plan),init_entry=ia.labels['init'],core_edits=edits,extension_bytes=len(extension),runtime_verified=False,visual_equality_verified=False)
  return image,contract,report

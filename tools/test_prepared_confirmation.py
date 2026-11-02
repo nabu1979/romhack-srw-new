@@ -22,12 +22,23 @@ class PreparedTests(unittest.TestCase):
         cls.code=dict(cls.native);cls.code.update(words(blob,BASE));cls.code.update(words(wrap,WRAP))
     def machine(self,kind):
         m=fixtures.AdapterTests.machine(self,kind)
+        m.__class__=HiLoMachine
         for i,b in enumerate(p.AFTER):m.put(p.PREPARATION+i,b,1)
+        for site in p.SHOW_SITES:
+            for i,b in enumerate(p.SHOW_AFTER):m.put(site+i,b,1)
+        m.put(p.WINDOW_FLAGS,0x008B0004)
         m.put(READY,1)
         return m
     def helper(self,m,name):
         m.pc=self.asm.labels[name];m.next_pc=m.pc+4;m.r[29]=0x801FF000;m.r[31]=RETURN
-        before=list(m.r);run(m,RETURN);self.assertEqual(m.r,before);self.assertFalse(m.load_hazards)
+        before=list(m.r)
+        for _ in range(10000):
+            if m.pc==RETURN:break
+            if m.pc==p.DRAW_SYNC:
+                self.assertEqual(m.r[4],0);m.r[2]=0;m.pc=m.r[31];m.next_pc=m.pc+4
+            else:m.step()
+        else:self.fail('helper budget')
+        self.assertEqual(m.r,before);self.assertFalse(m.load_hazards)
     def prepare(self,m,kind,held=0,mapped=0):
         m.put(old.IP,p.PLAYER_PUBLICATION_IP if kind==old.PLAYER else p.COUNTER_READY_IP)
         m.put(old.OPCODE,0x0e);m.put(0x800FDE7C,held);m.put(0x800FE030,mapped)
@@ -106,11 +117,68 @@ class PreparedTests(unittest.TestCase):
                 results.append(m.get(0x800fd7fc))
             self.assertEqual(results, [0xffffffff,0xffffffff] if same else [7,7])
 
-    def test_exact_host_reorder_only_seven_bytes(self):
+    def test_exact_host_reorder_and_early_show_only(self):
         patched=p.reordered_map(self.mp);off=p.PREPARATION-p.MAP_BASE
-        self.assertEqual(patched[:off],self.mp[:off]);self.assertEqual(patched[off:off+7],p.AFTER)
-        self.assertEqual(patched[off+7:],self.mp[off+7:])
+        expected=bytearray(self.mp);expected[off:off+7]=p.AFTER
+        for site in p.SHOW_SITES:expected[site-p.MAP_BASE+2]=0
+        self.assertEqual(patched,bytes(expected))
         with self.assertRaises(ValueError):p.reordered_map(patched)
+    def test_visibility_after_formatter_once_and_cancelled_owner(self):
+        for kind in (old.PLAYER,old.COUNTER):
+            for held in (0,0x20,0x80):
+                m=self.machine(kind);self.prepare(m,kind,held,held)
+                self.assertEqual(m.get(p.WINDOW_FLAGS)&1,0)
+                m.put(old.IP,0x8011731A if kind==old.PLAYER else 0x801174D1);m.put(old.OPCODE,0xa)
+                self.helper(m,'observe');self.assertEqual(m.get(p.WINDOW_FLAGS),0x008B0005)
+                self.assertEqual(m.get(STATE+p.PUBLISH_PENDING),0)
+                m.put(p.WINDOW_FLAGS,0x008B0004)
+                self.helper(m,'observe');self.assertEqual(m.get(p.WINDOW_FLAGS)&1,0)
+            for mutation in (
+                    lambda m:self.helper(m,'reset'),
+                    lambda m:m.put(old.STACK+4,0x80110000),
+                    lambda m:m.put(old.STACK,0x80110004),
+                    lambda m:m.put(STATE+old.GEN,m.get(STATE+old.GEN)+1),
+                    lambda m:m.put(READY,0)):
+                m=self.machine(kind);self.prepare(m,kind);mutation(m)
+                m.put(old.IP,0x8011731A if kind==old.PLAYER else 0x801174D1);m.put(old.OPCODE,0xa)
+                self.helper(m,'observe');self.assertEqual(m.get(p.WINDOW_FLAGS)&1,0)
+    def test_formatter_rebuild_is_scoped_preserves_selection_and_fences(self):
+        for valid in (True,False):
+            m=self.machine(old.PLAYER);self.prepare(m,old.PLAYER)
+            m.put(old.IP,0x80117317 if valid else 0x801174b9)
+            m.put(0x80116180,12,1);m.put(0x80100E34,0x800b1234)
+            selection=bytes((i*7+3)&255 for i in range(100))
+            for i,b in enumerate(selection):m.put(0x800FDE18+i,b,1)
+            m.r=[0x11110000+i for i in range(32)];m.r[0]=0;m.r[29]=0x801ff000;m.r[31]=RETURN
+            before=list(m.r);m.pc=self.asm.labels['formatter'];m.next_pc=m.pc+4;calls=[]
+            for _ in range(10000):
+                if m.pc==p.NATIVE_FORMATTER:break
+                if m.pc==p.NATIVE_INITIALIZER:
+                    calls.append('init');self.assertEqual(m.get(m.get(old.IP),2),0x0c00)
+                    for i in range(100):m.put(0x800FDE18+i,i,1)
+                    m.put(0x80116180,99,1);m.put(0x80100E34,0xbad)
+                    m.r[2]=0x6002;m.pc=m.r[31];m.next_pc=m.pc+4
+                elif m.pc==p.DRAW_SYNC:
+                    calls.append('fence');self.assertEqual(m.r[4],0)
+                    # Stress all caller-clobbered regs, including owner pointer.
+                    ret=m.r[31]
+                    for r in range(2,16):m.r[r]=0xdead0000+r
+                    m.hi=123;m.lo=456;m.pc=ret;m.next_pc=m.pc+4
+                else:m.step()
+            else:self.fail('formatter budget')
+            self.assertEqual(calls,['init','fence'] if valid else [])
+            self.assertEqual(m.r,before);self.assertEqual(m.get(old.IP),0x80117317 if valid else 0x801174b9)
+            self.assertEqual(bytes(m.get(0x800FDE18+i,1)for i in range(100)),selection)
+            self.assertEqual(m.get(0x80116180,1),12);self.assertEqual(m.get(0x80100E34),0x800b1234)
+            self.assertFalse(m.load_hazards)
+
+    def test_original_visibility_handler_hides_before_music(self):
+        for site in p.SHOW_SITES:
+            m=self.machine(old.PLAYER);m.put(p.WINDOW_FLAGS,0x008B0005)
+            # 0E dispatcher consumes major opcode; native0E01 sees 01 00 00.
+            m.put(old.IP,site+1);m.pc=0x800BF0AC;m.next_pc=m.pc+4;m.r[31]=RETURN
+            run(m,RETURN);self.assertEqual(m.get(p.WINDOW_FLAGS),0x008B0004)
+            self.assertEqual(m.r[2],0x6003)
 
 class PostdecodeTests(unittest.TestCase):
     def test_foreign_caller_tail_calls_without_postprocessing(self):
@@ -133,6 +201,8 @@ class PostdecodeTests(unittest.TestCase):
             r=[0x12340000+i for i in range(32)];r[0]=0;r[29]=0x801FF000;r[31]=p.DECODER_RETURN
             m=HiLoMachine(words(blob,0x80209000),a.labels['entry'],r);m.hi=123;m.lo=456
             for i,b in enumerate(p.BEFORE):m.put(p.PREPARATION+i,b,1)
+            for site in p.SHOW_SITES:
+                for i,b in enumerate(p.SHOW_BEFORE):m.put(site+i,b,1)
             if bad:m.put(p.PREPARATION+6,0,1)
             before=dict(m.memory);flush=0;calls=0
             for _ in range(2000):
@@ -202,7 +272,7 @@ class IntegratedDecodeTests(unittest.TestCase):
         self.assertEqual(bytes(m.get(p.PREPARATION+i,1)for i in range(7)),p.AFTER)
         self.assertEqual(m.get(post.PATCH),(2<<26)|((info['adapter_entries']['player']>>2)&0x3ffffff))
         self.assertEqual(m.get(post.PATCH+4),0);self.assertFalse(m.load_hazards)
-        expected=bytearray(data.DECODED_FILE.read_bytes());off=p.PREPARATION-p.MAP_BASE;expected[off:off+7]=p.AFTER
+        expected=bytearray(p.reordered_map(data.DECODED_FILE.read_bytes()))
         off=post.PATCH-p.MAP_BASE
         __import__('struct').pack_into('<II',expected,off,m.get(post.PATCH),0)
         self.assertEqual(bytes(m.get(p.MAP_BASE+i,1)for i in range(len(expected))),bytes(expected))

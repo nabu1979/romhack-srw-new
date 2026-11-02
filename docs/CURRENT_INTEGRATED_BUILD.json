@@ -83,14 +83,15 @@
   "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
   "latest_trial": {
     "version": "v014",
-    "status": "DELIVERED_LIVE_UNVERIFIED_USER_TRIAL_PENDING",
+    "status": "USER_REPORTED_DISPLAY_FAILURE_NOT_ACCEPTED",
     "trial_record": "INTEGRATED_V014_TRIAL.md",
     "validation": "V014_VALIDATION.json",
     "artifact_name": "SRW_NEW_F_STYLE_v014_TEST.chd",
     "artifact_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
     "accepted_baseline_unchanged": "v013",
     "delivery_record": "INTEGRATED_V014_DELIVERY.json",
-    "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94"
+    "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
+    "failure_record": "V014_USER_DISPLAY_FAILURE.md"
   },
   "boot_filename": "SRWNEW.EXE",
   "serial": "SRWNEWEXE",
@@ -106,10 +107,11 @@
   ],
   "active_work": [
     {
-      "version": "v014",
-      "status": "AWAITING_USER_TRIAL",
-      "request": "slack:D0CB4KXATJS:1792986354.615719:1793627027.124809",
-      "specification": "F_STYLE_UNIFICATION_V014.md",
+      "version": "v015",
+      "status": "FIX_SOURCE_RESTORED_MEDIA_NOT_DELIVERED",
+      "request": "slack:D0CB4KXATJS:1792986354.615719:1793634435.491919",
+      "continuation": "slack:D0CB4KXATJS:1792986354.615719:1793656884.212639",
+      "specification": "V014_USER_DISPLAY_FAILURE.md",
       "accepted_baseline_unchanged": "v013"
     }
   ]

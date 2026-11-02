@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Fresh private v014 media writer using the existing exact v013 feature plan."""
+"""Fresh private v015 media writer using the existing exact v013 feature plan."""
 import json,os
 from pathlib import Path
 import new_media as media
@@ -8,7 +8,7 @@ from resident_loader import need
 
 def plan(track1,track2,artifacts,build):
  root=Path(artifacts);contract=build['loader_contract']
- need(contract['scatter_manifest']['schema']=='new-f-style-scatter-v1','typed v014 resident')
+ need(contract['scatter_manifest']['schema']=='new-f-style-scatter-v1','typed F-style resident')
  return window.prepare(track1,track2,root/'NEWBOOT.EXE',root/'NEWCORE.BIN',root/'SLPS_005.50',
    {name:row['sha256'] for name,row in build['artifacts'].items()},
    seq_archive=root/'BGM_SEQ.BIN',bank_archive=root/'BGM_VAB.BIN',

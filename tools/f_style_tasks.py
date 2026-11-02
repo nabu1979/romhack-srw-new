@@ -123,10 +123,14 @@ def generate(*,base,state,extra,scripts,scripts_end,lease_state,pool,
    a.load('t0',offset,'sp');write(address,'t0',width)
   a.load('v0',44,'sp');a.load('ra',60,'sp');a.add('sp','sp',64);a.jr('ra')
   a.label(name+'_fallback');unguard();a.jump(native)
+ # Original F FA44 (800620FC) adds the raw signed16 operand; renderer
+ # 8005B7B8..CC uses sll16/sra19 for task flag4, hence eighth-pixel units.
+ # NEW positions are 8.8 fixed.
+ # Convert signed16 delta by 256/8=32, not 256/16=16 (v014 overlap bug).
  # 7C/1F is never interpreted outside the owned script range.
  a.label('move');guard('move');unguard()
  for off,field in ((0,0x14),(2,0x18)):
-  a.load('t0',off,'a1',1);a.load('t1',off+1,'a1',1);a.shift(0,'t1','t1',8);a.rr(37,'t0','t0','t1','or');a.shift(0,'t0','t0',16);a.shift(3,'t0','t0',12)
+  a.load('t0',off,'a1',1);a.load('t1',off+1,'a1',1);a.shift(0,'t1','t1',8);a.rr(37,'t0','t0','t1','or');a.shift(0,'t0','t0',16);a.shift(3,'t0','t0',11)
   a.load('t1',field,'a0');a.rr(33,'t1','t1','t0','addu');a.sw('t1',field,'a0')
  a.add('v0','a1',4);a.jr('ra');a.label('move_fallback');unguard();a.jump(move_native)
  blob=a.finish();return blob,a,script,sa,dict(state=state,extra=extra,pool=pool,scripts=scripts,hook_entries={op:a.labels['native_'+str(op)]for op in NATIVE}|{31:a.labels['move']})

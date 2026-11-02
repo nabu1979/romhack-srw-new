@@ -1,0 +1,45 @@
+{
+  "schema": "new-v015-restored-validation-v1",
+  "date_utc": "2026-11-02",
+  "status": "SOURCE_RESTORED_MEDIA_PENDING",
+  "source_reconstruction": "prepared and integration production hashes match interrupted v015; generated runtime artifacts match interrupted v015",
+  "focused_tests": {
+    "command": "python -m unittest test_prepared_confirmation test_f_style_tasks -v",
+    "total": 27,
+    "passed": 21,
+    "skipped": 6,
+    "skip_reason": "CombinedLifecycleTests adopted profile path not yet restored during this run; rerun pending"
+  },
+  "independent_review": {
+    "core_wrapper_hash_readback": true,
+    "scatter_validate": true,
+    "boot_hooks": 21,
+    "formatter_hook": "800FCE98"
+  },
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "11ca65616b798a41869402ce8371ff3ae98fe6cf501b85efe41f2b8958ee6ea7"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 104448,
+      "sha256": "df96fbf7fae99f11718ca03b9aaa2b778073712ccae8008eefce535df5a2b171"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
+    },
+    "BGM_SEQ.BIN": {
+      "bytes": 731523,
+      "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+    },
+    "BGM_VAB.BIN": {
+      "bytes": 8008768,
+      "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+    }
+  },
+  "runtime_verified": false,
+  "visual_equality_verified": false,
+  "media_created": false,
+  "delivered": false
+}

@@ -1,3 +1,5 @@
+> **履歴資料：v014は本人報告の表示不具合により未受入。** [訂正記録](V014_USER_DISPLAY_FAILURE.md)。v014の再現はsource commit `3a851087feeba1544fbf050bb3814ea4b4afac94` を使う。最新mainのbuilderはv015修正作業用。
+
 # F方式への統一：v014作業記録（2026-11-02）
 
 ## 指示と基準
