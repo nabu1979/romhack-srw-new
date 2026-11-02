@@ -137,12 +137,14 @@ def new_extent_layout(core, wrapper_size=38912, scatter_manifest=None, boot_file
     if scatter_manifest is None:
         need(len(core)==65536,'legacy core size')
     else:
-        if scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
+        if scatter_manifest.get('schema')=='new-f-style-scatter-v1':
+            from f_style_scatter import validate
+        elif scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
             from music_scatter_contract import validate
         else:
             from resident_scatter_contract import validate
         validate(scatter_manifest,core)
-        need(65536<len(core)<=81920,'bounded scatter core size')
+        need(65536<len(core)<=(0x34000 if scatter_manifest.get('schema')=='new-f-style-scatter-v1' else 81920),'bounded scatter core size')
     extents={boot_filename:(FREE_BEGIN,wrapper_size),'NEWCORE.BIN':(FREE_BEGIN+19,len(core))}
     end=FREE_BEGIN+19+(len(core)+DATA-1)//DATA
     need(end<=FREE_END,'new extents fit reviewed free region')

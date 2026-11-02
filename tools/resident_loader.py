@@ -104,7 +104,9 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
         need(aux_base==0x80200000 and 0<len(aux)<=0x10000 and len(aux)%4==0 and aux_base+len(aux)==reserved_end,'DuckStation expanded-RAM core range only')
         code_ranges=[(aux_base,aux_base+len(aux))]
     else:
-        if scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
+        if scatter_manifest.get('schema')=='new-f-style-scatter-v1':
+            from f_style_scatter import validate
+        elif scatter_manifest.get('schema')=='new-music-scatter-proposal-v1':
             from music_scatter_contract import validate
         else:
             from resident_scatter_contract import validate
@@ -160,6 +162,9 @@ def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, in
     return contract
 
 def _scatter_check(c):
+    if c['scatter_manifest'].get('schema')=='new-f-style-scatter-v1':
+        from f_style_scatter import validate_loader
+        return validate_loader(c)
     if c['scatter_manifest'].get('schema')=='new-music-scatter-proposal-v1':
         if 'early_confirmation_profile' in c:
             from early_input_extension import validate_loader
@@ -211,12 +216,13 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
         need(c['target_profile'].get('schema') in (SCHEMA,WINDOW_SCHEMA) and c['target_profile'].get('target_sha256')==c['target_sha256'],'Target profile identity binding')
     extents=_scatter_check(c) if 'scatter_manifest' in c else None
     chunks=c['chunks']
-    need(1<=len(chunks)<=(3 if extents else 2) and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')
+    f_style=c.get('scatter_manifest',{}).get('schema')=='new-f-style-scatter-v1'
+    need(1<=len(chunks)<=(7 if f_style else 3 if extents else 2) and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')
     offset=0
     for x in chunks:
         need(x['offset']==offset and 0<x['size']<=0x8000 and x['size']%4==0 and 0<=x['crc']<=0xffffffff,'Contiguous aligned chunk')
         offset+=x['size']
-    need(c['aux_base']==0x80200000 and offset<=(0x14000 if extents else 0x10000),'Core file bound')
+    need(c['aux_base']==0x80200000 and offset<=(0x34000 if f_style else 0x14000 if extents else 0x10000),'Core file bound')
     a=Asm(BASE);a.label('entry');a.add('sp','sp',-FRAME)
     for i,r in enumerate(PRESERVE):a.sw(r,16+4*i,'sp')
     # Existing BIOS syscall API. Remember canonical entry critical-state.

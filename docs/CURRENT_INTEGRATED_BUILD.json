@@ -81,7 +81,15 @@
   "current_functional_baseline": "v013 completed; prior media retained",
   "integration_failure_record": "V009_INTEGRATION_FAILURE.md",
   "input_timing": "Early player confirmation buffer accepted in reported trial; no measured zero-loss/IRQ timing guarantee.",
-  "latest_trial": null,
+  "latest_trial": {
+    "version": "v014",
+    "status": "BUILT_TRANSFER_PENDING_USER_TRIAL",
+    "trial_record": "INTEGRATED_V014_TRIAL.md",
+    "validation": "V014_VALIDATION.json",
+    "artifact_name": "SRW_NEW_F_STYLE_v014_TEST.chd",
+    "artifact_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+    "accepted_baseline_unchanged": "v013"
+  },
   "boot_filename": "SRWNEW.EXE",
   "serial": "SRWNEWEXE",
   "integrated_features": [
@@ -94,5 +102,13 @@
     "Accepted shared outer-frame gray palette and separate BATTLE panel gray palette",
     "Unique ISO boot identity SRWNEW.EXE / SRWNEWEXE"
   ],
-  "active_work": []
+  "active_work": [
+    {
+      "version": "v014",
+      "status": "LIVE_UNVERIFIED_TRIAL_CANDIDATE",
+      "request": "slack:D0CB4KXATJS:1792986354.615719:1793627027.124809",
+      "specification": "F_STYLE_UNIFICATION_V014.md",
+      "accepted_baseline_unchanged": "v013"
+    }
+  ]
 }

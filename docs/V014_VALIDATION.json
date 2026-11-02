@@ -1,0 +1,175 @@
+{
+  "schema": "new-f-style-v014-validation-v1",
+  "candidate": "B only; A not distributed",
+  "runtime_verified": false,
+  "visual_equality_verified": false,
+  "artifacts": {
+    "NEWBOOT.EXE": {
+      "bytes": 38912,
+      "sha256": "9fa9ccf11e1369d7ef020893b20107e0fd696b2ac0a77c55748fa1d5f08c092b"
+    },
+    "NEWCORE.BIN": {
+      "bytes": 104448,
+      "sha256": "338bbcb47aad35c629b983737cb8e5dfc927d403ae3b56af205d8d00df6e858a"
+    },
+    "SLPS_005.50": {
+      "bytes": 946176,
+      "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
+    },
+    "BGM_SEQ.BIN": {
+      "bytes": 731523,
+      "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+    },
+    "BGM_VAB.BIN": {
+      "bytes": 8008768,
+      "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+    }
+  },
+  "source_checks": {
+    "prepared_confirmation": "10 PASS including native decoder/CRC chain",
+    "f_assets": "11 PASS including F native effective CLUT10D",
+    "f_tasks_final": "4 PASS; tiny/lethal/max/zero/MISS and foreign-handler ABI",
+    "f_scatter": "5 PASS",
+    "legacy_suite": {
+      "tests": 536,
+      "seconds": 1592.748,
+      "errors": 5,
+      "skipped": 34,
+      "initial_failure": 1,
+      "error_reason": "private/user_states/NEWBOOTEXE_1.ram unavailable",
+      "failure_resolution": "source hash changed during concurrent implementation; standalone unchanged-source rerun PASS125.812s"
+    }
+  },
+  "lifecycle": {
+    "boundary": "sealed93 calculated-record fixture, not input-to-calculation execution",
+    "candidate_B_hit": {
+      "model_steps": 90,
+      "original_commit_calls": 1,
+      "resources_restored": true
+    },
+    "candidate_A_additional": {
+      "miss": 72,
+      "zero": 75,
+      "lethal_no_counter": 95,
+      "two_records": 160,
+      "counter_no_audio": 89,
+      "original_commit_calls_each": 1
+    },
+    "limits": [
+      "A results are not described as B artifact executions; B palette-only correction separately tested.",
+      "Guard/evade real-selection-to-calculation fixture unavailable.",
+      "DMA/CLUT/BIOS portions are explicit models; no real GPU/audio."
+    ]
+  },
+  "loader": {
+    "candidate_B_fault_cases": 15,
+    "published_hooks_success": 20,
+    "published_hooks_each_failure": 0,
+    "native_crc_actual_media": {
+      "aux_length": 104448,
+      "schema": "music-loader-sector-reject-actual-init-v2",
+      "status": "PASS",
+      "cases": [
+        {
+          "fault": "none",
+          "target_entered": true,
+          "patch_stores": 20,
+          "flushes": 2,
+          "probe_words_restored": true,
+          "aux_opened": true,
+          "read_requests": [
+            {
+              "file": "SLPS_005.50;1",
+              "offset": 0,
+              "requested": 2048,
+              "returned": 2048,
+              "rejected_unaligned": false
+            },
+            {
+              "file": "SLPS_005.50;1",
+              "offset": 2048,
+              "requested": 944128,
+              "returned": 944128,
+              "rejected_unaligned": false
+            },
+            {
+              "file": "NEWCORE.BIN;1",
+              "offset": 0,
+              "requested": 32768,
+              "returned": 32768,
+              "rejected_unaligned": false
+            },
+            {
+              "file": "NEWCORE.BIN;1",
+              "offset": 32768,
+              "requested": 32768,
+              "returned": 32768,
+              "rejected_unaligned": false
+            },
+            {
+              "file": "NEWCORE.BIN;1",
+              "offset": 65536,
+              "requested": 10240,
+              "returned": 10240,
+              "rejected_unaligned": false
+            },
+            {
+              "file": "NEWCORE.BIN;1",
+              "offset": 75776,
+              "requested": 28672,
+              "returned": 28672,
+              "rejected_unaligned": false
+            }
+          ],
+          "init_calls": 1,
+          "all_hooks_published": true
+        }
+      ],
+      "runtime_validated": false,
+      "crc_stubbed": false,
+      "bios_high_ram_reads": 0,
+      "sector_aligned": true
+    }
+  },
+  "final_media": {
+    "schema": "new-f-style-actual-media-readback-v1",
+    "both_track_sha256": [
+      "13002cbf0e234861b008512bb4c87e1bac1c19f886bd6b478b430044d9f0dc51",
+      "2fbf5a94ffc8b475741529c4a95d580c937ca37db31db227e0d6c7a917a1e95f"
+    ],
+    "artifacts": {
+      "NEWBOOT.EXE": {
+        "bytes": 38912,
+        "sha256": "9fa9ccf11e1369d7ef020893b20107e0fd696b2ac0a77c55748fa1d5f08c092b"
+      },
+      "NEWCORE.BIN": {
+        "bytes": 104448,
+        "sha256": "338bbcb47aad35c629b983737cb8e5dfc927d403ae3b56af205d8d00df6e858a"
+      },
+      "SLPS_005.50": {
+        "bytes": 946176,
+        "sha256": "3b0321679443874dc2a50dd649691afb1fb147ffc89789947cbde8fc49b49e72"
+      },
+      "BGM_SEQ.BIN": {
+        "bytes": 731523,
+        "sha256": "912efb57257aab4485c831d80e7552144af8f75278bd8c5d387aecb9cca4c6a0"
+      },
+      "BGM_VAB.BIN": {
+        "bytes": 8008768,
+        "sha256": "ad64b107cb8086f137a77eb8680cd08eab8c703237062443e592e147f38b62de"
+      }
+    },
+    "panel_sha256": "6e161202c683fde83158b251aff3c67348ae2a63ced0dc6c5dcbd25dd7e0597a",
+    "boot_identity": "SRWNEW.EXE",
+    "runtime_verified": false
+  },
+  "transfer": "Drive upload/readback in progress, not yet complete",
+  "independent_review": "source, ABI, assets, hook/scatter and candidate B artifact hashes reviewed; no known blocking defect",
+  "acceptance": "User accepted delivery of explicitly live-unverified trial, not acceptance of behavior or completeness",
+  "chd": {
+    "name": "SRW_NEW_F_STYLE_v014_TEST.chd",
+    "bytes": 297815734,
+    "sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+    "chdman_verify": true
+  }
+}
