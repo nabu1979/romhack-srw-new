@@ -163,7 +163,13 @@
     "boot_identity": "SRWNEW.EXE",
     "runtime_verified": false
   },
-  "transfer": "Drive upload/readback in progress, not yet complete",
+  "transfer": {
+    "status": "PASS",
+    "all_four_remote_parts_full_bytes_verified": true,
+    "zip_crc_verified": true,
+    "expanded_chd_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+    "zip_sha256": "f8e6eee51d757b4f9bf2873c456cc86d9ff60600ef8cd0d1b40648b1f3bf89e3"
+  },
   "independent_review": "source, ABI, assets, hook/scatter and candidate B artifact hashes reviewed; no known blocking defect",
   "acceptance": "User accepted delivery of explicitly live-unverified trial, not acceptance of behavior or completeness",
   "chd": {

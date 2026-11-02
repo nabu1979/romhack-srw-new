@@ -21,7 +21,7 @@
 
 計算済recordから表示→原commitの有限モデルは、入力から原命中計算を含む全ゲーム試験ではない。防御／回避の実選択から原計算を経て採取した専用fixtureは未所持で、汎用hit/MISSの成功をその受入へ拡張しない。
 
-[要件・実装・再現](F_STYLE_UNIFICATION_V014.md)。[検証情報](V014_VALIDATION.json)。CHD SHA256 `382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881`。保存先と転送読戻し結果は保存確認後に追記する。
+[要件・実装・再現](F_STYLE_UNIFICATION_V014.md)。[検証情報](V014_VALIDATION.json)。CHD SHA256 `382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881`。[配布folder](https://drive.google.com/drive/folders/1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC)／[配布記録](INTEGRATED_V014_DELIVERY.json)。全4partをDriveから再取得し、結合ZIP CRCと収録CHD SHA256まで一致確認済み。再現source ZIPも同folderへ保存。
 
 ## 配布形式
 

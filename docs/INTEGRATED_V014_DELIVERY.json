@@ -1,0 +1,116 @@
+{
+  "schema": "new-f-style-v014-delivery-v1",
+  "status": "DELIVERED_LIVE_UNVERIFIED_USER_TRIAL_PENDING",
+  "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
+  "folder_url": "https://drive.google.com/drive/folders/1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC",
+  "files": [
+    {
+      "id": "1ED7gFGGaFiifWtFRxm2Z5rrFoIKWe9Ly",
+      "name": "SRW_NEW_F_STYLE_v014_TEST.zip.001",
+      "url": "https://drive.google.com/file/d/1ED7gFGGaFiifWtFRxm2Z5rrFoIKWe9Ly/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "1QUtGqIcyLh1jz4cSqiohzirL-RK0jbPk",
+      "name": "SRW_NEW_F_STYLE_v014_TEST.zip.002",
+      "url": "https://drive.google.com/file/d/1QUtGqIcyLh1jz4cSqiohzirL-RK0jbPk/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "1E77iJII38pnB6Aqahh0p1zimFFhdRz-9",
+      "name": "SRW_NEW_F_STYLE_v014_TEST.zip.003",
+      "url": "https://drive.google.com/file/d/1E77iJII38pnB6Aqahh0p1zimFFhdRz-9/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "11ZhP8XWffgDJeCDDuM3F69yzdbuIh_US",
+      "name": "SRW_NEW_F_STYLE_v014_TEST.zip.004",
+      "url": "https://drive.google.com/file/d/11ZhP8XWffgDJeCDDuM3F69yzdbuIh_US/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "1SQobAUcp9Ue-4iamhr2SeD3Y2cywJmMH",
+      "name": "manifest.json",
+      "url": "https://drive.google.com/file/d/1SQobAUcp9Ue-4iamhr2SeD3Y2cywJmMH/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "1WQobMxTuXnJ5xzxU9DXwqL80Z8SxHV7e",
+      "name": "README.txt",
+      "url": "https://drive.google.com/file/d/1WQobMxTuXnJ5xzxU9DXwqL80Z8SxHV7e/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    },
+    {
+      "id": "1QhLugCtvw4G3S6W-MyRNxkgcaOuVZWFz",
+      "name": "SRW_NEW_F_STYLE_v014_SOURCE.zip",
+      "url": "https://drive.google.com/file/d/1QhLugCtvw4G3S6W-MyRNxkgcaOuVZWFz/view?usp=drivesdk",
+      "parent_id": "1V-QT5ULoCN7Xxzq6jUaBlLYgzMvdTCbC"
+    }
+  ],
+  "raw_chd_split": false,
+  "format": "single ZIP byte-split into four parts, plus separate source ZIP",
+  "accepted_v013_unchanged": true,
+  "runtime_verified": false,
+  "visual_equality_verified": false,
+  "manifest": {
+    "format": "srw-zip-parts-v1",
+    "source": {
+      "name": "SRW_NEW_F_STYLE_v014_TEST.chd",
+      "bytes": 297815734,
+      "sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+      "md5": "cc1997bc9d7fdb13382e395d3329f3e4"
+    },
+    "archive": {
+      "name": "SRW_NEW_F_STYLE_v014_TEST.zip",
+      "bytes": 297815906,
+      "sha256": "f8e6eee51d757b4f9bf2873c456cc86d9ff60600ef8cd0d1b40648b1f3bf89e3",
+      "md5": "69d0824652b0b1caa322e0ca342a5cbe"
+    },
+    "parts": [
+      {
+        "name": "SRW_NEW_F_STYLE_v014_TEST.zip.001",
+        "bytes": 74453977,
+        "sha256": "c66b72b8fa8aad7d2488abe36057d54282e4a8b1092ed0f842a5afceed3de030"
+      },
+      {
+        "name": "SRW_NEW_F_STYLE_v014_TEST.zip.002",
+        "bytes": 74453977,
+        "sha256": "08376c6e1fada4ffdfb5dca624fd36771ce37d9d4ac9959976ad9b9991abb4fc"
+      },
+      {
+        "name": "SRW_NEW_F_STYLE_v014_TEST.zip.003",
+        "bytes": 74453977,
+        "sha256": "9756c877dfbb5897d59dd5602824009c45465f94dad500cf9cd12f1b9b964f3e"
+      },
+      {
+        "name": "SRW_NEW_F_STYLE_v014_TEST.zip.004",
+        "bytes": 74453975,
+        "sha256": "7a2da707611b2c3a49b1ab42e8fb00e1bf88640e0e4f1eb355c991aad0b71aa4"
+      }
+    ],
+    "source_checksum_basis": "source bytes stat-stable before/after stream; optional expected checksum compared when supplied",
+    "verification": "all part bytes re-read; virtual ZIP CRC and source hash checked; not gameplay",
+    "provenance": {
+      "source_commit": "3a851087feeba1544fbf050bb3814ea4b4afac94",
+      "source_url": "https://github.com/nabu1979/romhack-srw-new/commit/3a851087feeba1544fbf050bb3814ea4b4afac94",
+      "candidate": "final B only",
+      "original_v013_preserved": true,
+      "boot_identity": "SRWNEW.EXE",
+      "core_sha256": "338bbcb47aad35c629b983737cb8e5dfc927d403ae3b56af205d8d00df6e858a",
+      "wrapper_sha256": "9fa9ccf11e1369d7ef020893b20107e0fd696b2ac0a77c55748fa1d5f08c092b",
+      "limits": "Live game/GPU/audio and real guard/evade selection-to-calculation are unverified; source/native models and media/transport checks are separate."
+    },
+    "remote_readback": {
+      "status": "PASS",
+      "all_four_remote_parts_full_bytes_verified": true,
+      "zip_crc_verified": true,
+      "expanded_chd_sha256": "382ec2f847f6bdf1ff2aab7bd44d95d1f140065e43d7699be0fcd5eaf8287881",
+      "zip_sha256": "f8e6eee51d757b4f9bf2873c456cc86d9ff60600ef8cd0d1b40648b1f3bf89e3"
+    },
+    "source_archive": {
+      "name": "SRW_NEW_F_STYLE_v014_SOURCE.zip",
+      "bytes": 1029009,
+      "sha256": "473c63a6908c6402b70c5f8f8140ad2314c2da0572ad4aed6732225a2aea1f99"
+    }
+  }
+}
